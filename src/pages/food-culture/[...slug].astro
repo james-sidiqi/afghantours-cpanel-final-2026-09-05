@@ -441,9 +441,13 @@ if (heroImage.startsWith('/')) {
 // t279: pages whose gallery must not repeat the hero, and pages with no genuinely related published journeys.
 const GALLERY_EXCLUDES_HERO = new Set(['dried-fruits/paktia-pine-nuts']);
 const NO_RELATED_JOURNEYS = new Set(['dried-fruits/paktia-pine-nuts']);
-const galleryImages = galleryCandidates
-  .filter((src) => !(GALLERY_EXCLUDES_HERO.has(foodPath) && src === heroImage))
-  .slice(0, 9);
+const standardizedFoodFolder = resolvedFoodImageFolder ? resolvedFoodImageFolder.replace(/\/?$/, '/') + 'gallery/' : '';
+const standardizedFoodDisk = standardizedFoodFolder ? path.join(process.cwd(),'public',standardizedFoodFolder.slice(1)) : '';
+const standardizedFoodFiles = standardizedFoodDisk && fs.existsSync(standardizedFoodDisk) && !(Array.isArray(data.gallery_images) && data.gallery_images.length)
+  ? fs.readdirSync(standardizedFoodDisk).filter(name=>!name.startsWith('.')) : [];
+const galleryImages = standardizedFoodFiles.length && standardizedFoodFiles.every(name=>/^gallery-\d{2,}\.webp$/i.test(name))
+  ? standardizedFoodFiles.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(name=>standardizedFoodFolder+name).filter(src=>!isRejectedImage(src))
+  : galleryCandidates.filter((src) => !(GALLERY_EXCLUDES_HERO.has(foodPath) && src === heroImage)).slice(0,9);
 
 const currentProvinceSet = new Set(provinces.map(normalizeKey));
 const pairedKeys = pairedFoods.map(normalizeKey);

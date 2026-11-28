@@ -43,6 +43,19 @@ export function normalizeImagePath(pathValue?: string | null, fallback = PLACEHO
 }
 
 
+// A standardized entity gallery is a dedicated directory of sequential WebP
+// files. Legacy galleries with other naming conventions remain untouched.
+export function listStandardGallery(publicFolder?: string | null): string[] | null {
+  const normalized = normalizeImagePath(publicFolder || '', '').replace(/\/+$/, '');
+  if (!normalized.startsWith('/assets/images/')) return null;
+  const folder = normalized.endsWith('/gallery') ? normalized : normalized + '/gallery';
+  const disk = path.join(process.cwd(), 'public', folder.slice(1));
+  if (!fs.existsSync(disk) || !fs.statSync(disk).isDirectory()) return null;
+  const files = fs.readdirSync(disk, {withFileTypes:true}).filter(e => e.isFile() && !e.name.startsWith('.'));
+  if (!files.length || files.some(e => !/^gallery-\d{2,}\.webp$/i.test(e.name))) return null;
+  return files.map(e => folder + '/' + e.name).filter(p => !isRejectedImage(p)).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+}
+
 export function listPublicImages(publicFolder?: string | null, recursive = true): string[] {
   const normalized = normalizeImagePath(publicFolder || '', '');
   if (!normalized || normalized.startsWith('http://') || normalized.startsWith('https://')) return [];
@@ -63,7 +76,7 @@ export function listPublicImages(publicFolder?: string | null, recursive = true)
 
       if (entry.isDirectory()) {
         // 'sizes/' holds responsive variants (e.g. -800w) — never gallery items.
-        if (recursive && entry.name !== 'sizes') walk(full);
+        if (recursive && entry.name !== 'sizes' && !(entry.name === 'gallery' && listStandardGallery('/' + path.relative(publicRoot, full).split(path.sep).join('/')) !== null)) walk(full);
         continue;
       }
 
@@ -246,6 +259,8 @@ export function getCulinaryImage(item: any): string {
 
 export function getCulinaryGallery(item: any): string[] {
   const slug = item?.slug || item?.culinary_slug;
+  const standardized = slug ? listStandardGallery(`${EXPERIENCE_ASSET_ROOTS.culinary}/${slug}`) : null;
+  if (standardized !== null && !(Array.isArray(item?.gallery_images) && item.gallery_images.length)) return standardized;
   const explicit = [
     ...(Array.isArray(item?.gallery_images) ? item.gallery_images : []),
     item?.gallery_image_1,
@@ -275,6 +290,8 @@ export function getCulturalExperienceImage(item: any): string {
 
 export function getCulturalExperienceGallery(item: any): string[] {
   const slug = item?.slug || item?.id?.replace(/\.md$/, '');
+  const standardized = slug ? listStandardGallery(`${EXPERIENCE_ASSET_ROOTS.cultural}/${slug}`) : null;
+  if (standardized !== null && !(Array.isArray(item?.gallery_images) && item.gallery_images.length)) return standardized;
   const explicit = [
     ...(Array.isArray(item?.gallery_images) ? item.gallery_images : []),
     item?.gallery_image_1,
@@ -307,6 +324,8 @@ export function getActivityImage(item: any): string {
 
 export function getActivityGallery(item: any): string[] {
   const slug = item?.slug || item?.activity_slug;
+  const standardized = slug ? listStandardGallery(`${EXPERIENCE_ASSET_ROOTS.activities}/${slug}`) : null;
+  if (standardized !== null && !(Array.isArray(item?.gallery_images) && item.gallery_images.length)) return standardized;
   const explicit = [
     ...(Array.isArray(item?.gallery_images) ? item.gallery_images : []),
     item?.gallery_image_1,

@@ -1,4 +1,5 @@
 ---
+import { listStandardGallery } from "../lib/images";
 interface Hub {
   slug: string;
   title: string;
@@ -41,18 +42,9 @@ const getHubHeroPath = (slug: string) => {
 };
 
 // Returns an array of valid gallery image paths based on your specific folder inventory
-const getHubGalleryPaths = (slug: string): string[] => {
-  const cleanSlug = getCleanSlug(slug);
-  let count = 0;
+const getHubGalleryPaths = (slug: string): string[] =>
+  listStandardGallery(`/assets/images/hubs/${getCleanSlug(slug)}`) || [];
 
-  // Exact folder inventory counts from your asset logs
-  if (cleanSlug === 'kabul-city') count = 8;
-  else if (cleanSlug === 'bamyan-city') count = 5;
-  // Fallback default for other folders until counts are specified
-  else count = 4; 
-
-  return Array.from({ length: count }, (_, i) => `/assets/images/hubs/${cleanSlug}/${String(i + 1).padStart(2, '0')}.webp`);
-};
 ---
 
 <section class="bg-zinc-950 py-24 text-white border-b border-zinc-900 relative">
