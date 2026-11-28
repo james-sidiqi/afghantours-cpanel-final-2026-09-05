@@ -30,6 +30,7 @@ def duplicate(a,b):
 manifest={};audit=[];errors=[]
 for r in csv.DictReader((root/'data/attractions_master.csv').open(encoding='utf-8-sig')):
  slug=r['slug'];folder=public/r['gallery_folder'].lstrip('/') if r['gallery_folder'] else public/'assets/images/attractions'/slug
+ if folder.name=='gallery':folder=folder.parent
  hero=public/r['hero_image'].lstrip('/') if r['hero_image'] else None
  files=sorted([p for p in folder.iterdir() if p.is_file() and p.suffix.lower() in allowed],key=priority) if folder.is_dir() else []
  if not files:continue
@@ -63,7 +64,6 @@ for r in csv.DictReader((root/'data/attractions_master.csv').open(encoding='utf-
   audit.append([slug,url(x['path']),'display' if x in selected else 'reserve','unique_photo' if x in selected else 'gallery_limit',''])
 assert manifest['baburs-gardens']==['/assets/images/attractions/baburs-gardens/gallery-01.webp','/assets/images/attractions/baburs-gardens/gallery-02.webp','/assets/images/attractions/baburs-gardens/gallery-03.webp','/assets/images/attractions/baburs-gardens/gallery-04.webp'],manifest['baburs-gardens']
 if errors:raise SystemExit(str(errors))
-(root/'data/attraction-gallery-manifest.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n')
 with (root/'data/attraction-gallery-audit.csv').open('w',newline='',encoding='utf-8') as f:
  w=csv.writer(f,lineterminator='\n');w.writerow(['slug','image','decision','reason','retained_image']);w.writerows(audit)
 print('Catalog galleries',len(manifest),'images audited',len(audit),'display images',sum(map(len,manifest.values())))
