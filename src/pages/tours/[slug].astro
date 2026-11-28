@@ -10,6 +10,7 @@ import transportRaw from "../../../data/ground_transport.csv?raw";
 import inclusionsRaw from "../../../data/tour_inclusions.csv?raw";
 import { buildTourInquiryHref, buildCustomInquiryHref } from "../../lib/inquiry";
 import TourDepartures from "../../components/booking/TourDepartures.astro";
+import ItineraryDayMap from "../../components/maps/ItineraryDayMap.astro";
 import { getCatalogTour, getCategory, tourPriceLabel, bookingSettings, bookingCatalog } from "../../lib/booking/site";
 import { buildAttractionTopMeta, buildAttractionTravelerNotes, formatVisitDuration } from '../../lib/attractionMeta';
 
@@ -840,6 +841,12 @@ const contactHref = buildTourInquiryHref(tour);
                             </aside>
                           )}
 
+                          <ItineraryDayMap
+                            tourCode={String(tour.tour_code || tour.code || "")}
+                            dayNumber={entry.dayNumber}
+                            attractionIds={highlightsForDay.map(attractionCodeFor)}
+                            attractionCards={itineraryAttractionData}
+                          />
                         </div>
                       </article>
 

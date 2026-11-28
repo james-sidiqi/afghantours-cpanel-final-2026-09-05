@@ -1,0 +1,138 @@
+---
+import review from '../../../data/geo/review/daily-itinerary-review.json';
+import iconData from '../../../data/geo/map-icon-glyphs.json';
+const { tourCode, dayNumber, attractionIds = [], attractionCards = {} } = Astro.props;
+const day = review.days.find(d => d.tour_code === tourCode && d.day === Number(dayNumber));
+const ids = [...new Set([...(day?.start_id ? [day.start_id] : []), ...attractionIds, ...(day?.end_id ? [day.end_id] : [])])];
+const points = ids.flatMap(id => {
+  const p = review.points[id];
+  if (!p || p.type === 'city' || !p.coordinates.every(Number.isFinite)) return [];
+  const key = p.type === 'airport' ? 'airport' : p.icon_key || 'heritage';
+  const glyph = iconData.glyphs[key] || iconData.transportGlyphs[key] || iconData.glyphs.heritage;
+  const card = attractionCards[id];
+  const isAirport = p.type === 'airport';
+  return [{
+    id, name: card?.name || p.name, type: p.type, coordinates: p.coordinates, glyph,
+    color: isAirport ? '#477d91' : iconData.iconColors[p.primary_category] || '#98683e',
+    category: isAirport ? 'Airport transfer' : card?.category || p.primary_category || 'Attraction',
+    location: isAirport ? 'Kabul' : [card?.location, card?.province].filter(Boolean).join(' · '),
+    image: card?.image || '',
+    summary: isAirport
+      ? (day?.guest_plan?.start.type === 'airport' ? 'Arrival and pickup for transfer to your selected hotel.' : 'Final transfer from your hotel to the airport for departure.')
+      : String(card?.summary || '').slice(0, 340),
+    slug: card?.slug || '',
+    detailAvailable: !!card,
+  }];
+});
+const first = day?.guest_plan?.start.type === 'airport';
+const final = day?.guest_plan?.end.type === 'airport';
+const changedHub = day?.reference_start_id !== day?.reference_end_id;
+const startLabel = first ? 'Airport pickup → hotel check-in' : 'Depart previous night’s hotel';
+const endLabel = final ? 'Hotel pickup → Kabul airport' : changedHub ? 'Overnight at destination hotel' : 'Return to selected hotel';
+---
+{day && (
+  <div class="itinerary-map-block">
+    <p class="itinerary-transfer"><span>{startLabel}</span><span aria-hidden="true">→</span><span>{endLabel}</span></p>
+    {points.length > 0 && (
+      <details class="itinerary-map-details" data-itinerary-map data-day={dayNumber} data-points={JSON.stringify(points)}>
+        <summary><span class="itinerary-map-summary"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg> View Day {dayNumber} on map</span><span class="itinerary-map-expand" aria-hidden="true">+</span></summary>
+        <div class="itinerary-map-content">
+          <div class="itinerary-map-canvas" data-map-canvas role="region" aria-label={`Map of Day ${dayNumber} highlights`}></div>
+          <p class="itinerary-map-note">Select a map icon or a location below to view its information card. Locations are indicative; hotels and road routes depend on final arrangements.</p>
+          <div class="itinerary-map-locations" data-map-locations aria-label="Locations on this day">{points.map(p => <button type="button" data-map-location={p.id} aria-pressed="false"><span class="map-location-dot" style={`background:${p.color}`} aria-hidden="true"></span>{p.name}</button>)}</div>
+          <div class="itinerary-map-card" data-map-card aria-live="polite" hidden></div>
+          <ul class="itinerary-map-fallback">{points.map(p => <li>{p.name}</li>)}</ul>
+        </div>
+      </details>
+    )}
+  </div>
+)}
+<style>
+  .itinerary-map-block{margin-top:.7rem}
+  .itinerary-transfer{display:flex;flex-wrap:wrap;gap:.3rem .55rem;margin:0;color:#696b65;font-size:.72rem;line-height:1.5}
+  .itinerary-map-details{margin-top:.65rem;border:1px solid #d9d4c9;border-radius:10px;overflow:hidden;background:#fff}
+  .itinerary-map-details summary{display:flex;align-items:center;justify-content:space-between;gap:.6rem;cursor:pointer;list-style:none;padding:.68rem .9rem;font-size:.73rem;font-weight:800;color:var(--tour-dark,#111917)}
+  .itinerary-map-details summary::-webkit-details-marker{display:none}
+  .itinerary-map-summary{display:flex;align-items:center;gap:.45rem}
+  .itinerary-map-expand{font-size:1rem;line-height:1}
+  .itinerary-map-details[open] .itinerary-map-expand{transform:rotate(45deg)}
+  .itinerary-map-content{border-top:1px solid #e7e3da}
+  .itinerary-map-canvas{height:clamp(230px,36vw,320px);background:var(--tour-soft,#f6f2ea);isolation:isolate}
+  .itinerary-map-note{margin:0;padding:.6rem .9rem;font-size:.69rem;color:#696b65}
+  .itinerary-map-locations{display:flex;flex-wrap:wrap;gap:.35rem;padding:0 .85rem .75rem}
+  .itinerary-map-locations button{display:inline-flex;align-items:center;gap:.35rem;padding:.36rem .55rem;border:1px solid #d9d4c9;border-radius:6px;background:#fff;color:#41433e;font-size:.69rem;cursor:pointer;text-align:left}
+  .itinerary-map-locations button[aria-pressed="true"]{border-color:#805b25;background:var(--tour-soft,#f6f2ea);color:#805b25}
+  .map-location-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+  .itinerary-map-fallback{margin:.2rem .9rem .8rem;font-size:.75rem}
+  .itinerary-map-content[data-map-ready] .itinerary-map-fallback{display:none}
+  .itinerary-map-content[data-map-error] .itinerary-map-canvas{display:none}
+  .itinerary-map-card:not([hidden]){display:grid;grid-template-columns:minmax(0,135px) minmax(0,1fr);margin:0 .85rem .85rem;overflow:hidden;border:1px solid #ddd7ca;border-radius:10px;background:var(--tour-soft,#f6f2ea)}
+  .itinerary-map-card:not([hidden])[data-no-image]{grid-template-columns:1fr}
+  .itinerary-map-card :global(img){width:100%;height:100%;min-height:108px;object-fit:cover;display:block}
+  .itinerary-map-card :global(.map-card-copy){padding:.85rem;min-width:0}
+  .itinerary-map-card :global(.map-card-category){font-size:.64rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#805b25;margin:0 0 .25rem}
+  .itinerary-map-card :global(h5){font-family:inherit;font-size:.95rem;margin:0 0 .25rem;color:var(--tour-dark,#111917)}
+  .itinerary-map-card :global(p){font-size:.72rem;line-height:1.5;margin:.25rem 0;color:#4f514b}
+  .itinerary-map-card :global(button),.itinerary-map-card :global(a){background:none;border:0;padding:.35rem 0 0;font-size:.72rem;font-weight:800;color:#805b25;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  :global(.afghantours-map-icon){background:none;border:0}
+  :global(.afghantours-map-icon span){display:grid;place-items:center;width:30px;height:30px;box-sizing:border-box;border:2px solid white;border-radius:50%;box-shadow:0 1px 4px #0005}
+  @media(max-width:600px){.itinerary-map-canvas{height:240px}.itinerary-map-card:not([hidden]){grid-template-columns:90px minmax(0,1fr)}}
+</style>
+<script>
+  import 'leaflet/dist/leaflet.css';
+  import L from 'leaflet';
+  const initialized = new WeakSet<HTMLDetailsElement>();
+  function node(tag: string, text: string, cls = '') {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    if (cls) el.className = cls;
+    return el;
+  }
+  document.querySelectorAll<HTMLDetailsElement>('[data-itinerary-map]').forEach(details => {
+    details.addEventListener('toggle', () => {
+      if (!details.open || initialized.has(details)) return;
+      const canvas = details.querySelector<HTMLElement>('[data-map-canvas]');
+      const content = details.querySelector<HTMLElement>('.itinerary-map-content');
+      const card = details.querySelector<HTMLElement>('[data-map-card]');
+      if (!canvas || !content || !card) return;
+      initialized.add(details);
+      try {
+        const points = JSON.parse(details.dataset.points || '[]');
+        const map = L.map(canvas,{scrollWheelZoom:false,attributionControl:true});
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(map);
+        const group = L.featureGroup().addTo(map);
+        const locationButtons = Array.from(details.querySelectorAll<HTMLButtonElement>('[data-map-location]'));
+        const showCard = (p: any) => {
+          locationButtons.forEach(button=>button.setAttribute('aria-pressed', String(button.dataset.mapLocation===p.id)));
+          card.replaceChildren();
+          card.toggleAttribute('data-no-image', !p.image);
+          if (p.image && /^\/(?!\/)/.test(p.image)) {
+            const img=document.createElement('img');img.src=p.image;img.alt=p.name;img.loading='lazy';
+            img.addEventListener('error',()=>{img.remove();card.setAttribute('data-no-image','')},{once:true});
+            card.append(img);
+          } else card.setAttribute('data-no-image','');
+          const copy=document.createElement('div');copy.className='map-card-copy';
+          copy.append(node('p',p.category,'map-card-category'),node('h5',p.name));
+          if(p.location)copy.append(node('p',p.location));
+          if(p.summary)copy.append(node('p',p.summary));
+          if(p.detailAvailable){
+            const trigger = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-attraction-popup]')).find(b=>b.dataset.attractionPopup===p.id&&b.dataset.dayNumber===details.dataset.day);
+            if(trigger){const button=document.createElement('button');button.type='button';button.textContent='View attraction details';button.addEventListener('click',()=>trigger.click());copy.append(button);}
+            else if(p.slug){const link=document.createElement('a');link.href='/attractions/'+encodeURIComponent(p.slug)+'/';link.textContent='View attraction details';copy.append(link);}
+          }
+          card.append(copy);card.hidden=false;
+        };
+        for (const p of points) {
+          const icon = L.divIcon({className:'afghantours-map-icon',html:'<span style="background:'+p.color+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+p.glyph+'</svg></span>',iconSize:[30,30],iconAnchor:[15,15]});
+          const label = document.createElement('span');label.textContent=p.name;
+          L.marker([p.coordinates[1],p.coordinates[0]],{icon,title:p.name,alt:p.name}).addTo(group).bindTooltip(label).on('click',()=>showCard(p));
+        }
+        locationButtons.forEach(button=>button.addEventListener('click',()=>{const p=points.find((point:any)=>point.id===button.dataset.mapLocation);if(p){showCard(p);map.panTo([p.coordinates[1],p.coordinates[0]]);}}));
+        map.fitBounds(group.getBounds(),{padding:[28,28],maxZoom:13});
+        content.dataset.mapReady='1';
+        details.addEventListener('toggle',()=>{if(details.open)requestAnimationFrame(()=>map.invalidateSize())});
+        requestAnimationFrame(()=>map.invalidateSize());
+      } catch(error) { content.dataset.mapError='1'; console.warn('Itinerary map unavailable',error); }
+    });
+  });
+</script>
