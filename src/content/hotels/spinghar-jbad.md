@@ -6,7 +6,7 @@ save_to: src/content/hotels/spinghar-jbad.md
 destination_code: JBDC
 tier: standard
 star_rating: 2
-cover_image: /assets/images/hotels/jalalabad/spinghar/hotel-exterior-1.webp
+cover_image: /assets/images/hotels/jalalabad/spinghar/gallery-01.webp
 gallery_images:
   - /assets/images/hotels/jalalabad/spinghar/hotel-exterior-2.webp
 ---

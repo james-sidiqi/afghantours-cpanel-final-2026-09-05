@@ -31,7 +31,8 @@ const extraItems = allItems.filter((i) => ADDITIONAL.has(i.slug));
   description="Hiking, fishing, trekking, skiing, shopping, sightseeing, horse riding and cycling across Afghanistan, arranged by our local team — plus birding."
   image={items[0]?.image}
 >
-  <section class="act-hero">
+  <section class="act-hero at-photo-hero">
+    <img class="at-photo-hero__media" src="/assets/images/experiences/activities/hiking/hero.webp" alt="" aria-hidden="true" decoding="async" fetchpriority="high" />
     <div class="act-wrap">
       <p class="section-kicker">Activities</p>
       <h1>Activities across Afghanistan</h1>
@@ -84,7 +85,12 @@ const extraItems = allItems.filter((i) => ADDITIONAL.has(i.slug));
 </BaseLayout>
 
 <style>
-  .act-hero, .act-list { background: #fbf6ed; color: #101820; padding: clamp(3rem, 6vw, 5rem) 0; }
+  .act-hero, .act-list { padding: clamp(3rem, 6vw, 5rem) 0; }
+  .act-list { background: #fbf6ed; color: #101820; }
+  .act-hero { color: #fff; }
+  .act-hero .section-kicker { color: var(--at-gold-light); opacity: 1; font-weight: 900; letter-spacing: .22em; }
+  .act-hero p { color: rgba(255,255,255,.92); }
+  .act-note a { color: #fff; }
   .act-wrap { width: min(1120px, calc(100% - 2rem)); margin: 0 auto; }
   .section-kicker { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; opacity: 0.7; margin: 0 0 0.75rem; }
   .act-hero h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 1rem; }

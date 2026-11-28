@@ -6,7 +6,7 @@ save_to: src/content/hotels/kabul_star.md
 destination_code: KBLC
 tier: premium
 star_rating: 4
-cover_image: /assets/images/hotels/kabul/kabul-star/hotel-exterior-1.webp
+cover_image: /assets/images/hotels/kabul/kabul-star/gallery-01.webp
 gallery_images:
 ---
 

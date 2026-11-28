@@ -8,7 +8,7 @@ duration: "A few hours within a tour, up to a dedicated fishing journey"
 hero_image: "/assets/images/experiences/activities/fishing/hero.webp"
 hero_alt: "James fishing during an AfghanTours outing"
 gallery_images:
-  - "/assets/images/experiences/activities/fishing/gallery/panjshir-river-fishing.webp"
+  - "/assets/images/experiences/activities/fishing/gallery/gallery-02.webp"
 gallery_alt:
   - "People fishing in Panjshir Valley"
 ---

@@ -79,6 +79,49 @@ fs.writeFileSync(path.join(outDir, "afghanToursLocations.json"), JSON.stringify(
 fs.copyFileSync(path.join(root,"data/geo/public-airports.json"),path.join(outDir,"afghanToursAirports.json"));
 fs.copyFileSync(path.join(root,"data/geo/afghanistan-national.geojson"),path.join(outDir,"afghanistan-boundary.geojson"));
 fs.copyFileSync(path.join(root,"src/lib/afghanistanMapMask.js"),path.join(outDir,"afghanistan-mask.js"));
+fs.copyFileSync(path.join(root,"data/geo/afghantours-regions.geojson"),path.join(outDir,"afghantours-regions.geojson"));
+fs.copyFileSync(path.join(root,"data/geo/afghantours-provinces.geojson"),path.join(outDir,"afghantours-provinces.geojson"));
+
+// National map: reviewed reference road tracks only. A variant is included when the
+// owner approved its averaged distance or marked it preferred in data/geo/route-variants.csv.
+// None is an approved operational/quotation route (all is_active=0); the map labels them as
+// recorded reference tracks subject to confirmation. One direction per variant, simplified.
+function simplify(coords, tolerance) {
+  if (coords.length < 3) return coords;
+  const sq = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
+  const segSq = (p, a, b) => {
+    let [x, y] = a; let dx = b[0] - x, dy = b[1] - y;
+    if (dx || dy) { const t = ((p[0] - x) * dx + (p[1] - y) * dy) / (dx * dx + dy * dy); if (t > 1) { x = b[0]; y = b[1]; } else if (t > 0) { x += dx * t; y += dy * t; } }
+    return (p[0] - x) ** 2 + (p[1] - y) ** 2;
+  };
+  const keep = new Uint8Array(coords.length); keep[0] = keep[coords.length - 1] = 1;
+  const stack = [[0, coords.length - 1]]; const tol = tolerance * tolerance;
+  while (stack.length) {
+    const [first, last] = stack.pop(); let max = 0, index = 0;
+    for (let i = first + 1; i < last; i++) { const d = segSq(coords[i], coords[first], coords[last]); if (d > max) { max = d; index = i; } }
+    if (max > tol) { keep[index] = 1; stack.push([first, index], [index, last]); }
+  }
+  return coords.filter((_, i) => keep[i]).map(([lon, lat]) => [Number(lon.toFixed(5)), Number(lat.toFixed(5))]);
+}
+const reviewedVariants = new Map(readCsv("data/geo/route-variants.csv")
+  .filter((v) => v.alignment_status === "owner_approved_average" || v.preferred === "1")
+  .map((v) => [v.variant_id, v]));
+const trackSource = JSON.parse(fs.readFileSync(path.join(root, "data/geo/routes.geojson"), "utf8"));
+const seenVariants = new Set();
+const reviewedTracks = { type: "FeatureCollection", features: [] };
+for (const feature of trackSource.features) {
+  const id = feature.properties?.variant_id;
+  if (!reviewedVariants.has(id) || seenVariants.has(id) || feature.geometry?.type !== "LineString") continue;
+  seenVariants.add(id);
+  const name = String(feature.properties.name || id).replace(/\s+-\s+/g, " – ").replace(/\bN\. Route\b/, "north route").replace(/\bS\. Route\b/, "south route");
+  reviewedTracks.features.push({
+    type: "Feature",
+    properties: { id, name, status: "reference_track_subject_to_confirmation" },
+    geometry: { type: "LineString", coordinates: simplify(feature.geometry.coordinates, 0.0008) },
+  });
+}
+fs.writeFileSync(path.join(outDir, "afghanToursReviewedRoutes.geojson"), JSON.stringify(reviewedTracks));
+console.log(`Wrote ${reviewedTracks.features.length} reviewed reference road tracks.`);
 
 console.log(`Wrote ${provinces.length} provinces.`);
 console.log(`Wrote ${attractions.length} attractions with coordinates.`);

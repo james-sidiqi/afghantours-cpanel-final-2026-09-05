@@ -14,7 +14,7 @@ related_tours: ["weekend-in-kabul", "kabul-surroundings", "custom-tours"]
 nearby: ["Old Kabul", "Kabul Rooftops", "Chicken Street"]
 gallery:
   - "/assets/images/experiences/cultural/kaftar-bazi/hero.webp"
-  - "/assets/images/experiences/cultural/kaftar-bazi/gallery/02.webp"
+  - "/assets/images/experiences/cultural/kaftar-bazi/gallery/gallery-02.webp"
 ---
 
 As the late afternoon light softens over Kabul, attention often shifts upward. On rooftops across the city, pigeon keepers release their flocks into the sky and guide them with whistles, cloths, poles, and practiced instinct.

@@ -1,5 +1,5 @@
 ---
-import { getFoodImage, isPlaceholder } from '../../lib/images';
+import { getFoodImage, isPlaceholder, isUsablePhoto, distinctPhotos, listStandardGallery } from '../../lib/images';
 import GuestFilms from '../../components/GuestFilms.astro';
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getTours, getTourBySlug, getAttractions } from "../../lib/buildRelations";
@@ -53,10 +53,22 @@ function humanize(value) {
 
 const tourName = tour.title || tour.name || "Afghanistan Tour";
 const isCustomJourney = false;
+// Tour-specific photo folder (featured-tours directory named after the slug); its
+// standardized gallery/ directory is the gallery source of truth.
+const configuredHero = [tour.hero_image, tour.hero_image_path].find((src) => /\/featured-tours\//.test(String(src || "")));
+const tourImageFolder = configuredHero
+  ? String(configuredHero).replace(/\/(gallery\/)?[^/]+$/, "")
+  : `/assets/images/featured-tours/${tour.slug}`;
+const tourGallery = listStandardGallery(tourImageFolder) || [];
+// Keep looking for a real photograph when a configured image is missing, rejected or a placeholder.
 const heroImage =
-  tour.hero_image ||
-  tour.hero_image_path ||
-  tour.thumbnail_image_path ||
+  [
+    tour.hero_image,
+    tour.hero_image_path,
+    tour.thumbnail_image_path,
+    `${tourImageFolder}/hero.webp`,
+    ...tourGallery,
+  ].find((src) => isUsablePhoto(src)) ||
   "/assets/images/placeholders/default-hero.webp";
 const overviewImage =
   tour.overview_image ||
@@ -488,16 +500,21 @@ const routeTransport = transport
   })
   .slice(0, 3);
 
-const galleryImages = unique([
+// Distinct real photographs only: tour hero, tour gallery folder, then related places.
+// No placeholders, rejected or missing files, and no byte-identical repeats.
+const galleryImages = distinctPhotos([
   heroImage,
+  ...tourGallery,
   overviewImage,
   ...(Array.isArray(tour.gallery) ? tour.gallery : []),
   ...linkedAttractions.map(imageFor),
   ...routeFood.map(imageFor),
   ...routeHotels.map(imageFor),
-].filter(Boolean));
+]);
+if (!galleryImages.length) galleryImages.push(heroImage);
 
-const heroGallery = Array.from({ length: 5 }, (_, index) => galleryImages[index] || galleryImages[0] || heroImage);
+// The mosaic adapts to the number of distinct photos (1–5) instead of repeating one.
+const heroGallery = galleryImages.slice(0, 5);
 
 const highlights = unique([
   linkedAttractions[0]?.name && `Visit ${linkedAttractions[0].name}`,
@@ -619,7 +636,7 @@ const contactHref = buildTourInquiryHref(tour);
         </div>
       </div>
 
-      <div class="tour-hero__gallery" aria-label={`${tourName} photo gallery`}>
+      <div class="tour-hero__gallery" data-count={heroGallery.length} aria-label={`${tourName} photo gallery`}>
         <button
           class="tour-gallery-tile tour-gallery-tile--lead"
           type="button"
@@ -629,18 +646,20 @@ const contactHref = buildTourInquiryHref(tour);
           <img src={heroGallery[0]} alt={`${tourName} in Afghanistan`} fetchpriority="high" />
         </button>
 
+        {heroGallery.length > 1 && (
         <div class="tour-hero__thumbs">
           {heroGallery.slice(1, 5).map((image, index) => (
             <button
               class="tour-gallery-tile"
               type="button"
-              data-tour-gallery-index={Math.min(index + 1, Math.max(galleryImages.length - 1, 0))}
-              aria-label={`Open ${tourName} photo ${Math.min(index + 2, Math.max(galleryImages.length, 1))} of ${galleryImages.length}`}
+              data-tour-gallery-index={index + 1}
+              aria-label={`Open ${tourName} photo ${index + 2} of ${galleryImages.length}`}
             >
               <img src={image} alt={`${tourName} route preview ${index + 2}`} loading="lazy" />
             </button>
           ))}
         </div>
+        )}
 
         {galleryImages.length > 1 && (
           <button class="tour-gallery-count" type="button" data-tour-gallery-index="0">
@@ -1535,6 +1554,13 @@ const contactHref = buildTourInquiryHref(tour);
       min-width: 0;
       min-height: 0;
     }
+
+    /* Fewer than five distinct photos: adapt the mosaic rather than repeat images. */
+    .tour-hero__gallery[data-count="1"] { grid-template-columns: 1fr; }
+    .tour-hero__gallery[data-count="1"] .tour-gallery-tile--lead { aspect-ratio: 21 / 9; }
+    .tour-hero__gallery[data-count="2"] .tour-hero__thumbs { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+    .tour-hero__gallery[data-count="3"] .tour-hero__thumbs { grid-template-columns: 1fr; }
+    .tour-hero__gallery[data-count="4"] .tour-hero__thumbs > :first-child { grid-column: span 2; }
 
     .tour-gallery-tile {
       display: block;

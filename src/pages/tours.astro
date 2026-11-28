@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FeaturedTours from '../components/FeaturedTours.astro';
+import PageHero from '../components/PageHero.astro';
 import TourDirectory from '../components/TourDirectory.astro';
 import { getItineraryTours } from '../lib/buildRelations';
 import { catalogByCategory, getCategory } from '../lib/booking/site';
@@ -29,12 +30,22 @@ const featuredTours = itineraryTours
   description="Explore scheduled and private Afghanistan tours, with routes and itineraries planned from Kabul."
   image="/assets/images/heroes/tours/hero.webp"
 >
+  <PageHero
+    eyebrow="Tour Packages"
+    title="Explore Afghanistan with AfghanTours"
+    text="Scheduled departures, private tours and journeys tailored to your interests."
+    video="/assets/images/heroes/tours/hero.mp4"
+    poster="/assets/images/heroes/tours/hero.webp"
+    image="/assets/images/heroes/tours/hero.webp"
+    compact
+  />
+
   <FeaturedTours tours={featuredTours} />
 
   <section class="tour-list-intro">
     <div>
       <p>Tour Packages</p>
-      <h1>Group Departures &amp; Private Tours</h1>
+      <h2>Group Departures &amp; Private Tours</h2>
       <span>
         Choose a scheduled departure or a private journey on one of our established routes. For something different, build a custom journey around your own dates and interests. Scheduled group tours of five days or more operate with 6–18 travelers; private journeys have no group minimum.
       </span>
@@ -114,7 +125,7 @@ const featuredTours = itineraryTours
     text-transform: uppercase;
     font-weight: 900;
   }
-  .tour-list-intro h1 {
+  .tour-list-intro h2 {
     font-family: var(--font-display);
     font-size: clamp(2.6rem, 4.5vw, 4.2rem);
     line-height: .98;

@@ -6,7 +6,7 @@ save_to: src/content/hotels/sadaf_herat.md
 destination_code: HERC
 tier: premium
 star_rating: 3
-cover_image: /assets/images/hotels/herat/sadaf/hotel-exterior-1.webp
+cover_image: /assets/images/hotels/herat/sadaf/gallery-01.webp
 gallery_images:
 ---
 

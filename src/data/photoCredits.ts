@@ -3,14 +3,14 @@ import { IMAGE_ALTS } from './imageAlts';
 // Source of truth for <PhotoCredits> and the /photo-credits/ page.
 export interface PhotoCredit { paths: string[]; author: string; license: string; licenseUrl: string; source: string; alt: string; note: string }
 export const PHOTO_CREDITS: PhotoCredit[] = [
-  {"paths": ["/assets/images/experiences/cultural/afghan-weddings/crops/city-star-wedding-hall-night-hero.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/city-star-wedding-hall-night-card.webp", "/assets/images/experiences/cultural/afghan-weddings/city-star-wedding-hall-night.webp"], "author": "AfghanTours", "license": "© AfghanTours", "licenseUrl": "", "source": "", "alt": "Illuminated wedding hall at night with a City Star sign and a lit archway entrance", "note": "Supplied and approved by James 2026-10-14 (t245)"},
-  {"paths": ["/assets/images/experiences/cultural/afghan-weddings/wedding-hall-interior.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/wedding-hall-interior-hero.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/wedding-hall-interior-card.webp"], "author": "AfghanTours", "license": "© AfghanTours", "licenseUrl": "", "source": "", "alt": "Interior of a large wedding hall with a gold domed ceiling and chandeliers above seated guests", "note": "Supplied and approved by James 2026-10-14 (t245)"},
-  {"paths": ["/assets/images/experiences/cultural/afghan-weddings/wedding-guests-table.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/wedding-guests-table-hero.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/wedding-guests-table-card.webp"], "author": "AfghanTours", "license": "© AfghanTours", "licenseUrl": "", "source": "", "alt": "Guests at a wedding table set with rice, side dishes and canned drinks", "note": "Supplied and approved by James 2026-10-14 (t245)"},
-  {"paths": ["/assets/images/food/produce/mulberries/mulberry-basket.webp", "/assets/images/food/produce/mulberries/crops/mulberry-basket-hero.webp", "/assets/images/food/produce/mulberries/crops/mulberry-basket-card.webp"], "author": "AfghanTours", "license": "© AfghanTours", "licenseUrl": "", "source": "", "alt": "Basket of fresh white, pink and black mulberries", "note": "Supplied and approved by James 2026-10-14 (t245)"},
-  {"paths": ["/assets/images/food/produce/mulberries/black-mulberries-jsp013.webp", "/assets/images/food/produce/mulberries/crops/black-mulberries-jsp013-hero.webp", "/assets/images/food/produce/mulberries/crops/black-mulberries-jsp013-card.webp"], "author": "AfghanTours", "license": "© AfghanTours", "licenseUrl": "", "source": "", "alt": "Fresh black mulberries in a clear tub on a patterned carpet", "note": "Supplied and approved by James 2026-10-14 (t245)"},
+  {"paths": ["/assets/images/experiences/cultural/afghan-weddings/crops/gallery-01.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/hero.webp", "/assets/images/experiences/cultural/afghan-weddings/hero.webp"], "author": "AfghanTours", "license": "© AfghanTours", "licenseUrl": "", "source": "", "alt": "Illuminated wedding hall at night with a City Star sign and a lit archway entrance", "note": "Supplied and approved by James 2026-10-14 (t245)"},
+  {"paths": ["/assets/images/experiences/cultural/afghan-weddings/gallery-02.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/gallery-05.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/gallery-04.webp"], "author": "AfghanTours", "license": "© AfghanTours", "licenseUrl": "", "source": "", "alt": "Interior of a large wedding hall with a gold domed ceiling and chandeliers above seated guests", "note": "Supplied and approved by James 2026-10-14 (t245)"},
+  {"paths": ["/assets/images/experiences/cultural/afghan-weddings/gallery-01.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/gallery-03.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/gallery-02.webp"], "author": "AfghanTours", "license": "© AfghanTours", "licenseUrl": "", "source": "", "alt": "Guests at a wedding table set with rice, side dishes and canned drinks", "note": "Supplied and approved by James 2026-10-14 (t245)"},
+  {"paths": ["/assets/images/food/produce/mulberries/gallery-03.webp", "/assets/images/food/produce/mulberries/crops/gallery-03.webp", "/assets/images/food/produce/mulberries/crops/gallery-02.webp"], "author": "AfghanTours", "license": "© AfghanTours", "licenseUrl": "", "source": "", "alt": "Basket of fresh white, pink and black mulberries", "note": "Supplied and approved by James 2026-10-14 (t245)"},
+  {"paths": ["/assets/images/food/produce/mulberries/gallery-02.webp", "/assets/images/food/produce/mulberries/crops/gallery-01.webp", "/assets/images/food/produce/mulberries/crops/hero.webp"], "author": "AfghanTours", "license": "© AfghanTours", "licenseUrl": "", "source": "", "alt": "Fresh black mulberries in a clear tub on a patterned carpet", "note": "Supplied and approved by James 2026-10-14 (t245)"},
   {
     "paths": [
-      "/assets/images/food/produce/mulberries/gallery-1.webp"
+      "/assets/images/food/produce/mulberries/gallery-01.webp"
     ],
     "author": "AfghanTours",
     "license": "\u00a9 AfghanTours",
@@ -32,8 +32,8 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     "paths": [
-      "/assets/images/attractions/qargha-lake/gallery-5.webp",
-      "/assets/images/experiences/activities/birding/gallery/01.webp"
+      "/assets/images/attractions/qargha-lake/gallery-05.webp",
+      "/assets/images/experiences/activities/birding/gallery/gallery-03.webp"
     ],
     "author": "AfghanTours",
     "license": "© AfghanTours",
@@ -44,7 +44,7 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     "paths": [
-      "/assets/images/experiences/activities/sightseeing/shah-e-do-shamshira-kabul-jsp015.webp"
+      "/assets/images/experiences/activities/sightseeing/gallery-04.webp"
     ],
     "author": "AfghanTours",
     "license": "© AfghanTours",
@@ -55,7 +55,7 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     "paths": [
-      "/assets/images/experiences/activities/shopping/night-cherry-cart-kabul-jsp016.webp"
+      "/assets/images/experiences/activities/shopping/gallery-01.webp"
     ],
     "author": "AfghanTours",
     "license": "© AfghanTours",
@@ -238,7 +238,7 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     "paths": [
-      "/assets/images/experiences/cultural/istalif-pottery/gallery/02.webp"
+      "/assets/images/experiences/cultural/istalif-pottery/gallery-02.webp"
     ],
     "author": "Tigerlily143",
     "license": "CC BY-SA 4.0",
@@ -319,7 +319,7 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     "paths": [
       "/assets/images/custom-tours/veteran-return/hero.webp",
       "/assets/images/custom-tours/veteran-return/thumb.webp",
-      "/assets/images/custom-tours/veteran-return/thumbnail.webp"
+      "/assets/images/custom-tours/veteran-return/thumb.webp"
     ],
     "author": "Jim Kelly",
     "license": "CC BY 2.0",
@@ -354,7 +354,7 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     "paths": [
-      "/assets/images/attractions/qargha-lake/gallery-4.webp"
+      "/assets/images/attractions/qargha-lake/gallery-04.webp"
     ],
     "author": "AfghanTours",
     "license": "© AfghanTours",

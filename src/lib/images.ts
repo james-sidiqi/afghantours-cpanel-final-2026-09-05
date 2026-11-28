@@ -1,6 +1,7 @@
 import { isRejectedImage } from '../data/rejectedImages';
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
 export const PLACEHOLDERS = {
   tour: '/assets/images/placeholders/default-tour.webp',
@@ -25,6 +26,40 @@ function firstExisting(paths: Array<string | null | undefined>, fallback: string
   const normalized = paths.map((p) => normalizeImagePath(p || '', '')).filter(Boolean);
   // Placeholder graphics in data are "no image": keep looking for a real file.
   return normalized.find((p) => !isPlaceholder(p) && !isRejectedImage(p) && assetExists(p)) || fallback;
+}
+
+// A displayable photograph: not a placeholder graphic, not rejected, and present on disk.
+export function isUsablePhoto(src?: string | null): boolean {
+  const value = normalizeImagePath(src || '', '');
+  return Boolean(value) && !isPlaceholder(value) && !isRejectedImage(value) && assetExists(value);
+}
+
+const contentKeyCache = new Map<string, string>();
+function contentKey(publicPath: string): string {
+  if (contentKeyCache.has(publicPath)) return contentKeyCache.get(publicPath)!;
+  let key = publicPath.toLowerCase();
+  try {
+    const disk = path.join(process.cwd(), 'public', publicPath.replace(/^\//, ''));
+    key = crypto.createHash('sha256').update(fs.readFileSync(disk)).digest('hex');
+  } catch { /* keep path key */ }
+  contentKeyCache.set(publicPath, key);
+  return key;
+}
+
+// Usable photos in order, with byte-identical copies (e.g. flat gallery-01.webp and
+// gallery/gallery-01.webp after folder standardization) collapsed to the first path.
+export function distinctPhotos(paths: Array<string | null | undefined>): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const raw of paths) {
+    const value = normalizeImagePath(raw || '', '');
+    if (!isUsablePhoto(value)) continue;
+    const key = contentKey(value);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(value);
+  }
+  return out;
 }
 
 export function isPlaceholder(src?: string | null): boolean {

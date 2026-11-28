@@ -14,7 +14,7 @@ features:
   - "Discrete BR6/B6 ballistic armor"
   - "Late-model executive interior"
   - "Reinforced powertrain and run-flats"
-image: "/assets/images/transport/luxury/armored-suv/01.webp"
+image: "/assets/images/transport/luxury/armored-suv/gallery-01.webp"
 description: "The highest tier of secure executive transport. Late-model Land Cruiser and Lexus platforms can be discreetly armored to BR6/B6 or higher standards while preserving a refined cabin. These vehicles are intended for high-ranking diplomats, VIPs, heads of mission, and travelers requiring maximum protective capability with executive comfort."
 ---
 

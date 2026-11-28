@@ -6,7 +6,7 @@ save_to: src/content/hotels/khyber_kabul.md
 destination_code: KBLC
 tier: budget
 star_rating: 3
-cover_image: /assets/images/hotels/kabul/khyber/hotel-exterior-1.webp
+cover_image: /assets/images/hotels/kabul/khyber/gallery-01.webp
 gallery_images:
 ---
 

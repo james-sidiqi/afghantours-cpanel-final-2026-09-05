@@ -14,7 +14,7 @@ features:
   - "B6/BR6 ballistic protection"
   - "Upgraded heavy-duty suspension and brakes"
   - "Run-flat tyre systems"
-image: "/assets/images/transport/luxury/armored-suv/01.webp"
+image: "/assets/images/transport/luxury/armored-suv/gallery-01.webp"
 description: "A security-focused transport option for international delegations, security personnel, and corporate executives. This 2010s Toyota Land Cruiser platform is fitted with integrated B6/BR6 ballistic armoring, upgraded suspension and braking systems, reinforced hinges, run-flat tyres, and an experienced security-trained driver."
 ---
 

@@ -6,9 +6,9 @@ save_to: src/content/hotels/gholghola.md
 destination_code: BMYC
 tier: premium
 star_rating: 3
-cover_image: /assets/images/hotels/bamyan/gholghola/hotel-exterior-1.webp
+cover_image: /assets/images/hotels/bamyan/gholghola/gallery-01.webp
 gallery_images:
-  - /assets/images/hotels/bamyan/gholghola/hotel-exterior-1.webp
+  - /assets/images/hotels/bamyan/gholghola/gallery-01.webp
 ---
 
 ### Overview

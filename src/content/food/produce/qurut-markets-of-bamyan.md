@@ -13,7 +13,7 @@ related_tours: ["central-afghanistan-discovery", "afghanistan-discovery-tour-spr
 nearby: ["Band-e-Amir", "Bamyan City", "Koh-e-Baba"]
 gallery:
   - "/assets/images/experiences/culinary/band-e-amir-quroot-dairy/hero.webp"
-  - "/assets/images/food/produce/qurut-markets-of-bamyan/qurut-bamyan.webp"
+  - "/assets/images/food/produce/qurut-markets-of-bamyan/hero.webp"
 ---
 On the road from Bamyan City toward Band-e-Amir, small dairy markets offer one of Afghanistan's most powerful tastes: **qurut**, dried salty yogurt.
 

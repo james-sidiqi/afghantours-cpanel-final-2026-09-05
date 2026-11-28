@@ -9,7 +9,8 @@ const services = getSpecialistServices();
   description="Tailored ground support in Afghanistan for photographers, researchers, journalists, business visitors and mountaineering teams."
   image="/assets/images/custom-tours/scientific-expeditions/hero.webp"
 >
-  <section class="svc-hero">
+  <section class="svc-hero at-photo-hero">
+    <img class="at-photo-hero__media" src="/assets/images/custom-tours/scientific-expeditions/hero.webp" alt="" aria-hidden="true" decoding="async" fetchpriority="high" />
     <div class="svc-wrap">
       <p class="kicker">Specialist Services</p>
       <h1>Expert ground support, built around your work.</h1>
@@ -50,9 +51,9 @@ const services = getSpecialistServices();
 <style>
   .svc-wrap { width: min(1180px, calc(100% - 2rem)); margin: 0 auto; }
   .svc-hero { background: #101820; color: #fff; padding: clamp(3.5rem, 6vw, 5.5rem) 0; }
-  .kicker { margin: 0; color: #d6a548; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 900; }
+  .kicker { margin: 0; color: var(--at-gold-light); font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 900; }
   .svc-hero h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.05; letter-spacing: -.04em; margin: .6rem 0 1rem; max-width: 18ch; }
-  .lead { max-width: 62ch; color: rgba(255,255,255,.82); line-height: 1.7; }
+  .lead { max-width: 62ch; color: rgba(255,255,255,.9); line-height: 1.7; }
   .svc-cta-row { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
   .btn-primary, .btn-ghost { text-decoration: none; padding: .9rem 1.2rem; border-radius: .35rem; font-size: .78rem; font-weight: 900; text-transform: uppercase; }
   .btn-primary { background: #b98237; color: #fff; }

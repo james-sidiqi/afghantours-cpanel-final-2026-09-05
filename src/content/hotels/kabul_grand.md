@@ -9,7 +9,7 @@ star_rating: 5
 cover_image: /assets/images/hotels/kabul/kabul-grand/hotel-exterior-2.webp
 gallery_images:
   - /assets/images/hotels/kabul/kabul-grand/hotel-exterior-2.webp
-  - /assets/images/hotels/kabul/kabul-grand/hotel-interior-1.webp
+  - /assets/images/hotels/kabul/kabul-grand/gallery-05.webp
 ---
 
 ### Overview

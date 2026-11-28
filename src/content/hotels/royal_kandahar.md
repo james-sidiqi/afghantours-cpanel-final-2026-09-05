@@ -6,7 +6,7 @@ save_to: src/content/hotels/royal_kandahar.md
 destination_code: KDRC
 tier: premium
 star_rating: 3
-cover_image: /assets/images/hotels/kandahar/royal/hotel-exterior-1.webp
+cover_image: /assets/images/hotels/kandahar/royal/gallery-01.webp
 gallery_images:
 ---
 

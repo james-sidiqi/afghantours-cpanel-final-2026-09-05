@@ -62,12 +62,12 @@ provinces:
 transport_type: "Domestic flights and 4WD vehicles"
 domestic_flights: false
 hero_image_path: "/assets/images/custom-tours/business-investment/hero.webp"
-overview_image_path: "/assets/images/custom-tours/business-investment/thumbnail.webp"
-thumbnail_image_path: "/assets/images/custom-tours/business-investment/thumbnail.webp"
+overview_image_path: "/assets/images/custom-tours/business-investment/thumb.webp"
+thumbnail_image_path: "/assets/images/custom-tours/business-investment/thumb.webp"
 gallery_images:
   - "/assets/images/custom-tours/business-investment/hero.webp"
-  - "/assets/images/custom-tours/business-investment/thumbnail.webp"
-  - "/assets/images/custom-tours/business-investment/thumbnail.webp"
+  - "/assets/images/custom-tours/business-investment/thumb.webp"
+  - "/assets/images/custom-tours/business-investment/thumb.webp"
 tour_highlights: []
 best_for: []
 accommodation_style: "Best available local hotels, clean and well-located."

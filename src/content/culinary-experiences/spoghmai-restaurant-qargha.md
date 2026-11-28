@@ -16,9 +16,9 @@ duration: "1–3 hours"
 hero_image: "/assets/images/experiences/culinary/spoghmai-restaurant-qargha/hero.webp"
 image: "/assets/images/experiences/culinary/spoghmai-restaurant-qargha/thumb.webp"
 gallery_images:
-  - "/assets/images/experiences/culinary/spoghmai-restaurant-qargha/gallery/01-pines-seating.webp"
+  - "/assets/images/experiences/culinary/spoghmai-restaurant-qargha/gallery-01.webp"
   - "/assets/images/experiences/culinary/spoghmai-restaurant-qargha/gallery/02-lake-panorama.webp"
-  - "/assets/images/experiences/culinary/spoghmai-restaurant-qargha/gallery/03-peninsula-red-roofs.webp"
+  - "/assets/images/experiences/culinary/spoghmai-restaurant-qargha/gallery-03.webp"
   - "/assets/images/experiences/culinary/spoghmai-restaurant-qargha/gallery/04-walkway-pelican.webp"
 nearby: ["Qargha Lake", "Paghman", "Istalif"]
 related_tours: ["weekend-in-kabul", "kabul-surroundings"]

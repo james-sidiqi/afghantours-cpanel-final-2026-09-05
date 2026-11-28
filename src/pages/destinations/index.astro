@@ -1,6 +1,7 @@
 ---
 import { hubDisplayName } from '../../lib/hubNames';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AttractionMap from '../../components/maps/AttractionMap.astro';
 import { getProvinces, getHubs } from '../../lib/buildRelations';
 
 const titleOf = (item) => item?.title || item?.name || item?.province_name || item?.display_name || item?.slug || 'Destination';
@@ -113,6 +114,7 @@ const provinceCards = provinces.map((province) => {
       <a href="#regions">Regions</a>
       <a href="#provinces">Provinces</a>
       <a href="#hubs">Cities & Hubs</a>
+      <a href="#map">Map</a>
       <a href="/food-culture/">Food & Culture</a>
     </nav>
 
@@ -194,6 +196,15 @@ const provinceCards = provinces.map((province) => {
           </a>
         ))}
       </div>
+    </section>
+
+    <section id="map" class="dest-section">
+      <div class="section-heading">
+        <p>Map</p>
+        <h2>See how regions, provinces and hubs fit together.</h2>
+        <span>Switch layers on and off, then select a province, city, attraction or airport for its photograph, a short description and a link to its page.</span>
+      </div>
+      <AttractionMap />
     </section>
 
     <section class="food-culture-band">
@@ -294,6 +305,12 @@ const provinceCards = provinces.map((province) => {
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') closeProvince();
+  });
+
+  // The national map opens the same province popup as the carousel cards.
+  window.addEventListener('afghantours:open-province', (event) => {
+    const index = provinces.findIndex((p) => p.slug === event.detail?.slug);
+    if (index >= 0) openProvince(index);
   });
 </script>
 

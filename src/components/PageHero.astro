@@ -10,7 +10,8 @@ const {
   primaryLabel = '',
   secondaryHref = '',
   secondaryLabel = '',
-  height = 'min-h-[76vh]'
+  height = 'min-h-[76vh]',
+  compact = false
 } = Astro.props;
 
 const heightMatch = String(height).match(/(\d+)vh/);
@@ -19,22 +20,35 @@ const heroMin = Math.max(430, Math.min(650, Math.round(heroVh * 8)));
 ---
 
 <section
-  class="page-hero"
+  class:list={['page-hero', compact && 'page-hero--compact']}
   style={`--page-hero-min:${heroMin}px`}
 >
   {video ? (
-    <video
-      class="page-hero__media"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="metadata"
-      poster={poster || image}
-      aria-label={title}
-    >
-      <source src={video} />
-    </video>
+    <>
+      {/* Static photo stays underneath the video: it shows while the video loads,
+          when playback fails, and for visitors who prefer reduced motion. */}
+      <img
+        src={poster || image}
+        alt=""
+        aria-hidden="true"
+        class="page-hero__media page-hero__media--fallback"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <video
+        class="page-hero__media page-hero__video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster={poster || image}
+        aria-label={title}
+        data-page-hero-video
+      >
+        <source src={video} type="video/mp4" />
+      </video>
+    </>
   ) : (
     <img
       src={image}
@@ -84,6 +98,23 @@ const heroMin = Math.max(430, Math.min(650, Math.round(heroVh * 8)));
   </div>
 </section>
 
+{video && (
+  <script is:inline>
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+      document.querySelectorAll('[data-page-hero-video]').forEach(function (v) {
+        var hide = function () { v.pause(); v.classList.add('is-hidden'); };
+        if (reduce && reduce.matches) { v.removeAttribute('autoplay'); hide(); return; }
+        v.addEventListener('error', hide, true);
+        var src = v.querySelector('source');
+        if (src) src.addEventListener('error', hide);
+        var p = v.play && v.play();
+        if (p && p.catch) p.catch(function () { /* autoplay refused: the poster/photo stays visible */ });
+      });
+    })();
+  </script>
+)}
+
 <style>
   .page-hero {
     position: relative;
@@ -112,6 +143,23 @@ const heroMin = Math.max(430, Math.min(650, Math.round(heroVh * 8)));
     display: block;
     object-fit: cover;
     object-position: center 48%;
+  }
+
+  .page-hero--compact {
+    min-height: 380px;
+    height: clamp(380px, 34vw, 480px);
+    max-height: 480px;
+  }
+
+  .page-hero--compact .page-hero__title {
+    font-size: clamp(2.6rem, 5vw, 4.6rem);
+    line-height: .98;
+  }
+
+  .page-hero__video.is-hidden { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page-hero__video { display: none; }
   }
 
   .page-hero__overlay {
@@ -248,6 +296,15 @@ const heroMin = Math.max(430, Math.min(650, Math.round(heroVh * 8)));
 
     .page-hero__media {
       object-position: 58% center;
+    }
+
+    .page-hero--compact {
+      min-height: 420px;
+      height: auto;
+    }
+
+    .page-hero--compact .page-hero__title {
+      font-size: clamp(2.3rem, 10vw, 3.4rem);
     }
 
     .page-hero__inner {

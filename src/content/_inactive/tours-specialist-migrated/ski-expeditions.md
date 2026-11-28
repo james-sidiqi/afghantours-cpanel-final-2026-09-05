@@ -34,12 +34,12 @@ provinces:
 transport_type: "Domestic flights and 4WD vehicles"
 domestic_flights: false
 hero_image_path: "/assets/images/custom-tours/ski-expeditions/hero.webp"
-overview_image_path: "/assets/images/custom-tours/ski-expeditions/thumbnail.webp"
-thumbnail_image_path: "/assets/images/custom-tours/ski-expeditions/thumbnail.webp"
+overview_image_path: "/assets/images/custom-tours/ski-expeditions/thumb.webp"
+thumbnail_image_path: "/assets/images/custom-tours/ski-expeditions/thumb.webp"
 gallery_images:
   - "/assets/images/custom-tours/ski-expeditions/hero.webp"
-  - "/assets/images/custom-tours/ski-expeditions/thumbnail.webp"
-  - "/assets/images/custom-tours/ski-expeditions/thumbnail.webp"
+  - "/assets/images/custom-tours/ski-expeditions/thumb.webp"
+  - "/assets/images/custom-tours/ski-expeditions/thumb.webp"
 tour_highlights: []
 best_for: []
 accommodation_style: "Best available local hotels, clean and well-located."
