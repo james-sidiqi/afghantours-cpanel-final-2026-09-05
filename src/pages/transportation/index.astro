@@ -1,4 +1,5 @@
 ---
+import editorial from "../../data/editorialImages.json";
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 
@@ -177,6 +178,10 @@ const planningFactors = [
         <p>
           Distance alone does not tell you how an Afghan route will feel. We use local knowledge, practical timing, terrain, and current conditions to recommend how each leg should be traveled.
         </p>
+        <figure class="route-field-photo">
+          <img src={editorial["mountain-valley-road-stop"].src} alt={editorial["mountain-valley-road-stop"].alt} loading="lazy" decoding="async" />
+          <figcaption>Road conditions and practical stops are part of itinerary planning.</figcaption>
+        </figure>
       </div>
       <div class="planning-list">
         {planningFactors.map((factor) => (
@@ -269,6 +274,10 @@ const planningFactors = [
 </BaseLayout>
 
 <style>
+  .route-field-photo{margin:1.25rem 0 0}
+  .route-field-photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px}
+  .route-field-photo figcaption{font-size:.78rem;line-height:1.5;margin-top:.5rem}
+
   .eyebrow { margin: 0 0 0.75rem; color: #b45309; font-size: 0.74rem; font-weight: 900; letter-spacing: 0.24em; text-transform: uppercase; }
   .license-strip { background: #101820; color: #fff8ec; border-bottom: 1px solid rgba(255,255,255,.12); }
   .license-strip__inner { width: min(1180px, calc(100% - 2rem)); min-height: 46px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: .75rem; flex-wrap: wrap; padding: .55rem 0; font-size: .78rem; }

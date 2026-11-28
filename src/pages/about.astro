@@ -1,6 +1,7 @@
 ---
 import GuestFilms from '../components/GuestFilms.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import editorial from '../data/editorialImages.json';
 ---
 
 <BaseLayout
@@ -9,6 +10,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   image="/assets/images/page-assets/field-access/afghanistan-sign-group.webp"
 >
   
+
+  <section class="about-hero">
+    <div class="about-hero__media"><img src="/assets/images/page-assets/field-access/afghanistan-sign-group.webp" alt="Travel group at an Afghanistan welcome sign" fetchpriority="high" /></div>
+    <div class="about-hero__overlay"></div>
+    <div class="about-hero__content">
+      <p class="eyebrow">Licensed Kabul-based tour operator</p>
+      <h1>About AfghanTours</h1>
+      <p class="about-hero__subhead">Come for the history, stay for the hospitality.</p>
+      <p>Meet the people and local relationships behind our journeys through Afghanistan.</p>
+      <div class="about-hero__actions"><a href="#about-team">Meet our team</a><a href="/custom-requests/">Plan a custom trip</a></div>
+    </div>
+  </section>
 
   <section class="about-intro">
     <div class="section-wrap about-intro__grid">
@@ -45,8 +58,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           loading="lazy"
         />
         <img
-          src="/assets/images/page-assets/about/team-members-park-selfie.webp"
-          alt="Two team members taking a selfie in a park"
+          src={editorial["mountain-valley-road-stop"].src}
+          alt={editorial["mountain-valley-road-stop"].alt}
           width="920"
           height="650"
           loading="lazy"
@@ -63,8 +76,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="access-cards__grid">
         <article>
           <img
-            src="/assets/images/transport/premium/suv/hero.webp"
-            alt="AfghanTours standard ground transport vehicle during a field visit in Afghanistan"
+            src={editorial["four-wheel-drive-on-mountain-track"].src}
+            alt={editorial["four-wheel-drive-on-mountain-track"].alt}
             width="900"
             height="620"
             loading="lazy"
@@ -99,8 +112,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         <article>
           <img
-            src="/assets/images/regions/central.webp"
-            alt="Open road and mountain terrain on an Afghanistan travel route"
+            src={editorial["winter-road-approach"].src}
+            alt={editorial["winter-road-approach"].alt}
             width="900"
             height="620"
             loading="lazy"
@@ -184,7 +197,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </section>
 
 
-  <section class="leadership-section">
+  <section class="leadership-section" id="about-team">
     <div class="section-wrap">
       <p class="eyebrow">Leadership</p>
       <h2>American-led. Afghan-operated. Based in Kabul.</h2>
@@ -350,7 +363,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     .about-hero {
       position: relative;
-      min-height: 78vh;
+      min-height: clamp(380px, 58vh, 600px);
       display: grid;
       align-items: end;
       overflow: hidden;
@@ -372,7 +385,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     .about-hero__overlay {
       background:
-        linear-gradient(90deg, rgba(2, 8, 6, .92), rgba(2, 8, 6, .55) 45%, rgba(2, 8, 6, .16)),
+        linear-gradient(90deg, rgba(16,24,32,.94), rgba(16,24,32,.68) 45%, rgba(16,24,32,.18)),
         linear-gradient(0deg, rgba(2, 8, 6, .88), rgba(2, 8, 6, .08) 45%);
     }
 
@@ -380,9 +393,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       position: relative;
       width: min(1180px, calc(100% - 2rem));
       margin: 0 auto;
-      padding: 9rem 0 6rem;
-      max-width: 780px;
-      justify-self: start;
+      padding: 4rem 0 3.5rem;
+      max-width: 1180px;
+      justify-self: center;
     }
 
     .about-hero h1 {

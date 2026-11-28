@@ -1,4 +1,5 @@
 ---
+import editorial from "../data/editorialImages.json";
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getEntry } from 'astro:content';
 import { LEGAL_IDENTITY } from '../lib/legal';
@@ -83,7 +84,7 @@ const faqSections = [
   },
   {
     title: 'Safety & Route Planning',
-    image: "/assets/images/page-assets/faqs/transportation.jpeg",
+    image: editorial["rockfall-on-mountain-road"].src,
     items: [
       ['How do you plan travel around current conditions?', 'Routes are reviewed around road access, timing, weather, seasonal conditions, local coordination, practical overnight points, and the requirements of the itinerary.'],
       ['Can the itinerary change after booking?', 'Yes. Conditions can change, so route sequence, timing, transport, accommodation, or individual stops may be adjusted when necessary.'],
@@ -112,7 +113,7 @@ const faqSections = [
   },
   {
     title: 'Food & Culture',
-    image: '/assets/images/heroes/food-and-culture/hero.webp',
+    image: editorial['traditional-meal-setting'].src,
     items: [
       ['Are meals included?', 'Meal inclusions vary by itinerary. Each tour should state what is included, and additional restaurant or food experiences can be added during planning.'],
       ['Can you accommodate dietary requirements?', 'Tell us about dietary needs in advance. We will plan around them where practical, recognizing that availability can be more limited outside major cities.'],
@@ -199,17 +200,13 @@ const aboutItems = [
 ];
 
 const safetyImages = {
-  'Inherent risk': '/assets/images/page-assets/people/group-photos/tourists-photo-snow-road.webp',
-  'Safety-Aware Planning': '/assets/images/page-assets/people/group-photos/tourists-photo-snow-road.webp',
-  'Route-aware planning': '/assets/images/transport/roads/kabul-parwan-bamyan/02.webp',
-  'Route & daylight planning': '/assets/images/transport/roads/kabul-parwan-bamyan/02.webp',
-  'Local coordination': '/assets/images/page-assets/people/guides/guides-on-tour.webp',
-  'LOI, permits & documentation': '/assets/images/heroes/contact/hero.webp',
-  'Vehicles, guides & road movement': '/assets/images/page-assets/people/guides/edrees-white-4runner.webp',
-  'Checkpoints & photography': '/assets/images/heroes/tour-guide-and-tourists.webp',
-  'Insurance & medical planning': '/assets/images/heroes/tour-guide-and-tourists.webp',
-  'Traveler responsibility': '/assets/images/page-assets/people/guides/edrees-tourist-breakfast-nuristan.webp',
-  'Practical itinerary planning': '/assets/images/transport/roads/off-road/01.webp',
+  'Inherent risk': editorial['rockfall-on-mountain-road'],
+  'Route & daylight planning': editorial['snow-covered-mountain-terrain'],
+  'Local coordination': {src:'/assets/images/page-assets/people/guides/guides-on-tour.webp',alt:'Guides and visitors during a field visit'},
+  'LOI, permits & documentation': {src:'/assets/images/page-assets/about/team-office-table.webp',alt:'Team members meeting at an office table'},
+  'Vehicles, guides & road movement': editorial['four-wheel-drive-on-mountain-track'],
+  'Checkpoints & photography': {src:'/assets/images/page-assets/about/travelers/field-photography.webp',alt:'Photography equipment during a field visit'},
+  'Traveler responsibility': editorial['traditional-meal-setting'],
 };
 
 const trustImages = {
@@ -380,9 +377,12 @@ const trustItems = [
           ) : (
             <section class="policy-grid" data-legal-interim={legalDocSlug || ''}>
               {(policyItems[Astro.params.slug] || []).map(([heading, text]) => (
-                <article>
-                  <h2>{heading}</h2>
-                  <p>{text}</p>
+                <article class:list={[Astro.params.slug === 'safety' && safetyImages[heading] && 'policy-card--visual']}>
+                  {Astro.params.slug === 'safety' && safetyImages[heading] && <img class="policy-card__image" src={safetyImages[heading].src} alt={safetyImages[heading].alt} loading="lazy" decoding="async" />}
+                  <div class:list={[Astro.params.slug === 'safety' && safetyImages[heading] && 'policy-card__body']}>
+                    <h2>{heading}</h2>
+                    <p>{text}</p>
+                  </div>
                 </article>
               ))}
             </section>
