@@ -43,9 +43,11 @@ const mapId = `tour-map-${mapSeed}`;
       const points = JSON.parse(mapEl.dataset.points || "[]");
 
       const map = L.map(mapEl).setView([34.5553, 69.2075], 6);
+      import("/data/maps/afghanistan-mask.js").then(m=>m.addAfghanistanMask(L,map)).catch(error=>console.warn("Map boundary mask unavailable",error));
 
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 18,
+        noWrap: true,
         attribution: "&copy; OpenStreetMap contributors",
       }).addTo(map);
 

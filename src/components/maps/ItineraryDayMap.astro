@@ -86,6 +86,7 @@ const endLabel = final ? 'Hotel pickup → Kabul airport' : changedHub ? 'Overni
 <script>
   import 'leaflet/dist/leaflet.css';
   import L from 'leaflet';
+  import { addAfghanistanMask } from '../../lib/afghanistanMapMask.js';
   const initialized = new WeakSet<HTMLDetailsElement>();
   function node(tag: string, text: string, cls = '') {
     const el = document.createElement(tag);
@@ -104,7 +105,8 @@ const endLabel = final ? 'Hotel pickup → Kabul airport' : changedHub ? 'Overni
       try {
         const points = JSON.parse(details.dataset.points || '[]');
         const map = L.map(canvas,{scrollWheelZoom:false,attributionControl:true});
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(map);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,noWrap:true,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(map);
+        addAfghanistanMask(L,map).catch(error=>console.warn('Map boundary mask unavailable',error));
         const group = L.featureGroup().addTo(map);
         const locationButtons = Array.from(details.querySelectorAll<HTMLButtonElement>('[data-map-location]'));
         const showCard = (p: any) => {

@@ -77,6 +77,8 @@ fs.writeFileSync(path.join(outDir, "afghanToursAttractions.json"), JSON.stringif
 fs.writeFileSync(path.join(outDir, "afghanToursLocations.json"), JSON.stringify(locations, null, 2));
 
 fs.copyFileSync(path.join(root,"data/geo/public-airports.json"),path.join(outDir,"afghanToursAirports.json"));
+fs.copyFileSync(path.join(root,"data/geo/afghanistan-national.geojson"),path.join(outDir,"afghanistan-boundary.geojson"));
+fs.copyFileSync(path.join(root,"src/lib/afghanistanMapMask.js"),path.join(outDir,"afghanistan-mask.js"));
 
 console.log(`Wrote ${provinces.length} provinces.`);
 console.log(`Wrote ${attractions.length} attractions with coordinates.`);
