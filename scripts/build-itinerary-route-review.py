@@ -3,6 +3,7 @@
 No approved routes or production files are modified. Requires local GraphHopper.
 """
 import argparse,csv,json,pathlib,collections,math,urllib.request,urllib.parse,datetime
+from itinerary_hotel_continuity import apply_hotel_continuity
 p=argparse.ArgumentParser();p.add_argument('--repo',required=True);p.add_argument('--output',required=True);a=p.parse_args()
 repo=pathlib.Path(a.repo);out=pathlib.Path(a.output);out.mkdir(parents=True,exist_ok=True)
 def read(f):return list(csv.DictReader(open(repo/'data'/f,encoding='utf-8-sig')))
@@ -113,7 +114,9 @@ priority=[('KBLC','PRW-002'),('PRW-002','PJR-001'),('MAZC','BMYC'),('MAZC','BAL-
 for k,l in priority:
  if k in points and l in points:leg(k,l);leg(l,k)
 def dump(name,obj):(out/name).write_text(json.dumps(obj,ensure_ascii=False,separators=(',',':')))
-dump('daily-itinerary-review.json',{'schema':'afghantours.daily-route-review.v1','status':'review_only','source':'OpenStreetMap contributors / Geofabrik Afghanistan 2026-11-27 / GraphHopper 11.1; existing GPX tracks','days':days,'points':{**{k:{'name':x['name'],'coordinates':coord(k),'type':'attraction' if k in att else 'city'} for k,x in points.items()},'KBLA':arrival_point},'failed_legs':failures})
+manifest_points={**{k:{'name':x['name'],'coordinates':coord(k),'type':'attraction' if k in att else 'city',**({'hub_id':x['location_code']} if k in att else {})} for k,x in points.items()},'KBLA':arrival_point}
+apply_hotel_continuity(days,manifest_points)
+dump('daily-itinerary-review.json',{'schema':'afghantours.daily-route-review.v2','status':'review_only','source':'OpenStreetMap contributors / Geofabrik Afghanistan 2026-11-27 / GraphHopper 11.1; existing GPX tracks','days':days,'points':manifest_points,'failed_legs':failures})
 dump('candidate-route-legs.geojson',{'type':'FeatureCollection','features':list(features.values())})
 summary={'days':len(days),'active_tour_days':sum(x['tour_active'] for x in days),'coverage':dict(collections.Counter(x['status'] for x in days)),'active_coverage':dict(collections.Counter(x['status'] for x in days if x['tour_active'])),'legs':len(features),'source_counts':dict(collections.Counter(x['properties']['source'] for x in features.values())),'endpoint_review':sum(x['properties']['endpoint_review'] for x in features.values()),'failed_legs':len(failures),'failures':failures,'status':'review_only'}
 dump('batch-summary.json',summary)
