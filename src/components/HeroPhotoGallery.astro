@@ -1,0 +1,91 @@
+---
+import { altFor } from '../data/photoCredits';
+import { isRejectedImage } from '../data/rejectedImages';
+const { title, eyebrow = '', description = '', hero, photos = [], tags = [], breadcrumb = [], actions = [] } = Astro.props;
+const images = [...new Set([hero, ...photos].filter(src => src && !isRejectedImage(src)))];
+const visible = images.slice(0,5);
+---
+<section class="photo-hero" data-photo-hero aria-label={title + ' photographs'}>
+  {breadcrumb.length > 0 && <nav class="photo-hero__crumbs" aria-label="Breadcrumb">{breadcrumb.map((b,i) => <>{i > 0 && <span aria-hidden="true">›</span>}<a href={b.href}>{b.label}</a></>)}</nav>}
+  <div class="photo-hero__intro">
+    {eyebrow && <p class="photo-hero__kicker">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {description && <p class="photo-hero__description">{description}</p>}
+    {tags.length > 0 && <div class="photo-hero__tags">{tags.map(tag => <span>{tag}</span>)}</div>}
+    {actions.length > 0 && <div class="photo-hero__actions">{actions.map((a,i) => <a class:list={['photo-hero__action', i === 0 && 'photo-hero__action--primary']} href={a.href}>{a.label}</a>)}</div>}
+  </div>
+  <div class:list={['photo-hero__mosaic', 'photo-hero__mosaic--'+visible.length]}>
+    {visible.map((src,i) => <button type="button" class:list={['photo-hero__tile',i===0&&'photo-hero__tile--lead']} data-photo-index={i} aria-label={'Open photo '+(i+1)+' of '+images.length}>
+      <img src={src} alt={altFor(src,title+' — photo '+(i+1))} loading={i===0?'eager':'lazy'} fetchpriority={i===0?'high':'auto'} />
+    </button>)}
+    {images.length > 1 && <button type="button" class="photo-hero__all" data-photo-index="0"><span aria-hidden="true">▦</span> View all {images.length} photos</button>}
+  </div>
+  <script type="application/json" data-photo-list set:html={JSON.stringify(images.map((src,i)=>({src,alt:altFor(src,title+' — photo '+(i+1))}))).replace(/</g,'\\u003c')}></script>
+  <dialog class="photo-viewer" data-photo-viewer aria-label={title+' photo gallery'}>
+    <div class="photo-viewer__bar"><span data-photo-counter></span><button type="button" data-photo-close aria-label="Close gallery">×</button></div>
+    <div class="photo-viewer__stage">
+      <button type="button" data-photo-prev aria-label="Previous photograph">‹</button>
+      <img data-photo-current alt="" />
+      <button type="button" data-photo-next aria-label="Next photograph">›</button>
+    </div>
+    <div class="photo-viewer__caption" data-photo-caption></div>
+    <div class="photo-viewer__strip">{images.map((src,i)=><button type="button" data-photo-select={i} aria-label={'Select photograph '+(i+1)}><img src={src} alt="" loading="lazy"/></button>)}</div>
+  </dialog>
+</section>
+<style>
+.photo-hero{max-width:1320px;margin:0 auto;padding:1.3rem clamp(1rem,4vw,3.5rem) 2.5rem;color:#171b18}
+.photo-hero__crumbs{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.75rem;color:#646760;margin:0 0 1.2rem}
+.photo-hero__crumbs a{color:inherit;text-decoration:none}
+.photo-hero__kicker{font-size:.71rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8b6025;margin:0 0 .4rem}
+.photo-hero__intro h1{font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.04;letter-spacing:-.035em;margin:0;color:#171b18}
+.photo-hero__description{max-width:860px;font-size:1rem;line-height:1.65;margin:.7rem 0 0;color:#4f514b}
+.photo-hero__tags,.photo-hero__actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.9rem}
+.photo-hero__tags span{background:#f3f0e8;color:#575b52;padding:.35rem .65rem;border-radius:999px;font-size:.72rem}
+.photo-hero__action{display:inline-flex;align-items:center;padding:.65rem .95rem;border:1px solid #cfc9be;border-radius:7px;color:#192d25;font-size:.8rem;font-weight:750;text-decoration:none}
+.photo-hero__action--primary{background:#183128;color:#fff;border-color:#183128}
+.photo-hero__mosaic{position:relative;display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:.45rem;height:clamp(300px,40vw,490px);border-radius:14px;overflow:hidden;margin-top:1.25rem;background:#ebe7de}
+.photo-hero__tile{display:block;border:0;padding:0;margin:0;overflow:hidden;min-width:0;min-height:0;background:#e7e3d8;cursor:pointer}
+.photo-hero__tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.photo-hero__tile:hover img{transform:scale(1.025)}
+.photo-hero__tile--lead{grid-row:span 2}
+.photo-hero__mosaic--1{grid-template-columns:1fr}
+.photo-hero__mosaic--2,.photo-hero__mosaic--3{grid-template-columns:2fr 1fr}
+.photo-hero__mosaic--2 .photo-hero__tile:nth-child(2){grid-row:span 2}
+.photo-hero__mosaic--4 .photo-hero__tile:nth-child(2){grid-row:span 2}
+.photo-hero__all{position:absolute;right:1rem;bottom:1rem;background:#fff;color:#15231c;border:1px solid #b9beb7;border-radius:7px;padding:.7rem .9rem;font-size:.78rem;font-weight:800;cursor:pointer;box-shadow:0 2px 8px #0002}
+.photo-viewer{border:0;padding:0;background:#101916;color:white;width:100%;max-width:none;height:100%;max-height:none;margin:0}
+.photo-viewer[open]{display:flex;flex-direction:column}
+.photo-viewer::backdrop{background:#101916}
+.photo-viewer__bar{display:flex;justify-content:space-between;align-items:center;padding:.6rem 1.2rem;font-size:.9rem}
+.photo-viewer button{color:white;background:transparent;border:0;font-size:2rem;cursor:pointer;padding:.3rem .8rem}
+.photo-viewer__stage{flex:1;min-height:0;display:grid;grid-template-columns:48px 1fr 48px;align-items:center}
+.photo-viewer__stage img{display:block;width:100%;height:100%;max-height:72vh;object-fit:contain}
+.photo-viewer__caption{text-align:center;font-size:.8rem;padding:.5rem}
+.photo-viewer__strip{display:flex;overflow-x:auto;justify-content:center;gap:.4rem;padding:.5rem 1rem 1rem}
+.photo-viewer__strip button{padding:2px;flex:0 0 86px;border:2px solid transparent;border-radius:4px}
+.photo-viewer__strip button[aria-current=true]{border-color:#dca54a}
+.photo-viewer__strip img{display:block;width:82px;height:60px;object-fit:cover}
+@media(max-width:640px){.photo-hero{padding:1rem 1rem 1.5rem}.photo-hero__mosaic{display:flex;height:290px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:10px;gap:0}.photo-hero__tile{flex:0 0 100%;scroll-snap-align:start}.photo-hero__all{position:sticky;right:.65rem;bottom:.65rem;align-self:flex-end;white-space:nowrap;flex-shrink:0;margin-left:-9rem;margin-right:.65rem;margin-bottom:.65rem}.photo-viewer__stage{grid-template-columns:35px 1fr 35px}.photo-viewer__strip{justify-content:flex-start}}
+</style>
+<script>
+document.querySelectorAll<HTMLElement>('[data-photo-hero]').forEach(root=>{
+ const dialog=root.querySelector<HTMLDialogElement>('[data-photo-viewer]');
+ const current=root.querySelector<HTMLImageElement>('[data-photo-current]');
+ const list=JSON.parse(root.querySelector('[data-photo-list]')?.textContent||'[]');
+ if(!dialog||!current||!list.length)return;
+ let index=0;let opener:HTMLElement|null=null;let startX=0;
+ const show=(n:number)=>{index=(n+list.length)%list.length;current.src=list[index].src;current.alt=list[index].alt;
+ root.querySelector('[data-photo-counter]')!.textContent=(index+1)+' / '+list.length;
+ root.querySelector('[data-photo-caption]')!.textContent=list[index].alt;
+ root.querySelectorAll<HTMLElement>('[data-photo-select]').forEach(b=>b.setAttribute('aria-current',String(Number(b.dataset.photoSelect)===index)));};
+ root.querySelectorAll<HTMLElement>('[data-photo-index]').forEach(b=>b.addEventListener('click',()=>{opener=b;show(Number(b.dataset.photoIndex));dialog.showModal();}));
+ root.querySelectorAll<HTMLElement>('[data-photo-select]').forEach(b=>b.addEventListener('click',()=>show(Number(b.dataset.photoSelect))));
+ root.querySelector('[data-photo-close]')?.addEventListener('click',()=>dialog.close());
+ root.querySelector('[data-photo-prev]')?.addEventListener('click',()=>show(index-1));
+ root.querySelector('[data-photo-next]')?.addEventListener('click',()=>show(index+1));
+ dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1)});
+ dialog.addEventListener('close',()=>opener?.focus());
+ current.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});
+ current.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)show(index+(dx<0?1:-1))},{passive:true});
+});
+</script>

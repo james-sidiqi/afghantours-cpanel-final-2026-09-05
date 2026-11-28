@@ -3,6 +3,7 @@ import { hubDisplayName } from '../../lib/hubNames';
 import GuestFilms from '../../components/GuestFilms.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import HeroPhotoGallery from '../../components/HeroPhotoGallery.astro';
 import AttractionPopupGrid from '../../components/cards/AttractionPopupGrid.astro';
 import HotelPopupGrid from '../../components/cards/HotelPopupGrid.astro';
 import TourCardGrid from '../../components/cards/TourCardGrid.astro';
@@ -10,7 +11,7 @@ import { getProvinces, getHubs, getHubBySlug, getAttractions, getHotels, getTour
 import { getCulinaryForHub, routeContextLabel } from '../../lib/culinary';
 import { getCulturalForHub, getActivitiesForHub, accessTypeLabel } from '../../lib/experiences';
 import { getCollection } from 'astro:content';
-import { getCulturalExperienceImage, getActivityImage, getHubImage, isPlaceholder } from '../../lib/images';
+import { getCulturalExperienceImage, getActivityImage, getHubImage, isPlaceholder, listStandardGallery } from '../../lib/images';
 
 export function getStaticPaths() {
   return getHubs().filter((hub) => hub?.slug).map((hub) => ({ params: { slug: hub.slug } }));
@@ -118,6 +119,11 @@ const image = getHubImage(hub);
   description={hub.summary || hub.description || `Operational travel hub for ${hubName}.`}
   image={image}
 >
+  {hubSlug === 'kabul-city' ? (
+    <HeroPhotoGallery title={`${hubName} Travel Hub`} eyebrow={provinceName} description={hub.summary || hub.description || `Operational information for ${hubName}.`} hero={image}
+      photos={listStandardGallery('/assets/images/hubs/kabul-city') || []}
+      breadcrumb={[{href:'/',label:'Home'},{href:'/hubs/',label:'Travel Hubs'}]} />
+  ) : (
   <PageHero
     eyebrow={provinceName}
     title={`${hubName} Travel Hub`}
@@ -125,6 +131,7 @@ const image = getHubImage(hub);
     image={image}
     height="min-h-[62vh]"
   />
+  )}
 
   <section class="hub-overview">
     <div class="hub-overview-wrap">

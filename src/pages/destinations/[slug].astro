@@ -1,4 +1,6 @@
 ---
+import HeroPhotoGallery from "../../components/HeroPhotoGallery.astro";
+import { listStandardGallery } from "../../lib/images";
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AttractionPopupGrid from '../../components/cards/AttractionPopupGrid.astro';
 import TourCardGrid from '../../components/cards/TourCardGrid.astro';
@@ -163,6 +165,11 @@ const hotels = getHotels().filter((hotel) => {
   description={shortText}
   image={image}
 >
+  {province.slug === 'kabul' ? (
+    <HeroPhotoGallery title={provinceName} eyebrow={regionName} description={shortText} hero={image}
+      photos={listStandardGallery(`/assets/images/provinces/${province.slug}`) || []}
+      breadcrumb={[{href:'/',label:'Home'},{href:'/destinations/',label:'Destinations'},{href:`/regions/${regionSlug}/`,label:regionName}]} />
+  ) : (
   <section class="province-hero">
     <img
       class="province-hero__image"
@@ -188,6 +195,7 @@ const hotels = getHotels().filter((hotel) => {
       )}
     </div>
   </section>
+  )}
 
   <section class="destination-overview">
     <div class="destination-wrap">

@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroPhotoGallery from '../../components/HeroPhotoGallery.astro';
 import { ATTRACTION_IMAGE_ALT } from '../../lib/attraction-image-alt';
 import { ATTRACTION_OVERRIDES } from '../../data/attractionOverrides';
 import TourCardGrid from '../../components/cards/TourCardGrid.astro';
@@ -355,6 +356,11 @@ const provinceHref =
        ATTRACTION HERO
        ===================================================== -->
 
+  {item.slug === 'baburs-gardens' ? (
+    <HeroPhotoGallery title={title} eyebrow={[province,regionDisplay].filter(Boolean).join(' · ')} description={shortDescription} hero={heroImage} photos={galleryImages} tags={tags}
+      breadcrumb={[{href:'/',label:'Home'},{href:'/attractions/',label:'Attractions'},{href:provinceHref,label:province}]}
+      actions={[{href:'#explore-attraction',label:'Explore this place'},{href:contactHref,label:ov.ctaLabel || 'Ask about visiting'}]} />
+  ) : (
   <section class:list={['attraction-hero', ov.heroLayout === 'panorama' && 'attraction-hero--panorama']}>
 
     <img
@@ -443,6 +449,7 @@ const provinceHref =
     </div>
 
   </section>
+  )}
 
 
   <!-- =====================================================
@@ -593,7 +600,7 @@ const provinceHref =
        GALLERY
        ===================================================== -->
 
-  {galleryImages.length > 0 && (
+  {item.slug !== 'baburs-gardens' && galleryImages.length > 0 && (
 
     <section class="gallery-section">
 
