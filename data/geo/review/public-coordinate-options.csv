@@ -1,0 +1,152 @@
+id,name,rank,osm_type,osm_id,candidate_name,latitude,longitude,name_similarity,distance_from_reference_m,coordinate_method
+BDK-003,Mount Noshaq,1,node,2833999967,Noshaq,36.4329674,71.830264,0.667,331,node
+BAG-001,Surkh Kotal,1,node,4402053444,Surkh Kotal,36.0504637,68.5656127,1.0,2617,node
+BAL-003,Tomb of Rabia Balkhi,1,way,1556843458,Tomb of Hazrat Akasha,36.7611847,66.9147105,0.634,1645,way vertex mean; review
+BAL-003,Tomb of Rabia Balkhi,2,way,1554729806,Rabia Balkhi Shrine,36.757874,66.8976088,0.615,111,way vertex mean; review
+BAL-004,Haji Piyada (Nine Domes) Mosque,1,way,1554733180,Haji Piyada Mosque (No Gombad),36.7297144,66.8852957,0.632,84,way vertex mean; review
+BAL-005,Rumi's Father's House (Madrasa),1,way,1554726459,Rumi's House,36.7648027,66.9116737,0.585,1224,way vertex mean; review
+BAL-006,Qala-i-Jangi Fortress,1,way,151244523,Qala-i-Jangi,36.6671526,66.9843704,0.727,3626,way vertex mean; review
+BMY-001,Buddha Niches of Bamyan,1,node,5442972741,Buddhas of Bamiyan,34.8316562,67.8266233,0.829,1929,node
+BMY-001,Buddha Niches of Bamyan,2,node,4421574131,Buddhas of Bamiyan,34.8294679,67.8180135,0.829,2291,node
+BMY-002,Shahr-e-Gholghola,1,way,827884415,Shahr-i Ghulghula,34.8178762,67.8386962,0.824,484,way vertex mean; review
+BMY-002,Shahr-e-Gholghola,2,node,14397703600,Shahr-i-Ghulghulah,34.8326823,67.8391325,0.8,1353,node
+BMY-002,Shahr-e-Gholghola,3,way,444689309,Shahr-e Zuhak,34.8257551,67.9823528,0.667,13461,way vertex mean; review
+BMY-003,Shahr-e-Zohak,1,way,444689309,Shahr-e Zuhak,34.8257551,67.9823528,0.923,1111,way vertex mean; review
+BMY-003,Shahr-e-Zohak,2,way,827884415,Shahr-i Ghulghula,34.8178762,67.8386962,0.6,13358,way vertex mean; review
+BMY-003,Shahr-e-Zohak,3,node,14397703600,Shahr-i-Ghulghulah,34.8326823,67.8391325,0.581,13443,node
+BMY-004,Band-e-Amir National Park,1,node,935410652,Band-e-Amir Entrance,34.8161273,67.1861343,0.71,4075,node
+BMY-004,Band-e-Amir National Park,2,way,101201532,Band-e Zulfiqar,34.8390706,67.2401861,0.692,1845,way vertex mean; review
+BMY-004,Band-e-Amir National Park,3,way,101201530,Band-e Ghulaman,34.8189644,67.1742106,0.692,4789,way vertex mean; review
+FRH-001,Farah Citadel,1,node,3454238828,Farah Citadel Entrance Gate,32.3792269,62.1132305,0.65,179,node
+FRH-001,Farah Citadel,2,way,248364684,Farah Bala Hisar,32.3821393,62.1118132,0.552,461,way vertex mean; review
+GHZ-001,Ghazni Minarets,1,way,903862957,Mas'ud III Minaret,33.5673483,68.4390409,0.606,2382,way vertex mean; review
+GHZ-001,Ghazni Minarets,2,way,903862955,Bahram Shah Minaret,33.5645628,68.4336434,0.588,1915,way vertex mean; review
+GHZ-003,Tomb of Sultan Mahmud,1,way,1148141859,Palace of Sultan Mas'ud III,33.5678261,68.4425279,0.625,799,way vertex mean; review
+GHZ-004,Tapa Sardar,1,way,1352144042,Tepe Sardar,33.5583314,68.4565321,0.818,2107,way vertex mean; review
+GHZ-004,Tapa Sardar,2,node,4414357472,Baba Abdal,33.618601,68.627539,0.571,18934,node
+GHZ-005,Palace of Sultan Mas'ud III,1,way,1148141859,Palace of Sultan Mas'ud III,33.5678261,68.4425279,1.0,2440,way vertex mean; review
+GHZ-006,Mausoleum of Shah Shahid,1,way,903862956,Mausoleum of Shah Shahid,33.5637299,68.4309557,1.0,1896,way vertex mean; review
+GHO-001,Minaret of Jam,1,way,533125855,Minaret of Jam,34.3964794,64.5157246,1.0,63,way vertex mean; review
+HER-001,Herat Old City & Bazaars,1,way,699346477,Herat Old Town,34.3427516,62.1925621,0.611,239,way vertex mean; review
+HER-001,Herat Old City & Bazaars,2,way,421847649,Herat Citadel,34.3459798,62.1887615,0.571,724,way vertex mean; review
+HER-002,Herat Citadel,1,way,421847649,Herat Citadel,34.3459798,62.1887615,1.0,21,way vertex mean; review
+HER-003,Herat Friday Mosque,1,node,6558300974,Great Mosque of Herat,34.3734502,62.1804142,1.0,3664,node
+HER-003,Herat Friday Mosque,2,way,346318345,Herat Great Mosque Park,34.3430717,62.1979489,0.714,195,way vertex mean; review
+HER-003,Herat Friday Mosque,3,way,421791934,Paye Hissar Mosque,34.3452862,62.1906136,0.621,539,way vertex mean; review
+HER-004,Herat Minarets,1,way,421847649,Herat Citadel,34.3459798,62.1887615,0.667,1575,way vertex mean; review
+JOW-001,Tala Tepe,1,way,958870304,Tillya Tepe,36.6945629,65.7896306,0.8,497,way vertex mean; review
+KBL-001,Darulaman Palace,1,way,43633811,Darul Aman Palace,34.4651825,69.1193788,0.97,40,way vertex mean; review
+KBL-001,Darulaman Palace,2,way,453788690,Darul Aman Square,34.4658703,69.1201464,0.727,143,way vertex mean; review
+KBL-001,Darulaman Palace,3,node,8940747710,Qahraman Karbala Mosque,34.4792475,69.0659324,0.564,5116,node
+KBL-002,Kabul National Museum,1,node,13393737759,The National museum of Nuristan,34.526293,69.1609228,0.82,7443,node
+KBL-002,Kabul National Museum,2,way,1348180619,National Archive of Afghanistan,34.5246612,69.1677784,0.82,7621,way vertex mean; review
+KBL-002,Kabul National Museum,3,way,199569676,Kabul Museum,34.4675577,69.1200714,0.727,98,way vertex mean; review
+KBL-003,Babur's Gardens,1,way,387154702,Babur's Grave,34.503153,69.160434,0.786,224,way vertex mean; review
+KBL-003,Babur's Gardens,2,way,945956944,Abu Darda,34.5048716,69.2967143,0.583,12713,way vertex mean; review
+KBL-003,Babur's Gardens,3,way,428889231,Block No 6 Garden,34.536914,69.1210054,0.562,5070,way vertex mean; review
+KBL-004,Shah-e-Du Shamshira Mosque,1,way,864540700,Shah-i du Shamshira,34.5157209,69.1714944,0.8,871,way vertex mean; review
+KBL-004,Shah-e-Du Shamshira Mosque,2,node,5628111843,Shah Mardan Mosque,34.5870377,69.0811505,0.636,12084,node
+KBL-004,Shah-e-Du Shamshira Mosque,3,way,714071878,Labe Jar Mosque,34.5649552,69.1479507,0.585,6229,way vertex mean; review
+KBL-005,Sakhi Shrine,1,way,793260749,Sakhi Shrine,34.519958,69.1465861,1.0,360,way vertex mean; review
+KBL-005,Sakhi Shrine,2,way,560974561,Abul Fazl Shrine,34.5188384,69.1832645,0.571,3512,way vertex mean; review
+KBL-006,Wazir Akbar Khan Hill,1,way,553566671,Wazir Akbar Khan Park,34.535316,69.184021,0.81,312,way vertex mean; review
+KBL-006,Wazir Akbar Khan Hill,2,way,42461861,Wazir Akbar Khan Mosque,34.53551,69.1822924,0.773,372,way vertex mean; review
+KBL-006,Wazir Akbar Khan Hill,3,way,560977491,Takya Khana Chindawol,34.5122243,69.1725032,0.571,3086,way vertex mean; review
+KBL-008,Qargha Lake,1,way,201198534,Zarnergar Park,34.5209726,69.1749333,0.56,11306,way vertex mean; review
+KBL-009,TV Tower Hill (Mount Asmai),1,node,2855924234,TV Tower Hill,34.5208677,69.1539421,0.684,159,node
+KBL-010,Bala Hissar,1,way,1339181429,Bala Hissar,34.5053181,69.1911017,1.0,37,way vertex mean; review
+KBL-011,Kabul Zoo,1,way,784170240,Kabul Zoo,34.5095196,69.15632,1.0,204,way vertex mean; review
+KBL-011,Kabul Zoo,2,way,199569676,Kabul Museum,34.4675577,69.1200714,0.571,5795,way vertex mean; review
+KBL-012,Taq-e-Zafar Paghman,1,node,4422337811,Kuh-e Hazara-i-Baghal,34.594031,69.103963,0.55,14018,node
+KBL-013,Murad Khane,1,node,1732055049,Maqbara-i-Nadir Khan,34.5140416,69.2055771,0.581,2141,node
+KBL-014,Tape Maranjan,1,way,1348048418,Karte Parwan,34.5352055,69.1349684,0.56,5467,way vertex mean; review
+KBL-017,OMAR Landmine Museum,1,way,1494767327,OMAR Mine ERW War Museum,34.5193133,69.1970582,0.727,964,way vertex mean; review
+KBL-017,OMAR Landmine Museum,2,way,199569676,Kabul Museum,34.4675577,69.1200714,0.562,10068,way vertex mean; review
+KBL-019,Tomb of Nader Khan,1,way,251882442,Tomb of Rahman Khan,34.521359,69.1764177,0.757,1772,way vertex mean; review
+KBL-019,Tomb of Nader Khan,2,node,1732055049,Maqbara-i-Nadir Khan,34.5140416,69.2055771,0.684,1880,node
+KBL-019,Tomb of Nader Khan,3,node,4422337808,Koh-e Khair Khanah,34.580535,69.103119,0.556,10168,node
+KDR-002,Shrine of Mirwais Hotak,1,way,1011344840,Mausoleum of Mirwais Hotak,31.6185322,65.6033127,0.776,4910,way vertex mean; review
+KDR-003,Baba Wali Shrine,1,node,4402755307,Baba-Wali,31.657477,65.65724,0.72,4254,node
+KDR-003,Baba Wali Shrine,2,way,170797155,Ahmad Shah Baba Shrine,31.6196528,65.707234,0.579,4624,way vertex mean; review
+KDR-004,Mosque of the Sacred Cloak,1,way,388608914,Mosque of the Hair of the Prophet,31.6135651,65.7102491,0.644,843,way vertex mean; review
+KDR-005,Chilzina and the Forty Steps,1,node,3917993791,Chilzina and the Forty Steps of Kandahar,31.6154019,65.6636369,0.824,1565,node
+KHT-001,Khost City Scenery,1,way,386927391,Khost Great Mosque,33.3392673,69.9170169,0.556,289,way vertex mean; review
+NGH-001,Amanullah Tomb,1,node,11171823538,Afghan Bacha Khan tomb,34.4257106,70.4655502,0.556,1668,node
+NGH-002,Darunta Lake,1,node,1437203878,abu baker,34.3509298,70.4280745,0.571,14960,node
+NGH-002,Darunta Lake,2,way,123055118,Daramsal Park,34.4307352,70.4607863,0.56,10068,way vertex mean; review
+NIM-002,Qala Muhammad,1,node,4405727852,Qal`a-i-Khan,30.832261,62.107318,0.56,26551,node
+PTA-001,Gardez & Zurmat Highlands,1,way,559064248,Gardez Bala Hesar,33.5976865,69.2317245,0.55,1116,way vertex mean; review
+PJR-001,Ahmad Shah Massoud Mausoleum,1,way,706758390,The National Hero Ahmad Shah Massoud Tomb,35.2955884,69.500769,0.58,2474,way vertex mean; review
+SAM-001,Takht-e Rostam,1,way,1464882436,Takht-e Rostam,36.245749,68.022153,1.0,426,way vertex mean; review
+TKH-001,Ai-Khanoum,1,way,1161469646,Ai Khanoum,37.1689974,69.409636,1.0,594,way vertex mean; review
+HER-005,Herat Jihad Museum,1,node,6557777926,Herat National Museum,34.3458129,62.1877057,0.769,3718,node
+HER-005,Herat Jihad Museum,2,way,421847649,Herat Citadel,34.3459798,62.1887615,0.645,3651,way vertex mean; review
+HER-005,Herat Jihad Museum,3,way,421845004,Sultan Agha Mausoleum,34.3329415,62.1848127,0.564,5100,way vertex mean; review
+KBLC,Kabul,1,node,21716195,Kabul,34.5269503,69.1850584,1.0,1173,node
+JBDC,Jalalabad,1,node,58918710,Jalalabad,34.430195,70.460128,1.0,891,node
+JBDC,Jalalabad,2,node,4418884207,Lalkhanabad,34.547047,70.244423,0.7,23240,node
+JBDC,Jalalabad,3,node,1430667872,Barabad,34.4517539,70.4159475,0.625,4307,node
+KDRC,Kandahar,1,node,97993575,Kandahar,31.6205738,65.7157573,1.0,967,node
+KDRC,Kandahar,2,node,4402772919,Cardahana,31.638314,65.643654,0.588,6880,node
+GHZC,Ghazni,1,node,312452077,Ghazni,33.5448968,68.4132108,1.0,1233,node
+GHZC,Ghazni,2,way,578742274,Jaghatūy Ghaznī,33.5753516,68.1944082,0.571,21126,way vertex mean; review
+BMYC,Bamyan,1,node,830011080,Bamian,34.8155595,67.8314951,0.833,768,node
+BMYC,Bamyan,2,node,7730842497,Mollayan,34.8178023,67.8698873,0.571,3906,node
+BMYC,Bamyan,3,node,4421656275,Sayghan,35.1831326,67.679558,0.615,42398,node
+MAZC,Mazar-e-Sharif,1,node,2396275966,Mazar-i-Sharif,36.7090366,67.1114085,0.929,48,node
+MAZC,Mazar-e-Sharif,2,node,6702844132,Āsyā-ye Sharaf,36.6614019,66.7622133,0.714,31538,node
+MAZC,Mazar-e-Sharif,3,node,2489040064,Sar-e Asia,36.6460764,66.8764654,0.583,22045,node
+FAIC,Faizabad,1,node,312586412,Fayzabad,37.1187512,70.5784966,0.875,271,node
+HERC,Herat,1,node,312432807,Herat,34.3491443,62.2163252,1.0,1533,node
+LSGC,Lashkar Gah,1,node,312368833,Lashkar Gah,31.5830558,64.3601386,1.0,1617,node
+ZRNC,Zaranj,1,node,312466967,Zaranj,30.954754,61.859475,1.0,548,node
+FRHC,Farah City,1,node,312462304,Farah,32.3740907,62.1146266,0.667,171,node
+KHTC,Khost City,1,node,312593138,Khost,33.3391402,69.9206359,0.667,46,node
+KHTC,Khost City,2,node,4412821803,Khost Melah,33.5150446,69.6768938,0.571,29861,node
+PRNC,Parun,1,node,14235260855,Parun,35.3131045,70.8665513,1.0,12993,node
+PRNC,Parun,2,node,3972726601,Panam,35.8389588,70.8502244,0.6,46973,node
+YKLC,Yakawlang,1,way,552414078,Yakavlang,34.7342292,66.9712951,0.889,765,way vertex mean; review
+YKLC,Yakawlang,2,node,4421574134,Yakavlang,34.735252,66.973785,0.889,1011,node
+FZKC,Feruzkoh,1,node,312573218,Firozkoh,34.5189635,65.2554797,0.75,0,node
+CHSC,Chisht-e-Sharif,1,node,4381912474,Chishti Sharif,34.3374946,63.739659,0.897,1091,node
+MYMC,Maymana,1,node,312575332,Maymana,35.9208899,64.7836993,1.0,56,node
+KDZC,Kunduz City,1,node,271741224,Kunduz,36.7175566,68.8672916,0.706,1564,node
+ISKC,Ishkashim,1,node,1137353100,Ishkashim,36.7090116,71.5767799,1.0,258,node
+ISKC,Ishkashim,2,node,3957846966,Ishkoshim,36.726816,71.6142247,0.889,4096,node
+KBLA,Kabul International Airport,1,way,785109490,Kabul International Airport,34.5632718,69.2105695,1.0,332,way vertex mean; review
+KBLA,Kabul International Airport,2,way,154658306,International Terminal,34.5615861,69.2103257,0.612,509,way vertex mean; review
+MAZA,Mazar-e-Sharif International Airport,1,way,230406477,Mazar Sharif International Airport,36.7056692,67.2091041,0.971,214,way vertex mean; review
+HERA,Herat International Airport,1,way,867663077,Herat International Airport,34.2049014,62.2268642,1.0,582,way vertex mean; review
+KHTA,Khost International Airport,1,way,1036708080,Khost International Airport,33.2858653,69.8134681,1.0,590,way vertex mean; review
+KHTA,Khost International Airport,2,way,347776657,Khost Airport,33.33405,69.9518966,0.65,14519,way vertex mean; review
+KHTA,Khost International Airport,3,node,1042019619,Salerno Landing Zone Airport,33.3637843,69.9563124,0.582,16408,node
+TRKB,Torkham,1,node,3309508316,Torkham Border,34.1217551,71.0943599,0.667,0,node
+TRKB,Torkham,2,node,13916843175,Torkham Border,34.1218037,71.0943858,0.667,6,node
+ISQB,Islam Qala,1,node,3474023333,Islam Qala,34.7086542,61.0035837,1.0,0,node
+ISQB,Islam Qala,2,way,340194614,Islam Qala customs post,34.7082871,61.0135132,0.606,909,way vertex mean; review
+SKBB,Sher Khan Bandar,1,node,3810081590,Sherkhan bandar,37.1898618,68.6044025,0.968,0,node
+SKBB,Sher Khan Bandar,2,node,3810081632,Sherkhan bandar,37.190923,68.6047452,0.968,122,node
+SKBB,Sher Khan Bandar,3,node,12308950252,Sherkhan bandar,37.1909209,68.6050293,0.968,130,node
+APTREF-05,Jalalabad Airport,1,way,369444761,Jalalabad Airport,34.4004581,70.4979239,1.0,133,way vertex mean; review
+APTREF-06,Kunduz Airport,1,way,26083151,Kunduz Airport,36.6664234,68.90769,1.0,304,way vertex mean; review
+APTREF-07,Faizabad Airport,1,way,377722882,Fayzabad Airport,37.1252158,70.5183699,0.938,458,way vertex mean; review
+APTREF-07,Faizabad Airport,2,node,1042050878,Yawan Airport,37.5616989,70.4417038,0.69,49462,node
+APTREF-08,Tarin Kowt Airport,1,way,998670550,"Tarin Kowt Airport, Tereen",32.6019237,65.8734324,0.837,926,way vertex mean; review
+APTREF-08,Tarin Kowt Airport,2,way,788915749,Tarinkot Airport Terminal,32.599639,65.8670077,0.744,675,way vertex mean; review
+APTREF-09,Bast Airport,1,way,429403049,Bost Airport,31.5603795,64.3666304,0.917,283,way vertex mean; review
+APTREF-11,Zaranj Airport,1,way,992135332,Zaranj Airport,30.9710072,61.8656075,1.0,3257,way vertex mean; review
+APTREF-11,Zaranj Airport,2,way,1011087861,Nimruz Airport,30.9651425,62.0502943,0.643,18017,way vertex mean; review
+APTREF-13,Qala-i-Naw Airport,1,way,440788670,Qala i Naw Airport,34.9852619,63.1173125,1.0,119,way vertex mean; review
+APTREF-14,Bamyan Airport,1,way,553063117,Bamiyan Airport,34.8095082,67.8184626,0.966,733,way vertex mean; review
+APTREF-15,Ghazni Airport,1,way,990753092,Ghazni Airport,33.5046645,68.4134034,1.0,2700,way vertex mean; review
+APTREF-15,Ghazni Airport,2,node,7649554466,Ghazni Airport,33.5651781,68.4629933,1.0,5805,node
+APTREF-16,Khost Airport,1,way,347776657,Khost Airport,33.33405,69.9518966,1.0,5599,way vertex mean; review
+APTREF-16,Khost Airport,2,way,1036708080,Khost International Airport,33.2858653,69.8134681,0.65,16895,way vertex mean; review
+APTREF-17,Farah Airport,1,way,708927271,Farah Airport,32.3653206,62.1624953,1.0,179,way vertex mean; review
+APTREF-17,Farah Airport,2,way,434868135,Farah Airport,32.3653906,62.1605023,1.0,366,way vertex mean; review
+APTREF-18,Sharana Airstrip,1,way,539103724,Sharana Airport,33.1167129,68.8419663,0.774,1289,way vertex mean; review
+APTREF-18,Sharana Airstrip,2,node,414554881,Sardeh Band Airstrip,33.3191521,68.636743,0.778,28298,node
+APTREF-19,Gardez Airport,1,way,534242958,Gardez Airport,33.6248891,69.2353597,1.0,762,way vertex mean; review
+APTREF-19,Gardez Airport,2,way,540402693,Logar Airport,33.9215057,69.0768968,0.815,36573,way vertex mean; review
+APTREF-20,Qalat Airport,1,way,588019007,Qalat Airport,32.1353626,66.8998615,1.0,2180,way vertex mean; review
+APTREF-21,Sheberghan Airfield,1,node,312989706,Sheberghan Airfield,36.7511509,65.909802,1.0,18335,node

@@ -1,0 +1,148 @@
+id,name,type,latitude,longitude,status,source,review_status,candidate_name,osm_type,osm_id,candidate_latitude,candidate_longitude,distance_from_reference_m,name_similarity,coordinate_method,candidate_count
+BDK-001,Badakhshan Mountains & Lakes,Attraction,37.12,70.81,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+BDK-002,The Wakhan Corridor,Attraction,37.05,73.37,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+BDK-003,Mount Noshaq,Attraction,36.43,71.83,preview active,preview catalog; verify,manual_review,Noshaq,node,2833999967,36.4329674,71.830264,331,0.667,node,1
+BDG-001,Badghis Hills & Nomadic Pastures,Attraction,35.01,63.77,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+BAG-001,Surkh Kotal,Attraction,36.03,68.58,preview active,preview catalog; verify,strong_candidate_review,Surkh Kotal,node,4402053444,36.0504637,68.5656127,2617,1.0,node,1
+BAL-001,Shrine of Hazrat Ali (Blue Mosque),Attraction,36.709,67.111,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+BAL-002,Ancient City of Balkh,Attraction,36.758,66.898,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+BAL-003,Tomb of Rabia Balkhi,Attraction,36.757,66.897,preview active,preview catalog; verify,manual_review,Tomb of Hazrat Akasha,way,1556843458,36.7611847,66.9147105,1645,0.634,way vertex mean; review,2
+BAL-004,Haji Piyada (Nine Domes) Mosque,Attraction,36.729,66.885,preview active,preview catalog; verify,manual_review,Haji Piyada Mosque (No Gombad),way,1554733180,36.7297144,66.8852957,84,0.632,way vertex mean; review,1
+BAL-005,Rumi's Father's House (Madrasa),Attraction,36.759,66.9,preview active,preview catalog; verify,manual_review,Rumi's House,way,1554726459,36.7648027,66.9116737,1224,0.585,way vertex mean; review,1
+BAL-006,Qala-i-Jangi Fortress,Attraction,36.666,67.025,preview active,preview catalog; verify,manual_review,Qala-i-Jangi,way,151244523,36.6671526,66.9843704,3626,0.727,way vertex mean; review,1
+BMY-001,Buddha Niches of Bamyan,Attraction,34.849,67.826,preview active,preview catalog; verify,manual_review,Buddhas of Bamiyan,node,5442972741,34.8316562,67.8266233,1929,0.829,node,2
+BMY-002,Shahr-e-Gholghola,Attraction,34.821,67.835,preview active,preview catalog; verify,manual_review,Shahr-i Ghulghula,way,827884415,34.8178762,67.8386962,484,0.824,way vertex mean; review,3
+BMY-003,Shahr-e-Zohak,Attraction,34.816,67.985,preview active,preview catalog; verify,manual_review,Shahr-e Zuhak,way,444689309,34.8257551,67.9823528,1111,0.923,way vertex mean; review,4
+BMY-004,Band-e-Amir National Park,Attraction,34.84,67.22,preview active,preview catalog; verify,manual_review,Band-e-Amir Entrance,node,935410652,34.8161273,67.1861343,4075,0.71,node,4
+BMY-005,Koh-e-Baba Mountain Range,Attraction,34.85,67.45,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+BMY-006,Dragon Valley,Attraction,34.825,67.785,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+BMY-007,Chehel Burj Bamyan Ruins,Attraction,34.82,67.82,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+DYK-001,Daykundi Highlands,Attraction,33.67,66.05,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+FRH-001,Farah Citadel,Attraction,32.378,62.112,preview active,preview catalog; verify,manual_review,Farah Citadel Entrance Gate,node,3454238828,32.3792269,62.1132305,179,0.65,node,2
+FRY-001,Faryab Cultural Villages,Attraction,36.08,64.9,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+GHZ-001,Ghazni Minarets,Attraction,33.548,68.428,preview active,preview catalog; verify,manual_review,Mas'ud III Minaret,way,903862957,33.5673483,68.4390409,2382,0.606,way vertex mean; review,2
+GHZ-002,Bala Hisar of Ghazni,Attraction,33.551,68.418,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+GHZ-003,Tomb of Sultan Mahmud,Attraction,33.575,68.442,preview active,preview catalog; verify,manual_review,Palace of Sultan Mas'ud III,way,1148141859,33.5678261,68.4425279,799,0.625,way vertex mean; review,1
+GHZ-004,Tapa Sardar,Attraction,33.542,68.445,preview active,preview catalog; verify,manual_review,Tepe Sardar,way,1352144042,33.5583314,68.4565321,2107,0.818,way vertex mean; review,2
+GHZ-005,Palace of Sultan Mas'ud III,Attraction,33.549,68.429,preview active,preview catalog; verify,strong_candidate_review,Palace of Sultan Mas'ud III,way,1148141859,33.5678261,68.4425279,2440,1.0,way vertex mean; review,1
+GHZ-006,Mausoleum of Shah Shahid,Attraction,33.5482,68.4225,preview active,preview catalog; verify,strong_candidate_review,Mausoleum of Shah Shahid,way,903862956,33.5637299,68.4309557,1896,1.0,way vertex mean; review,1
+GHO-001,Minaret of Jam,Attraction,34.397,64.516,preview active,preview catalog; verify,strong_candidate_review,Minaret of Jam,way,533125855,34.3964794,64.5157246,63,1.0,way vertex mean; review,1
+GHO-002,Rural Ghor Highlands,Attraction,34.5,65.0,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+HLM-001,Helmand River Landscape,Attraction,31.35,64.1,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+HLM-002,Qala-e-Bost Arch,Attraction,31.502,64.368,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+HER-001,Herat Old City & Bazaars,Attraction,34.342,62.195,preview active,preview catalog; verify,manual_review,Herat Old Town,way,699346477,34.3427516,62.1925621,239,0.611,way vertex mean; review,2
+HER-002,Herat Citadel,Attraction,34.3458,62.1887,preview active,preview catalog; verify,strong_candidate_review,Herat Citadel,way,421847649,34.3459798,62.1887615,21,1.0,way vertex mean; review,1
+HER-003,Herat Friday Mosque,Attraction,34.34306,62.19583,preview active,preview catalog; verify,manual_review,Great Mosque of Herat,node,6558300974,34.3734502,62.1804142,3664,1.0,node,5
+HER-004,Herat Minarets,Attraction,34.359,62.182,preview active,preview catalog; verify,manual_review,Herat Citadel,way,421847649,34.3459798,62.1887615,1575,0.667,way vertex mean; review,1
+JOW-001,Tala Tepe,Attraction,36.699,65.789,preview active,preview catalog; verify,manual_review,Tillya Tepe,way,958870304,36.6945629,65.7896306,497,0.8,way vertex mean; review,1
+KBL-001,Darulaman Palace,Attraction,34.465,69.119,preview active,preview catalog; verify,manual_review,Darul Aman Palace,way,43633811,34.4651825,69.1193788,40,0.97,way vertex mean; review,4
+KBL-002,Kabul National Museum,Attraction,34.468,69.121,preview active,preview catalog; verify,manual_review,The National museum of Nuristan,node,13393737759,34.526293,69.1609228,7443,0.82,node,7
+KBL-003,Babur's Gardens,Attraction,34.503,69.158,preview active,preview catalog; verify,manual_review,Babur's Grave,way,387154702,34.503153,69.160434,224,0.786,way vertex mean; review,4
+KBL-004,Shah-e-Du Shamshira Mosque,Attraction,34.516,69.181,preview active,preview catalog; verify,manual_review,Shah-i du Shamshira,way,864540700,34.5157209,69.1714944,871,0.8,way vertex mean; review,5
+KBL-005,Sakhi Shrine,Attraction,34.517,69.145,preview active,preview catalog; verify,strong_candidate_review,Sakhi Shrine,way,793260749,34.519958,69.1465861,360,1.0,way vertex mean; review,2
+KBL-006,Wazir Akbar Khan Hill,Attraction,34.538,69.185,preview active,preview catalog; verify,manual_review,Wazir Akbar Khan Park,way,553566671,34.535316,69.184021,312,0.81,way vertex mean; review,3
+KBL-007,Chicken Street,Attraction,34.529,69.169,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+KBL-008,Qargha Lake,Attraction,34.545,69.055,preview active,preview catalog; verify,manual_review,Zarnergar Park,way,201198534,34.5209726,69.1749333,11306,0.56,way vertex mean; review,1
+KBL-009,TV Tower Hill (Mount Asmai),Attraction,34.522,69.155,preview active,preview catalog; verify,manual_review,TV Tower Hill,node,2855924234,34.5208677,69.1539421,159,0.684,node,1
+KBL-010,Bala Hissar,Attraction,34.505,69.191,preview active,preview catalog; verify,strong_candidate_review,Bala Hissar,way,1339181429,34.5053181,69.1911017,37,1.0,way vertex mean; review,1
+KBL-011,Kabul Zoo,Attraction,34.511,69.155,preview active,preview catalog; verify,strong_candidate_review,Kabul Zoo,way,784170240,34.5095196,69.15632,204,1.0,way vertex mean; review,2
+KBL-012,Taq-e-Zafar Paghman,Attraction,34.588,68.951,preview active,preview catalog; verify,manual_review,Kuh-e Hazara-i-Baghal,node,4422337811,34.594031,69.103963,14018,0.55,node,1
+KBL-013,Murad Khane,Attraction,34.519,69.183,preview active,preview catalog; verify,manual_review,Maqbara-i-Nadir Khan,node,1732055049,34.5140416,69.2055771,2141,0.581,node,1
+KBL-014,Tape Maranjan,Attraction,34.528,69.194,preview active,preview catalog; verify,manual_review,Karte Parwan,way,1348048418,34.5352055,69.1349684,5467,0.56,way vertex mean; review,1
+KBL-015,Kahfroshi Bird Market,Attraction,34.518,69.184,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+KBL-016,Ghazi Olympic Stadium,Attraction,34.518,69.191,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+KBL-017,OMAR Landmine Museum,Attraction,34.525,69.205,preview active,preview catalog; verify,manual_review,OMAR Mine ERW War Museum,way,1494767327,34.5193133,69.1970582,964,0.727,way vertex mean; review,2
+KBL-018,Khurd-Kabul Pass,Attraction,34.385,69.382,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+KBL-019,Tomb of Nader Khan,Attraction,34.528,69.194,inactive,preview catalog; verify,manual_review,Tomb of Rahman Khan,way,251882442,34.521359,69.1764177,1772,0.757,way vertex mean; review,4
+KDR-001,Tomb of Ahmad Shah Durrani,Attraction,31.621,65.711,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+KDR-002,Shrine of Mirwais Hotak,Attraction,31.615,65.655,preview active,preview catalog; verify,manual_review,Mausoleum of Mirwais Hotak,way,1011344840,31.6185322,65.6033127,4910,0.776,way vertex mean; review,1
+KDR-003,Baba Wali Shrine,Attraction,31.661,65.702,preview active,preview catalog; verify,manual_review,Baba-Wali,node,4402755307,31.657477,65.65724,4254,0.72,node,2
+KDR-004,Mosque of the Sacred Cloak,Attraction,31.621,65.712,preview active,preview catalog; verify,manual_review,Mosque of the Hair of the Prophet,way,388608914,31.6135651,65.7102491,843,0.644,way vertex mean; review,1
+KDR-005,Chilzina and the Forty Steps,Attraction,31.628,65.671,preview active,preview catalog; verify,manual_review,Chilzina and the Forty Steps of Kandahar,node,3917993791,31.6154019,65.6636369,1565,0.824,node,1
+KDR-006,Ayno Mina,Attraction,31.65,65.77,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+KPS-001,Nijrab Valley,Attraction,35.01,69.67,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+KHT-001,Khost City Scenery,Attraction,33.34,69.92,preview active,preview catalog; verify,manual_review,Khost Great Mosque,way,386927391,33.3392673,69.9170169,289,0.556,way vertex mean; review,1
+KNR-001,Kunar River Valley,Attraction,35.0,71.1,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+KDZ-001,Kunduz City & Farmlands,Attraction,36.73,68.87,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+LGM-001,Alingar Valley,Attraction,34.85,70.15,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+LGR-001,Logar Valleys,Attraction,34.0,69.35,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+NGH-001,Amanullah Tomb,Attraction,34.44,70.46,preview active,preview catalog; verify,manual_review,Afghan Bacha Khan tomb,node,11171823538,34.4257106,70.4655502,1668,0.556,node,1
+NGH-002,Darunta Lake,Attraction,34.475,70.365,preview active,preview catalog; verify,manual_review,abu baker,node,1437203878,34.3509298,70.4280745,14960,0.571,node,2
+NGH-003,Gandamak Last Stand Site,Attraction,34.29,70.04,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+NIM-001,Nimroz Citadel,Attraction,30.95,61.85,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+NIM-002,Qala Muhammad,Attraction,30.97,61.88,preview active,preview catalog; verify,manual_review,Qal`a-i-Khan,node,4405727852,30.832261,62.107318,26551,0.56,node,1
+NIM-003,Kamal Khan Dam,Attraction,30.22,61.85,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+NRS-001,Parun Valley,Attraction,35.42,71.22,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+NRS-002,Nuristan River Valleys & Villages,Attraction,35.42,71.44,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+NRS-003,Nuristan National Park,Attraction,35.43,71.36,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+PTA-001,Gardez & Zurmat Highlands,Attraction,33.6,69.22,preview active,preview catalog; verify,manual_review,Gardez Bala Hesar,way,559064248,33.5976865,69.2317245,1116,0.55,way vertex mean; review,1
+PTK-001,Paktika Highlands,Attraction,32.5,68.5,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+PJR-001,Ahmad Shah Massoud Mausoleum,Attraction,35.31,69.48,preview active,preview catalog; verify,manual_review,The National Hero Ahmad Shah Massoud Tomb,way,706758390,35.2955884,69.500769,2474,0.58,way vertex mean; review,1
+PJR-002,Paryan Valley,Attraction,35.65,70.02,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+PRW-001,Salang Pass,Attraction,35.318,69.052,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+PRW-002,Jabal Saraj Palace,Attraction,35.12,69.24,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+SAM-001,Takht-e Rostam,Attraction,36.248,68.026,preview active,preview catalog; verify,strong_candidate_review,Takht-e Rostam,way,1464882436,36.245749,68.022153,426,1.0,way vertex mean; review,1
+SAM-002,Buddhist Cave Monasteries,Attraction,36.248,68.026,inactive,preview catalog; verify,unmatched,,,,,,,,,0
+SEP-001,Sar-e-Pol Meadows,Attraction,36.21,65.93,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+TKH-001,Ai-Khanoum,Attraction,37.164,69.412,preview active,preview catalog; verify,strong_candidate_review,Ai Khanoum,way,1161469646,37.1689974,69.409636,594,1.0,way vertex mean; review,1
+URZ-001,Tarin Kot Surroundings,Attraction,32.63,65.87,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+WRD-001,Wardak Highlands,Attraction,34.4,68.8,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+ZBL-001,Shahjoy & Qalat Valleys,Attraction,32.1,67.2,preview active,preview catalog; verify,unmatched,,,,,,,,,0
+HER-005,Herat Jihad Museum,Attraction,34.374167,62.209167,preview active,preview catalog; verify,manual_review,Herat National Museum,node,6557777926,34.3458129,62.1877057,3718,0.769,node,3
+KBLC,Kabul,destination,34.52813,69.17233,active,locations catalog,strong_candidate_review,Kabul,node,21716195,34.5269503,69.1850584,1173,1.0,node,1
+JBDC,Jalalabad,destination,34.42647,70.45153,active,locations catalog,strong_candidate_review,Jalalabad,node,58918710,34.430195,70.460128,891,1.0,node,15
+KDRC,Kandahar,destination,31.61332,65.71013,active,locations catalog,strong_candidate_review,Kandahar,node,97993575,31.6205738,65.7157573,967,1.0,node,2
+GHZC,Ghazni,destination,33.55391,68.42096,active,locations catalog,strong_candidate_review,Ghazni,node,312452077,33.5448968,68.4132108,1233,1.0,node,2
+BMYC,Bamyan,destination,34.82156,67.82734,active,locations catalog,manual_review,Bamian,node,830011080,34.8155595,67.8314951,768,0.833,node,3
+MAZC,Mazar-e-Sharif,destination,36.70904,67.11087,active,locations catalog,manual_review,Mazar-i-Sharif,node,2396275966,36.7090366,67.1114085,48,0.929,node,3
+FAIC,Faizabad,destination,37.11664,70.58002,active,locations catalog,manual_review,Fayzabad,node,312586412,37.1187512,70.5784966,271,0.875,node,1
+HERC,Herat,destination,34.34817,62.19967,active,locations catalog,strong_candidate_review,Herat,node,312432807,34.3491443,62.2163252,1533,1.0,node,1
+LSGC,Lashkar Gah,destination,31.59382,64.37161,active,locations catalog,strong_candidate_review,Lashkar Gah,node,312368833,31.5830558,64.3601386,1617,1.0,node,1
+ZRNC,Zaranj,destination,30.95962,61.86037,active,locations catalog,strong_candidate_review,Zaranj,node,312466967,30.954754,61.859475,548,1.0,node,1
+FRHC,Farah City,destination,32.37451,62.11638,active,locations catalog,manual_review,Farah,node,312462304,32.3740907,62.1146266,171,0.667,node,1
+KHTC,Khost City,destination,33.33951,69.92041,active,locations catalog,manual_review,Khost,node,312593138,33.3391402,69.9206359,46,0.667,node,2
+PRNC,Parun,destination,35.42064,70.92261,active,locations catalog,manual_review,Parun,node,14235260855,35.3131045,70.8665513,12993,1.0,node,2
+YKLC,Yakawlang,destination,34.73307,66.96304,active,locations catalog,manual_review,Yakavlang,way,552414078,34.7342292,66.9712951,765,0.889,way vertex mean; review,2
+FZKC,Feruzkoh,destination,34.51896,65.25548,active,locations catalog,manual_review,Firozkoh,node,312573218,34.5189635,65.2554797,0,0.75,node,1
+CHSC,Chisht-e-Sharif,destination,34.34731,63.73966,active,locations catalog,manual_review,Chishti Sharif,node,4381912474,34.3374946,63.739659,1091,0.897,node,1
+MYMC,Maymana,destination,35.92139,64.78361,active,locations catalog,strong_candidate_review,Maymana,node,312575332,35.9208899,64.7836993,56,1.0,node,1
+KDZC,Kunduz City,destination,36.72895,68.85700,active,locations catalog,manual_review,Kunduz,node,271741224,36.7175566,68.8672916,1564,0.706,node,1
+ISKC,Ishkashim,destination,36.70917,71.57389,active,locations catalog,strong_candidate_review,Ishkashim,node,1137353100,36.7090116,71.5767799,258,1.0,node,2
+KBLA,Kabul International Airport,airport,34.5658,69.2125,reference only,locations catalog,strong_candidate_review,Kabul International Airport,way,785109490,34.5632718,69.2105695,332,1.0,way vertex mean; review,2
+MAZA,Mazar-e-Sharif International Airport,airport,36.7041,67.2105,reference only,locations catalog,manual_review,Mazar Sharif International Airport,way,230406477,36.7056692,67.2091041,214,0.971,way vertex mean; review,1
+HERA,Herat International Airport,airport,34.2100,62.2283,reference only,locations catalog,strong_candidate_review,Herat International Airport,way,867663077,34.2049014,62.2268642,582,1.0,way vertex mean; review,1
+KHTA,Khost International Airport,airport,33.2846,69.8073,reference only,locations catalog,strong_candidate_review,Khost International Airport,way,1036708080,33.2858653,69.8134681,590,1.0,way vertex mean; review,3
+KDRA,Ahmad Shah Baba International Airport,airport,31.5058,65.8478,reference only,locations catalog,unmatched,,,,,,,,,0
+TRKB,Torkham,border_crossing,34.1217551,71.0943599,reference only,locations catalog,manual_review,Torkham Border,node,3309508316,34.1217551,71.0943599,0,0.667,node,2
+SPBB,Spin Boldak–Wesh,border_crossing,30.9571858,66.4361486,reference only,locations catalog,unmatched,,,,,,,,,0
+ISQB,Islam Qala,border_crossing,34.7086542,61.0035837,reference only,locations catalog,strong_candidate_review,Islam Qala,node,3474023333,34.7086542,61.0035837,0,1.0,node,2
+TGRB,Torghundi,border_crossing,35.259892,62.2825841,reference only,locations catalog,unmatched,,,,,,,,,0
+AQNB,Aqina,border_crossing,37.2301382,65.2653902,reference only,locations catalog,unmatched,,,,,,,,,0
+HRTB,Hairatan,border_crossing,37.223703,67.4283249,reference only,locations catalog,unmatched,,,,,,,,,0
+SKBB,Sher Khan Bandar,border_crossing,37.1898618,68.6044025,reference only,locations catalog,manual_review,Sherkhan bandar,node,3810081590,37.1898618,68.6044025,0,0.968,node,3
+ISKB,Ishkashim Crossing,border_crossing,36.744268,71.5746599,reference only,locations catalog,unmatched,,,,,,,,,0
+APTREF-05,Jalalabad Airport,airport reference,34.3994,70.4986,reference only,airports.csv; Khost older airport record is distinct pending review,strong_candidate_review,Jalalabad Airport,way,369444761,34.4004581,70.4979239,133,1.0,way vertex mean; review,1
+APTREF-06,Kunduz Airport,airport reference,36.6653,68.9108,reference only,airports.csv; Khost older airport record is distinct pending review,strong_candidate_review,Kunduz Airport,way,26083151,36.6664234,68.90769,304,1.0,way vertex mean; review,1
+APTREF-07,Faizabad Airport,airport reference,37.1211,70.5186,reference only,airports.csv; Khost older airport record is distinct pending review,manual_review,Fayzabad Airport,way,377722882,37.1252158,70.5183699,458,0.938,way vertex mean; review,2
+APTREF-08,Tarin Kowt Airport,airport reference,32.6053,65.8644,reference only,airports.csv; Khost older airport record is distinct pending review,manual_review,"Tarin Kowt Airport, Tereen",way,998670550,32.6019237,65.8734324,926,0.837,way vertex mean; review,2
+APTREF-09,Bast Airport,airport reference,31.5589,64.3642,reference only,airports.csv; Khost older airport record is distinct pending review,manual_review,Bost Airport,way,429403049,31.5603795,64.3666304,283,0.917,way vertex mean; review,1
+APTREF-10,Chaghcharan Airport,airport reference,34.5267,65.2717,reference only,airports.csv; Khost older airport record is distinct pending review,unmatched,,,,,,,,,0
+APTREF-11,Zaranj Airport,airport reference,31.0003,61.8658,reference only,airports.csv; Khost older airport record is distinct pending review,manual_review,Zaranj Airport,way,992135332,30.9710072,61.8656075,3257,1.0,way vertex mean; review,2
+APTREF-12,Maymana Airport,airport reference,35.9308,64.7611,reference only,airports.csv; Khost older airport record is distinct pending review,unmatched,,,,,,,,,0
+APTREF-13,Qala-i-Naw Airport,airport reference,34.9842,63.1172,reference only,airports.csv; Khost older airport record is distinct pending review,strong_candidate_review,Qala i Naw Airport,way,440788670,34.9852619,63.1173125,119,1.0,way vertex mean; review,1
+APTREF-14,Bamyan Airport,airport reference,34.8161,67.8183,reference only,airports.csv; Khost older airport record is distinct pending review,manual_review,Bamiyan Airport,way,553063117,34.8095082,67.8184626,733,0.966,way vertex mean; review,1
+APTREF-15,Ghazni Airport,airport reference,33.5286,68.4183,reference only,airports.csv; Khost older airport record is distinct pending review,manual_review,Ghazni Airport,way,990753092,33.5046645,68.4134034,2700,1.0,way vertex mean; review,2
+APTREF-16,Khost Airport,airport reference,33.3844,69.9519,reference only,airports.csv; Khost older airport record is distinct pending review,manual_review,Khost Airport,way,347776657,33.33405,69.9518966,5599,1.0,way vertex mean; review,2
+APTREF-17,Farah Airport,airport reference,32.3653,62.1644,reference only,airports.csv; Khost older airport record is distinct pending review,manual_review,Farah Airport,way,708927271,32.3653206,62.1624953,179,1.0,way vertex mean; review,2
+APTREF-18,Sharana Airstrip,airport reference,33.1275,68.8369,reference only,airports.csv; Khost older airport record is distinct pending review,manual_review,Sharana Airport,way,539103724,33.1167129,68.8419663,1289,0.774,way vertex mean; review,2
+APTREF-19,Gardez Airport,airport reference,33.6231,69.2433,reference only,airports.csv; Khost older airport record is distinct pending review,strong_candidate_review,Gardez Airport,way,534242958,33.6248891,69.2353597,762,1.0,way vertex mean; review,2
+APTREF-20,Qalat Airport,airport reference,32.1158,66.9014,reference only,airports.csv; Khost older airport record is distinct pending review,strong_candidate_review,Qalat Airport,way,588019007,32.1353626,66.8998615,2180,1.0,way vertex mean; review,1
+APTREF-21,Sheberghan Airfield,airport reference,36.6661,65.7336,reference only,airports.csv; Khost older airport record is distinct pending review,manual_review,Sheberghan Airfield,node,312989706,36.7511509,65.909802,18335,1.0,node,1
+GHKB,Ghulam Khan,border_crossing,,,reference only,locations catalog,unmatched,,,,,,,,,0
+DPTB,Dand-e-Patan,border_crossing,,,reference only,locations catalog,unmatched,,,,,,,,,0
+ANGB,Angur Ada,border_crossing,,,reference only,locations catalog,unmatched,,,,,,,,,0
+BDPB,Badini,border_crossing,,,reference only,locations catalog,unmatched,,,,,,,,,0
+ZRNB,Pul-e-Abresham,border_crossing,,,reference only,locations catalog,unmatched,,,,,,,,,0
+ANFB,Abu Nasr Farahi,border_crossing,,,reference only,locations catalog,unmatched,,,,,,,,,0
+SHGB,Shighnan,border_crossing,,,reference only,locations catalog,unmatched,,,,,,,,,0
+AIKB,Ai Khanoum,border_crossing,,,reference only,locations catalog,unmatched,,,,,,,,,0
