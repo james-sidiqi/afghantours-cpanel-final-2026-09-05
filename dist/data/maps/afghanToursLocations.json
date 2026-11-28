@@ -8,7 +8,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/regions/afghanistan.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "CENTRAL",
@@ -19,7 +22,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/regions/central.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "NORTH",
@@ -30,7 +36,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/regions/north.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "WEST",
@@ -41,7 +50,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/regions/west.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "SOUTH",
@@ -52,7 +64,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/regions/south.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "EAST",
@@ -63,7 +78,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/regions/east.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "BDK",
@@ -74,7 +92,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/badakhshan/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "BDG",
@@ -85,7 +106,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/badghis/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "BAG",
@@ -96,7 +120,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/baghlan/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "BAL",
@@ -107,7 +134,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/featured-tours/treasures-of-silk-road-afghanistan/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "BMY",
@@ -118,7 +148,10 @@
     "is_hub": true,
     "is_active": true,
     "image_path": "/assets/images/hubs/bamyan-city/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "DYK",
@@ -129,7 +162,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/daykundi/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "FRH",
@@ -140,7 +176,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/farah/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "FRY",
@@ -151,7 +190,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/faryab/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "GHZ",
@@ -162,7 +204,10 @@
     "is_hub": true,
     "is_active": true,
     "image_path": "/assets/images/hubs/ghazni-city/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "GHO",
@@ -173,7 +218,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/ghor/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "HLM",
@@ -184,7 +232,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/attractions/helmand-river-landscape/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "HER",
@@ -195,7 +246,10 @@
     "is_hub": true,
     "is_active": true,
     "image_path": "/assets/images/hubs/herat-city/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "JOW",
@@ -206,7 +260,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/jowzjan/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "KBL",
@@ -217,7 +274,10 @@
     "is_hub": true,
     "is_active": true,
     "image_path": "/assets/images/hubs/kabul-city/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "KDR",
@@ -228,7 +288,10 @@
     "is_hub": true,
     "is_active": true,
     "image_path": "/assets/images/hubs/kandahar-city/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "KPS",
@@ -239,7 +302,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/kapisa/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "KHT",
@@ -250,7 +316,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/khost/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "KNR",
@@ -261,7 +330,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/kunar/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "KDZ",
@@ -272,7 +344,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/kunduz/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "LGM",
@@ -283,7 +358,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/laghman/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "LGR",
@@ -294,7 +372,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/logar/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "NGH",
@@ -305,7 +386,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/nangarhar/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "NIM",
@@ -316,7 +400,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/nimroz/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "NRS",
@@ -327,7 +414,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/nuristan/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "PTA",
@@ -338,7 +428,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/paktia/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "PTK",
@@ -349,7 +442,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/paktika/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "PJR",
@@ -360,7 +456,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/panjshir/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "PRW",
@@ -371,7 +470,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/parwan/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "SAM",
@@ -382,7 +484,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/samangan/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "SEP",
@@ -393,7 +498,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/sar-e-pol/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "TKH",
@@ -404,7 +512,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/takhar/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "URZ",
@@ -415,7 +526,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/uruzgan/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "WRD",
@@ -426,7 +540,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/wardak/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "ZBL",
@@ -437,7 +554,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/provinces/zabul/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   },
   {
     "code": "KBLC",
@@ -448,7 +568,10 @@
     "is_hub": true,
     "is_active": true,
     "image_path": "/assets/images/hubs/kabul-city/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": 34.52813,
+    "longitude": 69.17233,
+    "airport_image_path": "/assets/images/transport/airports/kabul-city/hero.webp"
   },
   {
     "code": "JBDC",
@@ -459,7 +582,10 @@
     "is_hub": true,
     "is_active": true,
     "image_path": "/assets/images/hubs/jalalabad/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": 34.42647,
+    "longitude": 70.45153,
+    "airport_image_path": ""
   },
   {
     "code": "KDRC",
@@ -470,7 +596,10 @@
     "is_hub": true,
     "is_active": true,
     "image_path": "/assets/images/hubs/kandahar-city/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": 31.61332,
+    "longitude": 65.71013,
+    "airport_image_path": "/assets/images/transport/airports/kandahar-city/hero.webp"
   },
   {
     "code": "GHZC",
@@ -481,7 +610,10 @@
     "is_hub": true,
     "is_active": true,
     "image_path": "/assets/images/hubs/ghazni-city/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": 33.55391,
+    "longitude": 68.42096,
+    "airport_image_path": ""
   },
   {
     "code": "BMYC",
@@ -492,7 +624,10 @@
     "is_hub": true,
     "is_active": true,
     "image_path": "/assets/images/hubs/bamyan-city/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": 34.82156,
+    "longitude": 67.82734,
+    "airport_image_path": ""
   },
   {
     "code": "MAZC",
@@ -503,7 +638,10 @@
     "is_hub": true,
     "is_active": true,
     "image_path": "/assets/images/hubs/mazar-e-sharif/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": 36.70904,
+    "longitude": 67.11087,
+    "airport_image_path": "/assets/images/transport/airports/mazar-e-sharif/hero.webp"
   },
   {
     "code": "FAIC",
@@ -514,7 +652,10 @@
     "is_hub": true,
     "is_active": true,
     "image_path": "/assets/images/hubs/faizabad/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": 37.11664,
+    "longitude": 70.58002,
+    "airport_image_path": ""
   },
   {
     "code": "HERC",
@@ -525,7 +666,10 @@
     "is_hub": true,
     "is_active": true,
     "image_path": "/assets/images/hubs/herat-city/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": 34.34817,
+    "longitude": 62.19967,
+    "airport_image_path": "/assets/images/transport/airports/herat-city/hero.webp"
   },
   {
     "code": "LSGC",
@@ -536,7 +680,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": 31.59382,
+    "longitude": 64.37161,
+    "airport_image_path": ""
   },
   {
     "code": "ZRNC",
@@ -547,7 +694,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": 30.95962,
+    "longitude": 61.86037,
+    "airport_image_path": ""
   },
   {
     "code": "FRHC",
@@ -558,7 +708,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/attractions/farah-citadel/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": 32.37451,
+    "longitude": 62.11638,
+    "airport_image_path": ""
   },
   {
     "code": "KHTC",
@@ -569,7 +722,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "/assets/images/attractions/khost-city-scenery/hero.webp",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": 33.33951,
+    "longitude": 69.92041,
+    "airport_image_path": ""
   },
   {
     "code": "PRNC",
@@ -580,7 +736,10 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": 35.42064,
+    "longitude": 70.92261,
+    "airport_image_path": ""
   },
   {
     "code": "YKLC",
@@ -591,6 +750,359 @@
     "is_hub": false,
     "is_active": true,
     "image_path": "",
-    "map_image_path": ""
+    "map_image_path": "",
+    "latitude": 34.73307,
+    "longitude": 66.96304,
+    "airport_image_path": ""
+  },
+  {
+    "code": "FZKC",
+    "name": "Feruzkoh",
+    "type": "destination",
+    "parent_code": "GHO",
+    "slug": "feruzkoh",
+    "is_hub": false,
+    "is_active": true,
+    "image_path": "",
+    "map_image_path": "",
+    "latitude": 34.51896,
+    "longitude": 65.25548,
+    "airport_image_path": ""
+  },
+  {
+    "code": "CHSC",
+    "name": "Chisht-e-Sharif",
+    "type": "destination",
+    "parent_code": "HER",
+    "slug": "chisht-e-sharif",
+    "is_hub": false,
+    "is_active": true,
+    "image_path": "",
+    "map_image_path": "",
+    "latitude": 34.34731,
+    "longitude": 63.73966,
+    "airport_image_path": ""
+  },
+  {
+    "code": "MYMC",
+    "name": "Maymana",
+    "type": "destination",
+    "parent_code": "FRY",
+    "slug": "maymana",
+    "is_hub": false,
+    "is_active": true,
+    "image_path": "",
+    "map_image_path": "",
+    "latitude": 35.92139,
+    "longitude": 64.78361,
+    "airport_image_path": ""
+  },
+  {
+    "code": "KDZC",
+    "name": "Kunduz City",
+    "type": "destination",
+    "parent_code": "KDZ",
+    "slug": "kunduz-city",
+    "is_hub": false,
+    "is_active": true,
+    "image_path": "",
+    "map_image_path": "",
+    "latitude": 36.72895,
+    "longitude": 68.857,
+    "airport_image_path": ""
+  },
+  {
+    "code": "ISKC",
+    "name": "Ishkashim",
+    "type": "destination",
+    "parent_code": "BDK",
+    "slug": "ishkashim",
+    "is_hub": false,
+    "is_active": true,
+    "image_path": "",
+    "map_image_path": "",
+    "latitude": 36.70917,
+    "longitude": 71.57389,
+    "airport_image_path": ""
+  },
+  {
+    "code": "KBLA",
+    "name": "Kabul International Airport",
+    "type": "airport",
+    "parent_code": "KBL",
+    "slug": "kabul-international-airport",
+    "is_hub": false,
+    "is_active": true,
+    "image_path": "/assets/images/transport/airports/kabul-city/hero.webp",
+    "map_image_path": "",
+    "latitude": 34.5658,
+    "longitude": 69.2125,
+    "airport_image_path": "/assets/images/transport/airports/kabul-city/hero.webp"
+  },
+  {
+    "code": "MAZA",
+    "name": "Mazar-e-Sharif International Airport",
+    "type": "airport",
+    "parent_code": "BAL",
+    "slug": "mazar-international-airport",
+    "is_hub": false,
+    "is_active": true,
+    "image_path": "/assets/images/transport/airports/mazar-e-sharif/hero.webp",
+    "map_image_path": "",
+    "latitude": 36.7041,
+    "longitude": 67.2105,
+    "airport_image_path": "/assets/images/transport/airports/mazar-e-sharif/hero.webp"
+  },
+  {
+    "code": "HERA",
+    "name": "Herat International Airport",
+    "type": "airport",
+    "parent_code": "HER",
+    "slug": "herat-international-airport",
+    "is_hub": false,
+    "is_active": true,
+    "image_path": "/assets/images/transport/airports/herat-city/hero.webp",
+    "map_image_path": "",
+    "latitude": 34.21,
+    "longitude": 62.2283,
+    "airport_image_path": "/assets/images/transport/airports/herat-city/hero.webp"
+  },
+  {
+    "code": "KDRA",
+    "name": "Ahmad Shah Baba International Airport",
+    "type": "airport",
+    "parent_code": "KDR",
+    "slug": "kandahar-international-airport",
+    "is_hub": false,
+    "is_active": true,
+    "image_path": "/assets/images/transport/airports/kandahar-city/hero.webp",
+    "map_image_path": "",
+    "latitude": 31.5058,
+    "longitude": 65.8478,
+    "airport_image_path": "/assets/images/transport/airports/kandahar-city/hero.webp"
+  },
+  {
+    "code": "TRKB",
+    "name": "Torkham",
+    "type": "border_crossing",
+    "parent_code": "NGH",
+    "slug": "torkham",
+    "is_hub": false,
+    "is_active": false,
+    "image_path": "",
+    "map_image_path": "",
+    "latitude": 34.1217551,
+    "longitude": 71.0943599,
+    "airport_image_path": ""
+  },
+  {
+    "code": "SPBB",
+    "name": "Spin Boldak–Wesh",
+    "type": "border_crossing",
+    "parent_code": "KDR",
+    "slug": "spin-boldak-wesh",
+    "is_hub": false,
+    "is_active": false,
+    "image_path": "",
+    "map_image_path": "",
+    "latitude": 30.9571858,
+    "longitude": 66.4361486,
+    "airport_image_path": ""
+  },
+  {
+    "code": "GHKB",
+    "name": "Ghulam Khan",
+    "type": "border_crossing",
+    "parent_code": "KHT",
+    "slug": "ghulam-khan",
+    "is_hub": false,
+    "is_active": false,
+    "image_path": "",
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
+  },
+  {
+    "code": "DPTB",
+    "name": "Dand-e-Patan",
+    "type": "border_crossing",
+    "parent_code": "PTA",
+    "slug": "dand-e-patan",
+    "is_hub": false,
+    "is_active": false,
+    "image_path": "",
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
+  },
+  {
+    "code": "ANGB",
+    "name": "Angur Ada",
+    "type": "border_crossing",
+    "parent_code": "PTK",
+    "slug": "angur-ada",
+    "is_hub": false,
+    "is_active": false,
+    "image_path": "",
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
+  },
+  {
+    "code": "BDPB",
+    "name": "Badini",
+    "type": "border_crossing",
+    "parent_code": "ZBL",
+    "slug": "badini",
+    "is_hub": false,
+    "is_active": false,
+    "image_path": "",
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
+  },
+  {
+    "code": "ISQB",
+    "name": "Islam Qala",
+    "type": "border_crossing",
+    "parent_code": "HER",
+    "slug": "islam-qala",
+    "is_hub": false,
+    "is_active": false,
+    "image_path": "",
+    "map_image_path": "",
+    "latitude": 34.7086542,
+    "longitude": 61.0035837,
+    "airport_image_path": ""
+  },
+  {
+    "code": "ZRNB",
+    "name": "Pul-e-Abresham",
+    "type": "border_crossing",
+    "parent_code": "NIM",
+    "slug": "pul-e-abresham",
+    "is_hub": false,
+    "is_active": false,
+    "image_path": "",
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
+  },
+  {
+    "code": "ANFB",
+    "name": "Abu Nasr Farahi",
+    "type": "border_crossing",
+    "parent_code": "FRH",
+    "slug": "abu-nasr-farahi",
+    "is_hub": false,
+    "is_active": false,
+    "image_path": "",
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
+  },
+  {
+    "code": "TGRB",
+    "name": "Torghundi",
+    "type": "border_crossing",
+    "parent_code": "HER",
+    "slug": "torghundi",
+    "is_hub": false,
+    "is_active": false,
+    "image_path": "",
+    "map_image_path": "",
+    "latitude": 35.259892,
+    "longitude": 62.2825841,
+    "airport_image_path": ""
+  },
+  {
+    "code": "AQNB",
+    "name": "Aqina",
+    "type": "border_crossing",
+    "parent_code": "FRY",
+    "slug": "aqina",
+    "is_hub": false,
+    "is_active": false,
+    "image_path": "",
+    "map_image_path": "",
+    "latitude": 37.2301382,
+    "longitude": 65.2653902,
+    "airport_image_path": ""
+  },
+  {
+    "code": "HRTB",
+    "name": "Hairatan",
+    "type": "border_crossing",
+    "parent_code": "BAL",
+    "slug": "hairatan",
+    "is_hub": false,
+    "is_active": false,
+    "image_path": "",
+    "map_image_path": "",
+    "latitude": 37.223703,
+    "longitude": 67.4283249,
+    "airport_image_path": ""
+  },
+  {
+    "code": "SKBB",
+    "name": "Sher Khan Bandar",
+    "type": "border_crossing",
+    "parent_code": "KDZ",
+    "slug": "sher-khan-bandar",
+    "is_hub": false,
+    "is_active": false,
+    "image_path": "",
+    "map_image_path": "",
+    "latitude": 37.1898618,
+    "longitude": 68.6044025,
+    "airport_image_path": ""
+  },
+  {
+    "code": "ISKB",
+    "name": "Ishkashim Crossing",
+    "type": "border_crossing",
+    "parent_code": "BDK",
+    "slug": "ishkashim-crossing",
+    "is_hub": false,
+    "is_active": false,
+    "image_path": "",
+    "map_image_path": "",
+    "latitude": 36.744268,
+    "longitude": 71.5746599,
+    "airport_image_path": ""
+  },
+  {
+    "code": "SHGB",
+    "name": "Shighnan",
+    "type": "border_crossing",
+    "parent_code": "BDK",
+    "slug": "shighnan",
+    "is_hub": false,
+    "is_active": false,
+    "image_path": "",
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
+  },
+  {
+    "code": "AIKB",
+    "name": "Ai Khanoum",
+    "type": "border_crossing",
+    "parent_code": "TKH",
+    "slug": "ai-khanoum",
+    "is_hub": false,
+    "is_active": false,
+    "image_path": "",
+    "map_image_path": "",
+    "latitude": null,
+    "longitude": null,
+    "airport_image_path": ""
   }
 ]

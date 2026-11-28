@@ -1,0 +1,62 @@
+{
+  "KBLA": {
+    "id": "KBLA",
+    "name": "Kabul International Airport",
+    "type": "airport",
+    "city": "Kabul",
+    "hub_id": "KBLC",
+    "province_code": "KBL",
+    "coordinates": [
+      69.2125,
+      34.5658
+    ],
+    "image": "/assets/images/transport/airports/kabul-city/hero.webp",
+    "thumbnail": "/assets/images/transport/airports/kabul-city/thumb.webp",
+    "summary": "Airport serving Kabul. Airport transfers and flight arrangements are subject to the confirmed itinerary."
+  },
+  "MAZA": {
+    "id": "MAZA",
+    "name": "Mazar-e-Sharif International Airport",
+    "type": "airport",
+    "city": "Mazar-e-Sharif",
+    "hub_id": "MAZC",
+    "province_code": "BAL",
+    "coordinates": [
+      67.2105,
+      36.7041
+    ],
+    "image": "/assets/images/transport/airports/mazar-e-sharif/hero.webp",
+    "thumbnail": "/assets/images/transport/airports/mazar-e-sharif/thumb.webp",
+    "summary": "Airport serving Mazar-e-Sharif. Airport transfers and flight arrangements are subject to the confirmed itinerary."
+  },
+  "HERA": {
+    "id": "HERA",
+    "name": "Herat International Airport",
+    "type": "airport",
+    "city": "Herat",
+    "hub_id": "HERC",
+    "province_code": "HER",
+    "coordinates": [
+      62.2283,
+      34.21
+    ],
+    "image": "/assets/images/transport/airports/herat-city/hero.webp",
+    "thumbnail": "/assets/images/transport/airports/herat-city/thumb.webp",
+    "summary": "Airport serving Herat. Airport transfers and flight arrangements are subject to the confirmed itinerary."
+  },
+  "KDRA": {
+    "id": "KDRA",
+    "name": "Ahmad Shah Baba International Airport",
+    "type": "airport",
+    "city": "Kandahar",
+    "hub_id": "KDRC",
+    "province_code": "KDR",
+    "coordinates": [
+      65.8478,
+      31.5058
+    ],
+    "image": "/assets/images/transport/airports/kandahar-city/hero.webp",
+    "thumbnail": "/assets/images/transport/airports/kandahar-city/thumb.webp",
+    "summary": "Airport serving Kandahar. Airport transfers and flight arrangements are subject to the confirmed itinerary."
+  }
+}
