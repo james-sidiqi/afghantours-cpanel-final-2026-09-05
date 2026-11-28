@@ -6,6 +6,7 @@ const images = [...new Set([hero, ...photos].filter(src => src && !isRejectedIma
 const visible = images.slice(0,5);
 ---
 <section class="photo-hero" data-photo-hero aria-label={title + ' photographs'}>
+  <div class="photo-hero__banner" style={`--photo-banner: url("${hero}")`}>
   {breadcrumb.length > 0 && <nav class="photo-hero__crumbs" aria-label="Breadcrumb">{breadcrumb.map((b,i) => <>{i > 0 && <span aria-hidden="true">›</span>}<a href={b.href}>{b.label}</a></>)}</nav>}
   <div class="photo-hero__intro">
     {eyebrow && <p class="photo-hero__kicker">{eyebrow}</p>}
@@ -13,6 +14,7 @@ const visible = images.slice(0,5);
     {description && <p class="photo-hero__description">{description}</p>}
     {tags.length > 0 && <div class="photo-hero__tags">{tags.map(tag => <span>{tag}</span>)}</div>}
     {actions.length > 0 && <div class="photo-hero__actions">{actions.map((a,i) => <a class:list={['photo-hero__action', i === 0 && 'photo-hero__action--primary']} href={a.href}>{a.label}</a>)}</div>}
+  </div>
   </div>
   <div class:list={['photo-hero__mosaic', 'photo-hero__mosaic--'+visible.length]}>
     {visible.map((src,i) => <button type="button" class:list={['photo-hero__tile',i===0&&'photo-hero__tile--lead']} data-photo-index={i} aria-label={'Open photo '+(i+1)+' of '+images.length}>
@@ -33,8 +35,8 @@ const visible = images.slice(0,5);
   </dialog>
 </section>
 <style>
-.photo-hero{max-width:1320px;margin:0 auto;padding:1.3rem clamp(1rem,4vw,3.5rem) 2.5rem;color:#171b18}
-.photo-hero__crumbs{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.75rem;color:#646760;margin:0 0 1.2rem}
+.photo-hero{max-width:1320px;margin:0 auto;padding:1.3rem clamp(1rem,4vw,3.5rem) 1.3rem;color:#171b18}
+.photo-hero__banner{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;background:#101820;padding:clamp(1.3rem,3vw,2.2rem);color:white}.photo-hero__banner::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(16,24,32,.96),rgba(16,24,32,.76),rgba(16,24,32,.46)),var(--photo-banner) center 45%/cover no-repeat}.photo-hero__banner .photo-hero__crumbs{color:#e0e3e5}.photo-hero__banner .photo-hero__kicker{color:#e9b653}.photo-hero__banner .photo-hero__description{color:#f3f3ef}.photo-hero__banner .photo-hero__intro h1{color:white!important;text-shadow:none!important}.photo-hero__banner .photo-hero__action:not(.photo-hero__action--primary){color:white;border-color:#b8bfc3}.photo-hero__banner .photo-hero__action--primary{background:#d6a23a;color:#101820;border-color:#d6a23a}.photo-hero__crumbs{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.75rem;color:#646760;margin:0 0 1.2rem}
 .photo-hero__crumbs a{color:inherit;text-decoration:none}
 .photo-hero__kicker{font-size:.71rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8b6025;margin:0 0 .4rem}
 .photo-hero__intro h1{font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.04;letter-spacing:-.035em;margin:0;color:#171b18}

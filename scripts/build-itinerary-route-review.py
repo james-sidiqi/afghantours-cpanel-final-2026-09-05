@@ -116,6 +116,7 @@ for k,l in priority:
 def dump(name,obj):(out/name).write_text(json.dumps(obj,ensure_ascii=False,separators=(',',':')))
 icon_keys=json.load(open(repo/'data/geo/attraction-icons.json'))
 manifest_points={**{k:{'name':x['name'],'coordinates':coord(k),'type':'attraction' if k in att else 'city',**({'hub_id':x['location_code'],'icon_key':icon_keys.get(k,'heritage'),'primary_category':x['primary_category']} if k in att else {})} for k,x in points.items()},'KBLA':arrival_point}
+manifest_points.update(json.load(open(repo/'data/geo/public-airports.json')))
 apply_hotel_continuity(days,manifest_points)
 dump('daily-itinerary-review.json',{'schema':'afghantours.daily-route-review.v2','status':'review_only','source':'OpenStreetMap contributors / Geofabrik Afghanistan 2026-11-27 / GraphHopper 11.1; existing GPX tracks','days':days,'points':manifest_points,'failed_legs':failures})
 dump('candidate-route-legs.geojson',{'type':'FeatureCollection','features':list(features.values())})

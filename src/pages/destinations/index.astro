@@ -214,7 +214,7 @@ const provinceCards = provinces.map((province) => {
     <div class="province-modal-panel" role="dialog" aria-modal="true" aria-labelledby="province-modal-title">
       <button class="province-modal-close" type="button" data-close-province>×</button>
       <div class="province-modal-media">
-        <img id="province-modal-image" src="" alt="" />
+        <img id="province-modal-image" alt="" />
       </div>
       <div class="province-modal-content">
         <p class="province-modal-kicker" id="province-modal-region"></p>
@@ -225,7 +225,7 @@ const provinceCards = provinces.map((province) => {
         </div>
         <div class="province-modal-section province-map-wrap">
           <p class="section-label">Map reference</p>
-          <img id="province-modal-map" src="" alt="" />
+          <img id="province-modal-map" alt="" />
         </div>
         <div class="province-modal-actions">
           <a id="province-modal-link" href="/destinations/">Open province page</a>
@@ -252,6 +252,10 @@ const provinceCards = provinces.map((province) => {
     const province = provinces[index];
     if (!province || !modal) return;
 
+    for (const img of [modalImage, modalMap]) {
+      img.classList.remove('img-failed');
+      img.parentElement?.classList.remove('img-missing');
+    }
     modalImage.src = province.image || '/assets/images/placeholders/default-province.webp';
     modalImage.alt = province.title || 'Province';
     modalMap.src = province.map || '';

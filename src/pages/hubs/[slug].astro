@@ -63,9 +63,9 @@ const food = getFoodItems().filter((item) => {
     ...(Array.isArray(item.associated_hubs) ? item.associated_hubs : []),
     ...(Array.isArray(item.nearby) ? item.nearby : []),
   ];
-  const fields = fieldValues.map((x) => String(x || '').toLowerCase());
+  const fields = fieldValues.map((x) => String(x || '').trim().toLowerCase()).filter(Boolean);
   const targets = [hubCode, hubName, hubSlug, provinceCode, provinceName].map((x) => String(x || '').toLowerCase()).filter(Boolean);
-  return targets.some((target) => fields.some((field) => field === target || field.includes(target) || target.includes(field)));
+  return targets.some(target => fields.includes(target));
 });
 
 const tours = getTours().filter((tour) => {
@@ -136,9 +136,10 @@ const image = getHubImage(hub);
   <section class="hub-overview">
     <div class="hub-overview-wrap">
       <div class="hub-copy">
-        <p class="section-kicker">Operational Summary</p>
-        <h2>How {hubName} functions as a travel hub</h2>
-        <div class="editorial-prose" set:html={hub.content_html || ''} />
+        <p class="section-kicker">About this hub</p>
+        <h2>Explore {hubName}</h2>
+        <p class="hub-intro">{hub.summary || hub.description || `Explore the attractions, activities, cultural experiences, local food and accommodation accessible from ${hubName}.`}</p>
+        <details class="hub-more"><summary>Read more about {hubName}</summary><div class="editorial-prose" set:html={hub.content_html || ''} /></details>
       </div>
 
       <aside class="hub-facts">
@@ -159,33 +160,29 @@ const image = getHubImage(hub);
     </div>
   </section>
 
-  <TourCardGrid
-    tours={tours}
-    title={`Tours using ${hubName}`}
-    intro="These journeys either begin from, pass through, or rely on this hub for routing and logistics."
-  />
+  <nav class="hub-section-nav" aria-label="Explore this hub">
+    {[['hub-attractions','Attractions',attractions.length],['hub-activities','Activities',activities.length],['hub-cultural','Cultural experiences',cultural.length],['hub-culinary','Culinary experiences',culinary.length],['hub-food','Local food',food.filter(item=>getFoodHref(item)).length],['hub-hotels','Hotels',hotels.length],['hub-tours','Tours',tours.length]].filter(x=>Number(x[2])>0).map(x=><a href={'#'+x[0]}>{x[1]} <span>{x[2]}</span></a>)}
+  </nav>
+  <div class="hub-browse" data-hub-browse>
 
 
-  <AttractionPopupGrid
+
+  <div id="hub-attractions"><AttractionPopupGrid
     attractions={attractions}
     title={`Attractions accessed from ${hubName}`}
-    intro="These are the main attractions and field sites connected to this operational hub."
-  />
+    intro="Historic sites, landscapes and other places accessible from this hub."
+  /></div>
 
-  <HotelPopupGrid
-    hotels={hotels}
-    title={`Hotels used in ${hubName}`}
-    intro="Accommodation references connected to this hub and nearby travel routes."
-  />
+
 
 
   {cultural.length > 0 && (
-    <section class="simple-section cultural-hub-section">
+    <section id="hub-cultural" class="simple-section cultural-hub-section">
       <div class="simple-wrap">
         <p class="section-kicker">Cultural Experiences</p>
         <h2>Cultural experiences linked to {hubName}</h2>
         <p class="culin-hub-intro">
-          Locked hub relationships only — additional cultural pages still need operator hub review before appearing here.
+          Discover cultural traditions and experiences accessible from this travel hub.
         </p>
         <div class="simple-grid">
           {cultural.map((item) => (
@@ -204,7 +201,7 @@ const image = getHubImage(hub);
   )}
 
   {culinary.length > 0 && (
-    <section class="simple-section culinary-hub-section">
+    <section id="hub-culinary" class="simple-section culinary-hub-section">
       <div class="simple-wrap">
         <p class="section-kicker">Culinary Experiences</p>
         <h2>Taste {hubName} through hub-based food experiences</h2>
@@ -229,12 +226,12 @@ const image = getHubImage(hub);
   )}
 
   {activities.length > 0 && (
-    <section class="simple-section activities-hub-section">
+    <section id="hub-activities" class="simple-section activities-hub-section">
       <div class="simple-wrap">
         <p class="section-kicker">Activities</p>
         <h2>Activities planned from {hubName}</h2>
         <p class="culin-hub-intro">
-          Hub-linked activity classes for journey planning. Specialist expedition support remains under Specialist Services.
+          Explore activities available from this hub, subject to season and local access.
         </p>
         <div class="simple-grid">
           {activities.map((item) => (
@@ -254,12 +251,12 @@ const image = getHubImage(hub);
   )}
 
   {food.length > 0 && (
-    <section class="simple-section">
+    <section id="hub-food" class="simple-section">
       <div class="simple-wrap">
         <p class="section-kicker">Food & Culture</p>
         <h2>Food connected to {hubName}</h2>
         <div class="simple-grid">
-          {food.slice(0, 8).map((item) => (
+          {food.filter(item => getFoodHref(item)).map((item) => (
             <a class="simple-card" href={getFoodHref(item)}>
               {isPlaceholder(item.image)
                 ? <span class="simple-card__noimg" aria-hidden="true">{item.title || item.name}</span>
@@ -271,10 +268,50 @@ const image = getHubImage(hub);
       </div>
     </section>
   )}
+  <div id="hub-hotels">  <HotelPopupGrid
+    hotels={hotels}
+    title={`Hotels used in ${hubName}`}
+    intro="Accommodation references connected to this hub and nearby travel routes."
+  /></div>
+  <div id="hub-tours">  <TourCardGrid
+    tours={tours}
+    title={`Tours using ${hubName}`}
+    intro="These journeys either begin from, pass through, or rely on this hub for routing and logistics."
+  /></div>
+  </div>
   <GuestFilms page={`hub:${Astro.params.slug}`} />
 </BaseLayout>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-hub-browse] .related-tour-grid,[data-hub-browse] .attraction-popup-grid,[data-hub-browse] .hotel-grid,[data-hub-browse] .simple-grid').forEach(row=>{
+    const controls=document.createElement('div');controls.className='hub-row-controls';
+    const prev=document.createElement('button'),next=document.createElement('button');
+    prev.type=next.type='button';prev.textContent='‹';next.textContent='›';prev.setAttribute('aria-label','Previous cards');next.setAttribute('aria-label','Next cards');
+    controls.append(prev,next);row.before(controls);
+    const refresh=()=>{controls.hidden=row.scrollWidth<=row.clientWidth+2;prev.disabled=row.scrollLeft<=2;next.disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-2};
+    prev.addEventListener('click',()=>row.scrollBy({left:-row.clientWidth,behavior:'smooth'}));
+    next.addEventListener('click',()=>row.scrollBy({left:row.clientWidth,behavior:'smooth'}));
+    row.addEventListener('scroll',refresh,{passive:true});new ResizeObserver(refresh).observe(row);refresh();
+  });
+</script>
 
 <style>
+  .hub-section-nav{display:flex;flex-wrap:wrap;gap:.5rem;width:min(1240px,calc(100% - 2rem));margin:0 auto 1rem;padding:.75rem 0}
+  .hub-section-nav a{background:#fff;border:1px solid #dfd7ca;border-radius:999px;padding:.55rem .8rem;color:#101820;text-decoration:none;font-weight:750;font-size:.8rem}
+  .hub-section-nav span{color:#805b25;margin-left:.25rem}
+  .hub-browse [id]{scroll-margin-top:110px}
+  .hub-copy h2{font-size:clamp(1.7rem,3vw,2.6rem)!important}
+  .hub-intro{line-height:1.65}
+  .hub-more summary{cursor:pointer;color:#805b25;font-weight:750;padding:.7rem 0}
+  .hub-browse :global(.related-tour-section), .hub-browse :global(.attraction-popup-section), .hub-browse :global(.hotel-grid-section) {padding:clamp(1.75rem,3vw,3rem) 0}
+  .hub-browse :global(.related-tour-grid), .hub-browse :global(.attraction-popup-grid), .hub-browse :global(.hotel-grid), .hub-browse .simple-grid {
+    display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:calc((100% - 2rem)/3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;gap:1rem;padding:0 0 1rem;align-items:stretch
+  }
+  .hub-browse :global(.related-tour-grid > *), .hub-browse :global(.attraction-popup-grid > *), .hub-browse :global(.hotel-grid > *), .hub-browse .simple-grid > * {scroll-snap-align:start;min-width:0}
+  .hub-browse :global(.hub-row-controls){display:flex;justify-content:flex-end;gap:.5rem;margin:0 0 .75rem}
+  .hub-browse :global(.hub-row-controls button){background:white;color:#101820;border:1px solid #d8d1c4;border-radius:50%;width:38px;height:38px;font-size:1.35rem;cursor:pointer}
+  .hub-browse :global(.hub-row-controls button:disabled){opacity:.4;cursor:default}
+  @media(max-width:900px){.hub-browse :global(.related-tour-grid),.hub-browse :global(.attraction-popup-grid),.hub-browse :global(.hotel-grid),.hub-browse .simple-grid{grid-auto-columns:calc((100% - 1rem)/2)}}
+  @media(max-width:620px){.hub-browse :global(.related-tour-grid),.hub-browse :global(.attraction-popup-grid),.hub-browse :global(.hotel-grid),.hub-browse .simple-grid{grid-auto-columns:85%}}
   .simple-card__noimg { display:flex; align-items:center; justify-content:center; aspect-ratio:4/3; padding:1rem;
     background:linear-gradient(135deg,#0f241b,#163a2a); border-bottom:3px solid #d6a23a; color:#f3e7c8;
     font-family:Georgia,'Times New Roman',serif; font-size:1.1rem; text-align:center; }
@@ -282,7 +319,7 @@ const image = getHubImage(hub);
   .simple-section {
     background: #fbf6ed;
     color: #101820;
-    padding: clamp(4rem, 7vw, 7rem) 0;
+    padding: clamp(1.75rem, 3vw, 3rem) 0;
   }
 
   .hub-overview-wrap,

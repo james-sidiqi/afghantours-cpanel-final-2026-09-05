@@ -15,6 +15,7 @@ function readCsv(relativePath) {
 }
 
 function numberOrNull(value) {
+  if (value === null || value === undefined || String(value).trim() === "") return null;
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : null;
 }
@@ -56,7 +57,7 @@ const attractions = readCsv("data/attractions_master.csv")
   }))
   .filter((a) => a.latitude !== null && a.longitude !== null);
 
-const locations = readCsv("data/locations.csv").map((l) => ({
+const locations = readCsv("data/locations.csv").filter(l => l.type !== "airport" || l.is_active === "1").map((l) => ({
   code: l.location_code,
   name: l.name,
   type: l.type,
@@ -66,11 +67,16 @@ const locations = readCsv("data/locations.csv").map((l) => ({
   is_active: l.is_active === "1",
   image_path: l.image_path,
   map_image_path: l.map_image_path,
+  latitude: numberOrNull(l.latitude),
+  longitude: numberOrNull(l.longitude),
+  airport_image_path: l.airport_image_path,
 }));
 
 fs.writeFileSync(path.join(outDir, "afghanToursProvinces.json"), JSON.stringify(provinces, null, 2));
 fs.writeFileSync(path.join(outDir, "afghanToursAttractions.json"), JSON.stringify(attractions, null, 2));
 fs.writeFileSync(path.join(outDir, "afghanToursLocations.json"), JSON.stringify(locations, null, 2));
+
+fs.copyFileSync(path.join(root,"data/geo/public-airports.json"),path.join(outDir,"afghanToursAirports.json"));
 
 console.log(`Wrote ${provinces.length} provinces.`);
 console.log(`Wrote ${attractions.length} attractions with coordinates.`);

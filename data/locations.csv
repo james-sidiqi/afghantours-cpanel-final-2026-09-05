@@ -58,11 +58,11 @@ CHSC,Chisht-e-Sharif,destination,HER,chisht-e-sharif,1,25,FALSE,1,0,,,,34.34731,
 MYMC,Maymana,destination,FRY,maymana,1,26,FALSE,1,0,,,,35.92139,64.78361
 KDZC,Kunduz City,destination,KDZ,kunduz-city,1,27,FALSE,1,0,,,,36.72895,68.85700
 ISKC,Ishkashim,destination,BDK,ishkashim,1,28,FALSE,1,0,,,,36.70917,71.57389
-KBLA,Kabul International Airport,airport,KBL,kabul-international-airport,0,200,FALSE,0,0,,,,34.5658,69.2125
-MAZA,Mazar-e-Sharif International Airport,airport,BAL,mazar-international-airport,0,201,FALSE,0,0,,,,36.7041,67.2105
-HERA,Herat International Airport,airport,HER,herat-international-airport,0,202,FALSE,0,0,,,,34.2100,62.2283
+KBLA,Kabul International Airport,airport,KBL,kabul-international-airport,1,200,FALSE,0,0,/assets/images/transport/airports/kabul-city/hero.webp,,/assets/images/transport/airports/kabul-city/hero.webp,34.5658,69.2125
+MAZA,Mazar-e-Sharif International Airport,airport,BAL,mazar-international-airport,1,201,FALSE,0,0,/assets/images/transport/airports/mazar-e-sharif/hero.webp,,/assets/images/transport/airports/mazar-e-sharif/hero.webp,36.7041,67.2105
+HERA,Herat International Airport,airport,HER,herat-international-airport,1,202,FALSE,0,0,/assets/images/transport/airports/herat-city/hero.webp,,/assets/images/transport/airports/herat-city/hero.webp,34.2100,62.2283
 KHTA,Khost International Airport,airport,KHT,khost-international-airport,0,203,FALSE,0,0,,,,33.2846,69.8073
-KDRA,Ahmad Shah Baba International Airport,airport,KDR,kandahar-international-airport,0,204,FALSE,0,0,,,,31.5058,65.8478
+KDRA,Ahmad Shah Baba International Airport,airport,KDR,kandahar-international-airport,1,204,FALSE,0,0,/assets/images/transport/airports/kandahar-city/hero.webp,,/assets/images/transport/airports/kandahar-city/hero.webp,31.5058,65.8478
 TRKB,Torkham,border_crossing,NGH,torkham,0,220,FALSE,0,0,,,,34.1217551,71.0943599
 SPBB,Spin Boldak–Wesh,border_crossing,KDR,spin-boldak-wesh,0,221,FALSE,0,0,,,,30.9571858,66.4361486
 GHKB,Ghulam Khan,border_crossing,KHT,ghulam-khan,0,222,FALSE,0,0,,,,,

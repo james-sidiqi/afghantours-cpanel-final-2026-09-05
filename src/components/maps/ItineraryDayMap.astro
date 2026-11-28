@@ -1,11 +1,16 @@
 ---
 import review from '../../../data/geo/review/daily-itinerary-review.json';
 import iconData from '../../../data/geo/map-icon-glyphs.json';
+import airports from '../../../data/geo/public-airports.json';
 const { tourCode, dayNumber, attractionIds = [], attractionCards = {} } = Astro.props;
 const day = review.days.find(d => d.tour_code === tourCode && d.day === Number(dayNumber));
-const ids = [...new Set([...(day?.start_id ? [day.start_id] : []), ...attractionIds, ...(day?.end_id ? [day.end_id] : [])])];
+const byHub = Object.fromEntries(Object.values(airports).map(a=>[a.hub_id,a.id]));
+const transfer = day?.guest_plan?.stages?.find(s=>s.type==='intercity_transfer');
+const flightIds = transfer && ['flight_expected','road_or_flight'].includes(transfer.mode)
+  ? [byHub[transfer.from_hub_id],byHub[transfer.to_hub_id]].filter(Boolean) : [];
+const ids = [...new Set([...(day?.start_id ? [day.start_id] : []), ...flightIds, ...attractionIds, ...(day?.end_id ? [day.end_id] : [])])];
 const points = ids.flatMap(id => {
-  const p = review.points[id];
+  const p = airports[id] || review.points[id];
   if (!p || p.type === 'city' || !p.coordinates.every(Number.isFinite)) return [];
   const key = p.type === 'airport' ? 'airport' : p.icon_key || 'heritage';
   const glyph = iconData.glyphs[key] || iconData.transportGlyphs[key] || iconData.glyphs.heritage;
@@ -15,10 +20,10 @@ const points = ids.flatMap(id => {
     id, name: card?.name || p.name, type: p.type, coordinates: p.coordinates, glyph,
     color: isAirport ? '#477d91' : iconData.iconColors[p.primary_category] || '#98683e',
     category: isAirport ? 'Airport transfer' : card?.category || p.primary_category || 'Attraction',
-    location: isAirport ? 'Kabul' : [card?.location, card?.province].filter(Boolean).join(' · '),
-    image: card?.image || '',
+    location: isAirport ? p.city : [card?.location, card?.province].filter(Boolean).join(' · '),
+    image: isAirport ? p.image : card?.image || '',
     summary: isAirport
-      ? (day?.guest_plan?.start.type === 'airport' ? 'Arrival and pickup for transfer to your selected hotel.' : 'Final transfer from your hotel to the airport for departure.')
+      ? (day?.start_id===id ? 'Arrival and pickup for transfer to your selected hotel.' : day?.end_id===id ? 'Final transfer from your hotel to the airport for departure.' : p.summary + ' Flight option; not a confirmed booking.')
       : String(card?.summary || '').slice(0, 340),
     slug: card?.slug || '',
     detailAvailable: !!card,

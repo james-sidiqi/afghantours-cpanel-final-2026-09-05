@@ -90,6 +90,14 @@ const organizationSchema = {
           if (t.parentElement) t.parentElement.classList.add('img-missing');
         }
       }, true);
+      // Dynamic popup images can recover from an empty or failed initial source.
+      document.addEventListener('load', function(e) {
+        var t = e.target;
+        if (t && t.tagName === 'IMG' && t.naturalWidth > 0) {
+          t.classList.remove('img-failed');
+          if (t.parentElement && !t.parentElement.querySelector('img.img-failed')) t.parentElement.classList.remove('img-missing');
+        }
+      }, true);
     </script>
     <Header />
     <main>
