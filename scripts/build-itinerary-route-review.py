@@ -52,6 +52,11 @@ def leg(k,l):
  return rid
 tours={x['tour_code']:x for x in read('tours.csv')}
 days=[];last={}
+airports={x['location_code']:x for x in read('locations.csv') if x['type']=='airport'}
+arrival_airport=airports['KBLA']
+arrival_point={'name':arrival_airport['name'],'coordinates':[float(arrival_airport['longitude']),float(arrival_airport['latitude'])],'type':'airport'}
+# Arrival is a required itinerary stage, not a confirmed road leg until the hotel is assigned.
+
 # Explicit flight transfers or unresolved mode. No inferred road across a flight.
 flight={('ADTS','3'),('ADTS','5'),('ADTF','3'),('ADTF','5'),('TGHT','3'),('TGHT','6'),('KTDE','3'),('KTDE','5'),('TSRA','5'),('TSRA','7')}
 choice={('BUZE','3'),('BUZE','8'),('SUMC','3'),('WNTC','3'),('TSRA','10'),('TTWC','2'),('TTWC','15')}
@@ -98,12 +103,17 @@ for x in read('tour_itinerary.csv'):
  available=[k for k in legs if k in features]
  state='candidate_geometry' if available and not missing else 'partial' if available else 'stops_only'
  days.append({'tour_code':code,'tour_slug':x['tour_slug'],'tour_active':tours.get(code,{}).get('is_active')=='1','day':int(num),'title':x['title'],'start_id':start,'end_id':end,'attraction_ids':ids,'candidate_stop_order':seq,'mode':mode,'status':state,'leg_ids':available,'missing_leg_ids':missing,'road_alternative_leg_ids':legs_choice if mode=='road_or_flight' else [],'candidate_distance_km':round(sum(features[k]['properties']['distance_km'] for k in available),2) if available else None,'notes':notes})
+ # Preserve reference-city sightseeing geometry separately from real hotel transfers.
+ if num=='1' and start=='KBLC':
+  day=days[-1]
+  day['arrival']={'airport_id':'KBLA','hotel_id':None,'transfer_leg_id':None,'transfer_distance_km':None,'status':'hotel_selection_required','stages':[{'type':'airport_arrival','location_id':'KBLA'},{'type':'airport_pickup_and_transfer','from_id':'KBLA','to_role':'selected_hotel','status':'pending_hotel'},{'type':'hotel_check_in','location_role':'selected_hotel'},{'type':'sightseeing','optional':True,'attraction_ids':ids},{'type':'return_to_hotel','location_role':'selected_hotel','optional':True}]}
+  day['notes'].insert(0,'Day 1 begins with airport pickup and hotel check-in. Hotel not selected; airport transfer and hotel return distances are not included. Sightseeing geometry uses city reference endpoints only.')
 # Supplement the missing major network with named, catalog-only endpoints.
 priority=[('KBLC','PRW-002'),('PRW-002','PJR-001'),('MAZC','BMYC'),('MAZC','BAL-002'),('MAZC','SAM-001'),('KBLC','SAM-001'),('KDZC','TKH-001'),('TKH-001','FAIC'),('KBLC','KBL-008'),('KBL-008','KBL-012'),('JBDC','NGH-002'),('JBDC','NGH-003'),('JBDC','NGH-001'),('KDRC','LSGC'),('LSGC','HLM-002'),('MAZC','MYMC'),('MYMC','HERC')]
 for k,l in priority:
  if k in points and l in points:leg(k,l);leg(l,k)
 def dump(name,obj):(out/name).write_text(json.dumps(obj,ensure_ascii=False,separators=(',',':')))
-dump('daily-itinerary-review.json',{'schema':'afghantours.daily-route-review.v1','status':'review_only','source':'OpenStreetMap contributors / Geofabrik Afghanistan 2026-11-27 / GraphHopper 11.1; existing GPX tracks','days':days,'points':{k:{'name':x['name'],'coordinates':coord(k),'type':'attraction' if k in att else 'city'} for k,x in points.items()},'failed_legs':failures})
+dump('daily-itinerary-review.json',{'schema':'afghantours.daily-route-review.v1','status':'review_only','source':'OpenStreetMap contributors / Geofabrik Afghanistan 2026-11-27 / GraphHopper 11.1; existing GPX tracks','days':days,'points':{**{k:{'name':x['name'],'coordinates':coord(k),'type':'attraction' if k in att else 'city'} for k,x in points.items()},'KBLA':arrival_point},'failed_legs':failures})
 dump('candidate-route-legs.geojson',{'type':'FeatureCollection','features':list(features.values())})
 summary={'days':len(days),'active_tour_days':sum(x['tour_active'] for x in days),'coverage':dict(collections.Counter(x['status'] for x in days)),'active_coverage':dict(collections.Counter(x['status'] for x in days if x['tour_active'])),'legs':len(features),'source_counts':dict(collections.Counter(x['properties']['source'] for x in features.values())),'endpoint_review':sum(x['properties']['endpoint_review'] for x in features.values()),'failed_legs':len(failures),'failures':failures,'status':'review_only'}
 dump('batch-summary.json',summary)
