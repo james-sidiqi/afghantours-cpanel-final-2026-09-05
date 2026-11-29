@@ -137,17 +137,16 @@ const planningFactors = [
 
   <section class="transport-intro">
     <div class="transport-intro__inner">
-      <p class="eyebrow">Built Into Your Itinerary</p>
-      <h2>The right transport for each part of the trip.</h2>
-      <p>
-        Travel in Afghanistan can combine airport transfers, city vehicles, private overland journeys, 4x4 mountain access, and domestic flights. We recommend the combination that fits your destinations, season, group size, luggage, comfort level, and pace—then coordinate it as one connected plan.
-      </p>
-      <div class="intro-trust" aria-label="Transportation service highlights">
-        <span>Private route planning</span>
-        <span>Locally coordinated drivers</span>
-        <span>Vehicle selection by terrain</span>
-        <span>Airport-to-hotel support</span>
+      <div class="transport-intro__heading"><p class="eyebrow">One connected journey</p><h2>From arrival to your next hub.</h2><p>We match transport to the route, group size, luggage and season. Stay in our primary travel hubs and explore nearby sights before moving on.</p></div>
+      <div class="transport-journey">
+        {[
+          {title:'Arrive',text:'Meet your driver and transfer to your hotel.',image:'/assets/images/transport/airports/kabul-city/hero.webp'},
+          {title:'Explore',text:'Visit attractions and experiences from your overnight hub.',image:'/assets/images/transport/standard/sedan/hero.webp'},
+          {title:'Connect',text:'Travel to the next hub by suitable road vehicle or flight.',image:'/assets/images/transport/standard/suv/hero.webp'},
+          {title:'Go further',text:'Arrange specialist 4x4 access for more remote journeys.',image:'/assets/images/transport/roads/jalalabad-parun/hero.webp'}
+        ].map((item,i)=><article><img src={item.image} alt={item.title+' transportation'} loading="lazy"/><div><span class="journey-index">0{i+1}</span><h3>{item.title}</h3><p>{item.text}</p></div></article>)}
       </div>
+      <a class="transport-intro__link" href="/custom-requests/">Plan your route with us →</a>
     </div>
   </section>
 
@@ -541,4 +540,4 @@ const planningFactors = [
     .route-cta__copy, .route-steps { border-radius: 16px; padding: 1.1rem; }
     .route-step h3, .route-form h3 { font-size: 1.6rem; }
   }
-</style>
+.transport-intro__inner{width:min(1160px,100%)}.transport-intro__heading{max-width:800px;margin-bottom:1.6rem}.transport-journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.transport-journey article{overflow:hidden;background:#fffdf8;border:1px solid #e3d9c7;border-radius:14px}.transport-journey img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.transport-journey article>div{padding:15px}.journey-index{display:inline-block;color:#9a6519;font-size:.75rem;letter-spacing:.1em;font-weight:800}.transport-journey h3{font:700 1.5rem/1.15 Georgia,serif;margin:.35rem 0}.transport-journey article p:last-of-type{font-size:.9rem;line-height:1.55;margin:.4rem 0 0}.transport-intro__link{display:inline-block;margin-top:1.5rem;color:#8a570d;font-weight:800}@media(max-width:850px){.transport-journey{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:450px){.transport-journey article>div{padding:10px}.transport-journey h3{font-size:1.2rem}}</style>

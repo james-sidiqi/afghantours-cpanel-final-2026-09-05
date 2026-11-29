@@ -1,13 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const relatedLinks = [
-  { title: "Featured Tours", href: "/tours/", text: "Explore curated Afghanistan itineraries." },
-  { title: "Custom Journeys", href: "/tours/#custom-journeys", text: "Build a specialized route around your needs." },
-  { title: "Safety & Practical Information", href: "/safety/", text: "Understand travel expectations before arrival." },
-  { title: "Contact AfghanTours", href: "/contact/", text: "Speak with our Kabul-based team." },
-];
-
 const processSteps = [
   "Documentation Preparation",
   "Consular or Electronic Submission",
@@ -25,9 +18,9 @@ const processSteps = [
   keywords="Afghanistan visa, Afghanistan tourist visa, Afghanistan LOI, Afghanistan travel requirements, Afghanistan entry guide, AfghanTours"
 >
   <main class="visa-page bg-stone-950 text-white">
-    <!-- HERO: shared faded-navy photographic hero (brief 2026-11-29 §10) -->
+    <!-- Entry-focused hero -->
     <section class="visa-hero at-photo-hero">
-      <img class="at-photo-hero__media" src="/assets/images/hubs/kabul-city/hero.webp" alt="" aria-hidden="true" decoding="async" fetchpriority="high" />
+      <img class="at-photo-hero__media" src="/assets/images/heroes/visa-entry/arrival-counter.webp" alt="" aria-hidden="true" decoding="async" fetchpriority="high" />
       <div class="visa-hero__inner">
         <p class="visa-hero__eyebrow">Travel Requisites</p>
         <h1>Visa &amp; Entry Guide</h1>
@@ -45,7 +38,7 @@ const processSteps = [
           Entry Planning for Afghanistan
         </h2>
 
-        <div class="mt-8 grid gap-8 text-lg leading-8 text-stone-700">
+        <div class="visa-overview-grid"><div class="mt-8 grid gap-5 text-lg leading-8 text-stone-700">
           <p>
             Obtaining the appropriate entry permission is an important part of planning your journey to Afghanistan.
             AfghanTours provides documentation support, including official Letters of Invitation, itinerary confirmations,
@@ -65,6 +58,7 @@ const processSteps = [
           </p>
         </div>
 
+        <figure class="visa-photo"><img src="/assets/images/transport/airlines/kam-air/hero.webp" alt="Kam Air aircraft" loading="lazy" /><figcaption>Plan your entry documents before arranging your flight.</figcaption></figure></div>
         <div class="mt-10 rounded-[1.5rem] border border-amber-200 bg-amber-50 p-6 text-stone-800">
           <h3 class="text-xl font-black text-stone-950">Important Notice</h3>
           <p class="mt-3 leading-7">
@@ -248,11 +242,11 @@ const processSteps = [
         <h2 class="editorial-title mt-3 text-4xl font-black md:text-5xl">
           Arrival at Kabul International Airport
         </h2>
-        <p class="mt-6 text-lg leading-8 text-stone-700">
+        <div class="visa-overview-grid"><p class="mt-6 text-lg leading-8 text-stone-700">
           Upon arrival at Kabul International Airport, guests are met by their AfghanTours guide and driver and
           transferred directly to their hotel. Depending on arrival time, guests may receive a short orientation
           briefing covering local customs, communications, transportation, and the itinerary ahead.
-        </p>
+        </p><figure class="visa-photo"><img src="/assets/images/transport/airports/kabul-city/hero.webp" alt="Kabul International Airport terminal" loading="lazy" /><figcaption>Kabul International Airport</figcaption></figure></div>
       </div>
     </section>
 
@@ -277,27 +271,6 @@ const processSteps = [
               <summary class="cursor-pointer font-black">{q}</summary>
               <p class="mt-3 leading-7 text-stone-700">{a}</p>
             </details>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- RELATED -->
-    <section class="bg-white py-20 text-stone-950">
-      <div class="mx-auto max-w-6xl px-6">
-        <p class="text-xs font-black uppercase tracking-[0.28em] text-amber-700">
-          Related Resources
-        </p>
-        <h2 class="editorial-title mt-3 text-4xl font-black md:text-5xl">
-          Continue Planning
-        </h2>
-
-        <div class="mt-10 grid gap-5 md:grid-cols-4">
-          {relatedLinks.map((link) => (
-            <a href={link.href} class="rounded-[1.5rem] bg-stone-100 p-5 transition hover:bg-amber-100">
-              <h3 class="font-black text-stone-950">{link.title}</h3>
-              <p class="mt-2 text-sm leading-6 text-stone-700">{link.text}</p>
-            </a>
           ))}
         </div>
       </div>
@@ -334,7 +307,13 @@ const processSteps = [
 </BaseLayout>
 <style>
   .visa-hero { display: flex; align-items: flex-end; min-height: clamp(280px, 32vw, 420px); }
-  .visa-hero .at-photo-hero__media { object-position: center 40%; }
+  .visa-hero .at-photo-hero__media { object-position: center 46%; }
+  .visa-overview-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:2rem; align-items:center; }
+  .visa-photo { margin:1.5rem 0 0; overflow:hidden; border-radius:1rem; background:#f7f2e9; }
+  .visa-photo img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
+  .visa-photo figcaption { padding:.8rem 1rem; color:#514c44; font-size:.85rem; }
+  @media(max-width:760px){.visa-overview-grid{grid-template-columns:1fr;gap:.5rem}.visa-photo img{aspect-ratio:16/9}}
+
   .visa-hero__inner { width: min(72rem, calc(100% - 3rem)); margin: 0 auto; padding: 4rem 0 2.75rem; }
   .visa-hero__eyebrow { margin: 0; color: #f3b72d; font-size: .75rem; font-weight: 900; letter-spacing: .3em; text-transform: uppercase; }
   .visa-hero h1 { margin: .7rem 0 .8rem; font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4.4rem); font-weight: 700; line-height: 1; letter-spacing: -.04em; color: #fff; }
