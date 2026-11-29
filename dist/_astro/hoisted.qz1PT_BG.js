@@ -1,0 +1,1 @@
+import"./hoisted.BI07cfdP.js";const n=document.querySelector("[data-route-planner]"),r=n?.querySelector("[data-open-route-form]"),e=n?.querySelector("[data-route-form]");r?.addEventListener("click",()=>{if(!e)return;e.removeAttribute("hidden"),r.setAttribute("hidden","");const t=e.querySelector("input");t instanceof HTMLElement&&t.focus()});

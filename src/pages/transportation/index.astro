@@ -137,20 +137,37 @@ const planningFactors = [
 
   <section class="transport-intro">
     <div class="transport-intro__inner">
-      <div class="transport-intro__heading"><p class="eyebrow">One connected journey</p><h2>From arrival to your next hub.</h2><p>We match transport to the route, group size, luggage and season. Stay in our primary travel hubs and explore nearby sights before moving on.</p></div>
-      <div class="transport-journey">
-        {[
-          {title:'Arrive',text:'Meet your driver and transfer to your hotel.',image:'/assets/images/transport/airports/kabul-city/hero.webp'},
-          {title:'Explore',text:'Visit attractions and experiences from your overnight hub.',image:'/assets/images/transport/standard/sedan/hero.webp'},
-          {title:'Connect',text:'Travel to the next hub by suitable road vehicle or flight.',image:'/assets/images/transport/standard/suv/hero.webp'},
-          {title:'Go further',text:'Arrange specialist 4x4 access for more remote journeys.',image:'/assets/images/transport/roads/jalalabad-parun/hero.webp'}
-        ].map((item,i)=><article><img src={item.image} alt={item.title+' transportation'} loading="lazy"/><div><span class="journey-index">0{i+1}</span><h3>{item.title}</h3><p>{item.text}</p></div></article>)}
+      <div class="transport-intro__heading">
+        <p class="eyebrow">One connected journey</p>
+        <h2>From arrival to your next hub.</h2>
+        <p>We match transport to the route, group size, luggage and season. Stay in our primary travel hubs and explore nearby sights before moving on.</p>
       </div>
+      <ol class="transport-journey">
+        {[
+          {title:'Arrive',text:'Meet your driver and transfer to your hotel.',image:'/assets/images/transport/airports/kabul-city/hero.webp',alt:'The passenger forecourt at Kabul International Airport'},
+          {title:'Explore',text:'Visit attractions and experiences from your overnight hub.',image:'/assets/images/hubs/kabul-city/hero.webp',alt:'A Kabul travel hub, with the city and mountains beyond'},
+          {title:'Connect',text:'Travel to the next hub by suitable road vehicle or flight.',image:'/assets/images/transport/roads/bamyan-wardak-kabul/hero.webp',alt:'A high mountain road used to travel between hubs in winter'},
+          {title:'Go further',text:'Arrange specialist 4x4 access for more remote journeys.',image:'/assets/images/transport/roads/jalalabad-parun/hero.webp',alt:'A high-clearance vehicle on a remote mountain valley road',focus:'center 82%'}
+        ].map((item,i) => (
+          <li class="transport-journey__step">
+            <div class="transport-journey__media">
+              <img src={item.image} alt={item.alt} loading="lazy" decoding="async" style={item.focus ? `object-position:${item.focus}` : undefined} />
+            </div>
+            <div class="transport-journey__index">
+              <span class="transport-journey__num">{String(i+1).padStart(2,'0')}</span>
+            </div>
+            <div class="transport-journey__copy">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
       <a class="transport-intro__link" href="/custom-requests/">Plan your route with us →</a>
     </div>
   </section>
 
-  <section class="support-section">
+  <section class="support-section" id="fleet">
     <div class="support-header">
       <p class="eyebrow">Transport Options</p>
       <h2>Choose the support your itinerary needs.</h2>
@@ -201,30 +218,18 @@ const planningFactors = [
   </section>
 
   <section class="route-cta" id="route-recommendations">
-    <div class="route-cta__inner">
+    <div class="route-cta__inner" data-route-planner>
       <div class="route-cta__copy">
         <p class="eyebrow">Start With The Route</p>
         <h2>Tell us where you want to go. We will recommend how to get there.</h2>
         <p>
           You do not need to know which vehicle or connection to request. Give us the basics and we will recommend the most practical transport setup for your itinerary.
         </p>
-        <div class="contact-microcopy">
-          <span>Licensed operator: <strong>ATO-KBL-1617</strong></span>
-          <span>WhatsApp: <a href="https://wa.me/93780123456">+93 780 123 456</a></span>
-        </div>
+        <button type="button" class="route-cta__button" data-open-route-form>Get Route Recommendations</button>
       </div>
 
-      <div class="route-steps" data-route-planner>
-        <div class="route-step route-step--intro" data-step-one>
-          <span class="step-number">Step 1</span>
-          <h3>Get a transport recommendation first.</h3>
-          <p>No long booking form. Start with your destination, group size, travel style, and preferred contact method.</p>
-          <button type="button" data-open-route-form>Get Route Recommendations</button>
-        </div>
-
-        <form class="route-form" action="mailto:reservations@afghantours.com" method="post" enctype="text/plain" data-route-form hidden>
+      <form class="route-form" action="mailto:reservations@afghantours.com" method="post" enctype="text/plain" data-route-form hidden>
           <div class="route-form__heading">
-            <span class="step-number">Step 2</span>
             <h3>Send us the four essentials.</h3>
           </div>
 
@@ -258,21 +263,19 @@ const planningFactors = [
             <a href="https://wa.me/93780123456">Prefer WhatsApp?</a>
           </div>
           <p class="form-note">We will use these details to recommend the transport approach. You can discuss dates, luggage, and other trip details after we reply.</p>
-        </form>
-      </div>
+      </form>
     </div>
   </section>
 
   <script>
     const planner = document.querySelector('[data-route-planner]');
     const openButton = planner?.querySelector('[data-open-route-form]');
-    const stepOne = planner?.querySelector('[data-step-one]');
     const form = planner?.querySelector('[data-route-form]');
 
     openButton?.addEventListener('click', () => {
-      if (!form || !stepOne) return;
-      stepOne.setAttribute('hidden', '');
+      if (!form) return;
       form.removeAttribute('hidden');
+      openButton.setAttribute('hidden', '');
       const firstInput = form.querySelector('input');
       if (firstInput instanceof HTMLElement) firstInput.focus();
     });
@@ -293,9 +296,9 @@ const planningFactors = [
 
   .transport-intro { background: #f7f2e9; color: #11100d; padding: clamp(3.25rem, 6vw, 5.5rem) 1rem; }
   .transport-intro__inner { width: min(1040px, 100%); margin: 0 auto; }
-  h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.2rem, 4.5vw, 4.1rem); line-height: 0.98; letter-spacing: -0.05em; color: #101820; }
+  h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.85rem, 3.2vw, 2.7rem); line-height: 1.15; letter-spacing: -0.03em; color: #101820; }
   .transport-intro p:last-of-type, .support-header p, .planning-copy > p:last-child, .route-cta__copy > p:not(.eyebrow) { color: #514c44; line-height: 1.75; font-size: 1rem; }
-  .transport-intro p:last-of-type { max-width: 860px; margin: 1.25rem 0 0; }
+  .transport-intro p:last-of-type { max-width: 40rem; margin: 1rem 0 0; }
   .intro-trust { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.35rem; }
   .intro-trust span { border-radius: 999px; border: 1px solid rgba(16,24,32,.1); background: rgba(255,255,255,.7); color: #3e3a34; padding: .58rem .8rem; font-size: .76rem; font-weight: 800; }
 
@@ -314,7 +317,7 @@ const planningFactors = [
   .support-card h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; color: #101820; font-size: 1.55rem; line-height: 1.05; letter-spacing: -0.035em; }
   .support-card p { margin: .75rem 0 0; color: #5d554b; line-height: 1.65; font-size: .94rem; }
   .service-meta { margin-top: 1rem; border-top: 1px solid rgba(16,24,32,.08); padding-top: .85rem; color: #796232; font-size: .76rem; font-weight: 900; line-height: 1.35; }
-  .support-card a, .route-step button, .route-form button { display: inline-flex; align-items: center; justify-content: center; margin-top: 1rem; border: 0; border-radius: 999px; background: #07110d; color: #fff8ec; padding: .82rem 1rem; font-size: .78rem; font-weight: 900; text-decoration: none; cursor: pointer; }
+  .support-card a, .route-form button { display: inline-flex; align-items: center; justify-content: center; margin-top: 1rem; border: 0; border-radius: 999px; background: #07110d; color: #fff8ec; padding: .82rem 1rem; font-size: .78rem; font-weight: 900; text-decoration: none; cursor: pointer; }
   .support-card a { align-self: flex-start; margin-top: auto; transform: translateY(1rem); }
 
   .planning-section { background: #f7f2e9; padding: clamp(3rem, 6vw, 5.5rem) 1rem; }
@@ -326,37 +329,29 @@ const planningFactors = [
   .planning-list h3 { margin: 0; color: #27241f; font-size: .95rem; line-height: 1.35; }
   .planning-list p { margin: .45rem 0 0; color: #665e54; font-size: .84rem; line-height: 1.55; }
 
-  .route-cta { background: #efe4d2; padding: clamp(4rem, 8vw, 7rem) 1rem; }
-  .route-cta__inner { width: min(1180px, 100%); margin: 0 auto; display: grid; grid-template-columns: .9fr 1.1fr; gap: 1.4rem; align-items: stretch; }
-  .route-cta__copy, .route-steps { border-radius: 30px; border: 1px solid rgba(16,24,32,.1); box-shadow: 0 18px 46px rgba(16,24,32,.08); }
-  .route-cta__inner > * { min-width: 0; overflow-wrap: anywhere; }
-  .route-cta__copy { background: #fffaf2; padding: clamp(1.6rem, 4vw, 3rem); }
-  .route-cta__copy > p:not(.eyebrow) { margin: 1rem 0 0; }
-  .contact-microcopy { display: grid; gap: .45rem; margin-top: 1.3rem; color: #50483d; font-size: .82rem; }
-  .contact-microcopy a { color: #7c581e; font-weight: 900; }
-  .route-steps { background: #101820; color: #fff8ec; padding: clamp(1.6rem, 4vw, 3rem); }
-  .route-step, .route-form { height: 100%; }
-  .route-step { display: flex; flex-direction: column; justify-content: center; }
-  .route-step[hidden], .route-form[hidden] { display: none !important; }
-  .step-number { display: inline-flex; width: fit-content; border-radius: 999px; background: rgba(197,138,43,.18); border: 1px solid rgba(197,138,43,.42); color: #f0c982; padding: .45rem .7rem; font-size: .68rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
-  .route-step h3, .route-form h3 { margin: .9rem 0 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4vw, 3.3rem); line-height: .98; letter-spacing: -.045em; }
-  .route-step p { margin: .9rem 0 0; color: #d8cfbf; line-height: 1.7; }
-  .route-step button, .route-form button { background: #c58a2b; color: #101820; align-self: flex-start; padding-inline: 1.2rem; }
+  .route-cta { background: #efe4d2; padding: clamp(3rem, 6vw, 5rem) 1rem; }
+  .route-cta__inner { width: min(40rem, 100%); margin: 0 auto; }
+  .route-cta__copy { background: none; padding: 0; border: 0; box-shadow: none; }
+  .route-cta__copy h2 { font-size: clamp(1.7rem, 3vw, 2.35rem); line-height: 1.2; letter-spacing: -0.03em; }
+  .route-cta__copy > p:not(.eyebrow) { margin: .85rem 0 0; max-width: 40rem; }
+  .route-cta__button, .route-form button { display: inline-flex; align-items: center; justify-content: center; margin-top: 1.25rem; border: 0; border-radius: 999px; background: #c58a2b; color: #101820; padding: .82rem 1.25rem; font-size: .78rem; font-weight: 900; text-decoration: none; cursor: pointer; }
+  .route-cta__button[hidden], .route-form[hidden] { display: none !important; }
 
-  .route-form { display: grid; gap: .9rem; }
-  .route-form__heading { margin-bottom: .2rem; }
-  .route-form label { display: grid; gap: .38rem; color: #f2eadf; font-size: .78rem; font-weight: 900; }
-  .route-form input, .route-form select { width: 100%; border: 1px solid rgba(255,255,255,.18); border-radius: 13px; background: rgba(255,255,255,.08); color: #fff; padding: .9rem .95rem; font: inherit; outline: none; }
-  .route-form input::placeholder { color: #bdb5a9; }
+  .route-form { display: grid; gap: .85rem; margin-top: 1.75rem; background: #fffaf2; border: 1px solid rgba(16,24,32,.1); border-radius: 16px; padding: 1.25rem 1.35rem 1.4rem; }
+  .route-form__heading { margin-bottom: .15rem; }
+  .route-form h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; line-height: 1.25; letter-spacing: -0.02em; color: #101820; }
+  .route-form label { display: grid; gap: .38rem; color: #3f3a34; font-size: .78rem; font-weight: 900; }
+  .route-form input, .route-form select { width: 100%; border: 1px solid rgba(16,24,32,.16); border-radius: 13px; background: #fff; color: #101820; padding: .9rem .95rem; font: inherit; outline: none; }
+  .route-form input::placeholder { color: #8a8378; }
   .route-form select option { color: #101820; background: #fff; }
-  .route-form input:focus, .route-form select:focus { border-color: #d3a24f; box-shadow: 0 0 0 3px rgba(211,162,79,.16); }
+  .route-form input:focus, .route-form select:focus { border-color: #c58a2b; box-shadow: 0 0 0 3px rgba(197,138,43,.18); }
   .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
-  .form-actions a { color: #f0c982; font-size: .8rem; font-weight: 900; }
-  .form-note { margin: 0; color: #bfb6a8; font-size: .76rem; line-height: 1.55; }
+  .form-actions a { color: #7c581e; font-size: .8rem; font-weight: 900; }
+  .form-note { margin: 0; color: #665e54; font-size: .76rem; line-height: 1.55; }
 
   @media (max-width: 1080px) {
     .support-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .planning-panel, .route-cta__inner { grid-template-columns: 1fr; }
+    .planning-panel { grid-template-columns: 1fr; }
     .planning-copy { position: static; }
   }
   @media (max-width: 700px) {
@@ -364,7 +359,7 @@ const planningFactors = [
     .support-grid, .planning-list { grid-template-columns: 1fr; }
     .support-card__image { height: 190px; }
     .support-card a { width: 100%; }
-    .route-step button, .route-form button { width: 100%; }
+    .route-cta__button, .route-form button { width: 100%; }
   }
 
   .transport-hero-new {
@@ -522,7 +517,7 @@ const planningFactors = [
     .transport-hero-new h1 { font-size: clamp(1.9rem, 8.6vw, 2.4rem); line-height: 1.05; letter-spacing: -.035em; }
     .transport-hero-new__text { margin-top: .6rem; font-size: .95rem; line-height: 1.5; }
     .transport-hero-new__cta { margin-top: 1rem; min-height: 44px; padding: .65rem 1rem; font-size: .72rem; }
-    h2 { font-size: clamp(1.65rem, 7.4vw, 2rem); line-height: 1.06; letter-spacing: -.03em; }
+    h2 { font-size: clamp(1.55rem, 6.5vw, 1.9rem); line-height: 1.15; letter-spacing: -.03em; }
     .transport-intro, .support-section, .planning-section { padding: 2rem .875rem; }
     .route-cta { padding: 2rem .875rem 2.5rem; }
     .transport-intro p:last-of-type { margin-top: .75rem; font-size: .95rem; line-height: 1.6; }
@@ -537,7 +532,93 @@ const planningFactors = [
     .support-card a { width: auto; transform: none; margin-top: .55rem; min-height: 40px; padding: .5rem .85rem; font-size: .74rem; }
     .planning-panel { padding: 1rem; border-radius: 16px; gap: 1rem; }
     .planning-list article { padding: .8rem; border-radius: 12px; }
-    .route-cta__copy, .route-steps { border-radius: 16px; padding: 1.1rem; }
-    .route-step h3, .route-form h3 { font-size: 1.6rem; }
+    .route-form { padding: 1.1rem; }
+    .route-form h3 { font-size: 1.25rem; }
   }
-.transport-intro__inner{width:min(1160px,100%)}.transport-intro__heading{max-width:800px;margin-bottom:1.6rem}.transport-journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.transport-journey article{overflow:hidden;background:#fffdf8;border:1px solid #e3d9c7;border-radius:14px}.transport-journey img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.transport-journey article>div{padding:15px}.journey-index{display:inline-block;color:#9a6519;font-size:.75rem;letter-spacing:.1em;font-weight:800}.transport-journey h3{font:700 1.5rem/1.15 Georgia,serif;margin:.35rem 0}.transport-journey article p:last-of-type{font-size:.9rem;line-height:1.55;margin:.4rem 0 0}.transport-intro__link{display:inline-block;margin-top:1.5rem;color:#8a570d;font-weight:800}@media(max-width:850px){.transport-journey{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:450px){.transport-journey article>div{padding:10px}.transport-journey h3{font-size:1.2rem}}</style>
+  .transport-intro__inner { width: min(1160px, 100%); }
+  .transport-intro__heading { max-width: 40rem; margin-bottom: 2.1rem; }
+  .transport-journey {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 1.25rem;
+  }
+  .transport-journey__step { min-width: 0; }
+  .transport-journey__media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  .transport-journey__index {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    margin: .95rem 0 .55rem;
+  }
+  .transport-journey__num {
+    flex: 0 0 auto;
+    width: 1.85rem;
+    height: 1.85rem;
+    border: 1.5px solid #9a6519;
+    border-radius: 50%;
+    color: #9a6519;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+    background: #f7f2e9;
+  }
+  .transport-journey__step:not(:last-child) .transport-journey__index::after {
+    content: "";
+    flex: 1 1 auto;
+    height: 1px;
+    background: #d4c4a8;
+    margin-right: -1.25rem;
+  }
+  .transport-journey h3 {
+    margin: 0;
+    font: 700 1.25rem/1.2 Georgia, "Times New Roman", serif;
+    color: #101820;
+    letter-spacing: -0.02em;
+  }
+  .transport-journey__copy p {
+    margin: .4rem 0 0;
+    font-size: .9rem;
+    line-height: 1.55;
+    color: #514c44;
+  }
+  .transport-intro__link { display: inline-block; margin-top: 1.6rem; color: #8a570d; font-weight: 800; }
+  @media (max-width: 850px) {
+    .transport-journey { grid-template-columns: 1fr; gap: 0; }
+    .transport-journey__step {
+      display: grid;
+      grid-template-columns: 1.85rem minmax(0, 1fr);
+      column-gap: 1rem;
+      padding-bottom: 1.35rem;
+    }
+    .transport-journey__step:last-child { padding-bottom: 0; }
+    .transport-journey__media { grid-column: 2; }
+    .transport-journey__index {
+      grid-column: 1;
+      grid-row: 1 / span 3;
+      flex-direction: column;
+      margin: 0;
+      gap: .45rem;
+    }
+    .transport-journey__step:not(:last-child) .transport-journey__index::after {
+      width: 1px;
+      height: auto;
+      flex: 1 1 auto;
+      margin: 0;
+      background: #d4c4a8;
+    }
+    .transport-journey__copy { grid-column: 2; margin-top: .65rem; }
+    .transport-journey h3 { font-size: 1.2rem; }
+  }
+</style>
