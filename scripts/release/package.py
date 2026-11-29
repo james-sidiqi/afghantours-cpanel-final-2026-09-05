@@ -9,7 +9,7 @@ import sys
 import zipfile
 from pathlib import Path, PurePosixPath
 
-PAGES = set('about activities attractions cancellation-refund-rescheduling contact cultural-experiences custom-requests destinations faq faqs food-culture hotels hubs privacy regions restaurants return-journeys safety specialist-services terms tours transportation visa-entry'.split())
+PAGES = set('about activities attractions cancellation-refund-rescheduling contact cultural-experiences custom-requests destinations experiences faq faqs food-culture hotels hubs privacy regions restaurants return-journeys safety specialist-services terms tours transportation visa-entry'.split())
 ROOT_FILES = {'index.html', '404.html', 'robots.txt', 'sitemap.xml', 'version.json'}
 ASSET_EXTS = set('.css .js .webp .png .jpg .jpeg .gif .avif .svg .ico .woff .woff2 .ttf .mp4 .webm .webmanifest'.split())
 PROTECTED = set('booking manage payments photo-credits private afghantours-private config backup backups'.split())
@@ -41,7 +41,7 @@ def allowed(name):
     if p.parts[0] in {'_astro', 'assets', 'favicon'}:
         return p.suffix.lower() in ASSET_EXTS
     if p.parts[:2] == ('data', 'maps'):
-        return p.suffix.lower() in {'.json', '.geojson'}
+        return p.suffix.lower() in {'.json', '.geojson', '.js'}
     return p.parts[0] in PAGES and p.suffix == '.html'
 
 
