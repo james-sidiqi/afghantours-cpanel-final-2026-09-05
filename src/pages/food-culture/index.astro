@@ -24,9 +24,9 @@ for (const item of allFoodItems) {
 
 // Cards whose stored image does not show the item itself (Shor Chai pointed at a
 // Faizabad landscape) render as intentional image-free cards.
-const NO_CARD_IMAGE = new Set(['drinks/shor-chai-of-badakhshan', 'produce/farah-watermelon', 'dishes/kabul-kabob', 'dishes/kandahari-rosh']);
+const NO_CARD_IMAGE = new Set(['drinks/shor-chai-of-badakhshan', 'dishes/kabul-kabob', 'dishes/kandahari-rosh']);
 // Per-card focal point so the subject stays in frame in the fixed card crop.
-const CARD_FOCUS = { 'drinks/sheer-chai': '72% 88%', 'dried-fruits/paktia-pine-nuts': '50% 12%' };
+const CARD_FOCUS = { 'drinks/sheer-chai': '72% 88%', 'dried-fruits/paktia-pine-nuts': '50% 12%', 'produce/farah-watermelon': '25% 70%' };
 const publicFile = (src) => !!src && !/\/placeholders\//.test(src) &&
   fs.existsSync(path.join(process.cwd(), 'public', String(src).replace(/^\/+/, '')));
 const imageForId = (id) => {
