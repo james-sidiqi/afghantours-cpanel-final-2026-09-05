@@ -323,3 +323,19 @@ body:has(dialog[open], .province-modal[aria-hidden="false"], .featured-modal:not
    photo (hero, cards, related links, phone cards) keeps the subject in frame. */
 img[src$="/experiences/cultural/glassblowers-of-herat/hero.webp"],
 img[src$="/experiences/cultural/glassblowers-of-herat/thumb.webp"] { object-position: 27% 50% !important; }
+
+/* Keep Leaflet zoom, attribution and bottom-right controls clear of the
+   floating WhatsApp button from 320px through 1440px (shared layout, all maps). */
+.leaflet-bottom.leaflet-right {
+  margin-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+  margin-right: calc(0.35rem + env(safe-area-inset-right, 0px));
+}
+.leaflet-bottom.leaflet-left {
+  margin-bottom: calc(3.25rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 641px) {
+  .leaflet-bottom.leaflet-right {
+    margin-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    margin-right: calc(9.25rem + env(safe-area-inset-right, 0px));
+  }
+}

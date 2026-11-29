@@ -60,6 +60,8 @@ This checks every release-managed file; a matching `version.json` alone does not
 
 7. Review home, tours, Weekend in Kabul, contact, Balkh, Wakhan, Wardak and changed pages on mobile/tablet/desktop. Confirm images, navigation, WhatsApp, contact context, shared/private labels and keyboard use. Form submission on static staging must **not** report success without a real JSON `ok: true`; do not treat its expected blocked submission as an email test.
 8. Send James the staging URL, release ID/full SHA/ZIP checksum, screenshots, all-file verification result and unresolved decisions. Wait for approval of that exact release.
+9. After every staging extract, confirm Chromium (or curl with `Accept-Encoding: br`) receives the new HTML for `/` and `/food-culture/`, not a stale brotli body. Release ZIP entries are stamped with `built_at` so LiteSpeed does not reuse compressed objects keyed on a frozen 2020-01-01 Last-Modified. If a stale body remains, purge the staging LiteSpeed cache or touch the extracted HTML; see `scripts/release/staging/STAGING-SETUP.md`. Re-check `/robots.txt` (`Disallow: /` via `robots-staging.txt`) and `X-Robots-Tag: noindex, nofollow`. Unauthenticated requests must still be 401. Never apply the staging cache/noindex fragment to production.
+
 
 ## 4. Validate the server-managed backend separately
 

@@ -148,16 +148,19 @@ const organizationSchema = {
         var queued = false;
         var check = function () {
           queued = false;
-          if (!mq.matches) { document.documentElement.classList.remove('wa-yield'); return; }
           var r = wa.getBoundingClientRect();
-          if (!r.width) return;
+          if (!r.width) { document.documentElement.classList.remove('wa-yield'); return; }
           var pts = [[.5, .5], [.15, .15], [.85, .15], [.15, .85], [.85, .85], [.02, .5], [.98, .5], [.5, .02], [.5, .98]];
           var hit = pts.some(function (p) {
             var stack = document.elementsFromPoint(r.left + r.width * p[0], r.top + r.height * p[1]);
             for (var i = 0; i < stack.length; i++) {
               var el = stack[i];
               if (el === wa || wa.contains(el)) continue;
-              return !!(el.closest && el.closest(interactive));
+              if (!(el.closest && el.closest(interactive))) continue;
+              // On desktop, only yield when covering a map control or attribution;
+              // phones still yield for any tappable control in the button's box.
+              if (!mq.matches && !(el.closest('.leaflet-control, .leaflet-control-attribution, .leaflet-bottom, .leaflet-top'))) continue;
+              return true;
             }
             return false;
           });

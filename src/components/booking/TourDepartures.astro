@@ -124,6 +124,9 @@ const common = {
     No group dates are published at the moment. Ask us about dates, or travel privately.
   </p>
   <p class="tdp-empty" data-arrival-empty hidden>No published dates for this arrival yet — ask us and we will look at it.</p>
+  <div class="tdp-unavailable" data-departures-unavailable hidden>
+    <p>Departure dates are not available here. <a href="/contact/">Contact us</a> or <button type="button" class="tdp-unavailable__ask" data-tour-inquiry data-inquiry-flow={productClass === 'scheduled' ? 'scheduled' : 'private-fixed'} data-product-class={productClass} data-booking-type="" {...common}>ask about this tour</button> and we will share the current dates with you.</p>
+  </div>
 
   {longRule && (departures.length > 0 || category !== 'C') && (
     <ul class="tdp-group" aria-label="Group size">
@@ -237,10 +240,26 @@ const common = {
 
     const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
     const timer = setTimeout(() => ctrl?.abort(), 5000);
+    const showUnavailable = () => {
+      const notice = root.querySelector('[data-departures-unavailable]');
+      const list = root.querySelector('[data-departure-list]');
+      const empty = root.querySelector('[data-departure-empty]');
+      const arrivalEmpty = root.querySelector('[data-arrival-empty]');
+      const next = root.querySelector('[data-next-departure]');
+      if (list) list.hidden = true;
+      if (empty) empty.hidden = true;
+      if (arrivalEmpty) arrivalEmpty.hidden = true;
+      if (next) next.textContent = '';
+      if (notice) notice.hidden = false;
+      root.dataset.source = 'unavailable';
+    };
     fetch(`/booking/departures.php?tour=${encodeURIComponent(root.dataset.tourSlug || '')}`, { headers: { Accept: 'application/json' }, signal: ctrl?.signal })
-      .then((r) => (r.ok ? r.json() : null))
+      .then((r) => {
+        if (!r.ok) throw new Error('unavailable');
+        return r.json();
+      })
       .then((data) => {
-        if (!data || data.ok !== true || !Array.isArray(data.departures)) return;
+        if (!data || data.ok !== true || !Array.isArray(data.departures)) throw new Error('unavailable');
         const mine = data.departures.filter((d) => d.tour_slug === root.dataset.tourSlug);
         render(mine);
         const adv = root.querySelector('[data-ramadan-advisory]');
@@ -261,7 +280,7 @@ const common = {
         root.dataset.source = 'live';
         refresh();
       })
-      .catch(() => {})
+      .catch(() => { showUnavailable(); })
       .finally(() => clearTimeout(timer));
   })();
 </script>
@@ -300,6 +319,10 @@ const common = {
   .tdp-eid--info summary { font-weight: 500; }
   .tdp-eid--warn { border-color: #c9a35a; background: #fbf4e4; }
   .tdp-eid ul { margin: .35rem 0 0; padding-left: 1rem; }
+  .tdp-unavailable { margin: .7rem 0 0; padding: .75rem 0 0; color: #3f413c; font-size: .8rem; line-height: 1.55; }
+  .tdp-unavailable[hidden] { display: none; }
+  .tdp-unavailable p { margin: 0; }
+  .tdp-unavailable a, .tdp-unavailable__ask { display: inline; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
   .tdp-empty { margin: .55rem 0 0; color: #5f615a; font-size: .72rem; line-height: 1.5; }
   .tdp-note { margin: .7rem 0 0; color: #6b6d66; font-size: .64rem; line-height: 1.5; }
   .tdp-note a { color: inherit; text-decoration: underline; }

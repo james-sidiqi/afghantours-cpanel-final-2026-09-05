@@ -36,3 +36,36 @@ so inspect real responses rather than assuming successful upload proves setup.
 Reference syntax:
 - https://httpd.apache.org/docs/2.4/mod/mod_headers.html
 - https://httpd.apache.org/docs/2.4/rewrite/intro.html
+
+
+## LiteSpeed compression cache (staging and production extracts)
+
+LiteSpeed may keep a brotli or gzip copy of a static HTML file and key it on
+path + Last-Modified / mtime. Release ZIP entries previously used a fixed
+timestamp of 2020-01-01 00:00:00, so a later extract did not change
+Last-Modified. Browsers that send `Accept-Encoding: br` then kept seeing the
+previous homepage and Culinary landing even though identity/gzip responses
+were already the new release (`/` and `/food-culture/` on 29 Nov 2026).
+
+There were no `index.html.br` / `index.html.gz` siblings in the document root
+(those URLs 404). The stale body came from LiteSpeed's own compression cache.
+
+Fixes in this release family:
+
+1. `scripts/release/package.py` stamps every ZIP entry with the release
+   `built_at` time (UTC). A new extract updates mtime / Last-Modified so the
+   compressed objects are rebuilt. Precompressed `*.br` / `*.gz` / `*.zst`
+   siblings are never packed.
+2. The staging `.htaccess` fragment sets `Cache-Control: private, no-cache,
+   no-store, must-revalidate` on HTML for the staging host only, and includes
+   LiteSpeed `CacheDisable` for that vhost. Do not copy that block to production.
+3. After each staging extract, verify with a Chromium request that sends
+   `Accept-Encoding: br` (or curl `-H 'Accept-Encoding: br' --compressed`) that
+   `/` and `/food-culture/` contain the new release (Explore nav includes
+   “All Experiences”; Culinary links to `/food-culture/`). If a stale brotli
+   body remains, purge LiteSpeed cache for the staging vhost in cPanel, or
+   `touch` the extracted HTML so mtimes move, then re-check. Do not change
+   production cache settings as part of a staging fix.
+
+Authentication remains the access barrier. These cache and robots rules do not
+replace Directory Privacy.

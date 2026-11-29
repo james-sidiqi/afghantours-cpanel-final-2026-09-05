@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build/verify static-only cPanel releases. No network, credentials, or server writes."""
 import argparse
+import datetime
 import hashlib
 import json
 import re
@@ -72,13 +73,31 @@ def read_manifest(path, require_full=False):
     return validate_manifest(json.loads(Path(path).read_text()), require_full)
 
 
+def zip_date_time(built_at):
+    """UTC tuple for ZIP entries. Must change every release so LiteSpeed does not
+    reuse a brotli/gzip object keyed on the previous Last-Modified/mtime."""
+    text = (built_at or '').strip()
+    if text.endswith('Z'):
+        text = text[:-1] + '+00:00'
+    try:
+        dt = datetime.datetime.fromisoformat(text)
+    except ValueError as e:
+        raise ValueError(f'Invalid built_at for zip timestamps: {built_at!r}') from e
+    if dt.tzinfo is not None:
+        dt = dt.astimezone(datetime.timezone.utc).replace(tzinfo=None)
+    return (dt.year, dt.month, dt.day, dt.hour, dt.minute, min(dt.second, 59))
+
+
 def write_archive(out, identity, files, kind):
     filename = identity['release_id'] + '-' + kind + '.zip'
     # New assets first, pages next, version marker last. Extraction is still NOT atomic.
+    # Entry timestamps use built_at (UTC), not a fixed date. A frozen 2020-01-01
+    # mtime made LiteSpeed keep stale brotli HTML for / and /food-culture/ after extract.
     names = sorted(files, key=lambda n: (2 if n == 'version.json' else 1 if n.endswith('.html') else 0, n))
+    stamp = zip_date_time(identity['built_at'])
     with zipfile.ZipFile(out / filename, 'w', compression=zipfile.ZIP_DEFLATED) as z:
         for name in names:
-            info = zipfile.ZipInfo(name, date_time=(2020, 1, 1, 0, 0, 0))
+            info = zipfile.ZipInfo(name, date_time=stamp)
             info.create_system = 3
             info.external_attr = (stat.S_IFREG | 0o644) << 16
             info.compress_type = zipfile.ZIP_DEFLATED
@@ -109,6 +128,10 @@ def build(dist, out, commit, release_id, built_at, base=None):
         name = p.relative_to(dist).as_posix()
         if name == 'version.json':
             raise ValueError('Remove stale dist/version.json; packager generates the version')
+        if name.endswith(('.br', '.gz', '.zst')) or any(part.endswith(('.br', '.gz', '.zst')) for part in PurePosixPath(name).parts):
+            # Never ship precompressed siblings; LiteSpeed compresses at request time.
+            excluded.append(name)
+            continue
         if allowed(name):
             files[name] = p.read_bytes()
         else:

@@ -1,14 +1,69 @@
-# BEGIN AfghanTours staging robots/header controls
-# MERGE into the verified staging docroot .htaccess, preserving Directory Privacy
-# and all existing PHP/booking/manage deny rules. This is NOT a complete .htaccess.
-# Apache 2.4.10+ compatible syntax. Verify the actual server before deployment.
-# Exact-host conditions also prevent these controls applying to production.
+# BEGIN AfghanTours staging robots/header/cache/redirect controls
+# MERGE into the verified staging docroot .htaccess, preserving the Directory Privacy
+# / AuthType Basic block and all existing PHP/booking/manage deny rules exactly.
+# This is NOT a complete .htaccess and must NEVER be installed on production.
+# Exact-host conditions keep these controls off production even if a file is copied by mistake.
+# Apache 2.4.10+ / LiteSpeed. Verify responses after upload; restore the dated backup on failure.
+
 <IfModule mod_headers.c>
-Header always set X-Robots-Tag "noindex, nofollow" "expr=%{HTTP_HOST} =~ m#^staging[.]afghantours[.]com(?::[0-9]+)?$#i"
+  # Staging must not be indexed, even if a crawler presents credentials.
+  Header always set X-Robots-Tag "noindex, nofollow" "expr=%{HTTP_HOST} =~ m#^staging[.]afghantours[.]com(?::[0-9]+)?$#i"
+  # Do not let browsers or LiteSpeed keep HTML from a previous extract. LiteSpeed's
+  # brotli cache is also keyed on file mtime; release ZIPs now stamp entries with
+  # built_at so a new extract invalidates those objects. no-cache is an extra guard.
+  Header always set Cache-Control "private, no-cache, no-store, must-revalidate" "expr=%{HTTP_HOST} =~ m#^staging[.]afghantours[.]com(?::[0-9]+)?$#i && %{CONTENT_TYPE} =~ m#text/html#i"
 </IfModule>
+
+<IfModule LiteSpeed>
+  CacheDisable public /
+  CacheDisable private /
+</IfModule>
+
 <IfModule mod_rewrite.c>
-RewriteEngine On
-RewriteCond %{HTTP_HOST} ^staging[.]afghantours[.]com(?::[0-9]+)?$ [NC]
-RewriteRule ^robots[.]txt$ robots-staging.txt [L]
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^staging[.]afghantours[.]com(?::[0-9]+)?$ [NC]
+  RewriteRule ^robots[.]txt$ robots-staging.txt [L]
 </IfModule>
-# END AfghanTours staging robots/header controls
+
+# Real HTTP 301s for owner-retired public routes (same targets as data/retired_public_routes.json).
+# Host-conditioned so they cannot affect production. Place before any catch-all rewrite.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^staging[.]afghantours[.]com(?::[0-9]+)?$ [NC]
+  RewriteRule ^food-culture/dishes/kabul-kabob/?$ /food-culture/#dishes [R=301,L,NE]
+  RewriteCond %{HTTP_HOST} ^staging[.]afghantours[.]com(?::[0-9]+)?$ [NC]
+  RewriteRule ^food-culture/dishes/herat-kabob/?$ /food-culture/#dishes [R=301,L,NE]
+  RewriteCond %{HTTP_HOST} ^staging[.]afghantours[.]com(?::[0-9]+)?$ [NC]
+  RewriteRule ^food-culture/kandahar-rosht/?$ /food-culture/#dishes [R=301,L,NE]
+  RewriteCond %{HTTP_HOST} ^staging[.]afghantours[.]com(?::[0-9]+)?$ [NC]
+  RewriteRule ^food-culture/dishes/kandahari-rosh/?$ /food-culture/#dishes [R=301,L,NE]
+  RewriteCond %{HTTP_HOST} ^staging[.]afghantours[.]com(?::[0-9]+)?$ [NC]
+  RewriteRule ^cultural-experiences/culinary/kandahari-rosh/?$ /food-culture/#dishes [R=301,L,NE]
+  RewriteCond %{HTTP_HOST} ^staging[.]afghantours[.]com(?::[0-9]+)?$ [NC]
+  RewriteRule ^cultural-experiences/culinary/bamyan-kabob/?$ /food-culture/#dishes [R=301,L,NE]
+  RewriteCond %{HTTP_HOST} ^staging[.]afghantours[.]com(?::[0-9]+)?$ [NC]
+  RewriteRule ^cultural-experiences/culinary/ghazni-palaw/?$ /food-culture/kabuli-pulao/ [R=301,L,NE]
+  RewriteCond %{HTTP_HOST} ^staging[.]afghantours[.]com(?::[0-9]+)?$ [NC]
+  RewriteRule ^attractions/buddhist-cave-monasteries/?$ /attractions/ [R=301,L,NE]
+  RewriteCond %{HTTP_HOST} ^staging[.]afghantours[.]com(?::[0-9]+)?$ [NC]
+  RewriteRule ^attractions/tomb-of-nader-khan/?$ /attractions/ [R=301,L,NE]
+  RewriteCond %{HTTP_HOST} ^staging[.]afghantours[.]com(?::[0-9]+)?$ [NC]
+  RewriteRule ^cultural-experiences/paktika-livestock-markets/?$ /cultural-experiences/ [R=301,L,NE]
+  RewriteCond %{HTTP_HOST} ^staging[.]afghantours[.]com(?::[0-9]+)?$ [NC]
+  RewriteRule ^restaurants/sweet-streets-of-mazar/?$ /food-culture/#experiences [R=301,L,NE]
+  RewriteCond %{HTTP_HOST} ^staging[.]afghantours[.]com(?::[0-9]+)?$ [NC]
+  RewriteRule ^food-culture/desserts/sweet-streets-of-mazar/?$ /food-culture/#dishes [R=301,L,NE]
+  RewriteCond %{HTTP_HOST} ^staging[.]afghantours[.]com(?::[0-9]+)?$ [NC]
+  RewriteRule ^food-culture/produce/logar-orchard-gardens/?$ /food-culture/#produce [R=301,L,NE]
+  RewriteCond %{HTTP_HOST} ^staging[.]afghantours[.]com(?::[0-9]+)?$ [NC]
+  RewriteRule ^food-culture/produce/kunduz-melon/?$ /food-culture/produce/balkh-melon/ [R=301,L,NE]
+  RewriteCond %{HTTP_HOST} ^staging[.]afghantours[.]com(?::[0-9]+)?$ [NC]
+  RewriteRule ^food-culture/dried-fruits/badghis-pistachios/?$ /food-culture/samangan-pistachios/ [R=301,L,NE]
+  RewriteCond %{HTTP_HOST} ^staging[.]afghantours[.]com(?::[0-9]+)?$ [NC]
+  RewriteRule ^food-culture/dishes/ouzi/?$ /food-culture/#dishes [R=301,L,NE]
+  RewriteCond %{HTTP_HOST} ^staging[.]afghantours[.]com(?::[0-9]+)?$ [NC]
+  RewriteRule ^food-culture/chicken-qabili/?$ /food-culture/#dishes [R=301,L,NE]
+  RewriteCond %{HTTP_HOST} ^staging[.]afghantours[.]com(?::[0-9]+)?$ [NC]
+  RewriteRule ^food-culture/dishes/chicken-kabuli/?$ /food-culture/#dishes [R=301,L,NE]
+</IfModule>
+# END AfghanTours staging robots/header/cache/redirect controls

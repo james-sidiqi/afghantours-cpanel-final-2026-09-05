@@ -106,7 +106,20 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             pkg.verify_tree(downloaded, self.out / 'manifest.json')
 
+    def test_precompressed_siblings_are_excluded_and_timestamps_follow_built_at(self):
+        self.put('index.html.br', 'STALE')
+        self.put('index.html.gz', 'STALE')
+        self.put('food-culture/index.html.br', 'STALE')
+        m = self.build()
+        with zipfile.ZipFile(self.out / m['archive']) as z:
+            names = z.namelist()
+            self.assertNotIn('index.html.br', names)
+            self.assertNotIn('index.html.gz', names)
+            self.assertTrue(all(not n.endswith(('.br', '.gz')) for n in names))
+            self.assertEqual(z.getinfo('index.html').date_time, (2026, 10, 18, 0, 0, 0))
+
     def test_base_cannot_inject_protected_deletions(self):
+
         self.build()
         path = self.out / 'manifest.json'
         m = json.loads(path.read_text())
