@@ -1,0 +1,1 @@
+Staging-only integration candidate. Extract outside public webroot; review README and summary. Do not deploy archive or internal matrix publicly. Preserve current staging changes and production. Publish only sanitized map assets and verify mobile preview.
