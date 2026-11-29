@@ -4,8 +4,8 @@ subtitle: "Living craft traditions, hand-blown glass, and saffron tea in one of 
 card_description: "Visit Herat glass workshops and pair the craft experience with saffron tea served in handmade glassware."
 category: "Cultural Experiences"
 experience_type: "Crafts & Heritage"
-hero_image: "/assets/images/experiences/cultural/glassblowers-of-herat/gallery/gallery-01.webp"
-image: "/assets/images/experiences/cultural/glassblowers-of-herat/gallery/gallery-01.webp"
+hero_image: "/assets/images/experiences/cultural/glassblowers-of-herat/hero.webp"
+image: "/assets/images/experiences/cultural/glassblowers-of-herat/hero.webp"
 provinces: ["Herat"]
 paired_foods: ["Herati Saffron Tea"]
 best_season: "Year round"
@@ -17,8 +17,6 @@ gallery_exclude:
   - "/assets/images/hubs/herat-city/gallery-02.webp"
   - "/assets/images/hubs/herat-city/gallery-03.webp"
   - "/assets/images/hubs/herat-city/gallery-01.webp"
-  - "/assets/images/experiences/cultural/glassblowers-of-herat/hero.webp"
-  - "/assets/images/experiences/cultural/glassblowers-of-herat/thumb.webp"
   - "/assets/images/hubs/herat-city/thumb.webp"
   - "/assets/images/hubs/herat-city/gallery/gallery-02.webp"
   - "/assets/images/hubs/herat-city/gallery/gallery-03.webp"
