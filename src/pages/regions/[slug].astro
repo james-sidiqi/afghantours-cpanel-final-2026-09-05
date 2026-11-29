@@ -1,4 +1,5 @@
 ---
+import AttractionMap from "../../components/maps/AttractionMap.astro";
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AttractionPopupGrid from '../../components/cards/AttractionPopupGrid.astro';
 import TourCardGrid from '../../components/cards/TourCardGrid.astro';
@@ -176,6 +177,7 @@ const provinceImage = (p) =>
     </div>
   </section>
 
+  <section aria-label="Explore Region Map" style="max-width:1240px;margin:2rem auto;padding:0 1rem"><AttractionMap scope={{type:"region",key:region.slug}} showExperiences /></section>
   <section class="region-provinces">
     <div class="region-wrap">
       <div class="section-heading">

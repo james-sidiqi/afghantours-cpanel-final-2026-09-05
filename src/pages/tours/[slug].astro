@@ -10,7 +10,8 @@ import transportRaw from "../../../data/ground_transport.csv?raw";
 import inclusionsRaw from "../../../data/tour_inclusions.csv?raw";
 import { buildTourInquiryHref, buildCustomInquiryHref } from "../../lib/inquiry";
 import TourDepartures from "../../components/booking/TourDepartures.astro";
-import ItineraryDayMap from "../../components/maps/ItineraryDayMap.astro";
+import AttractionMap from "../../components/maps/AttractionMap.astro";
+import mapReview from "../../../data/geo/review/daily-itinerary-review.json";
 import { getCatalogTour, getCategory, tourPriceLabel, bookingSettings, bookingCatalog } from "../../lib/booking/site";
 import { buildAttractionTopMeta, buildAttractionTravelerNotes, formatVisitDuration } from '../../lib/attractionMeta';
 
@@ -749,6 +750,11 @@ const contactHref = buildTourInquiryHref(tour);
 
           {itinerary.length > 0 ? (
             <>
+              <AttractionMap scope={{type:"tour"}} height="520px" tourDays={itineraryFlow.map(entry => {
+                const row = mapReview.days.find(d => d.tour_code === String(tour.tour_code || tour.code || "") && d.day === entry.dayNumber);
+                const ids = [...new Set([row?.start_id, row?.reference_start_id, ...list(entry.day.attraction_codes), row?.reference_end_id, row?.end_id].filter(Boolean))] as string[];
+                return {day:entry.dayNumber,title:cleanText(entry.day.title || entry.day.location || "Touring Day"),summary:cleanText(entry.day.description),overnight:entry.isLastDay?"No Overnight":entry.hubLabel,ids,provinces:list(entry.day.provinces_traversed || entry.day.province)};
+              })} />
               <div class="tour-itinerary-timeline tour-itinerary-flow" data-tour-itinerary>
                 {itineraryFlow.map((entry) => {
                   const day = entry.day;
@@ -860,12 +866,7 @@ const contactHref = buildTourInquiryHref(tour);
                             </aside>
                           )}
 
-                          <ItineraryDayMap
-                            tourCode={String(tour.tour_code || tour.code || "")}
-                            dayNumber={entry.dayNumber}
-                            attractionIds={highlightsForDay.map(attractionCodeFor)}
-                            attractionCards={itineraryAttractionData}
-                          />
+                          <button type="button" class="tour-highlight-link" data-explore-map-day={entry.dayNumber}>View Day {entry.dayNumber} on Map</button>
                         </div>
                       </article>
 
@@ -2370,3 +2371,7 @@ const contactHref = buildTourInquiryHref(tour);
 </style>
   <GuestFilms page={`tour:${Astro.params.slug}`} />
 </BaseLayout>
+
+<script>
+ document.querySelectorAll<HTMLButtonElement>("[data-explore-map-day]").forEach(b=>b.addEventListener("click",()=>window.dispatchEvent(new CustomEvent("afghantours:map-day",{detail:{day:Number(b.dataset.exploreMapDay)}}))));
+</script>
