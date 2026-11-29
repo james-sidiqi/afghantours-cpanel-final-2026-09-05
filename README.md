@@ -67,3 +67,17 @@ CI runs the same checks and fails if tracked `dist/` drifts from a fresh build.
 - Header: **Afghan Tours**
 - Footer: **James Tourist & Travel Agency**
 - Safety: inherent risk / route-aware planning language only — do **not** use “Your safety is planned, not promised.”
+
+## Owner-approved images
+
+A permanent manifest of James’s approved photographs lives at [`src/data/owner-approved-images.csv`](src/data/owner-approved-images.csv). Each row records the original filename and SHA-256, the assigned page/route, whether the file is used as a hero, thumb or gallery image, and the public (or private master) asset path with its SHA-256.
+
+Full-resolution originals are kept in `unpublished-assets/originals/owner-approved-20261129/` and are **not** included in the static release ZIP. Only WebP derivatives under `public/assets/images/` ship to staging.
+
+`npm run build` runs `scripts/check-owner-approved-images.mjs` in `prebuild`. The check fails the build if:
+
+- a manifest asset path is missing on disk,
+- the file’s SHA-256 no longer matches the manifest, or
+- a page’s hero or thumb no longer references the approved public path.
+
+Items marked `held-pending-confirmation` are stored in the private pool only and are not required to appear on a public page.

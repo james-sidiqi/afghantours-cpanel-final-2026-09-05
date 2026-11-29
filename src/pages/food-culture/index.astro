@@ -26,7 +26,7 @@ for (const item of allFoodItems) {
 // Faizabad landscape) render as intentional image-free cards.
 const NO_CARD_IMAGE = new Set();
 // Use visually reviewed, correctly matched existing card images.
-const CARD_IMAGE_OVERRIDE = { "drinks/shor-chai-of-badakhshan": "/assets/images/food/drinks/shor-chai-of-badakhshan/thumb.webp", "drinks/sheer-chai": "/assets/images/food/drinks/sheer-chai/thumb.webp", "dried-fruits/samangan-pistachios": "/assets/images/food/dried-fruits/samangan-pistachios/thumb.webp", "dishes/bolani": "/assets/images/food/dishes/bolani/owner-restored-card.webp",  'dishes/kabul-kabob': '/assets/images/food/dishes/kabul-kabob/thumb.webp', 'dishes/kandahari-rosh': '/assets/images/food/dishes/kandahari-rosh/thumb.webp' };
+const CARD_IMAGE_OVERRIDE = { "drinks/shor-chai-of-badakhshan": "/assets/images/food/drinks/shor-chai-of-badakhshan/thumb.webp", "drinks/sheer-chai": "/assets/images/food/drinks/sheer-chai/thumb.webp", "dried-fruits/samangan-pistachios": "/assets/images/food/dried-fruits/samangan-pistachios/thumb.webp", "dishes/bolani": "/assets/images/food/dishes/bolani/thumb.webp", "desserts/jalebi": "/assets/images/food/sweets/jelabi/thumb.webp",  'dishes/kabul-kabob': '/assets/images/food/dishes/kabul-kabob/thumb.webp', 'dishes/kandahari-rosh': '/assets/images/food/dishes/kandahari-rosh/thumb.webp' };
 // Per-card focal point so the subject stays in frame in the fixed card crop.
 const CARD_FOCUS = { 'dried-fruits/paktia-pine-nuts': '50% 12%', 'produce/farah-watermelon': '25% 70%', 'produce/kandahar-grapes': '58% 50%' };
 const publicFile = (src) => !!src && !/\/placeholders\//.test(src) &&
@@ -42,6 +42,10 @@ const imageForId = (id) => {
     item?.data?.hero_image,
     `/assets/images/food/${folder}/hero.webp`,
     `/assets/images/food/${folder.replace(/^dried-fruits\//, 'dried-fruit/')}/hero.webp`,
+    `/assets/images/food/${folder.replace(/^desserts\//, 'sweets/')}/thumb.webp`,
+    `/assets/images/food/${folder.replace(/^desserts\//, 'sweets/')}/hero.webp`,
+    `/assets/images/food/sweets/${folder.split('/').pop()}/thumb.webp`,
+    `/assets/images/food/sweets/${folder.split('/').pop()}/hero.webp`,
   ].find(publicFile) || null;
 };
 
@@ -53,6 +57,7 @@ const FLAT_FOOD_SLUGS = {
   'dishes/kabuli-pulao': 'kabuli-pulao',
   'produce/kandahar-pomegranate': 'kandahar-pomegranate',
   'dried-fruits/samangan-pistachios': 'samangan-pistachios',
+  'desserts/kulcha-cookie': 'kulcha-cookie',
 };
 const foodHref = (id) => `/food-culture/${FLAT_FOOD_SLUGS[id] || id}/`;
 
@@ -310,6 +315,25 @@ const driedFruit = [
   },
 ];
 
+
+// Restored from the 21 Nov owner catalog (ae73985f): eight core desserts after Cake Sheeri,
+// Herat Baklava and Kandahar Sweets were removed. Saffron Ice Cream of Herat is a culinary
+// experience, listed with the Herat food stops, not in this grid.
+const desserts = [
+  { id: 'desserts/halwa', title: 'Halwa', location: 'Countrywide', description: `Traditional Afghan sweet prepared using ingredients such as flour, sugar, oil or butter, with regional variations.` },
+  { id: 'desserts/halwa-sona', title: 'Halwa Sona', location: 'Traditional Sweet', description: `A separate traditional Afghan halwa variety.` },
+  { id: 'desserts/jalebi', title: 'Jalebi (Jelabi)', location: 'Countrywide', description: `Traditional spiral-shaped fried sweet soaked in sugar syrup.` },
+  { id: 'desserts/firni-pudding', title: 'Firni', location: 'Milk Pudding', description: `Afghan milk-based pudding, commonly flavored with cardamom and sometimes decorated with nuts.` },
+  { id: 'desserts/sheer-birinj', title: 'Sheer Birinj (Sheer Barinj)', location: 'Rice Pudding', description: `Traditional Afghan rice pudding prepared with milk, rice, sugar and often cardamom.` },
+  { id: 'desserts/sheer-khorma', title: 'Sheer Khorma', location: 'Eid Celebrations', description: `Traditional milk-based dessert commonly prepared with dates, vermicelli and nuts, especially for Eid celebrations.` },
+  { id: 'desserts/gosh-e-fil', title: 'Gosh-e-Fil', location: 'Countrywide', description: `Traditional fried pastry commonly served with sugar or powdered sugar.` },
+  { id: 'desserts/sheer-pira', title: 'Sheer Pira', location: 'Countrywide', description: `Traditional Afghan milk-based sweet confection.` },
+  { id: 'desserts/sheer-yakh', title: 'Sheer Yakh', location: 'Countrywide', description: `Traditional Afghan-style ice cream.` },
+];
+const dessertExtras = [
+  { id: 'desserts/kulcha-cookie', title: 'Kulcha Cookie', location: 'Tea Time', description: `Traditional Afghan tea cookie.` },
+];
+
 const experienceGroups = [
   {
     hub: 'Kabul & Kohdaman Valley',
@@ -347,6 +371,12 @@ const experienceGroups = [
         href: '/food-culture/drinks/saffron-tea-houses-of-herat/',
         image: '/assets/images/food/drinks/saffron-tea/hero.webp',
         description: `A hospitality experience that pairs hot saffron tea with old-city bazaar walks—featuring seasonal saffron-infused treats like saffron ice cream in summer or saffron candy (nabaat) with saffron tea year-round.`,
+      },
+      {
+        title: 'Saffron Ice Cream of Herat',
+        href: '/cultural-experiences/culinary/saffron-ice-cream-of-herat/',
+        image: '/assets/images/food/sweets/saffron-ice-cream/thumb.webp',
+        description: `Herat’s saffron-growing heritage and a taste of locally prepared saffron ice cream, subject to local availability.`,
       },
     ],
   },
@@ -400,9 +430,16 @@ const categories = [
   {
     title: 'Afghan Table',
     eyebrow: 'Dishes',
-    description: 'Core Afghan meals, sticky rice dishes, meats, quails, breads, dumplings, kabobs, sweets, and regional specialties travelers encounter en route.',
+    description: 'Core Afghan meals, sticky rice dishes, meats, quails, breads, dumplings, kabobs, and regional specialties travelers encounter en route.',
     href: '#dishes',
     count: dishes.length,
+  },
+  {
+    title: 'Sweets, Desserts & Bakeries',
+    eyebrow: 'Sweets',
+    description: 'Halwa, jalebi, firni, sheer birinj, sheer khorma, gosh-e-fil, sheer pira, sheer yakh, and bakery cookies served with tea.',
+    href: '#desserts',
+    count: desserts.length + dessertExtras.length,
   },
   {
     title: 'Tea & Refreshment',
@@ -468,28 +505,28 @@ const categories = [
         </p>
 
         <div class="food-hero-actions">
-          <a href="/contact/">Plan a food experience</a>
-          <a href="#food-categories">Explore culinary experiences</a>
+          <a href="/contact/">Plan a Food Experience</a>
+          <a href="#food-categories">Explore Culinary Experiences</a>
         </div>
       </div>
     </section>
 
     <section id="food-categories" class="food-experience-nav">
-      <a class="back-experiences" href="/experiences/">← All experiences</a>
-      <h2>Discover Afghan hospitality</h2>
+      <a class="back-experiences" href="/experiences/">← All Experiences</a>
+      <h2>Discover Afghan Hospitality</h2>
       <div class="food-quicklinks">
-        <a href="#experiences">Local dining</a><a href="#drinks">Tea &amp; bakeries</a><a href="#produce">Markets &amp; produce</a><a href="#dishes">Traditional dishes</a><a href="#dried-fruits">Dried fruits &amp; nuts</a>
+        <a href="#experiences">Food Stops by Hub</a><a href="#dishes">The Afghan Table</a><a href="#desserts">Sweets &amp; Desserts</a><a href="#drinks">Tea &amp; Bakeries</a><a href="#produce">Markets &amp; Produce</a><a href="#dried-fruits">Dried Fruits &amp; Nuts</a>
       </div>
     </section>
     <section class="food-journey-band">
-      <div><p class="kicker">Food on the journey</p><h2>Share a meal. Discover a place.</h2><p>From a bowl of mountain tea to a freshly grilled kabob, discover Afghanistan through its kitchens, markets and hospitality. We arrange food stops to suit your route and preferences.</p><a href="/custom-requests/">Plan your own journey →</a></div>
+      <div><p class="kicker">Food on the journey</p><h2>Share a Meal. Discover a Place.</h2><p>From a bowl of mountain tea to a freshly grilled kabob, discover Afghanistan through its kitchens, markets and hospitality. We arrange food stops to suit your route and preferences.</p><a href="/custom-requests/">Plan Your Own Journey →</a></div>
       <img src="/assets/images/heroes/food-and-culture/hero.webp" alt="Afghan food and hospitality" loading="lazy" />
     </section>
     <section id="experiences" class="content-section experiences" aria-labelledby="experiences-title">
       <div class="section-head compact">
         <p class="kicker">Local dining</p>
 
-        <h2 id="experiences-title">Food stops, city by city</h2>
+        <h2 id="experiences-title">Food Stops by Hub</h2>
 
         <p>
           Tea houses, bakeries, markets and meals planned from the cities you travel through.
@@ -499,19 +536,13 @@ const categories = [
       {experienceGroups.map((group) => (
         <div class="experience-hub">
           <h3 class="experience-hub-title">{group.hub}</h3>
-
-          <div class="experience-carousel" role="region" aria-label={`${group.hub} food stops`}>
+          <div class="experience-strip" role="region" aria-label={`${group.hub} food stops`}>
             {group.items.map((item) => (
-              <a href={item.href} class="food-card experience-card">
+              <a href={item.href} class="experience-stop">
                 {item.image ? (
-                  <div class="food-card__image">
-                    <img src={item.image} alt={item.title} loading="lazy" />
-                  </div>
-                ) : (
-                  <div class="food-card__image food-card__image--empty" aria-hidden="true"></div>
-                )}
-                <p>{group.hub}</p>
-                <h3>{item.title}</h3>
+                  <img src={item.image} alt="" loading="lazy" />
+                ) : null}
+                <strong>{item.title}</strong>
                 <span>{item.description}</span>
               </a>
             ))}
@@ -522,7 +553,7 @@ const categories = [
         Pottery, kite flying, carpet weaving, glassblowing and wood carving are on our
         <a href="/cultural-experiences/">Cultural Experiences</a> page.
       </p>
-      <p><a href="/cultural-experiences/culinary/">Explore all culinary experiences →</a></p>
+      <p><a href="/cultural-experiences/culinary/">Explore All Culinary Experiences →</a></p>
     </section>
 
     <section id="dishes" class="content-section" aria-labelledby="dishes-title">
@@ -543,7 +574,48 @@ const categories = [
             <p>{item.location}</p>
             <h3>{item.title}</h3>
             <span>{item.description}</span>
-            {!item.overviewOnly && <a href={foodHref(item.id)}>View food note</a>}
+            {!item.overviewOnly && <a href={foodHref(item.id)}>View Food Note</a>}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="desserts" class="content-section" aria-labelledby="desserts-title">
+      <div class="section-head compact">
+        <p class="kicker">Sweets</p>
+        <h2 id="desserts-title">Sweets, Desserts &amp; Bakeries</h2>
+        <p>Halwa, jalebi, firni, sheer birinj, sheer khorma, gosh-e-fil, sheer pira, sheer yakh, and bakery cookies served with tea.</p>
+      </div>
+      <div class="premium-grid">
+        {desserts.map((item) => (
+          <article class="food-card">
+            <div class="food-card__image">
+              {imageForId(item.id)
+                ? <img src={imageForId(item.id)} alt={item.title} loading="lazy" style={CARD_FOCUS[item.id] ? `object-position:${CARD_FOCUS[item.id]}` : undefined} />
+                : <span class="food-card__noimg" aria-hidden="true">{item.title.split(':')[0]}</span>}
+            </div>
+            <p>{item.location}</p>
+            <h3>{item.title}</h3>
+            <span>{item.description}</span>
+            <a href={foodHref(item.id)}>View Food Note</a>
+          </article>
+        ))}
+      </div>
+      <div class="section-head compact bakery-head">
+        <h3 id="bakeries-title">Bakeries &amp; Tea Cookies</h3>
+      </div>
+      <div class="premium-grid small">
+        {dessertExtras.map((item) => (
+          <article class="food-card">
+            <div class="food-card__image">
+              {imageForId(item.id)
+                ? <img src={imageForId(item.id)} alt={item.title} loading="lazy" />
+                : <span class="food-card__noimg" aria-hidden="true">{item.title.split(':')[0]}</span>}
+            </div>
+            <p>{item.location}</p>
+            <h3>{item.title}</h3>
+            <span>{item.description}</span>
+            <a href={foodHref(item.id)}>View Food Note</a>
           </article>
         ))}
       </div>
@@ -1194,4 +1266,64 @@ const categories = [
     .premium-grid .food-card > a { padding-bottom: .55rem; }
     .category-grid { grid-template-columns: 1fr !important; }
   }
-.food-experience-nav{max-width:1120px;margin:0 auto;padding:3rem 1.25rem 1.5rem}.back-experiences{color:#9c620d;font-weight:700}.food-experience-nav h2{font-family:Georgia,serif;font-size:clamp(2rem,4vw,3rem);margin:1rem 0}.food-quicklinks{display:flex;flex-wrap:wrap;gap:.65rem}.food-quicklinks a{background:#17382d;color:#fff;padding:.85rem 1rem;border-radius:8px;font-weight:700;text-decoration:none}.food-journey-band{max-width:1120px;margin:1rem auto 2rem;display:grid;grid-template-columns:1fr 1fr;background:#15362d;color:#fff;border-radius:16px;overflow:hidden}.food-journey-band>div{padding:2.2rem}.food-journey-band h2{font:700 clamp(2rem,4vw,3.3rem)/1.08 Georgia,serif;margin:.5rem 0 1rem}.food-journey-band p{line-height:1.7}.food-journey-band a{color:#ffc45b;font-weight:700}.food-journey-band img{height:100%;width:100%;object-fit:cover;min-height:260px}@media(max-width:700px){.food-journey-band{grid-template-columns:1fr;margin:1rem}.food-journey-band img{height:230px;min-height:0}} </style>
+.food-experience-nav{max-width:1120px;margin:0 auto;padding:3rem 1.25rem 1.5rem}.back-experiences{color:#9c620d;font-weight:700}.food-experience-nav h2{font-family:Georgia,serif;font-size:clamp(2rem,4vw,3rem);margin:1rem 0}.food-quicklinks{display:flex;flex-wrap:wrap;gap:.65rem}.food-quicklinks a{background:#17382d;color:#fff;padding:.85rem 1rem;border-radius:8px;font-weight:700;text-decoration:none}.food-journey-band{max-width:1120px;margin:1rem auto 2rem;display:grid;grid-template-columns:1fr 1fr;background:#15362d;color:#fff;border-radius:16px;overflow:hidden}.food-journey-band>div{padding:2.2rem}.food-journey-band h2{font:700 clamp(2rem,4vw,3.3rem)/1.08 Georgia,serif;margin:.5rem 0 1rem}.food-journey-band p{line-height:1.7}.food-journey-band a{color:#ffc45b;font-weight:700}.food-journey-band img{height:100%;width:100%;object-fit:cover;min-height:260px}@media(max-width:700px){.food-journey-band{grid-template-columns:1fr;margin:1rem}.food-journey-band img{height:230px;min-height:0}} 
+  .experience-hub { margin: 1.5rem 0 2rem; }
+  .experience-hub-title {
+    margin: 0 0 .85rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: inherit;
+  }
+  .experience-strip {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: .35rem;
+    scrollbar-width: thin;
+  }
+  .experience-strip::-webkit-scrollbar { height: 6px; }
+  .experience-stop {
+    flex: 0 0 min(260px, 76vw);
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+    color: inherit;
+    text-decoration: none;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .experience-stop img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 2px;
+    display: block;
+  }
+  .experience-stop strong {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .experience-stop span {
+    font-size: .92rem;
+    line-height: 1.5;
+    color: #3e3a33;
+  }
+  .bakery-head { margin-top: 2rem; }
+  .bakery-head h3 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    font-weight: 600;
+  }
+
+</style>

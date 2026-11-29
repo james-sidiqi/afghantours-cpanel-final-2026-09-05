@@ -1,4 +1,6 @@
 ---
+import { toTitleCase } from "../lib/titleCase";
+
 const tourLinks = [
   ['All Tours', '/tours/'],
   ['Scheduled Tours', '/tours/#scheduled-tours'],
@@ -29,6 +31,13 @@ const informationLinks = [
   ['Safety', '/safety/'],
   ['Contact', '/contact/'],
 ];
+
+const titleLinks = (links) => links.map(([label, href]) => [toTitleCase(label), href]);
+const titledTourLinks = titleLinks(tourLinks);
+const titledExploreLinks = titleLinks(exploreLinks);
+const titledPlanLinks = titleLinks(planLinks);
+const titledInformationLinks = titleLinks(informationLinks);
+
 ---
 
 <header class="site-header" data-site-header>
@@ -41,19 +50,19 @@ const informationLinks = [
       </div>
     </a>
 
-    <a class="site-nav__cta site-nav__cta--bar" href="/contact/">Contact Us</a>
+    <a class="site-nav__cta site-nav__cta--bar" href="/contact/">{toTitleCase("Contact Us")}</a>
 
     <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
       <span class="site-menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
-      <span class="site-menu-toggle__label">Menu</span>
+      <span class="site-menu-toggle__label">{toTitleCase("Menu")}</span>
     </button>
 
     <nav class="site-nav" id="site-nav" aria-label="Main navigation" data-site-nav>
       {[
-        ['tours', 'Tours', tourLinks],
-        ['explore', 'Explore', exploreLinks],
-        ['plan', 'Plan', planLinks],
-        ['info', 'Information', informationLinks],
+        ['tours', toTitleCase('Tours'), titledTourLinks],
+        ['explore', toTitleCase('Explore'), titledExploreLinks],
+        ['plan', toTitleCase('Plan'), titledPlanLinks],
+        ['info', toTitleCase('Information'), titledInformationLinks],
       ].map(([id, label, links]: any) => (
         <div class="site-nav__group" data-nav-group>
           <button class="site-nav__link" type="button" aria-expanded="false" aria-controls={`site-dd-${id}`} data-nav-trigger>
@@ -65,7 +74,7 @@ const informationLinks = [
           </div>
         </div>
       ))}
-      <a class="site-nav__cta site-nav__cta--menu" href="/contact/">Contact Us</a>
+      <a class="site-nav__cta site-nav__cta--menu" href="/contact/">{toTitleCase("Contact Us")}</a>
     </nav>
   </div>
 </header>

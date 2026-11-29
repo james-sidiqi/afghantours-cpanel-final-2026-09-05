@@ -5,8 +5,8 @@ subtitle: "Traditional pottery workshops in the hillside village north of Kabul.
 card_description: "Explore Istalif pottery workshops, turquoise ceramics, village craft traditions, and a natural pairing with Chashma-e-Dogh on the return toward Kabul."
 category: "Cultural Experiences"
 experience_type: "Crafts & Heritage"
-hero_image: "/assets/images/attractions/istalif-village/hero.webp"
-image: "/assets/images/attractions/istalif-village/hero.webp"
+hero_image: "/assets/images/experiences/cultural/istalif-pottery/hero.webp"
+image: "/assets/images/experiences/cultural/istalif-pottery/hero.webp"
 provinces: ["Kabul"]
 paired_foods: ["Chashma-e-Dogh"]
 best_season: "March–November"
@@ -14,7 +14,10 @@ duration: "Half day"
 related_tours: ["weekend-in-kabul", "kabul-surroundings", "custom-tours"]
 nearby: ["Paghman", "Qargha Lake", "Chashma-e-Dogh"]
 gallery_exclude:
+  - "/assets/images/experiences/cultural/istalif-pottery/gallery/03.webp"
   - "/assets/images/experiences/cultural/istalif-pottery/gallery/04.webp"
+  - "/assets/images/experiences/cultural/istalif-pottery/gallery/05.webp"
+  - "/assets/images/experiences/cultural/istalif-pottery/thumb.webp"
   - "/assets/images/attractions/istalif-village/thumb.webp"
 ---
 

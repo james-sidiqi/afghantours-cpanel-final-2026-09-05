@@ -115,7 +115,7 @@ const planningFactors = [
         </p>
 
         <h1>
-          Move through Afghanistan with the route already thought through.
+          Move Through Afghanistan with the Route Already Thought Through.
         </h1>
 
         <p class="transport-hero-new__text">
@@ -139,31 +139,48 @@ const planningFactors = [
     <div class="transport-intro__inner">
       <div class="transport-intro__heading">
         <p class="eyebrow">One connected journey</p>
-        <h2>From arrival to your next hub.</h2>
+        <h2>From Arrival to Your Next Hub</h2>
         <p>We match transport to the route, group size, luggage and season. Stay in our primary travel hubs and explore nearby sights before moving on.</p>
       </div>
-      <ol class="transport-journey">
-        {[
-          {title:'Arrive',text:'Meet your driver and transfer to your hotel.',image:'/assets/images/transport/airports/kabul-city/hero.webp',alt:'The passenger forecourt at Kabul International Airport'},
-          {title:'Explore',text:'Visit attractions and experiences from your overnight hub.',image:'/assets/images/hubs/kabul-city/hero.webp',alt:'A Kabul travel hub, with the city and mountains beyond'},
-          {title:'Connect',text:'Travel to the next hub by suitable road vehicle or flight.',image:'/assets/images/transport/roads/bamyan-wardak-kabul/hero.webp',alt:'A high mountain road used to travel between hubs in winter'},
-          {title:'Go further',text:'Arrange specialist 4x4 access for more remote journeys.',image:'/assets/images/transport/roads/jalalabad-parun/hero.webp',alt:'A high-clearance vehicle on a remote mountain valley road',focus:'center 82%'}
-        ].map((item,i) => (
-          <li class="transport-journey__step">
-            <div class="transport-journey__media">
-              <img src={item.image} alt={item.alt} loading="lazy" decoding="async" style={item.focus ? `object-position:${item.focus}` : undefined} />
-            </div>
-            <div class="transport-journey__index">
-              <span class="transport-journey__num">{String(i+1).padStart(2,'0')}</span>
-            </div>
-            <div class="transport-journey__copy">
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <a class="transport-intro__link" href="/custom-requests/">Plan your route with us →</a>
+      <div class="transport-journey">
+        <article class="transport-journey__row">
+          <figure class="transport-journey__media">
+            <img src="/assets/images/transport/airports/kabul-city/hero.webp" alt="The passenger forecourt at Kabul International Airport" loading="lazy" decoding="async" />
+          </figure>
+          <div class="transport-journey__copy">
+            <h3>Arrive</h3>
+            <p>Meet your driver and transfer to your hotel.</p>
+          </div>
+        </article>
+        <article class="transport-journey__row">
+          <figure class="transport-journey__media">
+            <img src="/assets/images/transport/kabul-street-taxis/hero.webp" alt="Taxis and traffic on a Kabul city street" loading="lazy" decoding="async" />
+          </figure>
+          <div class="transport-journey__copy">
+            <h3>Explore</h3>
+            <p>Visit attractions and experiences from your overnight hub. In Kabul, daily movement is planned around hotels, historic sites, markets and meals.</p>
+          </div>
+        </article>
+        <article class="transport-journey__row">
+          <figure class="transport-journey__media">
+            <img src="/assets/images/transport/roads/bamyan-wardak-kabul/hero.webp" alt="A high mountain road used to travel between hubs in winter" loading="lazy" decoding="async" />
+          </figure>
+          <div class="transport-journey__copy">
+            <h3>Connect</h3>
+            <p>Travel to the next hub by suitable road vehicle or flight.</p>
+          </div>
+        </article>
+        <article class="transport-journey__row">
+          <figure class="transport-journey__media">
+            <img src="/assets/images/transport/roads/jalalabad-parun/hero.webp" alt="A high-clearance vehicle on a remote mountain valley road" loading="lazy" decoding="async" style="object-position: center 82%" />
+          </figure>
+          <div class="transport-journey__copy">
+            <h3>Go Further</h3>
+            <p>Arrange specialist 4x4 access for more remote journeys.</p>
+          </div>
+        </article>
+      </div>
+      <a class="transport-intro__link" href="/custom-requests/">Plan Your Route with Us →</a>
     </div>
   </section>
 
@@ -449,9 +466,8 @@ const planningFactors = [
     padding: .9rem 1.25rem;
     font-size: .78rem;
     font-weight: 900;
-    letter-spacing: .04em;
+    letter-spacing: .02em;
     text-decoration: none;
-    text-transform: uppercase;
   }
 
   .transport-hero-new__cta:hover {
@@ -621,4 +637,57 @@ const planningFactors = [
     .transport-journey__copy { grid-column: 2; margin-top: .65rem; }
     .transport-journey h3 { font-size: 1.2rem; }
   }
+
+  /* Editorial journey presentation: no steps, numbers, or timeline chrome. */
+  .transport-journey {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+  }
+  .transport-journey__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 1.5rem 2rem;
+    align-items: center;
+  }
+  .transport-journey__row:nth-child(even) {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+  .transport-journey__row:nth-child(even) .transport-journey__media { order: 2; }
+  .transport-journey__row:nth-child(even) .transport-journey__copy { order: 1; }
+  .transport-journey__media { margin: 0; }
+  .transport-journey__media img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 2px;
+    display: block;
+  }
+  .transport-journey__index, .transport-journey__num { display: none !important; }
+  .transport-journey__copy h3, .transport-journey h3 {
+    margin: 0 0 .45rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .transport-journey__copy p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  @media (max-width: 820px) {
+    .transport-journey__row,
+    .transport-journey__row:nth-child(even) {
+      grid-template-columns: 1fr;
+      gap: .85rem;
+    }
+    .transport-journey__row:nth-child(even) .transport-journey__media,
+    .transport-journey__row:nth-child(even) .transport-journey__copy { order: unset; }
+  }
+
 </style>

@@ -17,3 +17,9 @@ Web copies are optimized WebP files under `public/assets/images/...`; see `docs/
 
 - kandahar-grapes/original-1920x1080.webp: owner handoff file (1920x1080) for the Afghan Grapes
   card, detail hero and thumb. The previous vineyard hero is kept in the page gallery as gallery-02.
+
+# Owner-approved originals (2026-11-29, t503 / t504)
+
+Full-resolution source files from the t503 sweets handoff and t503u owner uploads.
+Web copies are WebP files under public/assets/images/.... See src/data/owner-approved-images.csv.
+Items marked held-pending-confirmation are stored here only and are not used on public pages.
