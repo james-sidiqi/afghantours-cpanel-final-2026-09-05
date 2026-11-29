@@ -108,5 +108,11 @@ RewriteRule ^attractions/tomb-of-nader-khan/?$ /attractions/ [R=301,L,NE]
 RewriteRule ^cultural-experiences/paktika-livestock-markets/?$ /cultural-experiences/ [R=301,L,NE]
 RewriteRule ^restaurants/sweet-streets-of-mazar/?$ /food-culture/#experiences [R=301,L,NE]
 RewriteRule ^food-culture/desserts/sweet-streets-of-mazar/?$ /food-culture/#dishes [R=301,L,NE]
+RewriteRule ^food-culture/produce/logar-orchard-gardens/?$ /food-culture/#produce [R=301,L,NE]
+RewriteRule ^food-culture/produce/kunduz-melon/?$ /food-culture/produce/balkh-melon/ [R=301,L,NE]
+RewriteRule ^food-culture/dried-fruits/badghis-pistachios/?$ /food-culture/samangan-pistachios/ [R=301,L,NE]
+RewriteRule ^food-culture/dishes/ouzi/?$ /food-culture/#dishes [R=301,L,NE]
+RewriteRule ^food-culture/chicken-qabili/?$ /food-culture/#dishes [R=301,L,NE]
+RewriteRule ^food-culture/dishes/chicken-kabuli/?$ /food-culture/#dishes [R=301,L,NE]
 </IfModule>
 # END OWNER-RETIRED-ROUTES

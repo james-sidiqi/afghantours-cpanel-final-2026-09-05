@@ -24,11 +24,11 @@ for (const item of allFoodItems) {
 
 // Cards whose stored image does not show the item itself (Shor Chai pointed at a
 // Faizabad landscape) render as intentional image-free cards.
-const NO_CARD_IMAGE = new Set(['drinks/shor-chai-of-badakhshan']);
+const NO_CARD_IMAGE = new Set();
 // Use visually reviewed, correctly matched existing card images.
-const CARD_IMAGE_OVERRIDE = { 'dishes/kabul-kabob': '/assets/images/food/dishes/kabul-kabob/thumb.webp', 'dishes/kandahari-rosh': '/assets/images/food/dishes/kandahari-rosh/thumb.webp' };
+const CARD_IMAGE_OVERRIDE = { "drinks/shor-chai-of-badakhshan": "/assets/images/food/drinks/shor-chai-of-badakhshan/thumb.webp", "drinks/sheer-chai": "/assets/images/food/drinks/sheer-chai/owner-restored-card.webp", "dishes/bolani": "/assets/images/food/dishes/bolani/owner-restored-card.webp",  'dishes/kabul-kabob': '/assets/images/food/dishes/kabul-kabob/thumb.webp', 'dishes/kandahari-rosh': '/assets/images/food/dishes/kandahari-rosh/thumb.webp' };
 // Per-card focal point so the subject stays in frame in the fixed card crop.
-const CARD_FOCUS = { 'drinks/sheer-chai': '72% 88%', 'dried-fruits/paktia-pine-nuts': '50% 12%', 'produce/farah-watermelon': '25% 70%' };
+const CARD_FOCUS = { 'dried-fruits/paktia-pine-nuts': '50% 12%', 'produce/farah-watermelon': '25% 70%' };
 const publicFile = (src) => !!src && !/\/placeholders\//.test(src) &&
   fs.existsSync(path.join(process.cwd(), 'public', String(src).replace(/^\/+/, '')));
 const imageForId = (id) => {
@@ -132,12 +132,6 @@ const dishes = [
     description: `Traditional Afghan bread baked fresh daily.`,
   },
   {
-    id: 'dishes/chicken-kabuli',
-    title: 'Chicken Kabuli',
-    location: 'Countrywide',
-    description: `Chicken variation of Kabuli Pulao.`,
-  },
-  {
     id: 'dishes/qurmay-qachaloo',
     title: 'Qurmay Qachaloo (Potato Curry)',
     location: 'Vegetarian · Vegan by advance request',
@@ -172,12 +166,6 @@ const dishes = [
     title: 'Dopiaza',
     location: 'Meat dish',
     description: `Succulent meat cooked with plenty of onions and aromatic spices.`,
-  },
-  {
-    id: 'dishes/ouzi',
-    title: 'Ouzi (Rice-Stuffed Sheep)',
-    location: 'Meat dish',
-    description: `A celebratory whole sheep or lamb stuffed with seasoned rice and slow-cooked.`,
   },
   {
     id: 'dishes/qawardagh',
@@ -231,7 +219,7 @@ const produce = [
     id: 'produce/balkh-melon',
     title: 'Melons',
     location: 'Seasonal',
-    description: `Sweet summer melons popular across Afghanistan.`,
+    description: `Sweet summer melons from Balkh, Kunduz and other northern growing areas.`,
   },
   {
     id: 'produce/bamyan-potatoes',
@@ -268,18 +256,6 @@ const produce = [
     title: 'Pomegranates',
     location: 'Kandahar',
     description: `Ruby-red pomegranates. Kandahar is historically the main pomegranate-producing province, known for the Kandahari variety.`,
-  },
-  {
-    id: 'produce/kunduz-melon',
-    title: 'Kunduz Melon',
-    location: 'Regional',
-    description: `Popular northern melon grown in fertile plains.`,
-  },
-  {
-    id: 'produce/logar-orchard-gardens',
-    title: 'The Gardens of Logar: Kabul’s Orchard Province',
-    location: 'Logar',
-    description: `Logar's orchard country is known for gardens and fruit-growing areas that help supply nearby Kabul markets, giving travelers a broader view of the province.`,
   },
   {
     id: 'produce/wardak-apples',
@@ -324,19 +300,13 @@ const driedFruit = [
     id: 'dried-fruits/samangan-pistachios',
     title: 'Pistachios',
     location: 'Badghis, Samangan',
-    description: `Pistachios, including nuts from the wild pistachio forests of Badghis and Samangan.`,
+    description: `Afghan pistachios from Badghis and Samangan, enjoyed fresh in season and sold in bazaars.`,
   },
   {
     id: 'dried-fruits/paktia-pine-nuts',
     title: 'The Pine Nut Harvest of Paktia',
     location: 'Paktia',
     description: `Paktia belongs to Afghanistan's pine nut belt. Pine nuts are a prized product, an export item, and a point of regional pride.`,
-  },
-  {
-    id: 'dried-fruits/badghis-pistachios',
-    title: 'The Pistachio Forests of Badghis',
-    location: 'Badghis',
-    description: `Badghis has one of Afghanistan's strongest agricultural identities: pistachios.`,
   },
 ];
 
@@ -488,7 +458,7 @@ const categories = [
 ---
 
 <BaseLayout
-  title="Food & Culture | AfghanTours"
+  title="Food & Hospitality | AfghanTours"
   description="Afghan food, tea culture, regional harvests, dried fruits, markets, restaurants, and cultural experiences connected to destination planning."
   image="/assets/images/heroes/food-and-culture/hero.webp"
 >
@@ -510,9 +480,9 @@ const categories = [
       <div class="food-hero-shade"></div>
 
       <div class="food-hero-copy">
-        <p>Food & Culture</p>
+        <p>Experiences / Food &amp; Hospitality</p>
 
-        <h1 id="food-title">Afghan Food &amp; Culture</h1>
+        <h1 id="food-title">Food &amp; Hospitality</h1>
 
         <p class="lead">
           Meals, tea, seasonal produce, bazaars, bakeries and regional
@@ -520,52 +490,50 @@ const categories = [
         </p>
 
         <div class="food-hero-actions">
-          <a href="/contact/">Plan Food & Culture Stops</a>
-          <a href="#food-categories">Explore Categories</a>
+          <a href="/contact/">Plan a food experience</a>
+          <a href="#food-categories">Explore food & hospitality</a>
         </div>
       </div>
     </section>
 
-    <section id="food-categories" class="category-section" aria-labelledby="category-title">
-      <div class="section-head">
-        <p class="kicker">Culinary Categories Overview</p>
+    <section id="food-categories" class="food-experience-nav">
+      <a class="back-experiences" href="/experiences/">← All experiences</a>
+      <h2>Discover Afghan hospitality</h2>
+      <div class="food-quicklinks">
+        <a href="#experiences">Local dining</a><a href="#drinks">Tea &amp; bakeries</a><a href="#produce">Markets &amp; produce</a><a href="#dishes">Traditional dishes</a><a href="#dried-fruits">Dried fruits &amp; nuts</a>
+      </div>
+    </section>
+    <section class="food-journey-band">
+      <div><p class="kicker">Food on the journey</p><h2>Share a meal. Discover a place.</h2><p>From a bowl of mountain tea to a freshly grilled kabob, discover Afghanistan through its kitchens, markets and hospitality. We arrange food stops to suit your route and preferences.</p><a href="/custom-requests/">Plan your own journey →</a></div>
+      <img src="/assets/images/heroes/food-and-culture/hero.webp" alt="Afghan food and hospitality" loading="lazy" />
+    </section>
+    <section id="experiences" class="content-section experiences" aria-labelledby="experiences-title">
+      <div class="section-head compact">
+        <p class="kicker">Local dining & hospitality</p>
 
-        <h2 id="category-title">
-          Food organized by how travelers actually experience Afghanistan.
-        </h2>
+        <h2 id="experiences-title">Taste Afghanistan, city by city.</h2>
 
         <p>
-          Afghan food is part of the journey: meals, tea, seasonal produce,
-          bazaars, bakeries, orchards, and regional specialties all help
-          travelers understand the places they visit.
+          Find food stops, tea houses, bakeries and seasonal market experiences along your route.
         </p>
       </div>
 
-      <div class="category-grid">
-        {categories.map((category) => (
-          <a class="category-card" href={category.href}>
-            <span>{category.eyebrow}</span>
-            <h3>{category.title}</h3>
-            <p>{category.description}</p>
-            <b>{category.count} items</b>
-          </a>
-        ))}
-      </div>
-    </section>
+      {experienceGroups.filter(group=>group.hub!=='Mazar-e-Sharif & Balkh').map((group) => (
+        <div class="experience-hub">
+          <h3 class="experience-hub-title">{group.hub}</h3>
 
-    <section class="editorial-band" aria-label="Food on the journey">
-      <div>
-        <p class="kicker">Food on the Journey</p>
-        <h2>Experience Afghan food in the places that give it meaning.</h2>
-      </div>
-
-      <p>
-        Our food and culture notes connect regional dishes and produce to the
-        hubs, markets, restaurants, farms, and cultural experiences where
-        travelers may encounter them. Availability can vary by season and
-        route, so we build appropriate stops into the itinerary when they make
-        sense.
-      </p>
+          <div class="experience-list">
+            {group.items.filter(item=>!['Istalif Pottery Village','Kite Flying & Gudiparan Bazi','Balkh Carpet Weaving & Loom Workshops','Nuristan Wood Carpentry & Carving','Glassblowers of Herat'].includes(item.title)).map((item) => (
+              <a href={item.href} class="experience-row">
+                <span>{group.hub}</span>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+      <p><a href="/cultural-experiences/culinary/">Explore all culinary experiences →</a></p>
     </section>
 
     <section id="dishes" class="content-section" aria-labelledby="dishes-title">
@@ -661,35 +629,7 @@ const categories = [
       </div>
     </section>
 
-    <section id="experiences" class="content-section experiences" aria-labelledby="experiences-title">
-      <div class="section-head compact">
-        <p class="kicker">Restaurants, Tea Houses, Markets & Cultural Experiences</p>
 
-        <h2 id="experiences-title">Experiences belong to hubs.</h2>
-
-        <p>
-          Explore food, markets, tea houses, restaurants, and cultural
-          experiences in the hubs where travelers are most likely to encounter
-          them.
-        </p>
-      </div>
-
-      {experienceGroups.map((group) => (
-        <div class="experience-hub">
-          <h3 class="experience-hub-title">{group.hub}</h3>
-
-          <div class="experience-list">
-            {group.items.map((item) => (
-              <a href={item.href} class="experience-row">
-                <span>{group.hub}</span>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </a>
-            ))}
-          </div>
-        </div>
-      ))}
-    </section>
 
   </main>
 </BaseLayout>
@@ -1231,4 +1171,4 @@ const categories = [
     .premium-grid .food-card > a { padding-bottom: .55rem; }
     .category-grid { grid-template-columns: 1fr !important; }
   }
-</style>
+.food-experience-nav{max-width:1120px;margin:0 auto;padding:3rem 1.25rem 1.5rem}.back-experiences{color:#9c620d;font-weight:700}.food-experience-nav h2{font-family:Georgia,serif;font-size:clamp(2rem,4vw,3rem);margin:1rem 0}.food-quicklinks{display:flex;flex-wrap:wrap;gap:.65rem}.food-quicklinks a{background:#17382d;color:#fff;padding:.85rem 1rem;border-radius:8px;font-weight:700;text-decoration:none}.food-journey-band{max-width:1120px;margin:1rem auto 2rem;display:grid;grid-template-columns:1fr 1fr;background:#15362d;color:#fff;border-radius:16px;overflow:hidden}.food-journey-band>div{padding:2.2rem}.food-journey-band h2{font:700 clamp(2rem,4vw,3.3rem)/1.08 Georgia,serif;margin:.5rem 0 1rem}.food-journey-band p{line-height:1.7}.food-journey-band a{color:#ffc45b;font-weight:700}.food-journey-band img{height:100%;width:100%;object-fit:cover;min-height:260px}@media(max-width:700px){.food-journey-band{grid-template-columns:1fr;margin:1rem}.food-journey-band img{height:230px;min-height:0}} </style>

@@ -3,8 +3,8 @@ title: Bolani
 food_slug: bolani
 section: food_content
 save_to: src/content/food/dishes/bolani.md
-hero_image: "/assets/images/food/dishes/bolani/hero.webp"
-image: "/assets/images/food/dishes/bolani/hero.webp"
+hero_image: "/assets/images/food/dishes/bolani/owner-restored.webp"
+image: "/assets/images/food/dishes/bolani/owner-restored.webp"
 ---
 
 ### Overview

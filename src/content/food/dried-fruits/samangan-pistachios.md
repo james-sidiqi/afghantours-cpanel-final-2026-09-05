@@ -9,7 +9,7 @@ image: "/assets/images/food/dried-fruit/samangan-pistachios/hero.webp"
 
 ### Pistachios
 
-Pistachios, including nuts from the wild pistachio forests of Badghis and Samangan.
+Afghan pistachios include nuts from the wild pistachio forests of Badghis and Samangan. Explore them in local bazaars and seasonal hospitality.
 
 ### Food & Culture Context
 

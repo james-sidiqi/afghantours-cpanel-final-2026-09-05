@@ -10,5 +10,11 @@
   "/attractions/tomb-of-nader-khan/": "/attractions/",
   "/cultural-experiences/paktika-livestock-markets/": "/cultural-experiences/",
   "/restaurants/sweet-streets-of-mazar/": "/food-culture/#experiences",
-  "/food-culture/desserts/sweet-streets-of-mazar/": "/food-culture/#dishes"
+  "/food-culture/desserts/sweet-streets-of-mazar/": "/food-culture/#dishes",
+  "/food-culture/produce/logar-orchard-gardens/": "/food-culture/#produce",
+  "/food-culture/produce/kunduz-melon/": "/food-culture/produce/balkh-melon/",
+  "/food-culture/dried-fruits/badghis-pistachios/": "/food-culture/samangan-pistachios/",
+  "/food-culture/dishes/ouzi/": "/food-culture/#dishes",
+  "/food-culture/chicken-qabili/": "/food-culture/#dishes",
+  "/food-culture/dishes/chicken-kabuli/": "/food-culture/#dishes"
 }

@@ -3,8 +3,8 @@ title: Sheer Chai
 food_slug: sheer-chai
 section: food_content
 save_to: src/content/food/drinks/sheer-chai.md
-hero_image: "/assets/images/food/drinks/sheer-chai/hero.webp"
-image: "/assets/images/food/drinks/sheer-chai/hero.webp"
+hero_image: "/assets/images/food/drinks/sheer-chai/owner-restored.webp"
+image: "/assets/images/food/drinks/sheer-chai/owner-restored.webp"
 ---
 
 ### Overview

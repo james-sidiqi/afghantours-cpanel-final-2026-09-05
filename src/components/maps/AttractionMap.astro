@@ -10,6 +10,7 @@ import { parseCSV } from "../../lib/csv";
 import { getProvinces, getHubBySlug } from "../../lib/buildRelations";
 import { getAttractionImage, getProvinceImage, isUsablePhoto } from "../../lib/images";
 import { hubDisplayName } from "../../lib/hubNames";
+import activityCatalog from "../../../handoffs/activity-icons-20261129/activity-map-catalog.json";
 import locationsRaw from "../../../data/locations.csv?raw";
 import attractionsRaw from "../../../data/attractions_master.csv?raw";
 import regionsRaw from "../../../data/regions.csv?raw";
@@ -21,8 +22,9 @@ interface Props {
   height?: string;
   initialZoom?: number;
   showAttractions?: boolean;
+  showExperiences?: boolean;
 }
-const { height = "620px", initialZoom = 6, showAttractions = true } = Astro.props;
+const { height = "620px", initialZoom = 6, showAttractions = true, showExperiences = false } = Astro.props;
 
 const num = (v: unknown) => { const n = Number(String(v ?? "").trim()); return String(v ?? "").trim() !== "" && Number.isFinite(n) ? n : null; };
 const photo = (...c: Array<string | undefined | null>) => c.find((s) => isUsablePhoto(s)) || "";
@@ -98,6 +100,7 @@ const attractionPoints = parseCSV(attractionsRaw)
 
 const mapData = {
   regions, provinces: provinceCards, cities, borders, airports: airportPoints, attractions: attractionPoints,
+  activities: showExperiences ? activityCatalog : [],
   glyphs: { airport: iconData.transportGlyphs.airport, hotel: iconData.transportGlyphs.hotel },
 };
 ---
@@ -118,10 +121,12 @@ const mapData = {
     </fieldset>
     <div class="afg-map-selects">
       <button type="button" data-map-reset>Whole country</button>
+      {showExperiences && <select data-activity-select aria-label="Find activity by planning hub"><option value="">All experiences</option>{activityCatalog.map((a:any)=><option value={a.slug}>{a.name}</option>)}</select>}
       <select data-province-select aria-label="Zoom to province"><option value="">Zoom to province</option></select>
     </div>
   </div>
   <div class="afg-map-canvas" data-map-canvas data-initial-zoom={initialZoom} style={`height:${height}`} role="region" aria-label="Map of Afghanistan"></div>
+  {showExperiences && <p class="afg-map-note" data-activity-status>Choose an activity to see its planning hubs.</p>}
   <div class="afg-map-card" data-map-card aria-live="polite" hidden></div>
   <p class="afg-map-note">
     Select a marker, province or region to see its information card. City markers are reference points, not pickup locations.
@@ -188,7 +193,7 @@ const mapData = {
     };
 
     const divIcon = (html: string, size: number, cls: string) => L.divIcon({ className: "afg-map-icon " + cls, html, iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
-    const glyphIcon = (color: string, glyph: string, size = 28) => divIcon(`<span style="background:${color};width:${size}px;height:${size}px"><svg width="${Math.round(size * .6)}" height="${Math.round(size * .6)}" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${glyph}</svg></span>`, size, "afg-map-icon--glyph");
+    const glyphIcon = (_color: string, glyph: string, size = 28) => L.divIcon({className:"afg-map-icon afg-map-icon--shield",html:`<svg viewBox="0 0 36 46" width="${size}" height="${Math.round(size*46/36)}"><path d="M18 1C8.5 1 1 8.5 1 18C1 29 18 45 18 45S35 29 35 18C35 8.5 27.5 1 18 1Z" fill="#0e4b5a" stroke="#e7b248" stroke-width="2"/><svg x="7" y="7" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff4da" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${glyph}</svg></svg>`,iconSize:[size,Math.round(size*46/36)],iconAnchor:[size/2,Math.round(size*46/36)-1]});
     // labelKind: "hub" labels are always shown; "city" labels appear progressively as the map is zoomed in
     // (brief 2026-11-29 §22: less label congestion at country zoom, especially on phones).
     const pointMarker = (p: any, icon: any, label = false, labelKind = "hub") => {
@@ -250,10 +255,24 @@ const mapData = {
     root.querySelectorAll<HTMLInputElement>("[data-layer]").forEach((input) => input.addEventListener("change", sync));
     sync();
 
+    const activityLayer = L.layerGroup().addTo(map);
+    const activitySelect = root.querySelector<HTMLSelectElement>("[data-activity-select]");
+    const activityStatus = root.querySelector<HTMLElement>("[data-activity-status]");
+    activitySelect?.addEventListener("change",()=>{
+      activityLayer.clearLayers();
+      const a = data.activities.find((x:any)=>x.slug===activitySelect.value);
+      if(!a){if(activityStatus)activityStatus.textContent="Choose an activity to see its planning hubs.";return;}
+      const icon=L.icon({iconUrl:"/assets/map-icons/activity-"+a.slug+".webp",iconSize:[30,38],iconAnchor:[15,37]});
+      for(const h of a.hubs){const city=data.cities.find((c:any)=>c.id===h.location_code);if(!city)continue;
+        pointMarker({...city,name:a.name+" from "+city.name,category:"Activity planning hub",summary:h.availability_note+" Exact activity sites and access are confirmed during trip planning.",href:"/activities/"+a.slug+"/",linkLabel:"Explore activity"},icon).setZIndexOffset(1200).addTo(activityLayer);
+      }
+      if(a.slug==="skiing"){const x=data.attractions.find((v:any)=>v.id==="BMY-005");if(x)pointMarker({...x,category:"Skiing area"},icon).setZIndexOffset(1200).addTo(activityLayer);}
+      if(activityStatus)activityStatus.textContent=a.hubs.length?a.name+" — planning hubs, not fixed activity venues.":"Birding is arranged around suitable habitats; no fixed site has been assigned.";
+    });
     const countryBounds = layers.provinces.getBounds();
     const fitCountry = () => map.fitBounds(countryBounds, { padding: [12, 12] });
     fitCountry();
-    root.querySelector("[data-map-reset]")?.addEventListener("click", () => { fitCountry(); card.hidden = true; });
+    root.querySelector("[data-map-reset]")?.addEventListener("click", () => { fitCountry(); card.hidden = true; activityLayer.clearLayers(); if(activitySelect)activitySelect.value=""; if(activityStatus)activityStatus.textContent="Choose an activity to see its planning hubs."; });
     const select = root.querySelector<HTMLSelectElement>("[data-province-select]")!;
     Object.entries(data.provinces).sort((a: any, b: any) => a[1].name.localeCompare(b[1].name)).forEach(([code, p]: any) => select.add(new Option(p.name, code)));
     select.addEventListener("change", () => {
