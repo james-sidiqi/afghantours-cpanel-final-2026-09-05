@@ -1,0 +1,26 @@
+[
+  {
+    "id": "CUL-BUZ-FAI",
+    "name": "Buzkashi Grounds \u2014 Faizabad",
+    "latitude": 37.10798,
+    "longitude": 70.55916,
+    "slug": "buzkashi",
+    "summary": "Traditional Buzkashi grounds. Matches are seasonal and event-based; confirm local schedules before visiting."
+  },
+  {
+    "id": "CUL-BUZ-MZR",
+    "name": "Buzkashi Grounds \u2014 Mazar-e-Sharif",
+    "latitude": 36.67686,
+    "longitude": 67.11872,
+    "slug": "buzkashi",
+    "summary": "Traditional Buzkashi grounds. Matches are seasonal and event-based; confirm local schedules before visiting."
+  },
+  {
+    "id": "CUL-BUZ-KBL",
+    "name": "Buzkashi Grounds \u2014 Kabul",
+    "latitude": 34.53783818751064,
+    "longitude": 69.21446986728809,
+    "slug": "buzkashi",
+    "summary": "Traditional Buzkashi grounds. Matches are seasonal and event-based; confirm local schedules before visiting."
+  }
+]

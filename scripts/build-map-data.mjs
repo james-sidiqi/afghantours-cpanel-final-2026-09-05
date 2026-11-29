@@ -1,3 +1,15 @@
+/*
+ * Public map whitelist (atlas handoff 2026-11-29):
+ * This script writes only public-safe JSON/GeoJSON under public/data/maps.
+ * Do not copy atlas review files, candidate routes, distance matrices, hotel
+ * layers, supplier rates, or operational_review / source_rule fields.
+ * Garmin tracks in data/garmin_tracks.csv are currently is_operational=0 and
+ * must not be published as the public road layer. Keep using the reviewed
+ * reference tracks already in public/data/maps/afghanToursReviewedRoutes.geojson.
+ * Attraction coordinate updates from the atlas remain unpublished unless
+ * operational_review_status is approved (only Tape Maranjan is approved, and
+ * its public coordinates already match). Hotels layer stays off.
+ */
 import fs from "node:fs";
 import path from "node:path";
 import { parse } from "csv-parse/sync";

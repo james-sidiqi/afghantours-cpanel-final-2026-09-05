@@ -10,7 +10,23 @@ import { parseCSV } from "../../lib/csv";
 import { getProvinces, getHubBySlug } from "../../lib/buildRelations";
 import { getAttractionImage, getProvinceImage, isUsablePhoto } from "../../lib/images";
 import { hubDisplayName } from "../../lib/hubNames";
-import activityCatalog from "../../../handoffs/activity-icons-20261129/activity-map-catalog.json";
+import activityCatalogRaw from "../../../handoffs/activity-icons-20261129/activity-map-catalog.json";
+import experiencePoints from "../../../data/geo/public-experience-points.json";
+
+// Public whitelist: never pass review, routing-matrix or icon-payload fields into the page.
+const activityCatalog = (activityCatalogRaw as any[]).map((a) => ({
+  slug: a.slug,
+  name: a.name,
+  description: a.description,
+  hubs: (a.hubs || [])
+    .filter((h: any) => String(h.is_active) === "1")
+    .map((h: any) => ({
+      location_code: h.location_code,
+      hub_slug: h.hub_slug,
+      access_type: h.access_type,
+      availability_note: h.availability_note,
+    })),
+}));
 import locationsRaw from "../../../data/locations.csv?raw";
 import attractionsRaw from "../../../data/attractions_master.csv?raw";
 import regionsRaw from "../../../data/regions.csv?raw";
@@ -101,6 +117,12 @@ const attractionPoints = parseCSV(attractionsRaw)
 const mapData = {
   regions, provinces: provinceCards, cities, borders, airports: airportPoints, attractions: attractionPoints,
   activities: showExperiences ? activityCatalog : [],
+  experiencePoints: showExperiences ? (experiencePoints as any[]).map((e) => ({
+    id: e.id, kind: "experience", lat: e.latitude, lon: e.longitude, name: e.name,
+    category: "Cultural experience", image: "", summary: e.summary,
+    href: e.slug ? `/cultural-experiences/${e.slug}/` : "", linkLabel: "View experience",
+    icon: "/assets/map-icons/buzkashi-map-pin.webp",
+  })) : [],
   glyphs: { airport: iconData.transportGlyphs.airport, hotel: iconData.transportGlyphs.hotel },
 };
 ---
@@ -114,6 +136,7 @@ const mapData = {
       <label><input type="checkbox" data-layer="hubs" checked /> Travel hubs</label>
       <label><input type="checkbox" data-layer="cities" checked /> Secondary cities</label>
       <label><input type="checkbox" data-layer="attractions" checked={showAttractions} /> Attractions</label>
+      {showExperiences && <label><input type="checkbox" data-layer="experiences" checked /> Experiences</label>}
       <label><input type="checkbox" data-layer="airports" checked /> Airports</label>
       <label><input type="checkbox" data-layer="borders" /> Border crossings</label>
       <label><input type="checkbox" data-layer="routes" /> Reference road tracks</label>
@@ -233,9 +256,12 @@ const mapData = {
       },
     });
     // Points
-    layers.hubs = L.layerGroup(data.cities.filter((c: any) => c.kind === "hub").map((c: any) => pointMarker(c, divIcon('<span class="afg-dot afg-dot--hub"></span>', 18, ""), true)));
-    layers.cities = L.layerGroup(data.cities.filter((c: any) => c.kind === "city").map((c: any) => pointMarker(c, divIcon('<span class="afg-dot afg-dot--city"></span>', 12, ""), true, "city")));
+    const hubIcon = L.icon({iconUrl:"/assets/map-icons/city-hub-gold.svg",iconSize:[28,32],iconAnchor:[14,31]});
+    const cityIcon = L.icon({iconUrl:"/assets/map-icons/city-secondary-teal.svg",iconSize:[20,27],iconAnchor:[10,26]});
+    layers.hubs = L.layerGroup(data.cities.filter((c: any) => c.kind === "hub").map((c: any) => pointMarker(c, hubIcon, true)));
+    layers.cities = L.layerGroup(data.cities.filter((c: any) => c.kind === "city").map((c: any) => pointMarker(c, cityIcon, true, "city")));
     layers.attractions = L.layerGroup(data.attractions.map((a: any) => pointMarker(a, glyphIcon(a.color, a.glyph, 26))));
+    layers.experiences = L.layerGroup((data.experiencePoints || []).map((e: any) => pointMarker(e, L.icon({iconUrl:e.icon,iconSize:[30,38],iconAnchor:[15,37]}), true, "hub")));
     layers.airports = L.layerGroup(data.airports.map((a: any) => pointMarker(a, glyphIcon("#477d91", data.glyphs.airport, 30))));
     layers.borders = L.layerGroup(data.borders.map((b: any) => pointMarker(b, divIcon('<span class="afg-border-icon" aria-hidden="true"></span>', 18, ""))));
     layers.routes = L.geoJSON(routeGeo, {
@@ -246,7 +272,7 @@ const mapData = {
       },
     });
 
-    const order = ["regions", "provinces", "routes", "borders", "cities", "hubs", "attractions", "airports"];
+    const order = ["regions", "provinces", "routes", "borders", "cities", "hubs", "attractions", "experiences", "airports"];
     const sync = () => {
       order.forEach((key) => { const input = root.querySelector<HTMLInputElement>(`[data-layer="${key}"]`); const on = !!input?.checked; on ? layers[key].addTo(map) : layers[key].remove(); });
       root.querySelector<HTMLInputElement>('[data-layer="hubs"]')?.checked && (layers.hubs as any).eachLayer((m: any) => m.setZIndexOffset(500));
