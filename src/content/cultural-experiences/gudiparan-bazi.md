@@ -1,5 +1,6 @@
 ---
 title: "The Battle for the Skies: Gudiparan Bazi"
+card_title: "Gudiparan Bazi: Kite Flying"
 subtitle: "Kite flying, rooftop competition, and the chase for the azadi kite."
 card_description: "Look up over Kabul or Mazar and experience one of Afghanistan’s most cinematic street traditions."
 category: "Cultural Experiences"

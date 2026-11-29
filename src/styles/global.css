@@ -182,8 +182,8 @@ p { line-height: var(--line-body); }
 
 .floating-whatsapp {
   position: fixed;
-  right: var(--space-4);
-  bottom: var(--space-4);
+  right: calc(var(--space-4) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
   z-index: 80;
   display: inline-flex;
   align-items: center;
@@ -194,6 +194,17 @@ p { line-height: var(--line-body); }
   padding: .85rem 1rem;
   font-weight: 700;
   box-shadow: var(--shadow-raised);
+  transition: opacity var(--motion-fast) ease, visibility 0s linear 0s;
+}
+/* Step aside while a menu, popup, gallery or form field needs the space (brief 2026-11-29 §3). */
+html.site-menu-lock .floating-whatsapp,
+html.wa-hidden .floating-whatsapp,
+html.wa-yield .floating-whatsapp,
+body:has(dialog[open], .province-modal[aria-hidden="false"], .featured-modal:not([hidden]), .tour-inquiry-modal:not([hidden]), .image-lightbox[aria-hidden="false"], .atg-lightbox:not([hidden])) .floating-whatsapp {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--motion-fast) ease, visibility 0s linear var(--motion-fast);
 }
 
 .tour-modal::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(6px); }
@@ -213,7 +224,15 @@ p { line-height: var(--line-body); }
 
 @media (max-width: 640px) {
   .floating-whatsapp span { display: none; }
-  .floating-whatsapp { width: 3.35rem; height: 3.35rem; justify-content: center; padding: 0; }
+  .floating-whatsapp {
+    width: 3rem; height: 3rem; justify-content: center; padding: 0;
+    right: calc(.75rem + env(safe-area-inset-right, 0px));
+    bottom: calc(.75rem + env(safe-area-inset-bottom, 0px));
+  }
+  /* Typing in a form field: keep the field and the on-screen keyboard area clear. */
+  body:has(input:focus, textarea:focus, select:focus) .floating-whatsapp { opacity: 0; visibility: hidden; pointer-events: none; }
+  /* Room at the end of every page so the last line of content can scroll clear of the button. */
+  .site-footer { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px)) !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -251,11 +270,51 @@ p { line-height: var(--line-body); }
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgba(16, 24, 32, .9) 0%, rgba(16, 24, 32, .76) 46%, rgba(16, 24, 32, .45) 100%),
-    linear-gradient(0deg, rgba(16, 24, 32, .55) 0%, rgba(16, 24, 32, 0) 60%);
+    linear-gradient(90deg, rgba(16, 24, 32, .86) 0%, rgba(16, 24, 32, .62) 46%, rgba(16, 24, 32, .3) 100%),
+    linear-gradient(0deg, rgba(16, 24, 32, .5) 0%, rgba(16, 24, 32, 0) 60%);
 }
 @media (max-width: 720px) {
   .at-photo-hero::before {
-    background: linear-gradient(0deg, rgba(16, 24, 32, .9) 0%, rgba(16, 24, 32, .72) 100%);
+    background: linear-gradient(0deg, rgba(16, 24, 32, .88) 0%, rgba(16, 24, 32, .58) 60%, rgba(16, 24, 32, .32) 100%);
   }
+}
+
+/* Shared legal document presentation (Cancellation, Terms, Privacy) — brief 2026-11-29 §13.
+   Compact heading directly under the header, readable measure, clear hierarchy, no photo hero.
+   Presentation only: the documents' wording, dates and provisions are rendered unchanged. */
+.legal-doc { max-width: 860px; margin: 0 auto; padding: clamp(1.25rem, 3vw, 2.5rem) 1.25rem clamp(2.5rem, 5vw, 4rem); color: #101820; }
+.legal-doc.legal-doc--embedded { padding-top: 0; padding-left: 0; padding-right: 0; }
+.legal-doc > .content-card { background: #fff; border: 1px solid rgba(16,24,32,.1); border-radius: 16px; padding: clamp(1.1rem, 3vw, 2.25rem); box-shadow: 0 10px 28px rgba(21,16,9,.06); }
+.legal-doc__eyebrow { margin: 0 0 .35rem; color: #9a6517; font-size: .72rem; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; }
+.legal-doc h1 { font-family: var(--font-display); font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; margin: 0 0 1rem; color: #101820; }
+.legal-doc article h2 { font-family: var(--font-display); font-size: clamp(1.15rem, 2.2vw, 1.35rem); line-height: 1.25; margin: 1.9rem 0 .55rem; scroll-margin-top: 5.5rem; color: #101820; }
+.legal-doc article h3 { font-size: 1.02rem; margin: 1.3rem 0 .4rem; }
+.legal-doc article p, .legal-doc article li { font-size: 1rem; line-height: 1.7; color: #374151; }
+.legal-doc article p { margin: 0 0 1rem; max-width: none; }
+.legal-doc article ul { margin: 0 0 1rem; padding-left: 1.2rem; list-style: disc; }
+.legal-doc article ul.legal-numbered { list-style: none; padding-left: .4rem; }
+.legal-doc article li { margin: 0 0 .35rem; }
+.legal-doc a { color: #8a5a12; text-decoration: underline; text-underline-offset: 2px; }
+.legal-doc__related, .legal-doc__identity { margin: 1.25rem 0 0; font-size: .88rem; color: #4b5563; }
+@media (max-width: 640px) {
+  .legal-doc { padding: 1rem .875rem 2.25rem; }
+  .legal-doc.legal-doc--embedded { padding: 0; }
+  .legal-doc > .content-card { border-radius: 12px; padding: 1rem; }
+  .legal-doc article p, .legal-doc article li { font-size: .96rem; line-height: 1.65; }
+  .legal-doc article h2 { margin-top: 1.5rem; }
+}
+
+/* Shared phone card pattern (brief 2026-11-29 §2/§6): directory and service collections become compact
+   horizontal cards on phones — 108px image, 12px radius, 2-line description. Add .at-hcard-list to the grid,
+   .at-hcard to the card, .at-hcard__media to the image wrapper, .at-hcard__body to the copy and
+   .at-hcard__clamp to the description. :root + doubled classes outrank page-scoped card styles. */
+@media (max-width: 640px) {
+  :root .at-hcard-list.at-hcard-list { grid-template-columns: 1fr; gap: .7rem; }
+ :root .at-hcard.at-hcard { display: grid; grid-template-columns: 108px minmax(0, 1fr); align-items: stretch; border-radius: 12px; box-shadow: 0 6px 18px rgba(16, 24, 32, .06); }
+ :root .at-hcard.at-hcard .at-hcard__media { position: relative; width: auto; height: auto; min-height: 120px; margin: 0; aspect-ratio: auto; border-radius: 0; }
+ :root .at-hcard.at-hcard .at-hcard__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+ :root .at-hcard.at-hcard .at-hcard__media::after, :root .at-hcard.at-hcard .at-hcard__media > span:not([aria-hidden]) { display: none; }
+ :root .at-hcard.at-hcard .at-hcard__body { min-width: 0; padding: .75rem .85rem .8rem; }
+ :root .at-hcard.at-hcard .at-hcard__body h3 { font-size: 1.12rem; line-height: 1.12; letter-spacing: -.02em; margin: .25rem 0 .3rem; }
+ :root .at-hcard.at-hcard .at-hcard__clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0; font-size: .82rem; line-height: 1.42; }
 }

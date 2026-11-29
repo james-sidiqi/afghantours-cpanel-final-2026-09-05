@@ -189,9 +189,11 @@ const mapData = {
 
     const divIcon = (html: string, size: number, cls: string) => L.divIcon({ className: "afg-map-icon " + cls, html, iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
     const glyphIcon = (color: string, glyph: string, size = 28) => divIcon(`<span style="background:${color};width:${size}px;height:${size}px"><svg width="${Math.round(size * .6)}" height="${Math.round(size * .6)}" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${glyph}</svg></span>`, size, "afg-map-icon--glyph");
-    const pointMarker = (p: any, icon: any, label = false) => {
+    // labelKind: "hub" labels are always shown; "city" labels appear progressively as the map is zoomed in
+    // (brief 2026-11-29 §22: less label congestion at country zoom, especially on phones).
+    const pointMarker = (p: any, icon: any, label = false, labelKind = "hub") => {
       const m = L.marker([p.lat, p.lon], { icon, title: p.name, alt: p.name, keyboard: true, riseOnHover: true });
-      m.bindTooltip(p.name, { direction: "right", offset: [8, 0], permanent: label, className: label ? "afg-map-label" : "" });
+      m.bindTooltip(p.name, { direction: "right", offset: [8, 0], permanent: label, className: label ? `afg-map-label afg-map-label--${labelKind}` : "" });
       m.on("click", () => showCard(p));
       return m;
     };
@@ -227,7 +229,7 @@ const mapData = {
     });
     // Points
     layers.hubs = L.layerGroup(data.cities.filter((c: any) => c.kind === "hub").map((c: any) => pointMarker(c, divIcon('<span class="afg-dot afg-dot--hub"></span>', 18, ""), true)));
-    layers.cities = L.layerGroup(data.cities.filter((c: any) => c.kind === "city").map((c: any) => pointMarker(c, divIcon('<span class="afg-dot afg-dot--city"></span>', 12, ""), true)));
+    layers.cities = L.layerGroup(data.cities.filter((c: any) => c.kind === "city").map((c: any) => pointMarker(c, divIcon('<span class="afg-dot afg-dot--city"></span>', 12, ""), true, "city")));
     layers.attractions = L.layerGroup(data.attractions.map((a: any) => pointMarker(a, glyphIcon(a.color, a.glyph, 26))));
     layers.airports = L.layerGroup(data.airports.map((a: any) => pointMarker(a, glyphIcon("#477d91", data.glyphs.airport, 30))));
     layers.borders = L.layerGroup(data.borders.map((b: any) => pointMarker(b, divIcon('<span class="afg-border-icon" aria-hidden="true"></span>', 18, ""))));
@@ -260,6 +262,38 @@ const mapData = {
       map.fitBounds(layer.getBounds(), { padding: [20, 20], maxZoom: 10 });
       const info = data.provinces[select.value]; showCard({ ...info, provinceSlug: info.slug, provinceCode: select.value });
     });
+    // Progressive labels: city labels from zoom 7; hub labels stay but are set smaller on narrow screens at the widest zoom.
+    const syncLabelDensity = () => {
+      const z = map.getZoom();
+      canvas.classList.toggle("afg-labels--no-city", z < 7);
+      canvas.classList.toggle("afg-labels--sparse", z < 5.75 && canvas.clientWidth < 520);
+    };
+    map.on("zoomend", syncLabelDensity);
+    syncLabelDensity();
+
+    // "View on Map" from a province popup: focus the national map on that province (brief 2026-11-29 §19).
+    window.addEventListener("afghantours:focus-province", (event: any) => {
+      const slug = event.detail?.slug;
+      const entry = Object.entries(data.provinces).find(([, p]: any) => p.slug === slug) as any;
+      if (!entry) return;
+      const [code, info] = entry;
+      const layer = provinceLayerByCode.get(code);
+      const provincesInput = root.querySelector<HTMLInputElement>('[data-layer="provinces"]');
+      if (provincesInput && !provincesInput.checked) { provincesInput.checked = true; sync(); }
+      root.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      requestAnimationFrame(() => {
+        map.invalidateSize();
+        if (layer) {
+          map.fitBounds(layer.getBounds(), { padding: [20, 20], maxZoom: 10 });
+          layer.setStyle({ fillOpacity: 0.24, weight: 2.5 });
+          window.setTimeout(() => layers.provinces.resetStyle(layer), 2400);
+        }
+        select.value = code;
+        showCard({ ...info, provinceSlug: info.slug, provinceCode: code });
+        canvas.focus({ preventScroll: true });
+      });
+    });
+
     root.dataset.mapReady = "1";
     requestAnimationFrame(() => map.invalidateSize());
     new ResizeObserver(() => map.invalidateSize()).observe(canvas);
@@ -303,6 +337,8 @@ const mapData = {
   :global(.afg-border-icon) { display: block; width: 18px; height: 18px; box-sizing: border-box; background: #fff; border: 3px solid #a23b2a; transform: rotate(45deg); box-shadow: 0 1px 3px rgba(0, 0, 0, .35); }
   :global(.afg-map-label) { background: rgba(255, 255, 255, .88); border: 0; box-shadow: none; padding: 0 .3rem; font-size: .7rem; font-weight: 800; color: #101820; }
   :global(.afg-map-label::before) { display: none; }
+  .afg-map-canvas:global(.afg-labels--no-city) :global(.afg-map-label--city) { display: none; }
+  .afg-map-canvas:global(.afg-labels--sparse) :global(.afg-map-label--hub) { font-size: .62rem; padding: 0 .2rem; }
   @media (max-width: 720px) {
     .afg-map-toolbar { padding: .7rem; }
     .afg-map-layers { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: .2rem; scrollbar-width: thin; }

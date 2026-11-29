@@ -145,6 +145,7 @@ const culturalExperiencesCollection = defineCollection({
     title: z.string(),
 
     subtitle: z.string().optional(),
+    card_title: z.string().optional(),
     card_description: z.string().optional(),
     category: z.string().optional(),
     experience_type: z.string().optional(),

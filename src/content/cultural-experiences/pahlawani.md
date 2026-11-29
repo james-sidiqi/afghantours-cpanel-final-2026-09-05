@@ -1,5 +1,6 @@
 ---
 title: "The Dust and the Clamor: The Ancient Art of Pahlawani"
+card_title: "Pahlawani Wrestling"
 subtitle: "Traditional Afghan wrestling, neighborhood pride, and street-side food culture."
 card_description: "Watch the honor, strength, and community atmosphere of Afghan wrestling when local tournaments are available."
 category: "Cultural Experiences"

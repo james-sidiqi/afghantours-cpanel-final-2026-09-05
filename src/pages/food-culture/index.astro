@@ -371,11 +371,6 @@ const experienceGroups = [
         href: '/cultural-experiences/afghan-carpets/',
         description: `Artisan visits to Turkmen and Northern weaving families producing world-famous hand-knotted Afghan wool carpets (Mauri, Khal Mohammadi) using natural vegetable dyes and traditional loom techniques.`,
       },
-      {
-        title: 'Kabobs, Sweets & Northern Hospitality',
-        href: '/restaurants/sweet-streets-of-mazar/',
-        description: `Northern culinary traditions connecting street-side shish kabobs with regional desserts, crispy Qatlama Mazari pastry, and sesame halva alongside Buzkashi sports and old-city travel days.`,
-      },
     ],
   },
   {
@@ -514,13 +509,11 @@ const categories = [
       <div class="food-hero-copy">
         <p>Food & Culture</p>
 
-        <h1 id="food-title">Destination-Linked Planning</h1>
+        <h1 id="food-title">Afghan Food &amp; Culture</h1>
 
         <p class="lead">
-          Food organized by how travelers actually experience Afghanistan.
-          Afghan food is part of the journey: meals, tea, seasonal produce,
-          bazaars, bakeries, orchards, and regional specialties all help
-          travelers understand the places they visit.
+          Meals, tea, seasonal produce, bazaars, bakeries and regional
+          specialties that help travelers understand the places they visit.
         </p>
 
         <div class="food-hero-actions">
@@ -1193,4 +1186,46 @@ const categories = [
 
   .food-card__noimg { display:flex; align-items:center; justify-content:center; width:100%; height:100%; min-height:200px; padding:1rem;
     background:linear-gradient(135deg,#0f241b,#163a2a); color:#f3e7c8; font-family:Georgia,'Times New Roman',serif; font-size:1.25rem; text-align:center; }
+
+  /* Brief 2026-11-29 §8/§18: compact video hero (static poster/image fallback kept) and
+     image-led compact food browsing on phones: photo, name, regional label, short line, link. */
+  @media (max-width: 720px) {
+    .food-hero { min-height: 340px !important; align-items: flex-end; }
+    .food-hero-shade { background: linear-gradient(0deg, rgba(16,24,32,.88) 0%, rgba(16,24,32,.55) 60%, rgba(16,24,32,.28) 100%); }
+    .food-hero-copy { width: calc(100% - 1.75rem); padding: 2.25rem 0 1.5rem; }
+    .food-hero h1 { font-size: clamp(1.9rem, 8.6vw, 2.4rem) !important; line-height: 1.05 !important; margin: .4rem 0 .5rem !important; }
+    .food-hero .lead { font-size: .95rem !important; line-height: 1.5 !important; margin: 0 !important; }
+    .food-hero-actions { margin-top: 1rem !important; gap: .5rem !important; }
+    .food-hero-actions a { min-height: 44px; padding: .6rem .95rem !important; font-size: .74rem !important; }
+    .category-section, .content-section { padding: 2rem 0 !important; }
+    .section-head { margin-bottom: 1rem !important; }
+    .section-head h2, .editorial-band h2 { font-size: clamp(1.65rem, 7.4vw, 2rem) !important; line-height: 1.08 !important; }
+    .section-head p:not(.kicker) { font-size: .95rem !important; line-height: 1.55 !important; }
+    .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: .6rem !important; }
+    .category-card { min-height: 0 !important; padding: .85rem !important; border-radius: 12px !important; }
+    .category-card h3 { font-size: 1.12rem !important; margin: .35rem 0 !important; line-height: 1.12 !important; }
+    .category-card p { font-size: .8rem !important; line-height: 1.4 !important; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .category-card b, .category-card strong { margin-top: .45rem !important; font-size: .68rem !important; }
+    .premium-grid, .premium-grid.small { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: .6rem !important; }
+    .premium-grid .food-card { padding: 0 0 .75rem !important; border-radius: 12px !important; overflow: hidden; }
+    .premium-grid .food-card__image { width: 100% !important; margin: 0 0 .55rem !important; aspect-ratio: 4 / 3 !important; border-radius: 0 !important; }
+    .premium-grid .food-card__noimg { min-height: 0 !important; font-size: 1rem !important; }
+    .premium-grid .food-card > p, .premium-grid .food-card > h3, .premium-grid .food-card > span, .premium-grid .food-card > a { margin-left: .7rem !important; margin-right: .7rem !important; }
+    .premium-grid .food-card > p { font-size: .6rem !important; letter-spacing: .1em !important; line-height: 1.3 !important; }
+    .premium-grid .food-card h3 { font-size: 1.05rem !important; line-height: 1.12 !important; margin-top: .25rem !important; margin-bottom: .25rem !important; }
+    .premium-grid .food-card > span { font-size: .8rem !important; line-height: 1.4 !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .premium-grid .food-card > a { margin-top: auto !important; padding-top: .45rem !important; min-height: 32px; font-size: .74rem !important; }
+    .experience-row { padding: .9rem !important; border-radius: 12px !important; }
+    .experience-row h3 { font-size: 1.15rem !important; }
+  }
+  /* Narrowest phones: compact horizontal cards instead of a cramped two-column grid. */
+  @media (max-width: 359px) {
+    .premium-grid, .premium-grid.small { grid-template-columns: 1fr !important; }
+    .premium-grid .food-card { display: grid !important; grid-template-columns: 100px 1fr; grid-template-rows: auto auto 1fr auto; column-gap: .7rem; padding: 0 !important; }
+    .premium-grid .food-card__image { grid-row: 1 / span 4; aspect-ratio: auto !important; height: 100% !important; min-height: 110px; margin: 0 !important; }
+    .premium-grid .food-card > p, .premium-grid .food-card > h3, .premium-grid .food-card > span, .premium-grid .food-card > a { margin-left: 0 !important; }
+    .premium-grid .food-card > p { margin-top: .6rem !important; }
+    .premium-grid .food-card > a { padding-bottom: .55rem; }
+    .category-grid { grid-template-columns: 1fr !important; }
+  }
 </style>

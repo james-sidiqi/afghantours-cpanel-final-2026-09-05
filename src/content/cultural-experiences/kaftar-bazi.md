@@ -1,5 +1,6 @@
 ---
 title: "Symphony of the Skies: The Rooftop World of Kaftar Bazi"
+card_title: "Kaftar Bazi: Rooftop Pigeons"
 subtitle: "Kabul’s pigeon-flying culture, rooftop rivalries, and quiet urban refuge."
 card_description: "Experience Kabul rooftops, pigeon lofts, and the social world of kaftar bazi when private access can be arranged."
 category: "Cultural Experiences"

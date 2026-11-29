@@ -32,20 +32,23 @@ const extraItems = allItems.filter((i) => ADDITIONAL.has(i.slug));
   image={items[0]?.image}
 >
   <section class="act-hero at-photo-hero">
-    <img class="at-photo-hero__media" src="/assets/images/experiences/activities/hiking/hero.webp" alt="" aria-hidden="true" decoding="async" fetchpriority="high" />
+    <img class="at-photo-hero__media" src="/assets/images/experiences/activities/skiing/gallery-02.webp" alt="" aria-hidden="true" decoding="async" fetchpriority="high" width="1290" height="885" />
     <div class="act-wrap">
       <p class="section-kicker">Activities</p>
-      <h1>Activities across Afghanistan</h1>
+      <h1>Activities in Afghanistan</h1>
+      <p>Discover Afghanistan through outdoor adventures, cultural encounters and authentic local experiences.</p>
+    </div>
+  </section>
+
+  <aside class="act-specialist" aria-label="Expeditions">
+    <div class="act-wrap">
       <p>
-        Eight ways to spend your days — hiking, fishing, trekking, skiing, shopping, sightseeing, horse riding and cycling —
-        arranged by our local team from the cities and valleys you visit. We match each one to the season and confirm the details with you as we plan.
-      </p>
-      <p class="act-note">
-        Planning a ski expedition or a Noshaq climb? Our
+        Hiking, fishing, trekking, skiing, shopping, sightseeing, horse riding and cycling, arranged by our local team
+        and matched to the season. Planning a ski expedition or a Noshaq climb? Our
         <a href="/specialist-services/">Specialist Services</a> team supports expeditions end to end.
       </p>
     </div>
-  </section>
+  </aside>
 
   <section class="act-list">
     <div class="act-wrap">
@@ -85,19 +88,20 @@ const extraItems = allItems.filter((i) => ADDITIONAL.has(i.slug));
 </BaseLayout>
 
 <style>
-  .act-hero, .act-list { padding: clamp(3rem, 6vw, 5rem) 0; }
-  .act-list { background: #fbf6ed; color: #101820; }
+  .act-hero { padding: clamp(3.25rem, 6vw, 5rem) 0; min-height: clamp(260px, 30vw, 380px); display: flex; align-items: flex-end; }
+  .act-list { padding: clamp(1.5rem, 4vw, 3rem) 0 clamp(2.5rem, 5vw, 4rem); background: #fbf6ed; color: #101820; }
   .act-hero { color: #fff; }
+  .act-hero .at-photo-hero__media { object-position: center 40%; }
   .act-hero .section-kicker { color: var(--at-gold-light); opacity: 1; font-weight: 900; letter-spacing: .22em; }
-  .act-hero p { color: rgba(255,255,255,.92); }
-  .act-note a { color: #fff; }
+  .act-hero p { color: rgba(255,255,255,.94); }
   .act-wrap { width: min(1120px, calc(100% - 2rem)); margin: 0 auto; }
   .section-kicker { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; opacity: 0.7; margin: 0 0 0.75rem; }
-  .act-hero h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 1rem; }
-  .act-hero p { max-width: 48rem; line-height: 1.6; }
-  .act-note { margin-top: 1rem; font-size: 0.95rem; }
-  .act-note a { text-decoration: underline; }
-  .act-extra { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+  .act-hero h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 .75rem; }
+  .act-hero p { max-width: 42rem; line-height: 1.6; margin: 0; }
+  .act-specialist { background: #fbf6ed; color: #374151; padding: 1.25rem 0 0; }
+  .act-specialist p { margin: 0; max-width: 52rem; font-size: .95rem; line-height: 1.6; }
+  .act-specialist a { color: #8a5a12; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+  .act-extra { margin-top: clamp(2rem, 5vw, 3.5rem); }
   .act-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
   .act-card { display: flex; flex-direction: column; background: #fff; border-radius: 16px; overflow: hidden; color: inherit; text-decoration: none; box-shadow: 0 10px 30px rgba(16,24,32,0.06); }
   .act-card img { aspect-ratio: 16/10; object-fit: cover; width: 100%; }
@@ -106,4 +110,23 @@ const extraItems = allItems.filter((i) => ADDITIONAL.has(i.slug));
   .act-card-copy h2 { margin: 0; font-size: 1.25rem; }
   .act-card-copy p { margin: 0; line-height: 1.5; font-size: 0.95rem; opacity: 0.9; }
   .act-card-copy strong { margin-top: 0.35rem; font-size: 0.9rem; }
+
+  /* Phones: compact horizontal directory cards (brief §6/§11) — photo left at a fixed width, copy right. */
+  @media (max-width: 640px) {
+    .act-hero { min-height: 250px; padding: 2.25rem 0 1.5rem; }
+    .act-hero h1 { font-size: clamp(1.9rem, 8.6vw, 2.35rem); line-height: 1.05; margin-bottom: .5rem; }
+    .act-hero p { font-size: .95rem; line-height: 1.5; }
+    .act-wrap { width: calc(100% - 1.75rem); }
+    .act-specialist { padding-top: 1rem; }
+    .act-specialist p { font-size: .9rem; line-height: 1.55; }
+    .act-list { padding-top: 1rem; }
+    .act-grid { grid-template-columns: 1fr; gap: .7rem; }
+    .act-card { display: grid; grid-template-columns: 104px 1fr; border-radius: 12px; box-shadow: 0 6px 18px rgba(16,24,32,.06); }
+    .act-card img { aspect-ratio: auto; height: 100%; min-height: 112px; }
+    .act-card-copy { padding: .75rem .85rem; gap: .2rem; align-content: center; }
+    .act-card-copy small { font-size: .62rem; }
+    .act-card-copy h2 { font-size: 1.08rem; line-height: 1.15; }
+    .act-card-copy p { font-size: .85rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .act-card-copy strong { font-size: .8rem; margin-top: .15rem; }
+  }
 </style>

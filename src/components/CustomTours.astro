@@ -8,25 +8,25 @@ const cards = [
     title: 'Build My Journey',
     label: 'Custom Journey',
     image: '/assets/images/experiences/activities/horse-riding/hero.webp',
-    text: 'Private leisure planning with no predetermined duration, itinerary, route, or package price.',
+    text: 'Your dates, destinations and travel preferences.',
     href: '/custom-requests/',
-    cta: 'Start Build My Journey'
+    cta: 'Start planning'
   },
   {
     title: 'Specialist Services',
     label: 'Proposal-led logistics',
     image: '/assets/images/custom-tours/photography-tour/hero.webp',
-    text: 'Photography, research, media, business, and expedition support — not fixed tour packages.',
+    text: 'Media, research, business and expedition support.',
     href: '/specialist-services/',
-    cta: 'Browse specialist services'
+    cta: 'View services'
   },
   {
     title: 'Return Journeys',
     label: 'Diaspora & veterans',
     image: '/assets/images/custom-tours/veteran-return/hero.webp',
-    text: 'Heritage returns and veterans, contractors, and diplomats visits — distinct from leisure tours.',
+    text: 'Personal heritage journeys and return visits.',
     href: '/return-journeys/',
-    cta: 'Explore return journeys'
+    cta: 'Explore journeys'
   }
 ];
 ---
@@ -132,9 +132,12 @@ const cards = [
     grid-template-columns: 1fr;
     gap: .9rem;
   }
+  /* Shared horizontal card: fixed-width photo that always fills the card height (no gaps above/below). */
   .custom-card {
     display: grid;
     grid-template-columns: 140px 1fr;
+    align-items: stretch;
+    min-height: 124px;
     background: #fff;
     border: 1px solid #e3d7c5;
     border-radius: .75rem;
@@ -142,14 +145,16 @@ const cards = [
     text-decoration: none;
     color: inherit;
   }
+  .custom-card__image { position: relative; min-height: 100%; background: #101820; }
   .custom-card__image img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    min-height: 130px;
     object-fit: cover;
     display: block;
   }
-  .custom-card__content { padding: 1rem 1.1rem; display: grid; gap: .35rem; }
+  .custom-card__content { padding: .9rem 1rem; display: grid; align-content: center; gap: .3rem; }
   .custom-card__label {
     margin: 0;
     color: var(--at-gold-text);
@@ -162,11 +167,27 @@ const cards = [
     margin: 0;
     font-family: var(--font-display);
     font-size: 1.25rem;
+    line-height: 1.15;
   }
-  .custom-card__text { margin: 0; color: var(--at-text); line-height: 1.55; font-size: .92rem; }
-  .custom-card__cta { color: #b98237; font-weight: 800; font-size: .88rem; }
+  .custom-card__text { margin: 0; color: var(--at-text); line-height: 1.5; font-size: .92rem; }
+  .custom-card__cta { color: #8a5a12; font-weight: 800; font-size: .86rem; }
   @media (max-width: 900px) {
     .custom-wrap { grid-template-columns: 1fr; }
-    .custom-card { grid-template-columns: 110px 1fr; }
+    .custom-card { grid-template-columns: 112px 1fr; }
+  }
+  @media (max-width: 640px) {
+    .custom-tours-section { padding: 1.75rem 0; }
+    .custom-wrap { width: calc(100% - 1.75rem); gap: 1rem; }
+    .custom-copy h2 { font-size: clamp(1.6rem, 7vw, 1.95rem); margin: .4rem 0 .6rem; }
+    .custom-intro { font-size: .94rem; line-height: 1.55; margin: 0; }
+    .custom-main-button { margin-top: .85rem; min-height: 44px; display: inline-flex; align-items: center; }
+    .custom-helper { margin-top: .6rem; font-size: .88rem; }
+    .custom-service-note { display: none; }
+    .custom-grid { gap: .7rem; }
+    .custom-card { grid-template-columns: 104px 1fr; min-height: 112px; }
+    .custom-card__content { padding: .75rem .85rem; gap: .2rem; }
+    .custom-card h3 { font-size: 1.12rem; }
+    .custom-card__text { font-size: .86rem; line-height: 1.45; }
+    .custom-card__cta { font-size: .82rem; padding-top: .15rem; }
   }
 </style>

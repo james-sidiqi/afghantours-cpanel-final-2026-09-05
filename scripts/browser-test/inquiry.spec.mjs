@@ -53,9 +53,18 @@ test('tour dialog traps focus and Escape restores the opener', async ({ page }) 
 test('featured booking labels and Weekend options match the catalog', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('[data-featured-section]')).toContainText('Scheduled Departure · Private Tour');
-  await page.locator('[data-featured-select]').filter({ hasText: 'Weekend in Kabul' }).click();
-  await page.locator('[data-featured-panel].is-active [data-featured-open]').click();
-  await page.locator('[data-featured-modal-contact]').click();
+  if (page.viewportSize().width < 768) {
+    // Phones use the swipe carousel (brief 2026-11-29 §4): one itinerary link per card, booking from the tour page.
+    const slide = page.locator('.featured-slide').filter({ hasText: 'Weekend in Kabul' });
+    await expect(slide).toContainText('Scheduled Departure · Private Tour');
+    await slide.getByRole('link', { name: /View itinerary/ }).click();
+    await expect(page).toHaveURL(/\/tours\/weekend-in-kabul\/$/);
+    await page.locator('a[href*="/contact/"][href*="entity_slug=weekend-in-kabul"]').first().click();
+  } else {
+    await page.locator('[data-featured-select]').filter({ hasText: 'Weekend in Kabul' }).click();
+    await page.locator('[data-featured-panel].is-active [data-featured-open]').click();
+    await page.locator('[data-featured-modal-contact]').click();
+  }
   const form = page.locator('[data-tour-inquiry-form]');
   await expect(form).toBeVisible();
   await expect(form.locator('[data-inquiry-arrival-row]')).toBeVisible();

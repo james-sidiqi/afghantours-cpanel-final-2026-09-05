@@ -1,5 +1,6 @@
 ---
 title: "Afghan Weddings: Hospitality, Family, and the Wedding Feast"
+card_title: "Afghan Weddings"
 subtitle: "Family ceremony, hospitality, dress, and the grand Afghan table."
 card_description: "Learn about Afghan wedding traditions, feast culture, family ceremony, and the hospitality surrounding major celebrations."
 category: "Cultural Experiences"

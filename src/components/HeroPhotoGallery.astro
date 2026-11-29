@@ -1,28 +1,43 @@
 ---
 import { altFor } from '../data/photoCredits';
-import { isRejectedImage } from '../data/rejectedImages';
-const { title, eyebrow = '', description = '', hero, photos = [], tags = [], breadcrumb = [], actions = [] } = Astro.props;
-const images = [...new Set([hero, ...photos].filter(src => src && !isRejectedImage(src)))];
-const visible = images.slice(0,5);
+import { isRejectedImage, imageSha256 } from '../data/rejectedImages';
+import fs from 'node:fs';
+import path from 'node:path';
+const { title, eyebrow = '', description = '', hero, heroAlt = '', photos = [], tags = [], breadcrumb = [], actions = [] } = Astro.props;
+// Gallery rules (brief 2026-11-29 §7): only real, approved photographs that exist on disk; no placeholders,
+// no rejected files, no byte-identical duplicates under another name, no padding with repeats.
+const onDisk = (src) => { try { return fs.existsSync(path.join(process.cwd(), 'public', String(src).replace(/^\/+/, ''))); } catch { return false; } };
+const seen = new Set();
+const images = [hero, ...photos].filter((src) => {
+  if (!src || /\/placeholders\//.test(String(src)) || isRejectedImage(src) || !onDisk(src)) return false;
+  const key = imageSha256(src) || String(src);
+  if (seen.has(key)) return false;
+  seen.add(key);
+  return true;
+});
+const banner = images[0] || null;
+const single = images.length === 1;
+const visible = single ? [] : images.slice(0, 5);
+const altOf = (src, i) => (i === 0 && heroAlt) ? heroAlt : altFor(src, title + ' — photo ' + (i + 1));
 ---
 <section class="photo-hero" data-photo-hero aria-label={title + ' photographs'}>
-  <div class="photo-hero__banner" style={`--photo-banner: url("${hero}")`}>
+  <div class:list={['photo-hero__banner', single && 'photo-hero__banner--single', !banner && 'photo-hero__banner--plain']} style={banner ? `--photo-banner: url("${banner}")` : undefined}>
   {breadcrumb.length > 0 && <nav class="photo-hero__crumbs" aria-label="Breadcrumb">{breadcrumb.map((b,i) => <>{i > 0 && <span aria-hidden="true">›</span>}<a href={b.href}>{b.label}</a></>)}</nav>}
   <div class="photo-hero__intro">
     {eyebrow && <p class="photo-hero__kicker">{eyebrow}</p>}
     <h1>{title}</h1>
     {description && <p class="photo-hero__description">{description}</p>}
     {tags.length > 0 && <div class="photo-hero__tags">{tags.map(tag => <span>{tag}</span>)}</div>}
-    {actions.length > 0 && <div class="photo-hero__actions">{actions.map((a,i) => <a class:list={['photo-hero__action', i === 0 && 'photo-hero__action--primary']} href={a.href}>{a.label}</a>)}</div>}
+    {(actions.length > 0 || single) && <div class="photo-hero__actions">{actions.map((a,i) => <a class:list={['photo-hero__action', i === 0 && 'photo-hero__action--primary']} href={a.href}>{a.label}</a>)}{single && <button type="button" class="photo-hero__action photo-hero__action--photo" data-photo-index="0">View photo</button>}</div>}
   </div>
   </div>
-  <div class:list={['photo-hero__mosaic', 'photo-hero__mosaic--'+visible.length]}>
+  {visible.length > 1 && <div class:list={['photo-hero__mosaic', 'photo-hero__mosaic--'+visible.length]}>
     {visible.map((src,i) => <button type="button" class:list={['photo-hero__tile',i===0&&'photo-hero__tile--lead']} data-photo-index={i} aria-label={'Open photo '+(i+1)+' of '+images.length}>
-      <img src={src} alt={altFor(src,title+' — photo '+(i+1))} loading={i===0?'eager':'lazy'} fetchpriority={i===0?'high':'auto'} />
+      <img src={src} alt={altOf(src,i)} loading={i===0?'eager':'lazy'} fetchpriority={i===0?'high':'auto'} decoding="async" />
     </button>)}
-    {images.length > 1 && <button type="button" class="photo-hero__all" data-photo-index="0"><span aria-hidden="true">▦</span> View all {images.length} photos</button>}
-  </div>
-  <script type="application/json" data-photo-list set:html={JSON.stringify(images.map((src,i)=>({src,alt:altFor(src,title+' — photo '+(i+1))}))).replace(/</g,'\\u003c')}></script>
+    {images.length > 1 && <button type="button" class="photo-hero__all" data-photo-index="0" data-hide-whatsapp><span aria-hidden="true">▦</span> View all {images.length} photos</button>}
+  </div>}
+  <script type="application/json" data-photo-list set:html={JSON.stringify(images.map((src,i)=>({src,alt:altOf(src,i)}))).replace(/</g,'\\u003c')}></script>
   <dialog class="photo-viewer" data-photo-viewer aria-label={title+' photo gallery'}>
     <div class="photo-viewer__bar"><span data-photo-counter></span><button type="button" data-photo-close aria-label="Close gallery">×</button></div>
     <div class="photo-viewer__stage">
@@ -67,7 +82,12 @@ const visible = images.slice(0,5);
 .photo-viewer__strip button{padding:2px;flex:0 0 86px;border:2px solid transparent;border-radius:4px}
 .photo-viewer__strip button[aria-current=true]{border-color:#dca54a}
 .photo-viewer__strip img{display:block;width:82px;height:60px;object-fit:cover}
-@media(max-width:640px){.photo-hero{padding:1rem 1rem 1.5rem}.photo-hero__mosaic{display:flex;height:290px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:10px;gap:0}.photo-hero__tile{flex:0 0 100%;scroll-snap-align:start}.photo-hero__all{position:sticky;right:.65rem;bottom:.65rem;align-self:flex-end;white-space:nowrap;flex-shrink:0;margin-left:-9rem;margin-right:.65rem;margin-bottom:.65rem}.photo-viewer__stage{grid-template-columns:35px 1fr 35px}.photo-viewer__strip{justify-content:flex-start}}
+.photo-hero__banner--single{min-height:clamp(260px,30vw,360px);display:flex;flex-direction:column;justify-content:flex-end}
+.photo-hero__banner--single::before{background:linear-gradient(90deg,rgba(16,24,32,.9),rgba(16,24,32,.62) 55%,rgba(16,24,32,.28)),var(--photo-banner) center 45%/cover no-repeat}
+.photo-hero__banner--plain::before{background:linear-gradient(120deg,#101820,#1b2a35)}
+.photo-hero__action--photo{background:rgba(255,255,255,.12);cursor:pointer;font:inherit;font-size:.8rem;font-weight:750}
+.photo-hero__action{min-height:44px}
+@media(max-width:640px){.photo-hero{padding:.75rem .75rem 1rem}.photo-hero__banner{border-radius:12px;padding:1rem}.photo-hero__crumbs{margin-bottom:.7rem;font-size:.72rem}.photo-hero__intro h1{font-size:clamp(1.85rem,8.4vw,2.3rem);line-height:1.05}.photo-hero__description{font-size:.94rem;line-height:1.5;margin-top:.45rem}.photo-hero__tags{margin-top:.6rem;gap:.4rem}.photo-hero__actions{margin-top:.75rem;gap:.5rem}.photo-hero__action{padding:.55rem .8rem;font-size:.78rem}.photo-hero__mosaic{height:236px;margin-top:.6rem}.photo-hero__banner--single{min-height:250px}.photo-hero__mosaic{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:10px;gap:0}.photo-hero__tile{flex:0 0 100%;scroll-snap-align:start}.photo-hero__all{position:sticky;right:.65rem;bottom:.65rem;align-self:flex-end;white-space:nowrap;flex-shrink:0;margin-left:-9rem;margin-right:.65rem;margin-bottom:.65rem}.photo-viewer__stage{grid-template-columns:35px 1fr 35px}.photo-viewer__strip{justify-content:flex-start}}
 </style>
 <script>
 document.querySelectorAll<HTMLElement>('[data-photo-hero]').forEach(root=>{

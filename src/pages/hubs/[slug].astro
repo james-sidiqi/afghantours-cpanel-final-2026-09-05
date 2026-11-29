@@ -94,7 +94,7 @@ const cultural = culturalRels.map((rel) => {
   const md = culturalBySlug.get(rel.experience_slug);
   return {
     slug: rel.experience_slug,
-    title: md?.data?.title || rel.experience_slug,
+    title: md?.data?.card_title || md?.data?.title || rel.experience_slug,
     href: `/cultural-experiences/${rel.experience_slug}/`,
     access_type: rel.access_type,
     image: getCulturalExperienceImage({

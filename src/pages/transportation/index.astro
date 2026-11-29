@@ -10,6 +10,7 @@ const routeSupport = [
     text: 'Start and finish your trip with private pickup or drop-off coordinated around your flight, luggage, hotel, and first-day plan.',
     meta: 'Typical vehicle: Private sedan or SUV',
     image: '/assets/images/transport/airports/kabul-city/hero.webp',
+    focus: 'center 55%',
     href: '/contact/?type=transportation&topic=Airport%20Transfers',
     cta: 'Request Transfer',
   },
@@ -19,6 +20,7 @@ const routeSupport = [
     text: 'Move comfortably between hotels, historic sites, markets, restaurants, meetings, and neighborhoods with transport built around your day.',
     meta: 'Typical vehicle: Sedan, SUV, or private van',
     image: '/assets/images/transport/budget/taxi/hero.webp',
+    focus: 'center 55%',
     href: '/contact/?type=transportation&topic=City%20Movement',
     cta: 'Add City Transport',
   },
@@ -28,6 +30,7 @@ const routeSupport = [
     text: 'Travel between major destinations in a private vehicle selected for the road, journey time, group size, luggage, and comfort you expect.',
     meta: 'Typical vehicle: Toyota Land Cruiser or 4Runner',
     image: '/assets/images/transport/standard/suv/hero.webp',
+    focus: 'center 62%',
     href: '/contact/?type=transportation&topic=Private%20Overland%20Travel',
     cta: 'Build My Road Route',
   },
@@ -37,6 +40,7 @@ const routeSupport = [
     text: 'Reach Bamyan, Wakhan, mountain passes, and remote provincial routes with higher-clearance vehicles chosen for terrain and seasonal conditions.',
     meta: 'Typical vehicle: High-clearance 4x4',
     image: '/assets/images/transport/roads/jalalabad-parun/hero.webp',
+    focus: 'center 65%',
     href: '/contact/?type=transportation&topic=Mountain%20and%20Remote%20Access',
     cta: 'Plan Remote Access',
   },
@@ -46,6 +50,7 @@ const routeSupport = [
     text: 'When flying makes more sense than driving, we can build scheduled domestic flights into the route and coordinate the ground movements around them.',
     meta: 'Mode: Scheduled domestic flight + ground transfer',
     image: '/assets/images/transport/airlines/kam-air/hero.webp',
+    focus: 'center 50%',
     href: '/contact/?type=transportation&topic=Domestic%20Flight%20Coordination',
     cta: 'Check Flight Options',
   },
@@ -55,6 +60,7 @@ const routeSupport = [
     text: 'For media teams, business delegations, professional visitors, and premium travelers, we can plan transport around equipment, privacy, comfort, and operational needs.',
     meta: 'Available: Premium and specialist vehicles on request',
     image: '/assets/images/transport/luxury/armored-suv/hero.webp',
+    focus: 'center 60%',
     href: '/contact/?type=transportation&topic=Special%20Transport%20Needs',
     cta: 'Request a Transport Plan',
   },
@@ -152,14 +158,15 @@ const planningFactors = [
       <p>Each service can be added to a custom tour or combined into a complete transportation plan.</p>
     </div>
 
-    <div class="support-grid">
+    <div class="support-grid at-hcard-list">
       {routeSupport.map((item) => (
-        <article class="support-card">
-          <div class="support-card__image">
-            <img src={item.image} alt={item.title} loading="lazy" />
+        <article class="support-card at-hcard">
+          <div class="support-card__image at-hcard__media">
+            <img src={item.image} alt={item.title} loading="lazy" decoding="async" style={item.focus ? `object-position:${item.focus}` : undefined} />
             <span>{item.label}</span>
           </div>
-          <div class="support-card__body">
+          <div class="support-card__body at-hcard__body">
+            <p class="support-card__label">{item.label}</p>
             <h3>{item.title}</h3>
             <p>{item.text}</p>
             <div class="service-meta">{item.meta}</div>
@@ -304,6 +311,7 @@ const planningFactors = [
   .support-card__image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.55), transparent 55%); }
   .support-card__image span { position: absolute; left: 1rem; bottom: 1rem; z-index: 1; display: inline-flex; border-radius: 999px; background: rgba(255,255,255,.92); color: #11100d; padding: .45rem .7rem; font-size: .68rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
   .support-card__body { padding: 1.25rem; display: flex; flex-direction: column; flex: 1; }
+  .support-card__label { display: none; }
   .support-card h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; color: #101820; font-size: 1.55rem; line-height: 1.05; letter-spacing: -0.035em; }
   .support-card p { margin: .75rem 0 0; color: #5d554b; line-height: 1.65; font-size: .94rem; }
   .service-meta { margin-top: 1rem; border-top: 1px solid rgba(16,24,32,.08); padding-top: .85rem; color: #796232; font-size: .76rem; font-weight: 900; line-height: 1.35; }
@@ -498,4 +506,39 @@ const planningFactors = [
 
   /* TRANSPORT-HERO-TEXT-COLOR-END */
 
+
+  /* Brief 2026-11-29 §8/§12: shared faded navy hero treatment and compact phone service cards. */
+  .transport-hero-new { min-height: clamp(360px, 40vw, 520px); background: #101820; }
+  .transport-hero-new__shade {
+    background:
+      linear-gradient(90deg, rgba(16,24,32,.86) 0%, rgba(16,24,32,.62) 38%, rgba(16,24,32,.26) 70%, rgba(16,24,32,.08) 100%),
+      linear-gradient(0deg, rgba(16,24,32,.4) 0%, transparent 45%);
+  }
+  .transport-hero-new h1 { text-shadow: 0 2px 12px rgba(16,24,32,.25); }
+  @media (max-width: 720px) {
+    .transport-hero-new { min-height: 300px; align-items: flex-end; }
+    .transport-hero-new__shade { background: linear-gradient(0deg, rgba(16,24,32,.88) 0%, rgba(16,24,32,.56) 60%, rgba(16,24,32,.3) 100%); }
+    .transport-hero-new__inner { width: calc(100% - 1.75rem); padding: 2.25rem 0 1.5rem; }
+    .transport-hero-new__eyebrow { margin-bottom: .5rem; font-size: .66rem; }
+    .transport-hero-new h1 { font-size: clamp(1.9rem, 8.6vw, 2.4rem); line-height: 1.05; letter-spacing: -.035em; }
+    .transport-hero-new__text { margin-top: .6rem; font-size: .95rem; line-height: 1.5; }
+    .transport-hero-new__cta { margin-top: 1rem; min-height: 44px; padding: .65rem 1rem; font-size: .72rem; }
+    h2 { font-size: clamp(1.65rem, 7.4vw, 2rem); line-height: 1.06; letter-spacing: -.03em; }
+    .transport-intro, .support-section, .planning-section { padding: 2rem .875rem; }
+    .route-cta { padding: 2rem .875rem 2.5rem; }
+    .transport-intro p:last-of-type { margin-top: .75rem; font-size: .95rem; line-height: 1.6; }
+    .intro-trust { margin-top: .9rem; gap: .4rem; }
+    .intro-trust span { padding: .35rem .6rem; font-size: .7rem; }
+    .support-header { margin-bottom: 1rem; }
+    .support-header p:last-child { font-size: .95rem; line-height: 1.55; margin-top: .5rem; }
+    .support-grid { gap: .7rem; }
+    .support-card .support-card__label { display: block; margin: 0 0 .2rem; color: #9a6517; font-size: .62rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; line-height: 1.2; }
+    .support-card p { margin-top: .3rem; font-size: .85rem; line-height: 1.45; }
+    .service-meta { margin-top: .45rem; padding-top: .45rem; font-size: .72rem; }
+    .support-card a { width: auto; transform: none; margin-top: .55rem; min-height: 40px; padding: .5rem .85rem; font-size: .74rem; }
+    .planning-panel { padding: 1rem; border-radius: 16px; gap: 1rem; }
+    .planning-list article { padding: .8rem; border-radius: 12px; }
+    .route-cta__copy, .route-steps { border-radius: 16px; padding: 1.1rem; }
+    .route-step h3, .route-form h3 { font-size: 1.6rem; }
+  }
 </style>

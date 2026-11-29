@@ -75,6 +75,9 @@ const heroImage =
   item.thumbnail_path ||
   '/assets/images/placeholders/default-attraction.webp';
 
+// Placeholder graphics are never shown as attraction photographs (brief §7: no generic placeholders).
+const heroIsPhoto = !/\/placeholders\//.test(String(heroImage));
+
 
 const shortDescription =
   item.desc_short ||
@@ -356,100 +359,20 @@ const provinceHref =
        ATTRACTION HERO
        ===================================================== -->
 
-  {item.slug === 'baburs-gardens' ? (
-    <HeroPhotoGallery title={title} eyebrow={[province,regionDisplay].filter(Boolean).join(' · ')} description={shortDescription} hero={heroImage} photos={galleryImages} tags={tags}
-      breadcrumb={[{href:'/',label:'Home'},{href:'/attractions/',label:'Attractions'},{href:provinceHref,label:province}]}
-      actions={[{href:'#explore-attraction',label:'Explore this place'},{href:contactHref,label:ov.ctaLabel || 'Ask about visiting'}]} />
-  ) : (
-  <section class:list={['attraction-hero', ov.heroLayout === 'panorama' && 'attraction-hero--panorama']}>
-
-    <img
-      class="attraction-hero-image"
-      src={heroImage}
-      srcset={ov.heroSrcset}
-      sizes={ov.heroSrcset ? '100vw' : undefined}
-      alt={ov.heroAlt ?? ATTRACTION_IMAGE_ALT[item.slug] ?? altFor(heroImage, title)}
-      fetchpriority="high"
-    />
-
-    <div
-      class="attraction-hero-overlay"
-      aria-hidden="true"
-    ></div>
-
-    <div class="attraction-hero-inner">
-
-      <nav
-        class="attraction-breadcrumbs"
-        aria-label="Breadcrumb"
-      >
-        <a href="/">Home</a>
-        <span>›</span>
-
-        <a href="/attractions/">
-          Attractions
-        </a>
-
-        {province && (
-          <>
-            <span>›</span>
-
-            <a href={provinceHref}>
-              {province}
-            </a>
-          </>
-        )}
-      </nav>
-
-
-      <div class="attraction-hero-copy">
-
-        <p class="hero-kicker">
-          {[province, regionDisplay]
-            .filter(Boolean)
-            .join(' · ') || 'Afghanistan'}
-        </p>
-
-        <h1>{title}</h1>
-
-        <p class="hero-description">
-          {shortDescription}
-        </p>
-
-
-        {tags.length > 0 && (
-          <div class="hero-tags">
-            {tags.map((tag) => (
-              <span>{tag}</span>
-            ))}
-          </div>
-        )}
-
-
-        <div class="hero-actions">
-
-          <a
-            class="hero-primary"
-            href="#explore-attraction"
-          >
-            Explore this place
-          </a>
-
-          <a
-            class="hero-secondary"
-            href={contactHref}
-          >
-            {ov.ctaLabel || 'Ask about visiting'}
-          </a>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-  )}
+  {/* One shared attraction hero for every attraction (Babur's Gardens is the approved reference):
+      compact photo banner with navy overlay, breadcrumb, province · region, name, short description,
+      tags and actions, then the photo gallery directly below. Brief 2026-11-29 §7. */}
+  <HeroPhotoGallery
+    title={title}
+    eyebrow={[province, regionDisplay].filter(Boolean).join(' · ') || 'Afghanistan'}
+    description={shortDescription}
+    hero={heroIsPhoto ? heroImage : null}
+    heroAlt={ov.heroAlt ?? ATTRACTION_IMAGE_ALT[item.slug] ?? altFor(heroImage, title)}
+    photos={galleryImages}
+    tags={tags}
+    breadcrumb={[{href:'/',label:'Home'},{href:'/attractions/',label:'Attractions'}, ...(province ? [{href:provinceHref,label:province}] : [])]}
+    actions={[{href:'#explore-attraction',label:'Explore this place'},{href:contactHref,label:ov.ctaLabel || 'Ask about visiting'}]}
+  />
 
 
   <!-- =====================================================
@@ -597,68 +520,6 @@ const provinceHref =
 
 
   <!-- =====================================================
-       GALLERY
-       ===================================================== -->
-
-  {item.slug !== 'baburs-gardens' && galleryImages.length > 0 && (
-
-    <section class="gallery-section">
-
-      <div class="gallery-wrap">
-
-        <div class="section-heading">
-
-          <p class="section-kicker">
-            Gallery
-          </p>
-
-          <h2>
-            A closer look at {title}
-          </h2>
-
-        </div>
-
-
-        <div
-          class:list={[
-            'gallery-grid',
-            galleryImages.length === 1 && 'gallery-grid-one',
-            galleryImages.length === 2 &&
-              'gallery-grid-two',
-          ]}
-        >
-
-          {galleryImages.map((src, index) => (
-
-            <figure
-              class:list={[
-                'gallery-item',
-                index === 0 &&
-                  galleryImages.length >= 3 &&
-                  'gallery-featured',
-              ]}
-            >
-
-              <img
-                src={src}
-                alt={altFor(src, `${title}${index > 0 ? ` — view ${index + 1}` : ''}`)}
-                loading={index === 0 ? 'eager' : 'lazy'}
-              />
-
-            </figure>
-
-          ))}
-
-        </div>
-
-      </div>
-
-    </section>
-
-  )}
-
-
-  <!-- =====================================================
        CONNECTED TOURS
        ===================================================== -->
 
@@ -766,112 +627,7 @@ const provinceHref =
 
 <style>
 
-  /* ======================================================
-     HERO
-     ====================================================== */
 
-  .attraction-hero {
-    position: relative;
-    min-height: clamp(520px, 66vh, 760px);
-    overflow: hidden;
-    background: #101820;
-    color: #fff;
-  }
-
-
-
-  /* t271: panoramic banner — full-width image at its natural ratio, title below. */
-  .attraction-hero.attraction-hero--panorama { min-height: 0; display: flex; flex-direction: column; }
-  .attraction-hero--panorama .attraction-hero-image { position: static; display: block; width: 100%; height: auto; aspect-ratio: 2172 / 544; object-fit: cover; }
-  .attraction-hero--panorama .attraction-hero-overlay { display: none; }
-  .attraction-hero--panorama .attraction-hero-inner { min-height: 0; padding-top: 2.2rem; padding-bottom: 3rem; }
-
-  .attraction-hero-image {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-  }
-
-
-  .attraction-hero-overlay {
-    position: absolute;
-    inset: 0;
-
-    background:
-      linear-gradient(
-        90deg,
-        rgba(5, 10, 15, .88) 0%,
-        rgba(5, 10, 15, .66) 42%,
-        rgba(5, 10, 15, .15) 75%
-      ),
-      linear-gradient(
-        0deg,
-        rgba(5, 10, 15, .8) 0%,
-        transparent 55%
-      );
-  }
-
-
-  .attraction-hero-inner {
-    position: relative;
-    z-index: 2;
-
-    width: min(
-      1280px,
-      calc(100% - 2rem)
-    );
-
-    min-height: clamp(520px, 66vh, 760px);
-
-    margin: 0 auto;
-
-    padding:
-      clamp(2rem, 5vw, 4rem)
-      0
-      clamp(4rem, 7vw, 6rem);
-
-    display: flex;
-    flex-direction: column;
-  }
-
-
-  .attraction-breadcrumbs {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .55rem;
-
-    font-size: .78rem;
-    font-weight: 800;
-  }
-
-
-  .attraction-breadcrumbs a {
-    color: rgba(255,255,255,.84);
-    text-decoration: none;
-  }
-
-
-  .attraction-breadcrumbs a:hover {
-    color: #f1c56b;
-  }
-
-
-  .attraction-breadcrumbs span {
-    color: rgba(255,255,255,.42);
-  }
-
-
-  .attraction-hero-copy {
-    margin-top: auto;
-    max-width: 800px;
-  }
-
-
-  .hero-kicker,
   .section-kicker {
     margin: 0;
 
@@ -882,137 +638,6 @@ const provinceHref =
 
     letter-spacing: .21em;
     text-transform: uppercase;
-  }
-
-
-  .hero-kicker {
-    color: #f1c56b;
-  }
-
-
-  .attraction-hero h1 {
-    margin:
-      .6rem
-      0
-      1rem;
-
-    max-width: 900px;
-
-    font-family:
-      Georgia,
-      "Times New Roman",
-      serif;
-
-    font-size:
-      clamp(3.4rem, 7.5vw, 7rem);
-
-    line-height: .9;
-    letter-spacing: -.065em;
-
-    text-wrap: balance;
-
-    text-shadow:
-      0 4px 30px rgba(0,0,0,.35);
-  }
-
-
-  .hero-description {
-    max-width: 680px;
-
-    margin: 0;
-
-    color: rgba(255,255,255,.88);
-
-    font-size:
-      clamp(1.02rem, 1.6vw, 1.25rem);
-
-    line-height: 1.65;
-  }
-
-
-  .hero-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .5rem;
-
-    margin-top: 1.3rem;
-  }
-
-
-  .hero-tags span {
-    border:
-      1px solid
-      rgba(255,255,255,.22);
-
-    border-radius: 999px;
-
-    background:
-      rgba(5,10,15,.42);
-
-    backdrop-filter: blur(8px);
-
-    padding: .48rem .75rem;
-
-    font-size: .76rem;
-    font-weight: 800;
-  }
-
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .75rem;
-
-    margin-top: 1.8rem;
-  }
-
-
-  .hero-actions a {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-
-    border-radius: 999px;
-
-    padding:
-      .92rem
-      1.35rem;
-
-    font-size: .88rem;
-    font-weight: 900;
-
-    text-decoration: none;
-
-    transition:
-      transform .2s ease,
-      background .2s ease;
-  }
-
-
-  .hero-actions a:hover {
-    transform: translateY(-2px);
-  }
-
-
-  .hero-primary {
-    background: #d7a542;
-    color: #111820;
-  }
-
-
-  .hero-primary:hover {
-    background: #f0c569;
-  }
-
-
-  .hero-secondary {
-    border:
-      1px solid
-      rgba(255,255,255,.35);
-
-    color: #fff;
-    background:
-      rgba(5,10,15,.25);
   }
 
 
@@ -1374,25 +999,6 @@ const provinceHref =
      GALLERY
      ====================================================== */
 
-  .gallery-section {
-    background: #101820;
-    color: #fff;
-
-    padding:
-      clamp(4rem, 7vw, 7rem)
-      0;
-  }
-
-
-  .gallery-wrap {
-    width: min(
-      1280px,
-      calc(100% - 2rem)
-    );
-
-    margin: 0 auto;
-  }
-
 
   .section-heading {
     max-width: 760px;
@@ -1411,66 +1017,6 @@ const provinceHref =
       clamp(2.7rem, 5vw, 4.8rem);
 
     line-height: .95;
-  }
-
-
-  .gallery-grid {
-    display: grid;
-
-    grid-template-columns:
-      repeat(3, minmax(0, 1fr));
-
-    grid-auto-rows: 250px;
-
-    gap: .8rem;
-  }
-
-
-  .gallery-grid-one {
-    grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: clamp(230px, 42vw, 440px);
-  }
-
-  .gallery-grid-two {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
-
-    grid-auto-rows: 440px;
-  }
-
-
-  .gallery-item {
-    margin: 0;
-
-    overflow: hidden;
-
-    border-radius: 1.1rem;
-
-    background: #222;
-  }
-
-
-  .gallery-featured {
-    grid-column: span 2;
-    grid-row: span 2;
-  }
-
-
-  .gallery-item img {
-    display: block;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-
-    transition:
-      transform .5s ease;
-  }
-
-
-  .gallery-item:hover img {
-    transform: scale(1.025);
   }
 
 
@@ -1664,57 +1210,18 @@ const provinceHref =
     }
 
 
-    .gallery-grid {
-      grid-template-columns:
-        repeat(2, minmax(0,1fr));
-    }
-
   }
 
 
   @media (max-width: 720px) {
 
-    .attraction-hero {
-      min-height: 600px;
-    }
-
-
-    .attraction-hero-inner {
-      min-height: 600px;
-      padding-bottom: 4.5rem;
-    }
-
-
-    .attraction-hero.attraction-hero--panorama,
-    .attraction-hero--panorama .attraction-hero-inner { min-height: 0; padding-bottom: 2.5rem; }
-
-    .attraction-hero-overlay {
-      background:
-        linear-gradient(
-          0deg,
-          rgba(5,10,15,.92) 0%,
-          rgba(5,10,15,.58) 70%,
-          rgba(5,10,15,.25) 100%
-        );
-    }
-
-
-    .attraction-hero h1 {
-      font-size:
-        clamp(3rem, 15vw, 5rem);
-
-      line-height: .91;
-    }
-
-
-    .hero-description {
-      font-size: 1rem;
-    }
-
 
     .quick-facts {
-      transform:
-        translateY(-1rem);
+      transform: none;
+      margin-top: .25rem;
+      width: calc(100% - 2rem);
+      border-radius: 12px;
+      box-shadow: 0 8px 22px rgba(21,16,9,.08);
 
       grid-template-columns:
         repeat(2, minmax(0,1fr));
@@ -1740,19 +1247,6 @@ const provinceHref =
     }
 
 
-    .gallery-grid,
-    .gallery-grid-two {
-      grid-template-columns: 1fr;
-      grid-auto-rows: 280px;
-    }
-
-
-    .gallery-featured {
-      grid-column: auto;
-      grid-row: auto;
-    }
-
-
     .no-tour-card,
     .final-cta-inner {
       align-items: flex-start;
@@ -1769,27 +1263,10 @@ const provinceHref =
   }
 
 
-  @media (max-width: 430px) {
-
-    .quick-facts {
-      grid-template-columns: 1fr;
-    }
-
-
-    .quick-fact,
-    .quick-fact:nth-child(odd),
-    .quick-fact:nth-child(even) {
-      border-right: 0;
-      border-bottom:
-        1px solid
-        rgba(16,24,32,.08);
-    }
-
-
-    .quick-fact:last-child {
-      border-bottom: 0;
-    }
-
+  @media (max-width: 720px) {
+    .quick-fact { padding: .7rem .8rem; }
+    .quick-fact span { font-size: .6rem; letter-spacing: .1em; }
+    .quick-fact strong { font-size: .86rem; margin-top: .2rem; }
   }
 
 </style>

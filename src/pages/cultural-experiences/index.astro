@@ -137,16 +137,16 @@ const types =
         <strong>Browse activities →</strong>
       </a>
 
-      <div class="culture-index-grid">
+      <div class="culture-index-grid at-hcard-list">
 
         {items.map((item) => (
 
           <a
-            class="culture-index-card"
+            class="culture-index-card at-hcard"
             href={`/cultural-experiences/${slugFor(item)}/`}
           >
 
-            <div class:list={['culture-index-image', !imageFor(item) && 'culture-index-image--none']}>
+            <div class:list={['culture-index-image', 'at-hcard__media', !imageFor(item) && 'culture-index-image--none']}>
 
               {imageFor(item) ? (
               <img
@@ -161,7 +161,7 @@ const types =
             </div>
 
 
-            <div class="culture-index-copy">
+            <div class="culture-index-copy at-hcard__body">
 
               <p>
                 {
@@ -172,14 +172,14 @@ const types =
 
 
               <h3>
-                {item.data.title}
+                {item.data.card_title || item.data.title}
               </h3>
 
 
               {
                 item.data.card_description && (
 
-                  <span>
+                  <span class="at-hcard__clamp">
                     {item.data.card_description}
                   </span>
 
@@ -745,4 +745,12 @@ const types =
   .culture-index-image--none { display:flex; align-items:center; justify-content:center; padding:1.25rem;
     background:linear-gradient(135deg,#0f241b,#163a2a); border-bottom:3px solid #d6a23a; }
   .culture-index-monogram { color:#f3e7c8; font-family:Georgia,'Times New Roman',serif; font-size:1.2rem; text-align:center; }
+
+  /* Brief 2026-11-29 §6: phone layout comes from the shared .at-hcard pattern (global.css); page tweaks only. */
+  @media (max-width: 640px) {
+    .culture-index-monogram { font-size: .9rem !important; padding: .5rem; }
+    .culture-index-copy > p { font-size: .6rem; letter-spacing: .1em; }
+    .culture-index-meta { margin-top: .45rem; gap: .3rem; }
+    .culture-index-meta small { padding: .25rem .5rem; font-size: .66rem; }
+  }
 </style>

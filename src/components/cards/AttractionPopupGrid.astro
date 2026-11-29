@@ -85,20 +85,20 @@ const normalized = attractions
     )}
 
     {normalized.length > 0 ? (
-      <div class="attraction-popup-grid">
+      <div class="attraction-popup-grid at-hcard-list">
         {normalized.map((item, index) => (
-          <button type="button" class="attraction-popup-card" data-attraction-index={index} aria-label={`Preview ${item.title}`}>
-            <div class="attraction-card-image">
+          <button type="button" class="attraction-popup-card at-hcard" data-attraction-index={index} aria-label={`Preview ${item.title}`}>
+            <div class="attraction-card-image at-hcard__media">
               <img src={item.image} alt={item.title} loading="lazy" />
             </div>
-            <div class="attraction-card-body">
+            <div class="attraction-card-body at-hcard__body">
               <p class="card-kicker">{item.province || item.region || 'Afghanistan'}</p>
               <h3>{item.title}</h3>
               <div class="attraction-card-tags">
                 {item.category && <span>{item.category}</span>}
                 {item.duration && <span>{item.duration}</span>}
               </div>
-              <p>{item.desc || item.category}</p>
+              <p class="at-hcard__clamp">{item.desc || item.category}</p>
               <strong>Preview attraction →</strong>
             </div>
           </button>
@@ -521,5 +521,11 @@ const normalized = attractions
     .attraction-popup-grid { grid-template-columns: 1fr; }
     .practical-list { grid-template-columns: 1fr; }
     .attraction-modal-panel { width: min(100% - 1rem, 1080px); border-radius: 1.3rem; }
+    /* Brief 2026-11-29 §2/§6: phone card layout from the shared .at-hcard pattern (global.css). */
+    .attraction-card-tags { gap: .3rem; margin-bottom: .35rem; }
+    .attraction-card-tags span { padding: .2rem .5rem; font-size: .66rem; }
+    .attraction-popup-card strong { margin-top: .4rem; font-size: .76rem; }
+    .attraction-modal-gallery,
+    .attraction-modal-gallery img { min-height: 200px; max-height: 240px; }
   }
 </style>

@@ -85,7 +85,6 @@ const provinceCards = provinces.map((province) => {
     description,
     fullDescription: province.full_blurb || province.description || description,
     image: imageForProvince(province),
-    map: province.map_image_path || `/assets/maps/provinces/${province.slug}-map.webp`,
     href: `/destinations/${province.slug}/`,
   };
 });
@@ -148,7 +147,7 @@ const provinceCards = provinces.map((province) => {
           <h2>Province-by-province destination context.</h2>
           <span>Browse Afghanistan’s provinces alphabetically. Open a card for route context, regional identity, and a direct link to the province page.</span>
         </div>
-        <div class="province-controls" aria-label="Province carousel controls">
+        <div class="province-controls" data-hide-whatsapp aria-label="Province carousel controls">
           <button type="button" data-province-prev aria-label="Previous provinces"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></button>
           <button type="button" data-province-next aria-label="Next provinces"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
         </div>
@@ -222,10 +221,10 @@ const provinceCards = provinces.map((province) => {
 
   <div class="province-modal" id="province-modal" aria-hidden="true">
     <div class="province-modal-backdrop" data-close-province></div>
-    <div class="province-modal-panel" role="dialog" aria-modal="true" aria-labelledby="province-modal-title">
-      <button class="province-modal-close" type="button" data-close-province>×</button>
+    <div class="province-modal-panel" role="dialog" aria-modal="true" aria-labelledby="province-modal-title" tabindex="-1">
+      <button class="province-modal-close" type="button" data-close-province aria-label="Close province information">×</button>
       <div class="province-modal-media">
-        <img id="province-modal-image" alt="" />
+        <img id="province-modal-image" alt="" decoding="async" />
       </div>
       <div class="province-modal-content">
         <p class="province-modal-kicker" id="province-modal-region"></p>
@@ -234,12 +233,9 @@ const provinceCards = provinces.map((province) => {
           <p class="section-label">About this province</p>
           <p id="province-modal-description"></p>
         </div>
-        <div class="province-modal-section province-map-wrap">
-          <p class="section-label">Map reference</p>
-          <img id="province-modal-map" alt="" />
-        </div>
         <div class="province-modal-actions">
           <a id="province-modal-link" href="/destinations/">Open province page</a>
+          <button type="button" id="province-modal-map-action" class="province-modal-mapbtn">View on Map</button>
           <a id="province-modal-contact" href="/contact/?type=destination">Plan around this province</a>
         </div>
       </div>
@@ -251,48 +247,84 @@ const provinceCards = provinces.map((province) => {
   const provinces = provinceCards || [];
   const carousel = document.querySelector('[data-province-carousel]');
   const modal = document.getElementById('province-modal');
+  const panel = modal?.querySelector('.province-modal-panel');
   const modalImage = document.getElementById('province-modal-image');
-  const modalMap = document.getElementById('province-modal-map');
   const modalRegion = document.getElementById('province-modal-region');
   const modalTitle = document.getElementById('province-modal-title');
   const modalDescription = document.getElementById('province-modal-description');
   const modalLink = document.getElementById('province-modal-link');
   const modalContact = document.getElementById('province-modal-contact');
+  const modalMapAction = document.getElementById('province-modal-map-action');
+  const modalContent = modal?.querySelector('.province-modal-content');
+  let currentSlug = '';
+  let lastFocus = null;
+  let savedScrollY = 0;
+
+  // Body scroll lock that restores the reader's exact position on close (iOS-safe fixed-body technique).
+  function lockScroll() {
+    savedScrollY = window.scrollY;
+    document.documentElement.classList.add('province-modal-open');
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${savedScrollY}px`;
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+  }
+
+  function unlockScroll(restore = true) {
+    document.documentElement.classList.remove('province-modal-open');
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    if (restore) window.scrollTo({ top: savedScrollY, left: 0, behavior: 'instant' });
+  }
 
   function openProvince(index) {
     const province = provinces[index];
     if (!province || !modal) return;
-
-    for (const img of [modalImage, modalMap]) {
-      img.classList.remove('img-failed');
-      img.parentElement?.classList.remove('img-missing');
-    }
+    const wasOpen = modal.getAttribute('aria-hidden') === 'false';
+    currentSlug = province.slug || '';
+    modalImage.classList.remove('img-failed');
+    modalImage.parentElement?.classList.remove('img-missing');
     modalImage.src = province.image || '/assets/images/placeholders/default-province.webp';
     modalImage.alt = province.title || 'Province';
-    modalMap.src = province.map || '';
-    modalMap.alt = `${province.title || 'Province'} map`;
     modalRegion.textContent = province.region || 'Afghanistan';
     modalTitle.textContent = province.title || 'Province';
     modalDescription.textContent = province.fullDescription || province.description || '';
     modalLink.href = province.href || '/destinations/';
     modalContact.href = `/contact/?type=destination&province=${encodeURIComponent(province.title || '')}`;
-
+    modalMapAction.hidden = !document.querySelector('[data-national-map]');
+    if (modalContent) modalContent.scrollTop = 0;
+    if (panel) panel.scrollTop = 0;
+    if (!wasOpen) {
+      lastFocus = document.activeElement;
+      lockScroll();
+    }
     modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
+    modal.querySelector('.province-modal-close')?.focus({ preventScroll: true });
   }
 
-  function closeProvince() {
-    if (!modal) return;
+  function closeProvince(options = {}) {
+    if (!modal || modal.getAttribute('aria-hidden') === 'true') return;
     modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
+    unlockScroll(options.restore !== false);
+    if (options.returnFocus !== false && lastFocus instanceof HTMLElement) lastFocus.focus({ preventScroll: true });
   }
+
+  modalMapAction?.addEventListener('click', () => {
+    const slug = currentSlug;
+    closeProvince({ returnFocus: false });
+    window.dispatchEvent(new CustomEvent('afghantours:focus-province', { detail: { slug } }));
+  });
 
   document.querySelectorAll('[data-province-index]').forEach((button) => {
     button.addEventListener('click', () => openProvince(Number(button.getAttribute('data-province-index'))));
   });
 
   document.querySelectorAll('[data-close-province]').forEach((button) => {
-    button.addEventListener('click', closeProvince);
+    button.addEventListener('click', () => closeProvince());
   });
 
   document.querySelector('[data-province-prev]')?.addEventListener('click', () => {
@@ -304,7 +336,16 @@ const provinceCards = provinces.map((province) => {
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeProvince();
+    if (modal?.getAttribute('aria-hidden') !== 'false') return;
+    if (event.key === 'Escape') { closeProvince(); return; }
+    if (event.key === 'Tab' && panel) {
+      const focusable = [...panel.querySelectorAll('a[href], button:not([hidden])')].filter((node) => node.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
   });
 
   // The national map opens the same province popup as the carousel cards.
@@ -675,16 +716,6 @@ const provinceCards = provinces.map((province) => {
     line-height: 1.75;
   }
 
-  .province-map-wrap img {
-    margin-top: .9rem;
-    width: 100%;
-    max-height: 220px;
-    object-fit: contain;
-    border-radius: 1rem;
-    border: 1px solid rgba(16,24,32,.1);
-    background: #f4eadc;
-  }
-
   .province-modal-actions {
     display: flex;
     flex-wrap: wrap;
@@ -692,7 +723,15 @@ const provinceCards = provinces.map((province) => {
     margin-top: 1.8rem;
   }
 
-  .province-modal-actions a {
+  .province-modal-actions a,
+  .province-modal-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
     border-radius: 999px;
     padding: .95rem 1.15rem;
     font-size: .86rem;
@@ -702,14 +741,17 @@ const provinceCards = provinces.map((province) => {
 
   .province-modal-actions a:first-child { background: #d6a23a; color: #101820; }
   .province-modal-actions a:last-child { background: #101820; color: #fff; }
+  .province-modal-actions .province-modal-mapbtn { background: #fff; color: #101820; box-shadow: inset 0 0 0 1.5px rgba(16,24,32,.35); }
+  .province-modal-actions .province-modal-mapbtn[hidden] { display: none; }
+  .province-modal-close:focus-visible, .province-modal-actions :focus-visible { outline: 3px solid #d6a23a; outline-offset: 2px; }
 
   @media(max-width: 980px) {
     .region-grid,
     .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .province-carousel { grid-auto-columns: minmax(275px, 48%); }
     .food-culture-band { grid-template-columns: 1fr; }
-    .province-modal-panel { grid-template-columns: 1fr; overflow-y: auto; }
-    .province-modal-media { height: 310px; }
+    .province-modal-panel { grid-template-columns: 1fr; grid-template-rows: auto 1fr; overflow: hidden; }
+    .province-modal-media { height: 260px; }
   }
 
   @media(max-width: 620px) {
@@ -720,6 +762,49 @@ const provinceCards = provinces.map((province) => {
     .province-carousel { grid-auto-columns: minmax(260px, 88%); }
     .section-heading h2,
     .food-culture-band h2 { font-size: clamp(2.15rem, 12vw, 3rem); }
+  }
+
+  /* Brief 2026-11-29 §19: phone popup fits the viewport, scrolls internally, close button stays reachable. */
+  @media (max-width: 620px) {
+    .province-modal-panel {
+      width: calc(100% - 1.25rem);
+      height: auto;
+      max-height: calc(100dvh - 1.25rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      margin: calc(.625rem + env(safe-area-inset-top, 0px)) auto 0;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .province-modal-media { flex: 0 0 auto; height: 168px; }
+    .province-modal-content { flex: 1 1 auto; min-height: 0; padding: 1rem 1rem 1.1rem; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    .province-modal-content h2 { font-size: clamp(1.7rem, 8vw, 2.1rem); margin: .3rem 0 0; letter-spacing: -.03em; }
+    .province-modal-section { margin-top: .8rem; padding-top: .7rem; }
+    .province-modal-section > p:last-child { font-size: .93rem; line-height: 1.6; }
+    .province-modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: 1rem; }
+    .province-modal-actions a, .province-modal-actions button { padding: .7rem .8rem; font-size: .8rem; text-align: center; }
+    .province-modal-actions a:last-child { grid-column: 1 / -1; }
+    .province-modal-close { top: .6rem; right: .6rem; width: 44px; height: 44px; }
+  }
+  @media (max-width: 620px) and (max-height: 600px) {
+    .province-modal-media { height: 120px; }
+  }
+
+  /* Brief 2026-11-29 §8: faded navy overlay, visible photograph, compact phone hero. */
+  .dest-hero { background: #101820; }
+  .dest-hero img { opacity: 1; }
+  .dest-hero-shade {
+    background:
+      linear-gradient(90deg, rgba(16,24,32,.84), rgba(16,24,32,.56) 45%, rgba(16,24,32,.2)),
+      linear-gradient(0deg, rgba(16,24,32,.5), transparent 55%);
+  }
+  .dest-hero h1 { text-shadow: 0 2px 12px rgba(16,24,32,.25); }
+  @media (max-width: 720px) {
+    .dest-hero { min-height: 320px; }
+    .dest-hero-shade { background: linear-gradient(0deg, rgba(16,24,32,.88), rgba(16,24,32,.55) 60%, rgba(16,24,32,.3)); }
+    .dest-hero-content { width: calc(100% - 1.75rem); padding: 3rem 0 1.5rem; }
+    .dest-hero h1 { font-size: clamp(1.9rem, 8.6vw, 2.4rem); line-height: 1.05; letter-spacing: -.03em; }
+    .dest-hero span { font-size: .95rem; line-height: 1.5; }
+    .section-heading h2, .food-culture-band h2 { font-size: clamp(1.65rem, 7.4vw, 2rem) !important; line-height: 1.08; }
   }
 </style>
 

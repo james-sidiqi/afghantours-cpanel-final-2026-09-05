@@ -1,5 +1,6 @@
 ---
 title: "The Living Clay of Istalif: Where Earth Meets Turquoise"
+card_title: "Istalif Pottery"
 subtitle: "Traditional pottery workshops in the hillside village north of Kabul."
 card_description: "Explore Istalif pottery workshops, turquoise ceramics, village craft traditions, and a natural pairing with Chashma-e-Dogh on the return toward Kabul."
 category: "Cultural Experiences"

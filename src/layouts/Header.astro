@@ -249,19 +249,27 @@ const informationLinks = [
     .site-dropdown a { padding: .7rem .6rem; font-size: .95rem; white-space: normal; }
   }
 
-  @media (max-width: 400px) {
-    .site-brand__copy span { display: none; }
-    .site-brand strong { font-size: 1.2rem; }
+  /* Phones: Contact Us lives in the menu so the full name and tagline never collide with it.
+     Logo, "Afghan Tours", the tagline and the Menu button stay in the bar at every width. */
+  @media (max-width: 599px) {
+    .site-header__inner { min-height: 60px; width: calc(100% - 1.5rem); gap: .5rem; }
+    .site-nav { max-height: calc(100dvh - 60px); }
+    .site-nav__cta--bar { display: none; }
+    .site-nav__cta--menu { display: flex; width: 100%; min-height: 48px; margin-top: 1rem; }
+    .site-brand { gap: .55rem; }
     .site-brand img { height: 36px; }
-    .site-menu-toggle__label { display: none; }
-    .site-nav__cta--bar { padding: .5rem .75rem; }
+    .site-brand strong { font-size: 1.22rem; }
+    .site-brand span { font-size: .6rem; letter-spacing: .01em; margin-top: .22rem; }
+    .site-menu-toggle { min-width: 44px; min-height: 44px; justify-content: center; }
   }
 
-  @media (max-width: 360px) {
-    .site-brand { gap: .4rem; }
-    .site-brand strong { font-size: .9rem; letter-spacing: -.02em; }
+  @media (max-width: 389px) {
     .site-brand img { height: 32px; }
-    .site-nav__cta--bar { padding: .45rem .6rem; font-size: .78rem; }
+    .site-brand strong { font-size: 1.1rem; }
+    /* Let the tagline wrap onto a second line rather than clipping or disappearing. */
+    .site-brand span { white-space: normal; max-width: 15.5em; font-size: .58rem; line-height: 1.2; }
+    .site-menu-toggle__label { display: none; }
+    .site-menu-toggle { padding: .45rem; }
   }
 </style>
 

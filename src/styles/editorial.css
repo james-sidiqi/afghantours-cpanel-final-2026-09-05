@@ -115,7 +115,7 @@ section[class*="hero"]:not(.act-hero):not(.act-detail-hero) h1,
 .editorial-title.text-white,
 .relative.text-white h1 {
   color: var(--at-white) !important;
-  text-shadow: 0 8px 34px rgba(0,0,0,.85) !important;
+  text-shadow: 0 2px 14px rgba(16,24,32,.35) !important;
 }
 
 .home-hero .lead,
@@ -128,7 +128,9 @@ section[class*="hero"]:not(.act-hero):not(.act-detail-hero) h1,
 .trust-cards article > span { display: none !important; }
 
 #featured-section { overflow: visible !important; }
-#featured-section > div { min-height: 860px !important; padding-bottom: var(--space-8) !important; }
+@media (min-width: 768px) {
+  #featured-section > div { min-height: 860px !important; padding-bottom: var(--space-8) !important; }
+}
 #featured-section aside { background: var(--at-ink) !important; backdrop-filter: none !important; }
 #featured-section [data-featured-index] { min-height: 250px !important; }
 #featured-section .overflow-x-auto { padding-bottom: var(--space-6) !important; }

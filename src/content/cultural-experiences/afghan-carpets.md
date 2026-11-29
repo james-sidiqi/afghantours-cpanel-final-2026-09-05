@@ -1,5 +1,6 @@
 ---
 title: "Woven Stories: The Art and Geometry of the Afghan Carpet"
+card_title: "Afghan Carpets"
 subtitle: "A hand-knotted archive of identity, migration, protection, and hospitality."
 card_description: "Discover Afghan carpet symbolism, regional weaving identities, natural dyes, and the tea culture that surrounds carpets in homes and bazaars."
 category: "Cultural Experiences"
