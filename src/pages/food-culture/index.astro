@@ -28,7 +28,7 @@ const NO_CARD_IMAGE = new Set();
 // Use visually reviewed, correctly matched existing card images.
 const CARD_IMAGE_OVERRIDE = { "drinks/shor-chai-of-badakhshan": "/assets/images/food/drinks/shor-chai-of-badakhshan/thumb.webp", "drinks/sheer-chai": "/assets/images/food/drinks/sheer-chai/owner-restored-card.webp", "dishes/bolani": "/assets/images/food/dishes/bolani/owner-restored-card.webp",  'dishes/kabul-kabob': '/assets/images/food/dishes/kabul-kabob/thumb.webp', 'dishes/kandahari-rosh': '/assets/images/food/dishes/kandahari-rosh/thumb.webp' };
 // Per-card focal point so the subject stays in frame in the fixed card crop.
-const CARD_FOCUS = { 'dried-fruits/paktia-pine-nuts': '50% 12%', 'produce/farah-watermelon': '25% 70%' };
+const CARD_FOCUS = { 'dried-fruits/paktia-pine-nuts': '50% 12%', 'produce/farah-watermelon': '25% 70%', 'produce/kandahar-grapes': '58% 50%' };
 const publicFile = (src) => !!src && !/\/placeholders\//.test(src) &&
   fs.existsSync(path.join(process.cwd(), 'public', String(src).replace(/^\/+/, '')));
 const imageForId = (id) => {
