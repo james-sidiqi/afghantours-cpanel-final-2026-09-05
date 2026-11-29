@@ -241,12 +241,13 @@ const clientTours = safeTours.map((tour: any) => ({
     </div>
 
     {safeTours.length > 0 && (
-      <div class="featured-showcase">
-        <div class="featured-active">
+      <div class="featured-showcase" data-featured-carousel role="region" aria-roledescription="carousel" aria-label="Featured tours">
+        <div class="featured-stage">
+        <div class="featured-active" data-featured-track tabindex="0" aria-label="Featured tours: swipe or use the arrow keys">
           {safeTours.map((tour, index) => (
-            <article class={`featured-active-card ${index === 0 ? 'is-active' : ''}`} data-featured-panel={index}>
+            <article class={`featured-active-card ${index === 0 ? 'is-active' : ''}`} data-featured-panel={index} aria-roledescription="slide" aria-label={`${index + 1} of ${safeTours.length}: ${titleOf(tour)}`}>
               <div class="featured-active-image">
-                <img src={heroOf(tour)} alt={titleOf(tour)} loading="lazy" decoding="async" />
+                <img src={heroOf(tour)} alt={titleOf(tour)} loading={index === 0 ? 'eager' : 'lazy'} />
               </div>
 
               <div class="featured-active-copy">
@@ -271,46 +272,15 @@ const clientTours = safeTours.map((tour: any) => ({
             </article>
           ))}
         </div>
-
-        <div class="featured-rail" aria-label="Featured tour selector">
-          {safeTours.map((tour, index) => (
-            <button type="button" class={`featured-thumb ${index === 0 ? 'is-active' : ''}`} data-featured-select={index}>
-              <img src={heroOf(tour)} alt={titleOf(tour)} loading="lazy" />
-              <span>{productClassOf(tour)} · {tour.season || 'Year-round'}</span>
-              <strong>{titleOf(tour)}</strong>
-              <small class="featured-thumb-price">{priceLabelOf(tour)}</small>
-            </button>
-          ))}
         </div>
-      </div>
-    )}
 
-    {safeTours.length > 0 && (
-      <div class="featured-carousel" data-featured-carousel>
-        <ul class="featured-carousel__track" data-featured-track tabindex="0" aria-label="Featured tours — swipe or use the arrow keys">
-          {safeTours.map((tour, index) => (
-            <li class="featured-slide" aria-label={`${index + 1} of ${safeTours.length}`}>
-              <a class="featured-slide__media" href={`/tours/${tour.slug}/`} tabindex="-1" aria-hidden="true">
-                <img src={heroOf(tour)} alt="" loading="lazy" decoding="async" width="640" height="360" />
-              </a>
-              <div class="featured-slide__body">
-                <p class="featured-slide__class">
-                  <span class={`featured-class featured-class--${productClassKeyOf(tour)}`}>{productClassOf(tour)}</span>
-                  <span class="featured-slide__season">{tour.season || 'Year-round'}</span>
-                </p>
-                <h3><a href={`/tours/${tour.slug}/`}>{titleOf(tour)}</a></h3>
-                <p class="featured-slide__meta">{metaOf(tour).join(' · ')}</p>
-                <p class="featured-slide__price">{priceLabelOf(tour)}</p>
-                <a class="featured-slide__link" href={`/tours/${tour.slug}/`}>View itinerary <span aria-hidden="true">→</span></a>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <div class="featured-carousel__nav" data-hide-whatsapp>
-          <button type="button" data-featured-step="-1" aria-label="Previous featured tour"><span aria-hidden="true">‹</span></button>
-          <span class="featured-carousel__count" data-featured-count aria-live="polite">1 / {safeTours.length}</span>
-          <button type="button" data-featured-step="1" aria-label="Next featured tour"><span aria-hidden="true">›</span></button>
-        </div>
+        {safeTours.length > 1 && (
+          <div class="featured-nav" data-hide-whatsapp>
+            <button type="button" class="featured-nav__btn" data-featured-step="-1" aria-label="Previous featured tour"><span aria-hidden="true">←</span></button>
+            <span class="featured-nav__count" data-featured-count aria-live="polite" aria-atomic="true">1 / {safeTours.length}</span>
+            <button type="button" class="featured-nav__btn" data-featured-step="1" aria-label="Next featured tour"><span aria-hidden="true">→</span></button>
+          </div>
+        )}
       </div>
     )}
   </div>
@@ -345,7 +315,9 @@ const clientTours = safeTours.map((tour: any) => ({
 
 <script define:vars={{ safeTours: clientTours }}>
   const panels = [...document.querySelectorAll('[data-featured-panel]')];
-  const thumbs = [...document.querySelectorAll('[data-featured-select]')];
+  const track = document.querySelector('[data-featured-track]');
+  const count = document.querySelector('[data-featured-count]');
+  const stepButtons = [...document.querySelectorAll('[data-featured-step]')];
   const modal = document.querySelector('[data-featured-modal]');
   const title = document.querySelector('[data-featured-modal-title]');
   const meta = document.querySelector('[data-featured-modal-meta]');
@@ -417,14 +389,64 @@ const clientTours = safeTours.map((tour: any) => ({
     ].filter(Boolean).filter((item, index, arr) => arr.indexOf(item) === index).slice(0, 4);
   };
 
+  // Featured carousel: every full card sits in one horizontal scroll-snap track.
+  // Swipe, arrows and arrow keys move one card at a time. It never auto-advances.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let activeIndex = 0;
+
+  const currentIndex = () => {
+    if (!track || !panels.length) return 0;
+    const x = track.scrollLeft;
+    let best = 0;
+    panels.forEach((panel, i) => {
+      if (Math.abs(panel.offsetLeft - panels[0].offsetLeft - x) < Math.abs(panels[best].offsetLeft - panels[0].offsetLeft - x)) best = i;
+    });
+    return best;
+  };
+
   function setActive(index) {
-    if (!panels.length || !thumbs.length) return;
-
-    const activeIndex = ((index % panels.length) + panels.length) % panels.length;
-
-    panels.forEach((panel, i) => panel.classList.toggle('is-active', i === activeIndex));
-    thumbs.forEach((thumb, i) => thumb.classList.toggle('is-active', i === activeIndex));
+    if (!panels.length) return;
+    activeIndex = Math.max(0, Math.min(panels.length - 1, index));
+    panels.forEach((panel, i) => {
+      panel.classList.toggle('is-active', i === activeIndex);
+      panel.toggleAttribute('inert', i !== activeIndex);
+    });
+    if (count) count.textContent = `${activeIndex + 1} / ${panels.length}`;
+    stepButtons.forEach((button) => {
+      const step = Number(button.dataset.featuredStep);
+      button.disabled = (step < 0 && activeIndex === 0) || (step > 0 && activeIndex === panels.length - 1);
+    });
   }
+
+  function goTo(index) {
+    if (!track || !panels.length) return;
+    const n = Math.max(0, Math.min(panels.length - 1, index));
+    track.scrollTo({ left: panels[n].offsetLeft - panels[0].offsetLeft, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    setActive(n);
+  }
+
+  if (track) {
+    let settle;
+    track.addEventListener('scroll', () => {
+      clearTimeout(settle);
+      settle = setTimeout(() => {
+        const i = currentIndex();
+        if (i !== activeIndex) setActive(i);
+      }, 90);
+    }, { passive: true });
+    track.addEventListener('keydown', (event) => {
+      if (event.target !== track) return;
+      if (event.key === 'ArrowRight') { event.preventDefault(); goTo(activeIndex + 1); }
+      if (event.key === 'ArrowLeft') { event.preventDefault(); goTo(activeIndex - 1); }
+    });
+    window.addEventListener('resize', () => {
+      track.scrollTo({ left: panels[activeIndex].offsetLeft - panels[0].offsetLeft, behavior: 'auto' });
+    });
+  }
+
+  stepButtons.forEach((button) => {
+    button.addEventListener('click', () => goTo(activeIndex + Number(button.dataset.featuredStep)));
+  });
 
   function openModal(index) {
     const tour = safeTours[index];
@@ -452,12 +474,6 @@ const clientTours = safeTours.map((tour: any) => ({
     document.body.style.overflow = 'hidden';
   }
 
-  thumbs.forEach((button) => {
-    button.addEventListener('click', () => {
-      setActive(Number(button.dataset.featuredSelect));
-    });
-  });
-
   document.querySelectorAll('[data-featured-open]').forEach((button) => {
     button.addEventListener('click', () => {
       openModal(Number(button.dataset.featuredOpen));
@@ -479,31 +495,6 @@ const clientTours = safeTours.map((tour: any) => ({
   });
 
   setActive(0);
-
-  // Phone carousel: native horizontal scroll-snap; buttons and arrow keys move one card. Never auto-advances.
-  const track = document.querySelector('[data-featured-track]');
-  const count = document.querySelector('[data-featured-count]');
-  if (track) {
-    const slides = [...track.children];
-    const current = () => {
-      const x = track.scrollLeft;
-      let best = 0;
-      slides.forEach((s, i) => { if (Math.abs(s.offsetLeft - track.offsetLeft - x) < Math.abs(slides[best].offsetLeft - track.offsetLeft - x)) best = i; });
-      return best;
-    };
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const go = (i) => {
-      const n = Math.max(0, Math.min(slides.length - 1, i));
-      track.scrollTo({ left: slides[n].offsetLeft - track.offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
-    };
-    document.querySelectorAll('[data-featured-step]').forEach((b) => b.addEventListener('click', () => go(current() + Number(b.dataset.featuredStep))));
-    track.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
-    });
-    let t;
-    track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { if (count) count.textContent = `${current() + 1} / ${slides.length}`; }, 80); }, { passive: true });
-  }
 </script>
 
 <style>
@@ -552,10 +543,59 @@ const clientTours = safeTours.map((tour: any) => ({
   .featured-active {
     position: relative;
     min-height: 360px;
+    /* Carousel track: one full card per view; shorter cards align to the top. */
+    z-index: 1;
+    display: flex;
+    align-items: stretch;
+    gap: 2rem;
+    margin: 0 -1rem;
+    padding: 0 1rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Every card takes the tallest card's height (nothing is clipped) and the original card shadow
+     sits on the stage behind the track, so the scroll container never cuts it off. */
+  .featured-stage {
+    position: relative;
+  }
+
+  .featured-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 2rem;
+    box-shadow: 0 24px 70px rgba(20,14,8,.12);
+    pointer-events: none;
+  }
+
+  .featured-active .featured-active-card {
+    box-shadow: none;
+  }
+
+  .featured-active::-webkit-scrollbar {
+    display: none;
+  }
+
+  .featured-active:focus-visible {
+    outline: 2px solid #d6a23a;
+    outline-offset: -2px;
+    border-radius: 2rem;
   }
 
   .featured-active-card {
-    display: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(330px, .75fr);
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
     overflow: hidden;
     border: 1px solid rgba(16,24,32,.12);
     border-radius: 2rem;
@@ -563,9 +603,55 @@ const clientTours = safeTours.map((tour: any) => ({
     box-shadow: 0 24px 70px rgba(20,14,8,.12);
   }
 
-  .featured-active-card.is-active {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(330px, .75fr);
+  .featured-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+
+  .featured-nav__btn {
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(16,24,32,.16);
+    border-radius: 999px;
+    background: #fff;
+    color: #101820;
+    font-size: 1.25rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(20,14,8,.1);
+    transition: background .2s ease, border-color .2s ease;
+  }
+
+  .featured-nav__btn:hover:not(:disabled) {
+    border-color: #d6a23a;
+    background: #fff8ec;
+  }
+
+  .featured-nav__btn:focus-visible {
+    outline: 2px solid #d6a23a;
+    outline-offset: 3px;
+  }
+
+  .featured-nav__btn:disabled {
+    opacity: .38;
+    cursor: default;
+    box-shadow: none;
+  }
+
+  .featured-nav__count {
+    min-width: 4.5rem;
+    text-align: center;
+    color: #25303b;
+    font-size: .9rem;
+    font-weight: 900;
+    letter-spacing: .08em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .featured-active { scroll-behavior: auto; }
   }
 
   .featured-active-image {
@@ -700,63 +786,6 @@ const clientTours = safeTours.map((tour: any) => ({
     color: #fff;
   }
 
-  .featured-rail {
-    display: flex;
-    gap: 1rem;
-    overflow-x: auto;
-    padding: 1.05rem .2rem .25rem;
-    scrollbar-width: thin;
-  }
-
-  .featured-thumb {
-    flex: 0 0 190px;
-    text-align: left;
-    border: 1px solid rgba(16,24,32,.1);
-    border-radius: 1.25rem;
-    overflow: hidden;
-    background: #fff;
-    cursor: pointer;
-    box-shadow: 0 12px 35px rgba(20,14,8,.08);
-    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
-  }
-
-  .featured-thumb:hover,
-  .featured-thumb.is-active {
-    transform: translateY(-3px);
-    border-color: #d6a23a;
-    box-shadow: 0 18px 42px rgba(20,14,8,.14);
-  }
-
-  .featured-thumb img {
-    width: 100%;
-    height: 104px;
-    object-fit: cover;
-    display: block;
-  }
-
-  .featured-thumb span,
-  .featured-thumb strong {
-    display: block;
-    padding-inline: 1rem;
-  }
-
-  .featured-thumb span {
-    padding-top: .75rem;
-    color: #b77926;
-    font-size: .64rem;
-    font-weight: 950;
-    letter-spacing: .22em;
-    text-transform: uppercase;
-  }
-
-  .featured-thumb strong {
-    padding-top: .45rem;
-    padding-bottom: 1rem;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.08rem;
-    line-height: 1.05;
-  }
-
   .featured-modal[hidden] {
     display: none;
   }
@@ -862,9 +891,13 @@ const clientTours = safeTours.map((tour: any) => ({
   }
 
   @media(max-width: 900px) {
-    .featured-active-card.is-active,
+    .featured-active-card,
     .featured-modal__grid {
       grid-template-columns: 1fr;
+    }
+
+    .featured-active-card {
+      grid-template-rows: auto 1fr;
     }
 
     .featured-active-image,
@@ -887,68 +920,5 @@ const clientTours = safeTours.map((tour: any) => ({
     letter-spacing: .01em;
   }
 
-  /* FEATURED-THUMB-PRICE-START */
-
-  .featured-thumb strong {
-    padding-bottom: .35rem;
-  }
-
-  .featured-thumb-price {
-    display: block;
-    padding: 0 1rem .9rem;
-    color: #945d08;
-    font-size: .76rem;
-    line-height: 1.25;
-    font-weight: 900;
-    letter-spacing: .01em;
-  }
-
-  /* FEATURED-THUMB-PRICE-END */
-
-  /* Phone carousel (brief 2026-11-29 §4). Desktop/tablet keep the preview + selector rail. */
-  .featured-carousel { display: none; }
-
-  @media (max-width: 767px) {
-    .featured-tours-section { padding: 1.75rem 0 1.5rem; }
-    .featured-wrap { width: calc(100% - 1.75rem); }
-    .featured-head { margin-bottom: 1rem; }
-    .featured-head h2 { font-size: clamp(1.65rem, 7.4vw, 2rem); line-height: 1.05; letter-spacing: -.035em; margin: .45rem 0 .5rem; }
-    .featured-head p:not(.section-kicker) { font-size: .94rem; line-height: 1.55; }
-    .featured-showcase { display: none; }
-
-    .featured-carousel { display: block; margin-right: -.875rem; }
-    .featured-carousel__track {
-      display: flex; gap: .75rem; margin: 0; padding: .15rem .875rem .5rem 0; list-style: none;
-      overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 0;
-      overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch;
-    }
-    .featured-carousel__track::-webkit-scrollbar { display: none; }
-    .featured-carousel__track:focus-visible { outline: 2px solid #d6a23a; outline-offset: 3px; border-radius: 14px; }
-    .featured-slide {
-      flex: 0 0 82%; scroll-snap-align: start; display: flex; flex-direction: column;
-      overflow: hidden; border: 1px solid rgba(16,24,32,.1); border-radius: 14px; background: #fff;
-      box-shadow: 0 8px 22px rgba(20,14,8,.07);
-    }
-    .featured-slide__media { display: block; background: #101820; }
-    .featured-slide__media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-    .featured-slide__body { display: flex; flex-direction: column; gap: .35rem; padding: .8rem .9rem .9rem; flex: 1; }
-    .featured-slide__class { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0; }
-    .featured-slide__class .featured-class { font-size: .6rem; padding: .15rem .45rem; letter-spacing: .06em; }
-    .featured-slide__season { color: #8c5d17; font-size: .66rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-    .featured-slide h3 { margin: .1rem 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.22rem; line-height: 1.12; letter-spacing: -.02em; }
-    .featured-slide h3 a { color: #101820; text-decoration: none; }
-    .featured-slide__meta { margin: 0; color: #4b5563; font-size: .8rem; font-weight: 700; }
-    .featured-slide__price { margin: .1rem 0 0; color: #945d08; font-size: .86rem; font-weight: 900; line-height: 1.3; }
-    .featured-slide__link {
-      margin-top: auto; padding-top: .35rem; display: inline-flex; align-items: center; gap: .3rem; min-height: 44px;
-      color: #101820; font-size: .82rem; font-weight: 900; text-decoration: none;
-    }
-    .featured-carousel__nav { display: flex; align-items: center; justify-content: flex-end; gap: .6rem; padding-right: .875rem; margin-top: .4rem; }
-    .featured-carousel__nav button {
-      width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(16,24,32,.18); background: #fff;
-      color: #101820; font-size: 1.5rem; line-height: 1; cursor: pointer;
-    }
-    .featured-carousel__count { color: #4b5563; font-size: .78rem; font-weight: 800; min-width: 3.2rem; text-align: center; }
-  }
 
 </style>
