@@ -1,0 +1,64 @@
+track_id,source_name,from_code,to_code,variant,distance_km,from_offset_km,to_offset_km,point_count,endpoint_review,is_operational
+GPX-001,Bamyan - Band-e-Amir,BMYC,BMY-004,unspecified,68.85,0.93,5.64,821,review,0
+GPX-002,Bamyan - Ghazni,BMYC,GHZC,unspecified,250.36,0.93,0.87,2610,within_5km,0
+GPX-003,Bamyan - Kabul (Via Parwan),BMYC,KBLC,Via Parwan,228.95,0.92,0.6,3786,within_5km,0
+GPX-004,Bamyan - Kabul (Via Wardak),BMYC,KBLC,Via Wardak,177.38,0.25,1.15,2282,within_5km,0
+GPX-005,Band-e-Amir - Bamyan,BMY-004,BMYC,unspecified,68.98,5.64,0.93,825,review,0
+GPX-006,Band-e-Amir - Yakawlang,BMY-004,YKLC,unspecified,26.62,5.64,0.81,483,review,0
+GPX-007,Chishti Sharif - Herat (N. Route),CHSC,HERC,N. Route,156.87,1.1,1.53,1763,within_5km,0
+GPX-008,Chishti Sharif - Herat (S. Route),CHSC,HERC,S. Route,171.33,1.1,1.53,2396,within_5km,0
+GPX-009,Chishti Sharif - Minaret-e-Jam,CHSC,GHO-001,unspecified,97.56,1.1,0.08,2943,within_5km,0
+GPX-010,Faizabad - Ishkashim,FAIC,ISKC,unspecified,144.97,0.33,0.26,1478,within_5km,0
+GPX-011,Faizabad - Kabul (Via Kunduz),FAIC,KBLC,Via Kunduz,549.15,0.33,1.15,7854,within_5km,0
+GPX-012,Faizabad - Kabul (Via Panjshir),FAIC,KBLC,Via Panjshir,438.78,0.33,1.15,10204,within_5km,0
+GPX-013,Faizabad - Kunduz,FAIC,KDZC,unspecified,235.56,0.33,1.54,3556,within_5km,0
+GPX-014,Faizabad - Mazar-i-Sharif,FAIC,MAZC,unspecified,403.9,0.33,0.19,4450,within_5km,0
+GPX-015,Farah - Herat,FRHC,HERC,unspecified,277.57,0.19,1.53,1023,within_5km,0
+GPX-016,Farah - Lashkar Gah,FRHC,LSGC,unspecified,324.89,0.19,1.61,1004,within_5km,0
+GPX-017,Firozkoh - Minaret-e-Jam (N. Route),FZKC,GHO-001,N. Route,98.35,0.02,0.13,2060,within_5km,0
+GPX-018,Firozkoh - Minaret-e-Jam (N./S. Route),FZKC,GHO-001,N./S. Route,92.22,0.02,0.45,1789,within_5km,0
+GPX-019,Firozkoh - Minaret-e-Jam (S. Route),FZKC,GHO-001,S. Route,116.1,0.02,0.08,2187,within_5km,0
+GPX-020,Firozkoh - Yakawlang (N. Route),FZKC,YKLC,N. Route,196.55,0.02,0.71,4399,within_5km,0
+GPX-021,Firozkoh - Yakawlang (S. Route),FZKC,YKLC,S. Route,212.8,0.02,0.71,3729,within_5km,0
+GPX-022,Ghazni - Bamyan,GHZC,BMYC,unspecified,250.38,0.87,0.93,2625,within_5km,0
+GPX-023,Ghazni - Kabul,GHZC,KBLC,unspecified,147.62,1.21,0.6,998,within_5km,0
+GPX-024,Ghazni - Kandahar,GHZC,KDRC,unspecified,349.77,1.21,0.97,1931,within_5km,0
+GPX-025,Ghazni - Khost,GHZC,KHTC,unspecified,197.63,0.87,0.41,1842,within_5km,0
+GPX-026,Ghazni - Lashkar Gah,GHZC,LSGC,unspecified,490.12,1.21,1.61,2471,within_5km,0
+GPX-027,Herat - Chishti Sharif (N. Route),HERC,CHSC,N. Route,156.94,1.53,1.1,1768,within_5km,0
+GPX-028,Herat - Chishti Sharif (S. Route),HERC,CHSC,S. Route,175.27,1.53,1.1,2374,within_5km,0
+GPX-029,Herat - Farah,HERC,FRHC,unspecified,277.58,1.53,0.19,1034,within_5km,0
+GPX-030,Herat - Kabul,HERC,KBLC,unspecified,1061.64,1.53,0.6,4772,within_5km,0
+GPX-031,Ishkashim - Faizabad,ISKC,FAIC,unspecified,144.96,0.26,0.33,1475,within_5km,0
+GPX-032,Jalalabad - Kabul,JBDC,KBLC,unspecified,149.73,0.88,1.15,2390,within_5km,0
+GPX-033,Kabul - Bamyan (Via Parwan),KBLC,BMYC,Via Parwan,228.83,1.15,0.25,3796,within_5km,0
+GPX-034,Kabul - Bamyan (Via Wardak),KBLC,BMYC,Via Wardak,176.81,1.15,0.23,2272,within_5km,0
+GPX-035,Kabul - Faizabad (Via Kunduz),KBLC,FAIC,Via Kunduz,548.9,1.15,0.33,7802,within_5km,0
+GPX-036,Kabul - Faizabad (Via Panjshir),KBLC,FAIC,Via Panjshir,438.48,1.15,0.33,10149,within_5km,0
+GPX-037,Kabul - Ghazni,KBLC,GHZC,unspecified,144.98,0.6,1.21,951,within_5km,0
+GPX-038,Kabul - Herat,KBLC,HERC,unspecified,1062.8,0.6,0.56,4766,within_5km,0
+GPX-039,Kabul - Jalalabad (N. Route),KBLC,JBDC,N. Route,149.6,1.15,0.88,2392,within_5km,0
+GPX-040,Kabul - Jalalabad (S. Route),KBLC,JBDC,S. Route,150.19,1.15,0.88,2575,within_5km,0
+GPX-041,Kabul - Kandahar,KBLC,KDRC,unspecified,493.1,0.6,0.97,2874,within_5km,0
+GPX-042,Kabul - Kunduz,KBLC,KDZC,unspecified,335.05,1.15,1.54,4345,within_5km,0
+GPX-043,Kabul - Lashkar Gah,KBLC,LSGC,unspecified,633.44,0.6,1.61,3415,within_5km,0
+GPX-044,Kabul - Mazar-i-Sharif,KBLC,MAZC,unspecified,425.27,1.15,0.19,4531,within_5km,0
+GPX-045,Kandahar - Ghazni,KDRC,GHZC,unspecified,349.8,0.97,1.21,1942,within_5km,0
+GPX-046,Kandahar - Kabul,KDRC,KBLC,unspecified,493.75,0.97,0.6,2921,within_5km,0
+GPX-047,Khost - Ghazni,KHTC,GHZC,unspecified,197.72,0.41,0.87,1857,within_5km,0
+GPX-048,Kunduz - Kabul,KDZC,KBLC,unspecified,335.29,1.54,1.15,4389,within_5km,0
+GPX-049,Kunduz - Sherkhan Bandar,KDZC,SKBB,unspecified,64.62,1.54,0.11,296,within_5km,0
+GPX-050,Lashkar Gah - Farah,LSGC,FRHC,unspecified,324.8,1.61,0.19,984,within_5km,0
+GPX-051,Lashkar Gah - Ghazni,LSGC,GHZC,unspecified,490.04,1.61,1.21,2463,within_5km,0
+GPX-052,Lashkar Gah - Kabul,LSGC,KBLC,unspecified,633.98,1.61,0.6,3442,within_5km,0
+GPX-053,Lashkar Gah - Zaranj,LSGC,ZRNC,unspecified,354.91,1.61,0.55,1393,within_5km,0
+GPX-054,Mazar-i-Sharif - Faizabad,MAZC,FAIC,unspecified,403.94,0.19,0.33,4452,within_5km,0
+GPX-055,Mazar-i-Sharif - Kabul,MAZC,KBLC,unspecified,425.51,0.19,1.15,4573,within_5km,0
+GPX-056,Mazar-i-Sharif - Kundiz,MAZC,KDZC,unspecified,167.62,0.19,1.54,900,within_5km,0
+GPX-057,Minaret-e-Jam - Chishti Sharif,GHO-001,CHSC,unspecified,97.56,0.08,1.1,2943,within_5km,0
+GPX-058,Minaret-e-Jam - Firozkoh (N. Route),GHO-001,FZKC,N. Route,98.35,0.13,0.02,2054,within_5km,0
+GPX-059,Minaret-e-Jam - Firozkoh (N./S. Route),GHO-001,FZKC,N./S. Route,92.57,0.13,0.02,1796,within_5km,0
+GPX-060,Minaret-e-Jam - Firozkoh (S. Route),GHO-001,FZKC,S. Route,116.1,0.08,0.02,2181,within_5km,0
+GPX-061,Sherkhan Bandar - Kunduz,SKBB,KDZC,unspecified,64.82,0.11,1.54,292,within_5km,0
+GPX-062,Yakawlang - Band-e-Amir,YKLC,BMY-004,unspecified,26.62,0.81,5.64,483,review,0
+GPX-063,Zaranj - Lashkar Gah,ZRNC,LSGC,unspecified,354.73,0.55,1.61,1424,within_5km,0
