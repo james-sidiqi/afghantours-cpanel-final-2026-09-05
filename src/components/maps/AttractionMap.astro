@@ -40,7 +40,7 @@ interface Props {
   showAttractions?: boolean;
   showExperiences?: boolean;
   scope?: { type: "country" | "region" | "province" | "hub" | "tour"; key?: string };
-  tourDays?: { day: number; title: string; summary?: string; overnight?: string; ids: string[]; provinces?: string[] }[];
+  tourDays?: { day: number; title: string; summary?: string; overnight?: string; ids: string[]; provinces?: string[]; from?: string; to?: string; mode?: string }[];
 }
 const { height = "620px", initialZoom = 6, showAttractions = true, showExperiences = false, scope = { type: "country" }, tourDays = [] } = Astro.props;
 
@@ -134,8 +134,8 @@ const mapData = {
   <div class="afg-map-toolbar">
     <fieldset class="afg-map-layers">
       <legend>Map layers</legend>
-      <label><input type="checkbox" data-layer="regions" /> Regions</label>
-      <label><input type="checkbox" data-layer="provinces" checked /> Provinces</label>
+      {scope.type === "country" && <label><input type="checkbox" data-layer="regions" /> Regions</label>}
+      {scope.type === "country" && <label><input type="checkbox" data-layer="provinces" checked /> Provinces</label>}
       <label><input type="checkbox" data-layer="hubs" checked /> Travel hubs</label>
       <label><input type="checkbox" data-layer="cities" checked /> Secondary cities</label>
       <label><input type="checkbox" data-layer="attractions" checked={showAttractions} /> Attractions</label>
@@ -158,7 +158,7 @@ const mapData = {
   </div>
   {showExperiences && <p class="afg-map-note" data-activity-status>Choose an activity to see its planning hubs.</p>}
   <p class="afg-map-note">
-    Select a marker, province or region to see its information card. City markers are reference points, not pickup locations.
+    Select a marker, province or region to see its information card. {scope.type === "tour" && "Dashed gold routes are public reference road options, not confirmed itinerary routes."} City markers are reference points, not pickup locations.
     Airports appear for orientation only. Road tracks are recorded reference routes, not confirmed driving routes; each journey's route is confirmed when it is planned.
   </p>
   <noscript><p class="afg-map-note">The interactive map needs JavaScript. Browse regions, provinces and travel hubs in the sections on this page.</p></noscript>
@@ -330,11 +330,28 @@ const mapData = {
       if(visible.getLayers().length)map.fitBounds(visible.getBounds(),{padding:[18,18],maxZoom:10});
       else map.fitBounds(layers.provinces.getBounds(),{padding:[18,18]});
     };
+    const itineraryRoutes=L.layerGroup().addTo(map);
+    const tracksFor=(d:any)=>routeGeo.features.filter((f:any)=>{
+      if(!["road","road_or_flight"].includes(d.mode)||!d.from||!d.to||d.from===d.to)return false;
+      const parts=String(f.properties.id).split("-");
+      return (parts[1]===d.from&&parts[2]===d.to)||(parts[1]===d.to&&parts[2]===d.from);
+    });
+    const drawDayRoutes=()=>{
+      itineraryRoutes.clearLayers();
+      const ds=data.tourDays.filter((d:any)=>!activeDay||d.day===activeDay);
+      const seen=new Set<string>();
+      for(const d of ds)for(const f of tracksFor(d)){
+        if(seen.has(f.properties.id))continue;seen.add(f.properties.id);
+        L.geoJSON(f,{style:{color:"#ffcf63",weight:4,opacity:.9,dashArray:"7 5"},onEachFeature:(_f:any,l:any)=>l.bindTooltip(f.properties.name+" — Reference Route; Subject to Confirmation")}).addTo(itineraryRoutes);
+      }
+    };
     const showDay=()=>{
+      drawDayRoutes();
       const day=data.tourDays.find((d:any)=>d.day===activeDay);
       showCard({name:day?"Day "+day.day+" — "+day.title:"Full Itinerary",category:"Tour Itinerary",summary:day?.summary||"Select a day or an itinerary location to explore the journey."});
       const copy=card.querySelector(".afg-map-card__copy")!;
       if(day?.overnight)copy.append(el("p","Overnight: "+day.overnight));
+      if(day && day.from && day.to && day.from!==day.to)copy.append(el("p",tracksFor(day).length?"Dashed Gold: Reference Road Options, Subject to Confirmation.":day.mode==="flight_expected"?"Flight Expected; No Confirmed Flight Path or Schedule Shown.":"Transfer Route Not Yet Mapped."));
       const list=el("div","","afg-map-card__places");
       if(day){for(const id of day.ids){const p=allPoints.find((x:any)=>x.id===id);if(!p)continue;const button=el("button",p.name) as HTMLButtonElement;button.type="button";button.addEventListener("click",()=>{map.panTo([p.lat,p.lon]);showCard(p);});list.append(button);}}
       else{for(const d of data.tourDays){const button=el("button","Day "+d.day+" — "+d.title) as HTMLButtonElement;button.type="button";button.addEventListener("click",()=>chooseDay(d.day));list.append(button);}}

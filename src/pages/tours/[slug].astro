@@ -753,7 +753,7 @@ const contactHref = buildTourInquiryHref(tour);
               <AttractionMap scope={{type:"tour"}} height="520px" tourDays={itineraryFlow.map(entry => {
                 const row = mapReview.days.find(d => d.tour_code === String(tour.tour_code || tour.code || "") && d.day === entry.dayNumber);
                 const ids = [...new Set([row?.start_id, row?.reference_start_id, ...list(entry.day.attraction_codes), row?.reference_end_id, row?.end_id].filter(Boolean))] as string[];
-                return {day:entry.dayNumber,title:cleanText(entry.day.title || entry.day.location || "Touring Day"),summary:cleanText(entry.day.description),overnight:entry.isLastDay?"No Overnight":entry.hubLabel,ids,provinces:list(entry.day.provinces_traversed || entry.day.province)};
+                return {day:entry.dayNumber,title:cleanText(entry.day.title || entry.day.location || "Touring Day"),summary:cleanText(entry.day.description),overnight:entry.isLastDay?"No Overnight":entry.hubLabel,ids,provinces:list(entry.day.provinces_traversed || entry.day.province),from:row?.reference_start_id || undefined,to:row?.reference_end_id || undefined,mode:row?.mode};
               })} />
               <div class="tour-itinerary-timeline tour-itinerary-flow" data-tour-itinerary>
                 {itineraryFlow.map((entry) => {
