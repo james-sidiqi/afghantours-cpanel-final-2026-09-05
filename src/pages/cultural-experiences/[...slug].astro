@@ -19,6 +19,7 @@ import {
   getHubBySlug,
   getAttractions,
   getHubs,
+  getProvinces,
 } from '../../lib/buildRelations';
 import {
   getHubsForCultural,
@@ -510,7 +511,13 @@ for (const hub of getHubs()) {
 }
 for (const attraction of getAttractions()) {
   const target = { href: `/attractions/${attraction.slug}/`, thumb: pairThumb(attraction.image) };
-  for (const key of [attraction.title, attraction.name, attraction.slug]) if (pairKey(key) && !placeTargets.has(pairKey(key))) placeTargets.set(pairKey(key), target);
+  // A bracketed alias in the title, e.g. "Shrine of Hazrat Ali (Blue Mosque)", also matches.
+  const aliases = [...String(attraction.title || '').matchAll(/\(([^)]+)\)/g)].map((m) => m[1]);
+  for (const key of [attraction.title, attraction.name, attraction.slug, ...aliases]) if (pairKey(key) && !placeTargets.has(pairKey(key))) placeTargets.set(pairKey(key), target);
+}
+for (const province of getProvinces()) {
+  const target = { href: `/destinations/${province.slug}/`, thumb: pairThumb(province.image) };
+  for (const key of [province.title, province.name, province.slug]) if (pairKey(key) && !placeTargets.has(pairKey(key))) placeTargets.set(pairKey(key), target);
 }
 const allFood = await getCollection('food');
 const foodTargets = new Map();
