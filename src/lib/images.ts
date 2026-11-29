@@ -1,4 +1,4 @@
-import { isRejectedImage } from '../data/rejectedImages';
+import { isRejectedImage, isRejectedFor } from '../data/rejectedImages';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -22,10 +22,11 @@ function assetExists(publicPath?: string | null): boolean {
   return fs.existsSync(path.join(process.cwd(), 'public', value.replace(/^\//, '')));
 }
 
-function firstExisting(paths: Array<string | null | undefined>, fallback: string): string {
+function firstExisting(paths: Array<string | null | undefined>, fallback: string, placement?: string): string {
   const normalized = paths.map((p) => normalizeImagePath(p || '', '')).filter(Boolean);
   // Placeholder graphics in data are "no image": keep looking for a real file.
-  return normalized.find((p) => !isPlaceholder(p) && !isRejectedImage(p) && assetExists(p)) || fallback;
+  // A placement key (e.g. "province:balkh") also skips photos the owner rejected for that placement.
+  return normalized.find((p) => !isPlaceholder(p) && !isRejectedFor(placement, p) && assetExists(p)) || fallback;
 }
 
 // A displayable photograph: not a placeholder graphic, not rejected, and present on disk.
@@ -183,10 +184,7 @@ export function getProvinceImage(province: any): string {
     province?.image_path,
     province?.hero_image,
     slug ? `/assets/images/provinces/${slug}/hero.webp` : null,
-    slug ? `/assets/images/provinces/${slug}/hero.webp` : null,
-    slug ? `/assets/images/provinces/${slug}.webp` : null,
-    slug ? `/assets/images/provinces/${slug}.webp` : null,
-  ], PLACEHOLDERS.province);
+  ], PLACEHOLDERS.province, slug ? `province:${slug}` : undefined);
 }
 
 export function getFoodImage(item: any): string {

@@ -1,0 +1,55 @@
+{
+  "_about": "Owner photo rejections. 'global' = must not appear anywhere on the site (any filename). 'placement' = rejected for one placement only; the file may stay valid elsewhere when accurately identified. Matching is by public path AND by SHA-256 of the file bytes, so renamed or copied duplicates cannot bypass an exclusion. Files are never deleted; originals stay in the repository archive. Global path-only entries also live in src/data/rejectedImages.ts (REJECTED_IMAGES) and are hashed automatically from disk at build time.",
+  "global": [],
+  "placement": [
+    {
+      "placement": "province:balkh",
+      "path": "/assets/images/featured-tours/treasures-of-silk-road-afghanistan/hero.webp",
+      "sha256": "fd9596faff91c4d26d5213ccb6c893bab6817202da497fa27d2dd5b84bbabbc6",
+      "reason": "James 2026-11-29 brief §20: rejected as the representative Balkh Province photo (province cards, popup, province page). Kept for the Ancient City of Balkh attraction, where it is accurately identified.",
+      "date": "2026-11-29"
+    },
+    {
+      "placement": "province:balkh",
+      "path": "/assets/images/provinces/balkh/hero.webp",
+      "sha256": "5cbaef23fc635d6938bcb2adf1f72a7dca210ae048ea924bfebd411defd7d439",
+      "reason": "Higher-resolution copy of the same rejected Balkh ruins photo; not to be restored by the province image fallback.",
+      "date": "2026-11-29"
+    },
+    {
+      "placement": "province:balkh",
+      "path": "/assets/images/provinces/balkh/thumb.webp",
+      "sha256": "71f4fdace57eed1afd4629acdb08cef78690015ffd5ec1af163ca4b923c684d9",
+      "reason": "Thumbnail of the same rejected Balkh ruins photo.",
+      "date": "2026-11-29"
+    },
+    {
+      "placement": "about:routes-that-can-change",
+      "path": "/assets/images/page-assets/editorial-pool/road-conditions/winter-road-approach.webp",
+      "sha256": "edfc8f4b100f0ef94d41c848c13043a0a50bc945d62f59f5a4fac7e6832ab64c",
+      "reason": "James 2026-11-29 brief §14: indistinct snow-covered landscape rejected for About › Routes That Can Change. File kept in the editorial pool archive.",
+      "date": "2026-11-29"
+    },
+    {
+      "placement": "cultural:kuchi-nomads",
+      "path": "/assets/images/page-assets/people/cultural-interactions/kabul-village-kids.webp",
+      "sha256": "64f6eca08e909a545d548e5ec4520f5c2becba408b7e4e19f4e67048af5b762d",
+      "reason": "James 2026-11-29 brief §16: photo of children does not represent Kuchi Nomadic Culture. Still valid for the About traveller gallery (Kabul village children).",
+      "date": "2026-11-29"
+    },
+    {
+      "placement": "cultural:kuchi-nomads",
+      "path": "/assets/images/experiences/cultural/kuchi-nomads/gallery/gallery-01.webp",
+      "sha256": "d67c2964a9846c8637f7c7214366d4c9619d3b5ca370c1574086b7006d839e18",
+      "reason": "Brief §16: the people pictured cannot be confirmed as Kuchi from appearance alone, and the visible rifle is unsuitable for this experience. Held out of the gallery pending owner review (see contact sheet).",
+      "date": "2026-11-29"
+    },
+    {
+      "placement": "cultural:glassblowers-of-herat",
+      "path": "/assets/images/hubs/herat-city/hero.webp",
+      "sha256": "c6fe0892c0672bec682863ab06766c0a1f703fa4d5f509648e8d8f625024ac10",
+      "reason": "James 2026-11-29 brief §16: generic Herat city panorama rejected for The Glassblowers of Herat & Saffron Tea. Still valid as the Herat travel hub photo.",
+      "date": "2026-11-29"
+    }
+  ]
+}

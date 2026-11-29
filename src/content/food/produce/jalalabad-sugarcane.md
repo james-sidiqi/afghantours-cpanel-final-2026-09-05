@@ -1,5 +1,6 @@
 ---
 title: "Sugarcane"
+card_image: "/assets/images/food/produce/jalalabad-sugarcane/card.webp"
 description: "Sugarcane pressed into fresh juice (Neyshekar) and boiled into gur (jaggery). Nangarhar is the main growing province."
 ---
 
