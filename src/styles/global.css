@@ -318,3 +318,8 @@ body:has(dialog[open], .province-modal[aria-hidden="false"], .featured-modal:not
  :root .at-hcard.at-hcard .at-hcard__body h3 { font-size: 1.12rem; line-height: 1.12; letter-spacing: -.02em; margin: .25rem 0 .3rem; }
  :root .at-hcard.at-hcard .at-hcard__clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0; font-size: .82rem; line-height: 1.42; }
 }
+
+/* Photo focal points (owner-approved photos, t495). One rule per image file, so every crop of the
+   photo (hero, cards, related links, phone cards) keeps the subject in frame. */
+img[src$="/experiences/cultural/glassblowers-of-herat/hero.webp"],
+img[src$="/experiences/cultural/glassblowers-of-herat/thumb.webp"] { object-position: 27% 50% !important; }
