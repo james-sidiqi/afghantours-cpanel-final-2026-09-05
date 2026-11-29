@@ -20,7 +20,7 @@ testimonials or statistics were added. Cosmetic scope is frozen after this batch
 | `AttractionMap.astro` | City labels appear from zoom 7 (hub labels always); `afghantours:focus-province` event focuses a province | §19 §22 |
 
 ## Pages
-- **Attractions (§7):** all 87 attraction pages use `HeroPhotoGallery` from `[slug].astro`; old full-height hero, old gallery section and 42 obsolete CSS blocks removed. `heroLayout`/`heroSrcset` overrides in `attractionOverrides` are now unused.
+- **Attractions (§7):** all 87 attraction pages (no exceptions; the 2 other folders are earlier redirect stubs) use `HeroPhotoGallery` from `[slug].astro`; old full-height hero, old gallery section and 42 obsolete CSS blocks removed. `heroLayout`/`heroSrcset` overrides in `attractionOverrides` are now unused.
 - **Heroes (§8):** home, Tours and Food & Culture keep video heroes with static poster/image fallback; Food & Culture hero no longer fills the viewport. Destinations, Transport, Visa, Cultural detail heroes moved to the navy treatment. Legal pages have no decorative hero.
 - **Contact (§9):** compact photo hero “Plan Your Trip to Afghanistan” + approved line; form directly below; smaller pills; duplicate identity/licence line removed (Terms/Privacy keep it inside the owner’s document).
 - **Visa & Entry (§10):** “Visa & Entry Guide” + approved line; visible Kabul photo, navy overlay, shorter phone hero; intro moved into the overview; Important Notice and disclaimers unchanged; compact two-column process steps on phones. Broken `/tours/#custom-journeys` anchors now point to `/custom-requests/`.
@@ -65,6 +65,22 @@ Originals remain in Git history (commit 9eb870a0) and the previous release archi
 `npm run test:browser` (Playwright, mobile/tablet/desktop; the featured-booking test now follows the phone carousel).
 Additional headless Playwright QA (Chromium + WebKit) at 320, 375, 390, 414, 430, 768, 820, 1024, 1180, 1280, 1440.
 WebKit automation is not iPhone testing; real iPhone Safari testing has not been done.
+
+Results (headless, local static server over `dist/`):
+- Widths × engines: 30 representative pages × 11 widths × Chromium + WebKit = 660 checks, 0 issues
+  (horizontal overflow, header logo/name/tagline vs Contact/Menu overlap, broken images, “Map reference”, retired names, JS errors).
+- Every built page at 390 (Chromium) + every attraction at 1440: 383 page checks, 0 issues; 32 redirect stubs skipped.
+  87/87 attraction pages use `HeroPhotoGallery`; 0 old heroes; 15 single-photo layouts; 0 duplicate tiles; 0 visible placeholders.
+- Interactive (Chromium + WebKit at 320/390/768/1440): 104 checks, 0 failed — carousel buttons/arrow keys/no autoplay/80–85% width,
+  menu Contact + WhatsApp hidden, 44px toggle, Balkh popup (Blue Mosque, no map image, fits viewport, close reachable, Escape,
+  scroll restore), View on Map focuses the province, 4 airports / hotels disabled / borders and tracks off, progressive city labels,
+  attraction lightbox, legal page without hero and with WhatsApp hidden, Contact hero and form position.
+- Maps: national map at 390/1440 in both engines (34 provinces, 110 markers, 4 airports, mask, info card) and all 96 daily
+  itinerary maps on 13 tour pages opened and initialised in both engines at both widths (384 map initialisations), 0 failures.
+- Floating WhatsApp scan (scrolling 25 pages at 390 Chromium and 375 WebKit): 0 positions where it overlaps a link, button,
+  field or map control.
+- dist contains no localhost, 127.0.0.1, private-LAN or file:// references; external hosts are only wa.me, social links,
+  YouTube, share.google and OpenStreetMap tiles/attribution.
 
 ## Not done / owner
 - Real iPhone Safari check (address-bar expand/collapse, safe areas) — needs a device.
