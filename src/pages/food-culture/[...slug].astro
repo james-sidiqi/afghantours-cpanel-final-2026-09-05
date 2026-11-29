@@ -169,6 +169,7 @@ const dedicatedHero =
 
 // t277: tall subject photos shown as a right-hand panel on desktop so the whole subject stays in frame.
 const PORTRAIT_HEROES = new Set(['/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/hero.webp']);
+const HERO_FOCUS = { '/assets/images/food/produce/kandahar-grapes/hero.webp': '58% 50%' };
 
 // The watermelon source photo was rejected by the owner as non-Afghan.
 // Bypass dedicated folders and frontmatter image paths to avoid reintroducing it.
@@ -535,7 +536,7 @@ const contactHref = buildInquiryHref({
   image={heroImage}
 >
   <section class="food-detail-hero">
-    <img class:list={["food-detail-hero-image", PORTRAIT_HEROES.has(heroImage) && "food-detail-hero-image--portrait"]} src={heroImage} alt={altFor(heroImage, title)} fetchpriority="high" />
+    <img class:list={["food-detail-hero-image", PORTRAIT_HEROES.has(heroImage) && "food-detail-hero-image--portrait"]} src={heroImage} alt={altFor(heroImage, title)} fetchpriority="high" style={HERO_FOCUS[heroImage] ? `object-position:${HERO_FOCUS[heroImage]}` : undefined} />
     <div class="food-detail-hero-overlay" aria-hidden="true"></div>
 
     <div class="food-detail-hero-inner">

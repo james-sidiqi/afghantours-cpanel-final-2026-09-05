@@ -12,3 +12,8 @@ Web copies are optimized WebP files under `public/assets/images/...`; see `docs/
   provenance still to be verified by the owner; a full-size original is needed for the detail hero.
 - NOT used: the handoff's 01-watermelons-pile-with-cut-melons (sha 139f482f, the globally rejected Farah watermelon
   photo) and 02-activities-skier-mountains (arms raised; not the owner's pick).
+
+# Owner-approved originals (2026-11-29, t496)
+
+- kandahar-grapes/original-1920x1080.webp: owner handoff file (1920x1080) for the Afghan Grapes
+  card, detail hero and thumb. The previous vineyard hero is kept in the page gallery as gallery-02.

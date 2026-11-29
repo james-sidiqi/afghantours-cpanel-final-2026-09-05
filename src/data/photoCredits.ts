@@ -148,14 +148,27 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     "paths": [
-      "/assets/images/food/produce/kandahar-grapes/hero.webp"
+      "/assets/images/food/produce/kandahar-grapes/hero.webp",
+      "/assets/images/food/produce/kandahar-grapes/thumb.webp"
+    ],
+    "author": "AfghanTours",
+    "license": "© AfghanTours",
+    "licenseUrl": "",
+    "source": "",
+    "alt": "White and red table grapes in crates, lined with newspaper",
+    "note": "Supplied and approved by James 2026-11-29 (t496)"
+  },
+  {
+    "paths": [
+      "/assets/images/food/produce/kandahar-grapes/gallery-02.webp",
+      "/assets/images/food/produce/kandahar-grapes/gallery/gallery-02.webp"
     ],
     "author": "U.S. Department of Defense (DVIDS)",
     "license": "Public domain",
     "licenseUrl": "",
     "source": "https://commons.wikimedia.org/wiki/File:Canal_upgrades_begin_in_Kandahar_Province_DVIDS41555.jpg",
     "alt": "Grape vineyards in Kandahar Province",
-    "note": ""
+    "note": "Former kandahar-grapes hero; kept in the page gallery after the 2026-11-29 (t496) owner photo swap"
   },
   {
     "paths": [
