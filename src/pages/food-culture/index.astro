@@ -24,7 +24,9 @@ for (const item of allFoodItems) {
 
 // Cards whose stored image does not show the item itself (Shor Chai pointed at a
 // Faizabad landscape) render as intentional image-free cards.
-const NO_CARD_IMAGE = new Set(['drinks/shor-chai-of-badakhshan', 'dishes/kabul-kabob', 'dishes/kandahari-rosh']);
+const NO_CARD_IMAGE = new Set(['drinks/shor-chai-of-badakhshan']);
+// Use visually reviewed, correctly matched existing card images.
+const CARD_IMAGE_OVERRIDE = { 'dishes/kabul-kabob': '/assets/images/food/dishes/kabul-kabob/thumb.webp', 'dishes/kandahari-rosh': '/assets/images/food/dishes/kandahari-rosh/thumb.webp' };
 // Per-card focal point so the subject stays in frame in the fixed card crop.
 const CARD_FOCUS = { 'drinks/sheer-chai': '72% 88%', 'dried-fruits/paktia-pine-nuts': '50% 12%', 'produce/farah-watermelon': '25% 70%' };
 const publicFile = (src) => !!src && !/\/placeholders\//.test(src) &&
@@ -34,6 +36,7 @@ const imageForId = (id) => {
   const item = itemMap.get(normalizeFoodKey(id));
   const folder = String(id);
   return [
+    CARD_IMAGE_OVERRIDE[id],
     item?.data?.card_image,
     item?.data?.image,
     item?.data?.hero_image,
