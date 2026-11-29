@@ -68,7 +68,7 @@ function listImages(dirRel) {
 const culturalSlugs = [
   'afghan-carpets', 'afghan-weddings', 'buzkashi', 'eid-and-celebrations',
   'glassblowers-of-herat', 'gudiparan-bazi', 'istalif-pottery', 'kaftar-bazi',
-  'kuchi-nomads', 'pahlawani', 'paktika-livestock-markets',
+  'kuchi-nomads', 'pahlawani', // 'paktika-livestock-markets' retired by owner 2026-11-29
 ];
 
 for (const slug of culturalSlugs) {
@@ -93,7 +93,6 @@ for (const slug of culturalSlugs) {
     'kaftar-bazi': ['/assets/images/experiences/cultural/kaftar-bazi/kaftar-bazi.webp'],
     'kuchi-nomads': ['/assets/images/page-assets/people/cultural-interactions/kabul-village-kids.webp'],
     'pahlawani': ['/assets/images/experiences/cultural/pahlawani/pahlawani.webp'],
-    'paktika-livestock-markets': ['/assets/images/attractions/paktika-highlands/hero.webp'],
   };
   copyFirstExisting([...(mdHeroFallbacks[slug] || []), ...heroCandidates], destHero);
   copyFirstExisting([destHero, ...(mdHeroFallbacks[slug] || []), ...heroCandidates], destThumb);
