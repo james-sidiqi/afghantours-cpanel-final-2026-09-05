@@ -115,7 +115,7 @@ const normalized = attractions
       <button type="button" class="attraction-modal-close" data-close-attraction aria-label="Close attraction preview">×</button>
 
       <div class="attraction-modal-gallery">
-        <img data-modal-image src="" alt="" />
+        <img data-modal-image src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
         <div class="attraction-modal-count" data-modal-location></div>
       </div>
 
@@ -167,7 +167,11 @@ const normalized = attractions
     const item = attractions[index];
     if (!item || !modal) return;
 
-    // t279: the empty initial src fires an error that hides the image for good; clear it before loading the real one.
+    // A blank src fires a global error handler that hides the image (img-failed).
+    // Start from a 1×1 data URI, clear the failed state, then load the real photo.
+    img.classList.remove('img-failed');
+    if (img.parentElement) img.parentElement.classList.remove('img-missing');
+    img.removeAttribute('src');
     img.classList.remove('img-failed');
     if (img.parentElement) img.parentElement.classList.remove('img-missing');
     img.src = item.image || '';

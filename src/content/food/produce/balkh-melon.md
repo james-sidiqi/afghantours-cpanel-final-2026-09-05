@@ -8,7 +8,7 @@ image: "/assets/images/food/produce/balkh-melons/hero.webp"
 ---
 
 ### Overview
-Sweet northern melon varieties from Balkh, Kunduz and other growing areas are popular across Afghanistan.
+Sweet northern melon varieties from Balkh and other growing areas are popular across Afghanistan.
 
 ### Cultural Context
 

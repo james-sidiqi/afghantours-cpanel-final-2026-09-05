@@ -26,7 +26,7 @@ for (const item of allFoodItems) {
 // Faizabad landscape) render as intentional image-free cards.
 const NO_CARD_IMAGE = new Set();
 // Use visually reviewed, correctly matched existing card images.
-const CARD_IMAGE_OVERRIDE = { "drinks/shor-chai-of-badakhshan": "/assets/images/food/drinks/shor-chai-of-badakhshan/thumb.webp", "drinks/sheer-chai": "/assets/images/food/drinks/sheer-chai/owner-restored-card.webp", "dishes/bolani": "/assets/images/food/dishes/bolani/owner-restored-card.webp",  'dishes/kabul-kabob': '/assets/images/food/dishes/kabul-kabob/thumb.webp', 'dishes/kandahari-rosh': '/assets/images/food/dishes/kandahari-rosh/thumb.webp' };
+const CARD_IMAGE_OVERRIDE = { "drinks/shor-chai-of-badakhshan": "/assets/images/food/drinks/shor-chai-of-badakhshan/thumb.webp", "drinks/sheer-chai": "/assets/images/food/drinks/sheer-chai/thumb.webp", "dried-fruits/samangan-pistachios": "/assets/images/food/dried-fruits/samangan-pistachios/thumb.webp", "dishes/bolani": "/assets/images/food/dishes/bolani/owner-restored-card.webp",  'dishes/kabul-kabob': '/assets/images/food/dishes/kabul-kabob/thumb.webp', 'dishes/kandahari-rosh': '/assets/images/food/dishes/kandahari-rosh/thumb.webp' };
 // Per-card focal point so the subject stays in frame in the fixed card crop.
 const CARD_FOCUS = { 'dried-fruits/paktia-pine-nuts': '50% 12%', 'produce/farah-watermelon': '25% 70%', 'produce/kandahar-grapes': '58% 50%' };
 const publicFile = (src) => !!src && !/\/placeholders\//.test(src) &&
@@ -219,7 +219,7 @@ const produce = [
     id: 'produce/balkh-melon',
     title: 'Melons',
     location: 'Seasonal',
-    description: `Sweet summer melons from Balkh, Kunduz and other northern growing areas.`,
+    description: `Sweet summer melons from Balkh and other northern growing areas.`,
   },
   {
     id: 'produce/bamyan-potatoes',
@@ -315,34 +315,16 @@ const experienceGroups = [
     hub: 'Kabul & Kohdaman Valley',
     items: [
       {
-        title: 'Istalif Pottery Village',
-        href: '/cultural-experiences/istalif-pottery/',
-        description: `Historic hillside artisan visits to master potters crafting iconic turquoise-and-green glazed ceramics using natural minerals, wood-fired kilns, and traditional kick wheels.`,
-      },
-      {
-        title: 'Kite Flying & Gudiparan Bazi',
-        href: '/cultural-experiences/gudiparan-bazi/',
-        description: `Rooftop kite battles, traditional glass-coated string (tar) crafting visits in Shor Bazaar, street snacks, and Friday afternoon cultural gatherings.`,
-      },
-      {
         title: 'Chashma-e-Dogh',
         href: '/cultural-experiences/chashma-e-dogh/',
+        image: '/assets/images/experiences/culinary/chashma-e-dogh/hero.webp',
         description: `A destination-style food stop that pairs naturally with Kabul itineraries and city planning.`,
       },
       {
         title: 'Bakery Kabul',
         href: '/restaurants/bakery-kabul/',
+        image: '/assets/images/experiences/culinary/aziz-bakery/hero.webp',
         description: `Chicken Street sweets, crème rolls, cookies, and tea culture connected to Kabul city walks.`,
-      },
-    ],
-  },
-  {
-    hub: 'Mazar-e-Sharif & Balkh',
-    items: [
-      {
-        title: 'Balkh Carpet Weaving & Loom Workshops',
-        href: '/cultural-experiences/afghan-carpets/',
-        description: `Artisan visits to Turkmen and Northern weaving families producing world-famous hand-knotted Afghan wool carpets (Mauri, Khal Mohammadi) using natural vegetable dyes and traditional loom techniques.`,
       },
     ],
   },
@@ -350,13 +332,9 @@ const experienceGroups = [
     hub: 'Jalalabad & Eastern Valleys (Nuristan / Nangarhar)',
     items: [
       {
-        title: 'Nuristan Wood Carpentry & Carving',
-        href: '/destinations/nuristan/',
-        description: `High-mountain artisan encounters exploring centuries-old woodworking traditions, featuring intricate hand-carved cedar pillars, door frames, chest motifs, and indigenous alpine architectural joinery.`,
-      },
-      {
         title: 'Adam Khan Chapli Kabob & Sugarcane Stops',
         href: '/restaurants/adam-khan-chapli-kabob/',
+        image: '/assets/images/experiences/culinary/adam-khan-chapli-kabob/hero.webp',
         description: `A Nangarhar food stop that pairs naturally with Jalalabad route days, featuring chapli kabobs paired with fresh-pressed roadside sugarcane juice (Neyshekar).`,
       },
     ],
@@ -367,12 +345,8 @@ const experienceGroups = [
       {
         title: 'Saffron Tea Houses of Herat',
         href: '/food-culture/drinks/saffron-tea-houses-of-herat/',
+        image: '/assets/images/food/drinks/saffron-tea/hero.webp',
         description: `A hospitality experience that pairs hot saffron tea with old-city bazaar walks—featuring seasonal saffron-infused treats like saffron ice cream in summer or saffron candy (nabaat) with saffron tea year-round.`,
-      },
-      {
-        title: 'Glassblowers of Herat',
-        href: '/cultural-experiences/glassblowers-of-herat/',
-        description: `A cultural craft experience that pairs naturally with Herat food, bazaars, and old city visits.`,
       },
     ],
   },
@@ -382,11 +356,13 @@ const experienceGroups = [
       {
         title: 'Pomegranate Orchards & Harvest Walks',
         href: '/food-culture/produce/kandahar-pomegranates/',
+        image: '/assets/images/food/produce/kandahar-pomegranate/hero.webp',
         description: `A seasonal orchard and market experience built around Kandahar's famous pomegranates and fresh juice stands during autumn months.`,
       },
       {
         title: 'Rosh Hospitality Stops',
         href: '#dishes',
+        image: '/assets/images/experiences/culinary/kandahari-rosh/hero.webp',
         description: `Traditional culinary stops featuring slow-cooked, tender jointed lamb served with fresh hot tandoor naan, onions, and local seasonal sides.`,
       },
     ],
@@ -397,6 +373,7 @@ const experienceGroups = [
       {
         title: 'Shor Chai Mountain Tea Houses',
         href: '/food-culture/drinks/shor-chai-of-badakhshan/',
+        image: '/assets/images/food/drinks/shor-chai-of-badakhshan/thumb.webp',
         description: `High-altitude hospitality stops featuring shor chai—a savory, salted tea brewed with milk and butter or cream, served alongside fresh tandoor naan for morning warmth and long mountain road days.`,
       },
     ],
@@ -407,6 +384,7 @@ const experienceGroups = [
       {
         title: 'Qurut Markets of Bamyan',
         href: '/food-culture/produce/qurut-markets-of-bamyan/',
+        image: '/assets/images/food/produce/qurut-markets-of-bamyan/hero.webp',
         description: `A highland dairy-market experience centered on qurut, local trade, and the road between Bamyan City and Band-e-Amir.`,
       },
     ],
@@ -450,7 +428,7 @@ const categories = [
   {
     title: 'Living Traditions',
     eyebrow: 'Experiences',
-    description: 'Food stops, artisan craft visits, pottery villages, carpet workshops, woodcraft traditions, tea houses, kite markets, orchards, bazaars, bakeries, and local encounters built into itinerary planning.',
+    description: 'Food stops, tea houses, bakeries, orchards, bazaars and seasonal market experiences built into itinerary planning.',
     href: '#experiences',
     count: experienceCount,
   },
@@ -509,30 +487,41 @@ const categories = [
     </section>
     <section id="experiences" class="content-section experiences" aria-labelledby="experiences-title">
       <div class="section-head compact">
-        <p class="kicker">Local dining & hospitality</p>
+        <p class="kicker">Local dining</p>
 
-        <h2 id="experiences-title">Taste Afghanistan, city by city.</h2>
+        <h2 id="experiences-title">Food stops, city by city</h2>
 
         <p>
-          Find food stops, tea houses, bakeries and seasonal market experiences along your route.
+          Tea houses, bakeries, markets and meals planned from the cities you travel through.
         </p>
       </div>
 
-      {experienceGroups.filter(group=>group.hub!=='Mazar-e-Sharif & Balkh').map((group) => (
+      {experienceGroups.map((group) => (
         <div class="experience-hub">
           <h3 class="experience-hub-title">{group.hub}</h3>
 
-          <div class="experience-list">
-            {group.items.filter(item=>!['Istalif Pottery Village','Kite Flying & Gudiparan Bazi','Balkh Carpet Weaving & Loom Workshops','Nuristan Wood Carpentry & Carving','Glassblowers of Herat'].includes(item.title)).map((item) => (
-              <a href={item.href} class="experience-row">
-                <span>{group.hub}</span>
+          <div class="experience-carousel" role="region" aria-label={`${group.hub} food stops`}>
+            {group.items.map((item) => (
+              <a href={item.href} class="food-card experience-card">
+                {item.image ? (
+                  <div class="food-card__image">
+                    <img src={item.image} alt={item.title} loading="lazy" />
+                  </div>
+                ) : (
+                  <div class="food-card__image food-card__image--empty" aria-hidden="true"></div>
+                )}
+                <p>{group.hub}</p>
                 <h3>{item.title}</h3>
-                <p>{item.description}</p>
+                <span>{item.description}</span>
               </a>
             ))}
           </div>
         </div>
       ))}
+      <p class="experiences-cultural-note">
+        Pottery, kite flying, carpet weaving, glassblowing and wood carving are on our
+        <a href="/cultural-experiences/">Cultural Experiences</a> page.
+      </p>
       <p><a href="/cultural-experiences/culinary/">Explore all culinary experiences →</a></p>
     </section>
 
@@ -921,6 +910,40 @@ const categories = [
 
   .experiences {
     padding-bottom: 7rem;
+  }
+
+  .experiences .section-head h2 {
+    font-size: clamp(1.85rem, 3.2vw, 2.7rem);
+    letter-spacing: -.03em;
+    line-height: 1.15;
+  }
+
+  .experience-carousel {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: .25rem;
+    padding: .15rem .25rem .9rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .experience-carousel .experience-card {
+    flex: 0 0 min(280px, 78vw);
+    scroll-snap-align: start;
+    min-height: 0;
+    min-width: min(280px, 78vw);
+  }
+
+  .experience-carousel .experience-card .food-card__image {
+    width: calc(100% + 2.5rem);
+  }
+
+  .experiences-cultural-note {
+    margin: 2rem 0 .75rem;
+    color: #405064;
+    font-size: 1rem;
+    line-height: 1.65;
   }
 
   .experience-list {
