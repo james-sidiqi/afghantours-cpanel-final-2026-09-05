@@ -7,25 +7,58 @@ import activitiesRaw from '../../../data/activities.csv?raw';
 import { parseCSV } from '../../lib/csv';
 const activities = parseCSV(activitiesRaw).filter(a=>a.is_active==='1');
 const sections = [
- {id:'adventure', title:'Adventure & Outdoors', desc:'Explore Afghanistan on foot, on horseback, on the water or in the snow.', image:'/assets/images/experiences/activities/hiking/hero.webp', links:activities.filter(a=>['hiking','trekking','fishing','skiing','cycling','birding','horse-riding'].includes(a.slug)).map(a=>({label:a.name,href:'/activities/'+a.slug+'/',icon:a.slug})), href:'/activities/'},
- {id:'culture',title:'Culture & Traditions',desc:'Encounter living traditions, national sports and the warmth of Afghan communities.',image:'/assets/images/experiences/cultural/buzkashi/hero.webp',links:[{label:'Buzkashi',href:'/cultural-experiences/buzkashi/'},{label:'Kite flying',href:'/cultural-experiences/gudiparan-bazi/'},{label:'Kuchi nomads',href:'/cultural-experiences/kuchi-nomads/'}],href:'/cultural-experiences/'},
- {id:'food',title:'Food & Hospitality',desc:'Discover Afghanistan through shared meals, tea houses, bakeries and regional harvests.',image:'/assets/images/heroes/food-and-culture/hero.webp',links:[{label:'Local dining',href:'/food-culture/#experiences'},{label:'Tea & bakeries',href:'/food-culture/#drinks'},{label:'Markets & produce',href:'/food-culture/#produce'},{label:'Traditional dishes',href:'/food-culture/#dishes'}],href:'/food-culture/'},
- {id:'crafts',title:'Shopping & Handicrafts',desc:'Meet artisans and browse bazaars for carpets, pottery and traditional crafts.',image:'/assets/images/experiences/cultural/istalif-pottery/hero.webp',links:[{label:'Shopping',href:'/activities/shopping/',icon:'shopping'},{label:'Afghan carpets',href:'/cultural-experiences/afghan-carpets/'},{label:'Istalif pottery',href:'/cultural-experiences/istalif-pottery/'},{label:'Herat glassblowing',href:'/cultural-experiences/glassblowers-of-herat/'}],href:'/activities/shopping/'},
- {id:'history',title:'History & Heritage',desc:'Explore historic cities, citadels, monuments, museums and archaeological sites.',image:'/assets/images/heroes/attractions/hero.webp',links:[{label:'Sightseeing',href:'/activities/sightseeing/',icon:'sightseeing'},{label:'Historic attractions',href:'/attractions/'},{label:'Explore destinations',href:'/destinations/'}],href:'/attractions/'},
- {id:'nature',title:'Nature & Landscapes',desc:'Discover alpine valleys, lakes, highland landscapes and rural journeys.',image:'/assets/images/regions/afghanistan.webp',links:[{label:'Bamyan',href:'/destinations/bamyan/'},{label:'Badakhshan',href:'/destinations/badakhshan/'},{label:'Nuristan',href:'/destinations/nuristan/'}],href:'/destinations/'},
+  {
+    id: 'culinary',
+    title: 'Culinary Experiences',
+    desc: 'Share meals, tea and regional harvests, and visit restaurants, bakeries and markets along your route.',
+    image: '/assets/images/heroes/food-and-culture/hero.webp',
+    href: '/food-culture/',
+    aliases: ['food'],
+    links: [
+      {label: 'Local dining & tea houses', href: '/food-culture/#experiences'},
+      {label: 'Culinary experiences', href: '/cultural-experiences/culinary/'},
+      {label: 'Traditional dishes', href: '/food-culture/#dishes'},
+      {label: 'Markets & produce', href: '/food-culture/#produce'},
+    ],
+  },
+  {
+    id: 'cultural',
+    title: 'Cultural Experiences',
+    desc: 'Encounter living traditions, artisan crafts, national sports and the warmth of Afghan communities.',
+    image: '/assets/images/experiences/cultural/buzkashi/hero.webp',
+    href: '/cultural-experiences/',
+    aliases: ['culture', 'crafts', 'history'],
+    links: [
+      {label: 'Buzkashi', href: '/cultural-experiences/buzkashi/'},
+      {label: 'Afghan carpets', href: '/cultural-experiences/afghan-carpets/'},
+      {label: 'Istalif pottery', href: '/cultural-experiences/istalif-pottery/'},
+      {label: 'Herat glassblowing', href: '/cultural-experiences/glassblowers-of-herat/'},
+      {label: 'Kite flying', href: '/cultural-experiences/gudiparan-bazi/'},
+      {label: 'Kuchi nomads', href: '/cultural-experiences/kuchi-nomads/'},
+    ],
+  },
+  {
+    id: 'activities',
+    title: 'Activities',
+    desc: 'Explore Afghanistan on foot, on horseback, on the water or in the snow — and browse bazaars along the way.',
+    image: '/assets/images/experiences/activities/hero/hero.webp',
+    href: '/activities/',
+    aliases: ['adventure', 'nature'],
+    links: activities.filter(a => ['hiking','trekking','fishing','skiing','cycling','birding','horse-riding','shopping','sightseeing'].includes(a.slug)).map(a => ({label: a.name, href: '/activities/' + a.slug + '/', icon: a.slug})),
+  },
 ];
 const exists=(s:string)=>fs.existsSync(path.join(process.cwd(),'public',s.replace(/^\//,'')));
 ---
-<BaseLayout title="Experiences in Afghanistan | AfghanTours" description="Discover adventure, culture, food, crafts, heritage and nature. Choose experiences to build your own Afghanistan journey." image="/assets/images/experiences/activities/hiking/hero.webp">
+<BaseLayout title="Experiences in Afghanistan | AfghanTours" description="Culinary experiences, cultural experiences and activities across Afghanistan. Choose what you want to see, taste and do." image="/assets/images/experiences/activities/hiking/hero.webp">
 <main class="experiences-page">
- <section class="experience-hero"><div><p class="eyebrow">Afghanistan, your way</p><h1>Experiences in Afghanistan</h1><p>See, taste and do more. Discover the places, people and traditions that make your journey your own.</p><a class="primary" href="#experience-categories">Explore experiences</a><a class="secondary" href="/custom-requests/">Build your own tour</a></div></section>
+ <section class="experience-hero"><div><p class="eyebrow">Afghanistan, your way</p><h1>Experiences in Afghanistan</h1><p>See, taste and do more. Culinary experiences, cultural experiences and activities make the journey your own.</p><a class="primary" href="#experience-categories">Explore experiences</a><a class="secondary" href="/custom-requests/">Build your own tour</a></div></section>
  <section id="experience-categories" class="experience-wrap"><p class="eyebrow">Find your interests</p><h2>What would you like to experience?</h2><div class="experience-grid">
- {sections.map(s=><article id={s.id} class="experience-card"><a href={s.href} class="card-photo"><img src={exists(s.image)?s.image:'/assets/images/regions/afghanistan.webp'} alt={s.title} loading="lazy"/></a><div class="card-copy"><h3>{s.title}</h3><p>{s.desc}</p><div class="experience-links">{s.links.map(l=><a href={l.href}>{'icon' in l && l.icon && <img src={'/assets/map-icons/activity-'+l.icon+'.webp'} alt="" width="20" height="25"/>}{l.label}</a>)}</div><a class="card-cta" href={s.href}>Explore {s.title.toLowerCase()} →</a></div></article>)}
+ {sections.map(s=><article id={s.id} class="experience-card">{s.aliases.map(alias => <span id={alias} class="legacy-anchor"></span>)}<a href={s.href} class="card-photo"><img src={exists(s.image)?s.image:'/assets/images/regions/afghanistan.webp'} alt={s.title} loading="lazy"/></a><div class="card-copy"><h3>{s.title}</h3><p>{s.desc}</p><div class="experience-links">{s.links.map(l=><a href={l.href}>{'icon' in l && l.icon && <img src={'/assets/map-icons/activity-'+l.icon+'.webp'} alt="" width="20" height="25"/>}{l.label}</a>)}</div><a class="card-cta" href={s.href}>Explore {s.title.toLowerCase()} →</a></div></article>)}
  </div></section>
  <section class="experience-wrap" id="experience-map"><p class="eyebrow">Explore by location</p><h2>Find your next experience</h2><p>Explore destinations and attractions on the interactive map. Specific activity locations and access are confirmed during trip planning.</p><AttractionMap showExperiences={true} showAttractions={false} /></section>
  <section class="journey-cta"><div><p class="eyebrow">Your interests. Your journey.</p><h2>Make it your own.</h2><p>Combine experiences from different regions in a private itinerary or explore our planned tours.</p><a class="primary" href="/custom-requests/">Build your own tour</a><a class="secondary" href="/tours/">Browse tours</a></div></section>
 </main>
 </BaseLayout>
 <style>
-.experiences-page{background:#fbf6ed;color:#101820}.experience-hero{min-height:440px;background:linear-gradient(90deg,#102d26ed 0%,#102d269c 48%,#102d2622 100%),url('/assets/images/experiences/activities/hero/hero.webp') center/cover;display:flex;align-items:center;color:white;padding:3rem 1.25rem}.experience-hero>div,.journey-cta>div{width:min(1120px,100%);margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.76rem;font-weight:800;color:#ba8436}.experience-hero .eyebrow,.journey-cta .eyebrow{color:#f7c46e}h1,h2,h3{font-family:Georgia,serif;line-height:1.08;font-weight:700}h1{font-size:clamp(3rem,7vw,5.4rem);max-width:760px;margin:.5rem 0 1.2rem}h2{font-size:clamp(2rem,4vw,3.2rem);margin:.45rem 0 1.3rem}h3{font-size:1.65rem;margin:0 0 .65rem}.experience-hero p:not(.eyebrow){max-width:600px;font-size:1.13rem;line-height:1.7}.primary,.secondary{display:inline-block;margin:.9rem .5rem .2rem 0;padding:.85rem 1.3rem;border-radius:999px;font-weight:750;text-decoration:none}.primary{background:#dfa83e;color:#102d26}.secondary{border:1px solid #dfbd7b;color:white}.experience-wrap{max-width:1160px;margin:auto;padding:3.3rem 1.25rem}.experience-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}.experience-card{border:1px solid #dfd7c8;border-radius:13px;overflow:hidden;background:#fffdf8;display:flex;flex-direction:column;scroll-margin-top:90px}.card-photo{display:block;aspect-ratio:16/9;overflow:hidden}.card-photo img{width:100%;height:100%;object-fit:cover}.card-copy{padding:1.25rem;flex:1;display:flex;flex-direction:column}.card-copy p{line-height:1.55;color:#485a58;margin:0 0 1rem}.experience-links{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.2rem}.experience-links a{display:inline-flex;align-items:center;gap:4px;background:#f5efe3;border:1px solid #e4dbcb;border-radius:6px;padding:6px 8px;color:#19453e;font-size:.82rem;font-weight:650;text-decoration:none}.experience-links img{object-fit:contain}.card-cta{margin-top:auto;color:#9c620d;font-weight:800;text-decoration:none}.journey-cta{background:#16392f;color:white;padding:3rem 1.25rem}.journey-cta p{max-width:650px;line-height:1.6}@media(max-width:900px){.experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.experience-grid{grid-template-columns:1fr}.experience-hero{min-height:400px}.experience-wrap{padding:2rem 1rem}}
+.experiences-page{background:#fbf6ed;color:#101820}.experience-hero{min-height:440px;background:linear-gradient(90deg,#102d26ed 0%,#102d269c 48%,#102d2622 100%),url('/assets/images/experiences/activities/hero/hero.webp') center/cover;display:flex;align-items:center;color:white;padding:3rem 1.25rem}.experience-hero>div,.journey-cta>div{width:min(1120px,100%);margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.76rem;font-weight:800;color:#ba8436}.experience-hero .eyebrow,.journey-cta .eyebrow{color:#f7c46e}h1,h2,h3{font-family:Georgia,serif;line-height:1.08;font-weight:700}h1{font-size:clamp(3rem,7vw,5.4rem);max-width:760px;margin:.5rem 0 1.2rem}h2{font-size:clamp(2rem,4vw,3.2rem);margin:.45rem 0 1.3rem}h3{font-size:1.65rem;margin:0 0 .65rem}.experience-hero p:not(.eyebrow){max-width:600px;font-size:1.13rem;line-height:1.7}.primary,.secondary{display:inline-block;margin:.9rem .5rem .2rem 0;padding:.85rem 1.3rem;border-radius:999px;font-weight:750;text-decoration:none}.primary{background:#dfa83e;color:#102d26}.secondary{border:1px solid #dfbd7b;color:white}.experience-wrap{max-width:1160px;margin:auto;padding:3.3rem 1.25rem}.experience-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}.experience-card{border:1px solid #dfd7c8;border-radius:13px;overflow:hidden;background:#fffdf8;display:flex;flex-direction:column;scroll-margin-top:90px;position:relative}.legacy-anchor{position:absolute;top:0;left:0;width:0;height:0;overflow:hidden}.card-photo{display:block;aspect-ratio:16/9;overflow:hidden}.card-photo img{width:100%;height:100%;object-fit:cover}.card-copy{padding:1.25rem;flex:1;display:flex;flex-direction:column}.card-copy p{line-height:1.55;color:#485a58;margin:0 0 1rem}.experience-links{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.2rem}.experience-links a{display:inline-flex;align-items:center;gap:4px;background:#f5efe3;border:1px solid #e4dbcb;border-radius:6px;padding:6px 8px;color:#19453e;font-size:.82rem;font-weight:650;text-decoration:none}.experience-links img{object-fit:contain}.card-cta{margin-top:auto;color:#9c620d;font-weight:800;text-decoration:none}.journey-cta{background:#16392f;color:white;padding:3rem 1.25rem}.journey-cta p{max-width:650px;line-height:1.6}@media(max-width:900px){.experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.experience-grid{grid-template-columns:1fr}.experience-hero{min-height:400px}.experience-wrap{padding:2rem 1rem}}
 </style>
