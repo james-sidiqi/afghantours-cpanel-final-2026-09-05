@@ -1,3 +1,6 @@
+---
+import { toTitleCase } from '../lib/titleCase';
+---
 <div class="tour-inquiry-modal" data-tour-inquiry-modal hidden>
   <button class="tour-inquiry-modal__backdrop" type="button" data-tour-inquiry-close aria-label="Close inquiry form"></button>
 
@@ -6,7 +9,7 @@
 
     <div class="tour-inquiry-modal__heading">
       <p data-inquiry-eyebrow>Tour inquiry</p>
-      <h2 id="tour-inquiry-title">Plan this journey</h2>
+      <h2 id="tour-inquiry-title">{toTitleCase('Plan this journey')}</h2>
       <span data-inquiry-lead>Tell us your dates and group details. Context from the page you were viewing is already filled in.</span>
     </div>
 

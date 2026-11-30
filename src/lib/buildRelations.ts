@@ -1,4 +1,5 @@
 import { hubDisplayName } from './hubNames';
+import { toTitleCase } from './titleCase';
 import fs from 'node:fs';
 import path from 'node:path';
 import { normalizeImagePath, getTourHeroImage, getTourOverviewImage, getAttractionImage, getHotelImage, getRegionImage, getProvinceImage, getFoodImage, getHubImage, buildGallery, hasRealImage, listPublicImages, PLACEHOLDERS } from './images';
@@ -202,7 +203,7 @@ export function markdownToHtml(markdown: any): string {
     if (heading) {
       flushParagraph(); closeList();
       const level = Math.min(heading[1].length + 1, 4); // keep markdown H1 below page title level
-      html.push(`<h${level}>${inlineMarkdown(heading[2])}</h${level}>`);
+      html.push(`<h${level}>${inlineMarkdown(toTitleCase(heading[2]))}</h${level}>`);
       continue;
     }
 
@@ -241,8 +242,8 @@ function normalizeTour(row: Row): Row {
   return {
     ...row,
     slug,
-    title: row.title || row.name || row.tour_name || slug,
-    name: row.name || row.title || row.tour_name || slug,
+    title: toTitleCase(row.title || row.name || row.tour_name || slug),
+    name: toTitleCase(row.name || row.title || row.tour_name || slug),
     hero_image: getTourHeroImage(row),
     overview_image: getTourOverviewImage(row),
     gallery: buildGallery(row, 'tour'),
@@ -251,32 +252,32 @@ function normalizeTour(row: Row): Row {
 
 function normalizeAttraction(row: Row): Row {
   const slug = row.slug || row.attraction_slug || slugify(row.name || row.title);
-  return { ...row, slug, title: row.title || row.name || slug, name: row.name || row.title || slug, image: getAttractionImage(row) };
+  return { ...row, slug, title: toTitleCase(row.title || row.name || slug), name: toTitleCase(row.name || row.title || slug), image: getAttractionImage(row) };
 }
 
 function normalizeHotel(row: Row): Row {
   const slug = row.slug || row.hotel_slug || slugify(row.hotel_name || row.name);
-  return { ...row, slug, title: row.title || row.hotel_name || row.name || slug, name: row.hotel_name || row.name || slug, image: getHotelImage(row), gallery: buildGallery(row, 'hotel') };
+  return { ...row, slug, title: toTitleCase(row.title || row.hotel_name || row.name || slug), name: toTitleCase(row.hotel_name || row.name || slug), image: getHotelImage(row), gallery: buildGallery(row, 'hotel') };
 }
 
 function normalizeRegion(row: Row): Row {
   const slug = row.slug || row.region_slug || slugify(row.name || row.region_name || row.region);
-  return { ...row, slug, title: row.title || row.name || row.region_name || row.region || slug, name: row.name || row.region_name || row.region || slug, image: getRegionImage({ ...row, slug }) };
+  return { ...row, slug, title: toTitleCase(row.title || row.name || row.region_name || row.region || slug), name: toTitleCase(row.name || row.region_name || row.region || slug), image: getRegionImage({ ...row, slug }) };
 }
 
 function normalizeProvince(row: Row): Row {
   const slug = row.slug || row.province_slug || slugify(row.name || row.province_name || row.province);
-  return { ...row, slug, title: row.title || row.name || row.province_name || row.province || slug, name: row.name || row.province_name || row.province || slug, image: getProvinceImage({ ...row, slug }) };
+  return { ...row, slug, title: toTitleCase(row.title || row.name || row.province_name || row.province || slug), name: toTitleCase(row.name || row.province_name || row.province || slug), image: getProvinceImage({ ...row, slug }) };
 }
 
 function normalizeHub(row: Row): Row {
   const slug = row.slug || row.location_slug || row.destination_slug || slugify(row.name || row.location_name || row.city);
-  return { ...row, slug, title: row.title || row.name || row.location_name || row.city || slug, name: row.name || row.location_name || row.city || slug, image: getHubImage({ ...row, slug }) };
+  return { ...row, slug, title: toTitleCase(row.title || row.name || row.location_name || row.city || slug), name: toTitleCase(row.name || row.location_name || row.city || slug), image: getHubImage({ ...row, slug }) };
 }
 
 function normalizeFood(row: Row): Row {
   const slug = row.slug || row.food_slug || row.dish_slug || slugify(row.name || row.title || row.dish_name);
-  const normalized = { ...row, slug, title: row.title || row.name || row.dish_name || slug, name: row.name || row.dish_name || slug };
+  const normalized = { ...row, slug, title: toTitleCase(row.title || row.name || row.dish_name || slug), name: toTitleCase(row.name || row.dish_name || slug) };
   return { ...normalized, image: getFoodImage(normalized) };
 }
 
@@ -642,7 +643,7 @@ export function getTours(): Row[] {
     return mergeContent({
       ...tour,
       ...editorialOverrides,
-      itinerary: itineraryRows,
+      itinerary: itineraryRows.map((r) => ({ ...r, title: r.title ? toTitleCase(r.title) : r.title })),
       attractions: linkedAttractions,
       provinces: linkedProvinces,
       dates: dates.filter((r) => [r.tour_slug, r.slug, r.tour_code, r.tour_id].includes(tSlug) || [r.tour_slug, r.slug, r.tour_code, r.tour_id].includes(tourKey)),
@@ -677,7 +678,7 @@ export function getHubsByRegion(region: Row): Row[] {
 }
 
 export function getPages(): Row[] {
-  return readMarkdownFolder('pages').map((page) => ({ ...page, title: page.title || page.slug, content_html: markdownToHtml(page.content || '') }));
+  return readMarkdownFolder('pages').map((page) => ({ ...page, title: toTitleCase(page.title || page.slug), content_html: markdownToHtml(page.content || '') }));
 }
 
 export function getPageContent(slug: string): Row | undefined {

@@ -1,3 +1,4 @@
+import { toTitleCase } from './titleCase';
 // t276: hub DISPLAY names only. Slugs, IDs, images, descriptions and province names are unchanged.
 // Faizabad, Jalalabad and Mazar-e-Sharif intentionally have no "City" suffix.
 export const HUB_DISPLAY_NAMES: Record<string, string> = {
@@ -12,5 +13,5 @@ export const HUB_DISPLAY_NAMES: Record<string, string> = {
   'mazar-e-sharif-city': 'Mazar-e-Sharif',
 };
 export function hubDisplayName(slug: unknown, fallback = ''): string {
-  return HUB_DISPLAY_NAMES[String(slug ?? '')] || fallback;
+  return HUB_DISPLAY_NAMES[String(slug ?? '')] || (fallback ? toTitleCase(fallback) : fallback);
 }

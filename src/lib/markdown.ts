@@ -1,3 +1,4 @@
+import { toTitleCase } from './titleCase';
 export type ParsedMarkdown = {
   frontmatter: Record<string, string>;
   body: string;
@@ -70,9 +71,9 @@ export function markdownToHtml(md: string): string {
   for (const line of lines) {
     const t = line.trim();
     if (!t) { flushPara(); closeList(); continue; }
-    if (t.startsWith('# ')) { flushPara(); closeList(); out.push(`<h2>${inline(t.slice(2))}</h2>`); continue; }
-    if (t.startsWith('## ')) { flushPara(); closeList(); out.push(`<h3>${inline(t.slice(3))}</h3>`); continue; }
-    if (t.startsWith('### ')) { flushPara(); closeList(); out.push(`<h4>${inline(t.slice(4))}</h4>`); continue; }
+    if (t.startsWith('# ')) { flushPara(); closeList(); out.push(`<h2>${inline(toTitleCase(t.slice(2)))}</h2>`); continue; }
+    if (t.startsWith('## ')) { flushPara(); closeList(); out.push(`<h3>${inline(toTitleCase(t.slice(3)))}</h3>`); continue; }
+    if (t.startsWith('### ')) { flushPara(); closeList(); out.push(`<h4>${inline(toTitleCase(t.slice(4)))}</h4>`); continue; }
     if (t.startsWith('- ') || t.startsWith('* ')) {
       flushPara();
       if (!inList) { out.push('<ul>'); inList = true; }

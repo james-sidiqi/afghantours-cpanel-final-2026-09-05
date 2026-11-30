@@ -1,4 +1,5 @@
 ---
+import { toTitleCase } from '../lib/titleCase';
 const year = new Date().getFullYear();
 
 const socialLinks = [
@@ -34,7 +35,7 @@ const socialLinks = [
       </section>
 
       <nav class="footer-col" aria-label="Explore links">
-        <h3>Explore</h3>
+        <h3>{toTitleCase('Explore')}</h3>
         <a href="/attractions/">Attractions</a>
         <a href="/experiences/">Experiences</a>
         <a href="/food-culture/">Culinary Experiences</a>
@@ -47,7 +48,7 @@ const socialLinks = [
       </nav>
 
       <nav class="footer-col" aria-label="Planning links">
-        <h3>Plan</h3>
+        <h3>{toTitleCase('Plan')}</h3>
         <a href="/hotels/">Hotels</a>
         <a href="/transportation/">Transportation</a>
         <a href="/custom-requests/">Build My Journey</a>
@@ -56,7 +57,7 @@ const socialLinks = [
       </nav>
 
       <nav class="footer-col" aria-label="Tours links">
-        <h3>Tours</h3>
+        <h3>{toTitleCase('Tours')}</h3>
         <a href="/tours/#featured-section">Featured Tours</a>
         <a href="/custom-requests/">Build My Journey</a>
         <a href="/specialist-services/">Specialist Services</a>
@@ -65,7 +66,7 @@ const socialLinks = [
       </nav>
 
       <section class="footer-col footer-contact" aria-label="Contact information">
-        <h3>Contact & Legal</h3>
+        <h3>{toTitleCase('Contact & Legal')}</h3>
         <a href="/contact/">Contact Us</a>
         <a href="/faq/">FAQs</a>
         <a href="/privacy/">Privacy Policy</a>

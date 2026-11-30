@@ -1,4 +1,5 @@
 ---
+import { toTitleCase } from '../lib/titleCase';
 import { filmsFor, GUEST_FILM_CHANNEL } from '../data/guestFilms';
 interface Props { page: string; title?: string; intro?: string }
 const { page, title = 'Traveller films', intro = 'Filmed by a guest who travelled with us. Watch the journey through their eyes.' } = Astro.props;
@@ -8,7 +9,7 @@ const films = filmsFor(page);
   <section class="guest-films" aria-labelledby={`guest-films-${page.replace(/[^a-z0-9]/gi, '-')}`}>
     <div class="guest-films__inner">
       <p class="guest-films__kicker">From our guests</p>
-      <h2 id={`guest-films-${page.replace(/[^a-z0-9]/gi, '-')}`}>{title}</h2>
+      <h2 id={`guest-films-${page.replace(/[^a-z0-9]/gi, '-')}`}>{toTitleCase(title)}</h2>
       <p class="guest-films__intro">{intro}</p>
       <div class="guest-films__grid">
         {films.map((f) => (

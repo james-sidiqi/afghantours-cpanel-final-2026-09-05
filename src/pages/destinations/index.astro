@@ -616,15 +616,23 @@ const provinceCards = provinces.map((province) => {
     margin-top: clamp(4rem, 7vw, 6rem);
     padding: clamp(2rem, 4vw, 3rem);
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 2rem;
     align-items: center;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
     background:
       linear-gradient(90deg, rgba(255,255,255,.96), rgba(255,255,255,.82)),
       url('/assets/images/heroes/destinations/hero.webp') center/cover no-repeat;
     border: 1px solid rgba(16,24,32,.1);
     border-radius: 1.5rem;
     box-shadow: 0 14px 38px rgba(21,16,9,.08);
+  }
+
+  .food-culture-band > * {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .food-culture-band a {
@@ -635,6 +643,13 @@ const provinceCards = provinces.map((province) => {
     text-decoration: none;
     font-weight: 900;
     white-space: nowrap;
+    max-width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  @media (max-width: 430px) {
+    .food-culture-band a { white-space: normal; }
   }
 
   .province-modal[aria-hidden="true"] { display: none; }

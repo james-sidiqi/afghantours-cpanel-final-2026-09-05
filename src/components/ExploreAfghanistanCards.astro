@@ -1,4 +1,5 @@
 ---
+import { toTitleCase } from '../lib/titleCase';
 const cards = [
   {
     eyebrow: 'Destinations by Region',
@@ -37,7 +38,7 @@ const cards = [
   <div class="explore-afghanistan__wrap">
     <div class="explore-afghanistan__intro">
       <p class="explore-afghanistan__eyebrow">Plan by place, interest, and experience</p>
-      <h2 id="explore-afghanistan-title">Explore Afghanistan beyond a simple tour list.</h2>
+      <h2 id="explore-afghanistan-title">{toTitleCase('Explore Afghanistan beyond a simple tour list.')}</h2>
       <p>
         Use these gateways to compare regions, understand major attractions, and connect food and culture directly to the places you want to visit.
       </p>
@@ -50,7 +51,7 @@ const cards = [
           <div class="explore-card__shade"></div>
           <div class="explore-card__content">
             <p>{card.eyebrow}</p>
-            <h3>{card.title}</h3>
+            <h3>{toTitleCase(card.title)}</h3>
             <span>{card.description}</span>
             <div class="explore-card__tags">
               {card.tags.map((tag) => <b>{tag}</b>)}

@@ -1,3 +1,4 @@
+import { toTitleCase } from './titleCase';
 /** Shared attraction metadata display helpers (modals/cards). */
 
 const FITNESS_LABEL = 'Fitness Level';
@@ -17,7 +18,7 @@ export function cleanMetaValue(value: unknown): string {
 export function titleCaseMeta(value: unknown): string {
   const raw = cleanMetaValue(value);
   if (!raw) return '';
-  return raw.replace(/\b\w/g, (char) => char.toUpperCase());
+  return toTitleCase(raw);
 }
 
 export function formatFitnessLevel(access: unknown): string {

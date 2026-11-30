@@ -1,4 +1,5 @@
 ---
+import { toTitleCase } from '../../lib/titleCase';
 import { getCatalogTour, tourPriceLabel } from '../../lib/booking/site';
 const { tours = [], title = "Related Tours", intro = "" } = Astro.props;
 
@@ -33,7 +34,7 @@ const priceLabel = (tour) => {
     {(title || intro) && (
       <div class="related-tour-heading">
         <p class="section-kicker">Connected Journeys</p>
-        {title && <h2>{title}</h2>}
+        {title && <h2>{toTitleCase(title)}</h2>}
         {intro && <p>{intro}</p>}
       </div>
     )}
@@ -42,10 +43,10 @@ const priceLabel = (tour) => {
       <div class="related-tour-grid">
         {tours.map((tour) => (
           <a class="related-tour-card" href={`/tours/${tour.slug}/`}>
-            <img src={imageFor(tour)} alt={tour.title || tour.name} loading="lazy" />
+            <img src={imageFor(tour)} alt={toTitleCase(tour.title || tour.name)} loading="lazy" />
             <div>
               <p class="card-kicker">{tour.season || tour.region || 'AfghanTours'}</p>
-              <h3>{tour.title || tour.name}</h3>
+              <h3>{toTitleCase(tour.title || tour.name)}</h3>
               <div class="tour-meta">
                 <span>{durationLabel(tour)}</span>
                 {tour.style && <span>{tour.style}</span>}

@@ -1,11 +1,15 @@
 import { defineCollection, z, reference } from 'astro:content';
+import { toTitleCase } from '../lib/titleCase';
+
+const titled = z.string().transform((s) => toTitleCase(s));
+const titledOpt = z.string().optional().transform((s) => (s ? toTitleCase(s) : s));
 
 // Legal documents rendered on their own public routes. policy_full_text_received must be true (owner's full
 // text merged verbatim); the page build fails otherwise so a partial policy can never be published.
 const legalCollection = defineCollection({
   type: 'content',
   schema: z.object({
-    title: z.string(),
+    title: titled,
     effective_date: z.string().nullable(),
     version: z.string().nullable().default(null),
     legal_entity: z.string(),
@@ -23,7 +27,7 @@ const legalCollection = defineCollection({
 const provincesCollection = defineCollection({
   type: 'content',
   schema: z.object({
-    title: z.string(),
+    title: titled,
     type: z.string().optional(),
     province_code: z.string().optional(),
     region: z.string().optional(),
@@ -38,7 +42,7 @@ const provincesCollection = defineCollection({
 const regionsCollection = defineCollection({
   type: 'content',
   schema: z.object({
-    title: z.string(),
+    title: titled,
     description: z.string().optional(),
     img_path: z.string().optional(),
   }),
@@ -47,7 +51,7 @@ const regionsCollection = defineCollection({
 const hubsCollection = defineCollection({
   type: 'content',
   schema: z.object({
-    title: z.string(),
+    title: titled,
     province: z.string().optional(),
     known_for: z.array(z.string()).default([]),
     hub_image_path: z.string().optional(),
@@ -57,7 +61,7 @@ const hubsCollection = defineCollection({
 const attractionsCollection = defineCollection({
   type: 'content',
   schema: z.object({
-    title: z.string(),
+    title: titled,
     province: z.string().optional(),
     province_code: z.string().optional(),
     hub: z.string().optional(),
@@ -78,7 +82,7 @@ const attractionsCollection = defineCollection({
 const toursCollection = defineCollection({
   type: 'content',
   schema: z.object({
-    title: z.string(),
+    title: titled,
     tour_code: z.string().optional(),
     summary: z.string().optional(),
     duration_days: z.number().optional(),
@@ -92,7 +96,7 @@ const toursCollection = defineCollection({
 const foodCollection = defineCollection({
   type: 'content',
   schema: z.object({
-    title: z.string(),
+    title: titled,
     food_slug: z.string().optional(),
     subtitle: z.string().optional(),
     alternative_name: z.string().optional(),
@@ -119,7 +123,7 @@ const restaurantsCollection = defineCollection({
   type: 'content',
   schema: z.object({
     name: z.string().optional(),
-    title: z.string().optional(),
+    title: titledOpt,
     hub: z.string().optional(),
     cuisine_type: z.array(z.string()).default([]),
     price_range: z.string().optional(),
@@ -131,7 +135,7 @@ const hotelsCollection = defineCollection({
   type: 'content',
   schema: z.object({
     name: z.string().optional(),
-    title: z.string().optional(),
+    title: titledOpt,
     hub: z.string().optional(),
     star_rating: z.number().optional(),
     amenities: z.array(z.string()).default([]),
@@ -142,10 +146,10 @@ const hotelsCollection = defineCollection({
 const culturalExperiencesCollection = defineCollection({
   type: 'content',
   schema: z.object({
-    title: z.string(),
+    title: titled,
 
     subtitle: z.string().optional(),
-    card_title: z.string().optional(),
+    card_title: titledOpt,
     card_description: z.string().optional(),
     category: z.string().optional(),
     experience_type: z.string().optional(),
@@ -174,7 +178,7 @@ const culturalExperiencesCollection = defineCollection({
 const culinaryExperiencesCollection = defineCollection({
   type: 'content',
   schema: z.object({
-    title: z.string(),
+    title: titled,
     experience_code: z.string().optional(),
     subtitle: z.string().optional(),
     card_description: z.string().optional(),
@@ -200,7 +204,7 @@ const culinaryExperiencesCollection = defineCollection({
 const activitiesCollection = defineCollection({
   type: 'content',
   schema: z.object({
-    title: z.string(),
+    title: titled,
     activity_code: z.string().optional(),
     subtitle: z.string().optional(),
     card_description: z.string().optional(),

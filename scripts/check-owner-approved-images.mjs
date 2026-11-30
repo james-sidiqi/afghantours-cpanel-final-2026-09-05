@@ -4,13 +4,13 @@
  * (src/data/owner-approved-images.csv) and placement rejections
  * (src/data/imageRejections.json).
  *
- * Fails if an owner-approved (or currently proposed public) asset is
+ * Fails if a final/owner-approved (or currently proposed public) asset is
  * missing, its SHA-256 has changed, or a page's hero/thumb no longer
  * references the approved file. Also fails if a placement-rejected
  * path is still referenced for that placement's page source.
  *
  * Originals in unpublished-assets/ are verified when present, but that
- * folder is not shipped in the static release. pending / rejected
+ * folder is not shipped in the static release. pending / rejected / unpublished
  * rows are not required to be referenced by a public page.
  */
 import fs from 'node:fs';
@@ -39,7 +39,7 @@ if (!fs.existsSync(csvPath)) {
 
 const rows = parse(fs.readFileSync(csvPath, 'utf8'), { columns: true, skip_empty_lines: true, trim: true });
 const errors = [];
-const checkedStatuses = new Set(['owner-approved', 'approved', 'proposed']);
+const checkedStatuses = new Set(['final', 'owner-approved', 'approved', 'proposed']);
 const mustExist = rows.filter((r) => checkedStatuses.has(r.status) && r.asset_path);
 
 for (const row of mustExist) {
@@ -118,7 +118,7 @@ if (errors.length) {
   for (const e of errors) console.error(' -', e);
   process.exit(1);
 }
-const approved = rows.filter((r) => r.status === 'owner-approved' || r.status === 'approved');
+const approved = rows.filter((r) => r.status === 'final' || r.status === 'owner-approved' || r.status === 'approved');
 const proposed = rows.filter((r) => r.status === 'proposed');
 const pending = rows.filter((r) => r.status === 'pending');
-console.log(`Owner-approved image check passed (${approved.length} approved, ${proposed.length} proposed, ${pending.length} pending rows).`);
+console.log(`Owner-approved image check passed (${approved.length} final/approved, ${proposed.length} proposed, ${pending.length} pending rows).`);

@@ -339,3 +339,37 @@ img[src$="/experiences/cultural/glassblowers-of-herat/thumb.webp"] { object-posi
     margin-right: calc(9.25rem + env(safe-area-inset-right, 0px));
   }
 }
+
+
+/* Shared overflow guard: nowrap/min-content children (pill CTAs in grids)
+   must not expand the document width at 320px. Do not rely on overflow-x
+   clipping — scrollWidth must equal clientWidth. */
+html,
+body {
+  max-width: 100%;
+}
+main,
+.at-container,
+[class*="-band"],
+.afg-map-shell,
+.dest-section {
+  min-width: 0;
+  max-width: 100%;
+}
+/* Grid/flex items default to min-width: auto (content min-size). Zero it
+   inside page containers so a nowrap button cannot widen the page. */
+main :where(.at-container, [class*="-band"], [class*="-grid"], [class*="-split"], [class*="-row"]) > * {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 430px) {
+  .food-culture-band a,
+  a.btn,
+  .btn,
+  .photo-hero__action,
+  .tour-card__cta,
+  .tdp-row__cta {
+    white-space: normal;
+    max-width: 100%;
+  }
+}

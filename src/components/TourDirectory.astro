@@ -1,4 +1,5 @@
 ---
+import { toTitleCase } from '../lib/titleCase';
 import { getCatalogTour, publicSnapshot, tourPriceLabel, tourBookingLabel } from '../lib/booking/site';
 interface Props { tours: any[]; showFilters?: boolean; id?: string }
 
@@ -99,11 +100,11 @@ const priceLabel = (tour:any) => {
       {tours.map((tour:any, index:number) => (
         <article class="tour-card" data-tour-card data-region={tour.region || ''} data-province={tour.province || ''} data-season={tour.season || ''} data-activity_level={tour.activity_level || ''} data-style={tour.style || ''} data-duration={tour.duration_days || ''} data-index={index}>
           <div class="tour-img">
-            <img src={imageFor(tour)} alt={tour.title || tour.name} loading="lazy" onerror="this.style.display='none'" />
+            <img src={imageFor(tour)} alt={toTitleCase(tour.title || tour.name)} loading="lazy" onerror="this.style.display='none'" />
           </div>
           <div class="tour-body">
             <p class="tour-class-badge">{badgeFor(tour)}</p>
-            <h3>{tour.title || tour.name}</h3>
+            <h3>{toTitleCase(tour.title || tour.name)}</h3>
             <div class="meta">
               <span>◷ {durationLabel(tour.duration_days)}</span>
               <span>▣ {tour.season || 'Season varies'}</span>

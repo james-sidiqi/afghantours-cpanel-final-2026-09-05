@@ -1,4 +1,5 @@
 ---
+import { toTitleCase } from '../../lib/titleCase';
 import { attractions, locations, dishes } from "../../lib/data";
 import { getFoodHref } from "../../lib/buildRelations";
 
@@ -183,7 +184,7 @@ function foodForDay(day, hub) {
   <div class="tour-itinerary-wrap">
     <header class="tour-itinerary-head">
       <p>Day by Day</p>
-      <h2>Itinerary</h2>
+      <h2>{toTitleCase('Itinerary')}</h2>
       <span>
         Scan the route here, then use the attraction, food, hub, and
         accommodation sections for deeper detail. This keeps each day focused
@@ -216,9 +217,7 @@ function foodForDay(day, hub) {
             </div>
 
             <div class="tour-day-copy">
-              <h3>
-                {day.title || day.location || `Day ${index + 1}`}
-              </h3>
+              <h3>{toTitleCase(day.title || day.location || `Day ${index + 1}`)}</h3>
 
               {day.description && (
                 <p class="tour-day-description">
@@ -242,10 +241,10 @@ function foodForDay(day, hub) {
                     {attractionsForDay.map((attraction) => (
                       attraction.slug ? (
                         <a href={`/attractions/${attraction.slug}/`}>
-                          {attraction.name}
+                          {toTitleCase(attraction.name)}
                         </a>
                       ) : (
-                        <b>{attraction.name}</b>
+                        <b>{toTitleCase(attraction.name)}</b>
                       )
                     ))}
                   </div>
@@ -259,10 +258,10 @@ function foodForDay(day, hub) {
                   <div>
                     {foodHref ? (
                       <a href={foodHref}>
-                        {food.name || food.title}
+                        {toTitleCase(food.name || food.title)}
                       </a>
                     ) : (
-                      <b>{food.name || food.title}</b>
+                      <b>{toTitleCase(food.name || food.title)}</b>
                     )}
                   </div>
                 </div>

@@ -1,3 +1,4 @@
+import { toTitleCase } from './titleCase';
 import { parseFrontmatter } from './markdown';
 
 const collections = {
@@ -34,7 +35,7 @@ function build(map: Record<string, unknown>): ContentEntry[] {
     const slug = parsed.frontmatter.slug || parsed.frontmatter.tour_slug || parsed.frontmatter.attraction_slug || parsed.frontmatter.hub_slug || parsed.frontmatter.province_slug || slugFromPath(path);
     return {
       slug,
-      title: parsed.frontmatter.title || titleFromSlug(slug),
+      title: toTitleCase(parsed.frontmatter.title || titleFromSlug(slug)),
       html: parsed.html,
       body: parsed.body,
       excerpt: parsed.excerpt,

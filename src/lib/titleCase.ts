@@ -24,24 +24,51 @@ export function toTitleCase(input: string): string {
   if (!text) return text;
   const words = text.split(/(\s+)/);
   let wordIndex = 0;
+  let afterColon = false;
   const wordCount = words.filter((w) => /\S/.test(w)).length;
   return words
     .map((part) => {
       if (!/\S/.test(part)) return part;
-      const isFirst = wordIndex === 0;
+      const isFirst = wordIndex === 0 || afterColon;
       const isLast = wordIndex === wordCount - 1;
       wordIndex += 1;
-      if (preserveToken(part)) return part;
+      if (preserveToken(part)) {
+        afterColon = /:\s*$/.test(part);
+        return part;
+      }
       const punctLead = part.match(/^[^A-Za-z0-9]*/)?.[0] ?? '';
       const punctTail = part.match(/[^A-Za-z0-9]*$/)?.[0] ?? '';
       const core = part.slice(punctLead.length, part.length - punctTail.length || part.length);
-      if (!core) return part;
-      if (preserveToken(core)) return punctLead + core + punctTail;
-      const lower = core.toLowerCase();
-      if (!isFirst && !isLast && SMALL.has(lower)) {
-        return punctLead + lower + punctTail;
+      if (!core) {
+        afterColon = /:\s*$/.test(part);
+        return part;
       }
-      return punctLead + lower.charAt(0).toUpperCase() + lower.slice(1) + punctTail;
+      if (preserveToken(core)) {
+        afterColon = /:/.test(punctTail);
+        return punctLead + core + punctTail;
+      }
+      const lower = core.toLowerCase();
+      const out = (!isFirst && !isLast && SMALL.has(lower))
+        ? punctLead + lower + punctTail
+        : punctLead + lower.charAt(0).toUpperCase() + lower.slice(1) + punctTail;
+      afterColon = /:/.test(punctTail);
+      return out;
     })
     .join('');
+}
+
+/** Title-case display name/title fields on a data row. Leaves slugs and body copy alone. */
+export const DISPLAY_TITLE_KEYS = [
+  'name', 'title', 'display_name', 'displayName', 'card_title',
+  'hotel_name', 'dish_name', 'tour_name', 'location_name',
+] as const;
+
+export function titleCaseFields<T extends Record<string, unknown>>(row: T, keys: readonly string[] = DISPLAY_TITLE_KEYS): T {
+  const out: Record<string, unknown> = { ...row };
+  for (const key of keys) {
+    if (typeof out[key] === 'string' && out[key]) {
+      out[key] = toTitleCase(out[key] as string);
+    }
+  }
+  return out as T;
 }

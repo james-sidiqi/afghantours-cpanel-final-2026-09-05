@@ -5,6 +5,7 @@ import activitiesRaw from '../../data/activities.csv?raw';
 import tourActivityMapRaw from '../../data/tour_activity_map.csv?raw';
 import { parseCSV, isActive } from './csv';
 import { getActivityImage } from './images';
+import { toTitleCase } from './titleCase';
 
 /** Repo hub page slugs after canonicalization (active operational set). */
 export const ACTIVE_HUB_SLUGS = [
@@ -100,6 +101,8 @@ export function getActivities(): RelationRow[] {
     .filter((r) => isActive(r.is_active))
     .map((row) => ({
       ...row,
+      name: toTitleCase(row.name || row.title || ''),
+      title: toTitleCase(row.title || row.name || ''),
       image: getActivityImage(row),
       href: `/activities/${row.slug}/`,
     }))

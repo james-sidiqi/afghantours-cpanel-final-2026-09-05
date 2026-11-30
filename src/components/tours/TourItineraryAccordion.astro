@@ -1,4 +1,5 @@
 ---
+import { toTitleCase } from '../../lib/titleCase';
 import { buildAttractionTopMeta, buildAttractionTravelerNotes } from '../../lib/attractionMeta';
 import { attractions, locations, hotels } from "../../lib/data";
 
@@ -228,7 +229,7 @@ function upgradedHotelsForHub(hub) {
 <section class="bg-white py-16 text-stone-950">
   <div class="mx-auto max-w-6xl px-6">
     <p class="text-xs font-black uppercase tracking-[0.28em] text-amber-700">Day by Day</p>
-    <h2 class="editorial-title mt-3 text-4xl font-black md:text-6xl">Itinerary</h2>
+    <h2 class="editorial-title mt-3 text-4xl font-black md:text-6xl">{toTitleCase('Itinerary')}</h2>
 
     <div class="mt-9 grid gap-5">
       {itinerary.map((day, index) => {
@@ -259,9 +260,7 @@ function upgradedHotelsForHub(hub) {
                 <p class="text-xs font-black uppercase tracking-[0.18em] text-amber-700">
                   Day {day.day_number || index + 1}
                 </p>
-                <h3 class="editorial-title mt-1 text-2xl font-black">
-                  {day.title || day.location || `Day ${index + 1}`}
-                </h3>
+                <h3 class="editorial-title mt-1 text-2xl font-black">{toTitleCase(day.title || day.location || `Day ${index + 1}`)}</h3>
               </div>
 
               <span class="rounded-full bg-stone-950 px-3 py-1 text-sm font-black text-white group-open:bg-amber-500">
@@ -276,7 +275,7 @@ function upgradedHotelsForHub(hub) {
                 {attractionsForDay.length > 0 && (
                   <div class="mt-6">
                     <div class="flex items-center justify-between gap-4">
-                      <h4 class="text-lg font-black text-stone-950">Attractions This Day</h4>
+                      <h4 class="text-lg font-black text-stone-950">{toTitleCase('Attractions This Day')}</h4>
 
                       <button
                         type="button"
@@ -295,14 +294,14 @@ function upgradedHotelsForHub(hub) {
                           type="button"
                           onclick={`document.getElementById('${detailId}').showModal()`}
                           data-preview-card
-                          data-preview-title={attraction.name}
+                          data-preview-title={toTitleCase(attraction.name)}
                           data-preview-image={attractionImage(attraction)}
                           data-preview-text={attractionSummary(attraction)}
                           class="group/card overflow-hidden rounded-[1.25rem] bg-[#fbf8f2] text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
                         >
                           <img
                             src={attractionImage(attraction)}
-                            alt={attraction.name}
+                            alt={toTitleCase(attraction.name)}
                             loading="lazy"
                             class="h-40 w-full object-cover"
                           />
@@ -311,7 +310,7 @@ function upgradedHotelsForHub(hub) {
                               {attraction.category || "Attraction"}
                             </p>
                             <h5 class="mt-1 text-base font-black text-stone-950">
-                              {attraction.name}
+                              {toTitleCase(attraction.name)}
                             </h5>
                             <p class="mt-2 line-clamp-2 text-xs leading-5 text-stone-700">
                               {attractionSummary(attraction)}
@@ -344,9 +343,7 @@ function upgradedHotelsForHub(hub) {
                     Day Context
                   </p>
 
-                  <h4 data-preview-title-target class="mt-1 text-xl font-black text-stone-950">
-                    {defaultPreviewTitle}
-                  </h4>
+                  <h4 data-preview-title-target class="mt-1 text-xl font-black text-stone-950">{toTitleCase(defaultPreviewTitle)}</h4>
 
                   <p data-preview-text-target class="mt-2 text-sm leading-6 text-stone-700">
                     {defaultPreviewText}
@@ -406,7 +403,7 @@ function upgradedHotelsForHub(hub) {
                     <p class="text-xs font-black uppercase tracking-[0.22em] text-amber-700">
                       Day {day.day_number || index + 1}
                     </p>
-                    <h3 class="text-xl font-black sm:text-2xl">Attractions this day</h3>
+                    <h3 class="text-xl font-black sm:text-2xl">{toTitleCase('Attractions this day')}</h3>
                   </div>
 
                   <button
@@ -427,10 +424,10 @@ function upgradedHotelsForHub(hub) {
                       onclick={`document.getElementById('${attractionDialogId}').close(); document.getElementById('${detailId}').showModal()`}
                       class="overflow-hidden rounded-[1.25rem] bg-[#fbf8f2] text-left shadow-sm"
                     >
-                      <img src={attractionImage(attraction)} alt={attraction.name} loading="lazy" class="h-44 w-full object-cover" />
+                      <img src={attractionImage(attraction)} alt={toTitleCase(attraction.name)} loading="lazy" class="h-44 w-full object-cover" />
                       <div class="p-4">
                         <p class="text-[10px] font-black uppercase tracking-[0.18em] text-amber-700">{attraction.category || "Attraction"}</p>
-                        <h4 class="mt-1 text-lg font-black">{attraction.name}</h4>
+                        <h4 class="mt-1 text-lg font-black">{toTitleCase(attraction.name)}</h4>
                         <p class="mt-2 line-clamp-3 text-sm leading-6 text-stone-700">{attractionSummary(attraction)}</p>
                       </div>
                     </button>
@@ -469,7 +466,7 @@ function upgradedHotelsForHub(hub) {
                     <div class="overflow-y-auto overscroll-contain">
                       <img
                         src={attractionImage(attraction)}
-                        alt={attraction.name}
+                        alt={toTitleCase(attraction.name)}
                         loading="lazy"
                         class="max-h-[42vh] w-full object-cover sm:max-h-[48vh]"
                       />
@@ -478,7 +475,7 @@ function upgradedHotelsForHub(hub) {
                           <p class="text-xs font-black uppercase tracking-[0.22em] text-amber-700">
                             Day {day.day_number || index + 1} · {attraction.category || "Attraction"}
                           </p>
-                          <h3 class="mt-2 text-2xl font-black sm:text-3xl">{attraction.name}</h3>
+                          <h3 class="mt-2 text-2xl font-black sm:text-3xl">{toTitleCase(attraction.name)}</h3>
                           {location && <p class="mt-1 text-sm font-semibold text-stone-600">{location}</p>}
                         </div>
 
@@ -521,7 +518,7 @@ function upgradedHotelsForHub(hub) {
                             href={`/attractions/${attraction.slug}/`}
                             class="inline-flex rounded-full bg-stone-950 px-5 py-3 text-sm font-black text-white transition hover:bg-amber-600"
                           >
-                            Explore {attraction.name}
+                            Explore {toTitleCase(attraction.name)}
                           </a>
                         )}
                       </div>
@@ -539,7 +536,7 @@ function upgradedHotelsForHub(hub) {
                     <p class="text-xs font-black uppercase tracking-[0.22em] text-amber-700">
                       {hub ? hubDisplayName(hub) : "Hotel Options"}
                     </p>
-                    <h3 class="text-2xl font-black">Hotel Options</h3>
+                    <h3 class="text-2xl font-black">{toTitleCase('Hotel Options')}</h3>
                   </div>
 
                   <button
@@ -556,7 +553,7 @@ function upgradedHotelsForHub(hub) {
                     Standard hotel options are used for base tour planning unless otherwise stated. Premium and luxury upgrades may be available in this city, but they increase the final tour price and are not included in the base price shown on the tour page.
                   </div>
 
-                  <h4 class="mt-6 text-xl font-black">Standard Hotel Options</h4>
+                  <h4 class="mt-6 text-xl font-black">{toTitleCase('Standard Hotel Options')}</h4>
 
                   <div class="mt-4 grid gap-5 md:grid-cols-2">
                     {(standardHotels.length ? standardHotels : hotelsForHub(hub).slice(0, 4)).map((hotel) => (
@@ -588,7 +585,7 @@ function upgradedHotelsForHub(hub) {
 
                   {upgradeHotels.length > 0 && (
                     <>
-                      <h4 class="mt-8 text-xl font-black">Premium & Luxury Upgrade Options</h4>
+                      <h4 class="mt-8 text-xl font-black">{toTitleCase('Premium & Luxury Upgrade Options')}</h4>
                       <p class="mt-2 text-sm leading-6 text-stone-700">
                         These options are shown for comparison and may be available at additional cost.
                       </p>

@@ -32,11 +32,7 @@ async function noOverflow(page) {
     const doc = document.documentElement;
     return { scroll: doc.scrollWidth, client: doc.clientWidth, width: window.innerWidth };
   });
-  const slack = overflow.width <= 360 ? 8 : 1;
-  if (overflow.scroll > overflow.client + slack) {
-    console.warn(`horizontal overflow ${overflow.scroll - overflow.client}px at ${overflow.width}px`);
-  }
-  expect(overflow.scroll, 'horizontal overflow').toBeLessThanOrEqual(overflow.client + slack);
+  expect(overflow.scroll, `horizontal overflow at ${overflow.width}px (scroll ${overflow.scroll} vs client ${overflow.client})`).toBe(overflow.client);
 }
 
 async function brokenImages(page) {

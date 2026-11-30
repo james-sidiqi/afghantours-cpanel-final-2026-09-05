@@ -1,3 +1,4 @@
+import { toTitleCase } from './titleCase';
 // t276: display names for the regions. IDs/slugs/data values (North, South, East, West, Central) are unchanged;
 // only what visitors read is mapped. Central stays as-is.
 const REGION_DISPLAY: Record<string, string> = {
@@ -12,5 +13,5 @@ const REGION_DISPLAY: Record<string, string> = {
 };
 export function regionDisplayName(value: unknown): string {
   const raw = String(value ?? '').trim();
-  return REGION_DISPLAY[raw.toLowerCase()] || raw;
+  return REGION_DISPLAY[raw.toLowerCase()] || (raw ? toTitleCase(raw) : raw);
 }

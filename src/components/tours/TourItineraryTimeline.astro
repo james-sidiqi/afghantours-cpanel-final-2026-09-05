@@ -1,4 +1,5 @@
 ---
+import { toTitleCase } from '../../lib/titleCase';
 import { attractions, locations, hotels, dishes } from "../../lib/data";
 
 const { itinerary = [] } = Astro.props;
@@ -215,7 +216,7 @@ import { getFoodHref } from '../../lib/buildRelations';
 <section class="bg-white py-20 text-stone-950">
   <div class="mx-auto max-w-6xl px-6">
     <p class="text-xs font-black uppercase tracking-[0.28em] text-amber-700">Day by Day</p>
-    <h2 class="editorial-title mt-3 text-4xl font-black md:text-6xl">Itinerary</h2>
+    <h2 class="editorial-title mt-3 text-4xl font-black md:text-6xl">{toTitleCase('Itinerary')}</h2>
 
     <div class="mt-12 grid gap-14">
       {itinerary.map((day, index) => {
@@ -238,9 +239,7 @@ import { getFoodHref } from '../../lib/buildRelations';
                 Day {day.day_number || index + 1}
               </p>
 
-              <h3 class="editorial-title mt-2 text-3xl font-black md:text-4xl">
-                {day.title || day.location || `Day ${index + 1}`}
-              </h3>
+              <h3 class="editorial-title mt-2 text-3xl font-black md:text-4xl">{toTitleCase(day.title || day.location || `Day ${index + 1}`)}</h3>
 
               <p class="mt-5 max-w-3xl text-lg leading-8 text-stone-700">
                 {day.description}
@@ -248,7 +247,7 @@ import { getFoodHref } from '../../lib/buildRelations';
 
               {attractionsForDay.length > 0 && (
                 <div class="mt-8">
-                  <h4 class="text-xl font-black">Attractions This Day</h4>
+                  <h4 class="text-xl font-black">{toTitleCase('Attractions This Day')}</h4>
 
                   <div class="mt-4 grid gap-4 md:grid-cols-2">
                     {attractionsForDay.map((attraction, attractionIndex) => {
@@ -260,14 +259,14 @@ import { getFoodHref } from '../../lib/buildRelations';
                             type="button"
                             onclick={`document.getElementById('${attractionDialogId}').showModal()`}
                             data-preview-card
-                            data-preview-title={attraction.name}
+                            data-preview-title={toTitleCase(attraction.name)}
                             data-preview-image={imageFor(attraction)}
                             data-preview-text={textFor(attraction)}
                             class="overflow-hidden rounded-[1.5rem] bg-[#fbf8f2] text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
                           >
                             <img
                               src={imageFor(attraction)}
-                              alt={attraction.name}
+                              alt={toTitleCase(attraction.name)}
                               loading="lazy"
                               class="h-44 w-full object-cover"
                             />
@@ -275,7 +274,7 @@ import { getFoodHref } from '../../lib/buildRelations';
                               <p class="text-xs font-black uppercase tracking-[0.18em] text-amber-700">
                                 {attraction.category || "Attraction"}
                               </p>
-                              <h5 class="mt-2 text-lg font-black">{attraction.name}</h5>
+                              <h5 class="mt-2 text-lg font-black">{toTitleCase(attraction.name)}</h5>
                               <p class="mt-3 text-sm leading-6 text-stone-700">
                                 {textFor(attraction)}
                               </p>
@@ -286,7 +285,7 @@ import { getFoodHref } from '../../lib/buildRelations';
                             <div class="max-h-[86vh] overflow-y-auto bg-white text-stone-950">
                               <img
                                 src={imageFor(attraction)}
-                                alt={attraction.name}
+                                alt={toTitleCase(attraction.name)}
                                 class="h-72 w-full bg-stone-950 object-contain"
                               />
 
@@ -294,7 +293,7 @@ import { getFoodHref } from '../../lib/buildRelations';
                                 <p class="text-xs font-black uppercase tracking-[0.22em] text-amber-700">
                                   {attraction.category || "Attraction"}
                                 </p>
-                                <h3 class="mt-2 text-3xl font-black">{attraction.name}</h3>
+                                <h3 class="mt-2 text-3xl font-black">{toTitleCase(attraction.name)}</h3>
                                 <p class="mt-4 text-base leading-7 text-stone-700">
                                   {textFor(attraction)}
                                 </p>
@@ -336,27 +335,27 @@ import { getFoodHref } from '../../lib/buildRelations';
                       type="button"
                       onclick={`document.getElementById('${foodDialogId}').showModal()`}
                       data-preview-card
-                      data-preview-title={food.name}
+                      data-preview-title={toTitleCase(food.name)}
                       data-preview-image={imageFor(food)}
                       data-preview-text={textFor(food)}
                       class="overflow-hidden rounded-[1.5rem] bg-stone-950 text-left text-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
                     >
-                      <img src={imageFor(food)} alt={food.name} loading="lazy" class="h-44 w-full object-cover" />
+                      <img src={imageFor(food)} alt={toTitleCase(food.name)} loading="lazy" class="h-44 w-full object-cover" />
                       <div class="p-5">
                         <p class="text-xs font-black uppercase tracking-[0.18em] text-amber-300">
                           Food & Culture
                         </p>
-                        <h5 class="mt-2 text-lg font-black">{food.name}</h5>
+                        <h5 class="mt-2 text-lg font-black">{toTitleCase(food.name)}</h5>
                         <p class="mt-3 text-sm leading-6 text-stone-200">{textFor(food)}</p>
                       </div>
                     </button>
 
                     <dialog id={foodDialogId} class="w-[min(760px,92vw)] rounded-[2rem] p-0 backdrop:bg-black/70">
                       <div class="max-h-[86vh] overflow-y-auto bg-white text-stone-950">
-                        <img src={imageFor(food)} alt={food.name} class="h-72 w-full bg-stone-950 object-contain" />
+                        <img src={imageFor(food)} alt={toTitleCase(food.name)} class="h-72 w-full bg-stone-950 object-contain" />
                         <div class="p-6">
                           <p class="text-xs font-black uppercase tracking-[0.22em] text-amber-700">Food & Culture</p>
-                          <h3 class="mt-2 text-3xl font-black">{food.name}</h3>
+                          <h3 class="mt-2 text-3xl font-black">{toTitleCase(food.name)}</h3>
                           <p class="mt-4 text-base leading-7 text-stone-700">{textFor(food)}</p>
 
                           <div class="mt-6 flex flex-wrap gap-3">
@@ -458,9 +457,7 @@ import { getFoodHref } from '../../lib/buildRelations';
                   <p class="text-xs font-black uppercase tracking-[0.18em] text-amber-700">
                     Day Context
                   </p>
-                  <h4 data-preview-title-target class="mt-1 text-xl font-black text-stone-950">
-                    {attractionsForDay[0]?.name || hubDisplayName(hub)}
-                  </h4>
+                  <h4 data-preview-title-target class="mt-1 text-xl font-black text-stone-950">{toTitleCase(attractionsForDay[0]?.name || hubDisplayName(hub))}</h4>
                   <p data-preview-text-target class="mt-2 text-sm leading-6 text-stone-700">
                     {attractionsForDay[0] ? textFor(attractionsForDay[0]) : textFor(hub)}
                   </p>
@@ -511,7 +508,7 @@ import { getFoodHref } from '../../lib/buildRelations';
                     <p class="text-xs font-black uppercase tracking-[0.22em] text-amber-700">
                       {hub ? hubDisplayName(hub) : "Hotel Options"}
                     </p>
-                    <h3 class="text-2xl font-black">Hotel Options</h3>
+                    <h3 class="text-2xl font-black">{toTitleCase('Hotel Options')}</h3>
                   </div>
 
                   <button
@@ -528,7 +525,7 @@ import { getFoodHref } from '../../lib/buildRelations';
                     Standard hotel options are used for base tour planning unless otherwise stated. Premium and luxury upgrades may be available in this city, but they increase the final tour price and are not included in the base price shown on the tour page.
                   </div>
 
-                  <h4 class="mt-6 text-xl font-black">Standard Hotel Options</h4>
+                  <h4 class="mt-6 text-xl font-black">{toTitleCase('Standard Hotel Options')}</h4>
                   <div class="mt-4 grid gap-5 md:grid-cols-2">
                     {(standardHotels.length ? standardHotels : hotelsForHub(hub).slice(0, 4)).map((hotel) => (
                       <article class="overflow-hidden rounded-[1.5rem] bg-[#fbf8f2] shadow-sm">
@@ -559,7 +556,7 @@ import { getFoodHref } from '../../lib/buildRelations';
 
                   {upgradeHotels.length > 0 && (
                     <>
-                      <h4 class="mt-8 text-xl font-black">Premium & Luxury Upgrade Options</h4>
+                      <h4 class="mt-8 text-xl font-black">{toTitleCase('Premium & Luxury Upgrade Options')}</h4>
                       <p class="mt-2 text-sm leading-6 text-stone-700">
                         These options are shown for comparison and may be available at additional cost.
                       </p>

@@ -1,4 +1,5 @@
 ---
+import { toTitleCase } from '../../lib/titleCase';
 const { hotels = [], title = "Hotels", intro = "" } = Astro.props;
 
 function splitPipe(value) {
@@ -91,7 +92,7 @@ const normalizedHotels = hotels.map((hotel) => {
     {(title || intro) && (
       <div class="hotel-grid-heading">
         {title && <p class="section-kicker">Accommodation Network</p>}
-        {title && <h2>{title}</h2>}
+        {title && <h2>{toTitleCase(title)}</h2>}
         {intro && <p>{intro}</p>}
       </div>
     )}
@@ -99,10 +100,10 @@ const normalizedHotels = hotels.map((hotel) => {
     <div class="hotel-grid">
       {normalizedHotels.map((hotel, index) => (
         <button class="hotel-card" type="button" data-hotel-index={index}>
-          <img src={hotel.image} alt={hotel.displayName} loading="lazy" />
+          <img src={hotel.image} alt={toTitleCase(hotel.displayName)} loading="lazy" />
           <div class="hotel-card-body">
             <p class="hotel-card-hub">{hotel.hub}</p>
-            <h3>{hotel.displayName}</h3>
+            <h3>{toTitleCase(hotel.displayName)}</h3>
             {hotel.subtitle && <p class="hotel-subtitle">({hotel.subtitle})</p>}
 
             <div class="hotel-meta-row">
