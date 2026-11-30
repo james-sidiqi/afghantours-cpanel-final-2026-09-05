@@ -26,8 +26,9 @@ for (const item of allFoodItems) {
 // Faizabad landscape) render as intentional image-free cards.
 const NO_CARD_IMAGE = new Set();
 // Use visually reviewed, correctly matched existing card images.
-const CARD_IMAGE_OVERRIDE = { "drinks/shor-chai-of-badakhshan": "/assets/images/food/drinks/shor-chai-of-badakhshan/thumb.webp", "drinks/sheer-chai": "/assets/images/food/drinks/sheer-chai/thumb.webp", "dried-fruits/samangan-pistachios": "/assets/images/food/dried-fruits/samangan-pistachios/thumb.webp", "dishes/bolani": "/assets/images/food/dishes/bolani/thumb.webp", "desserts/jalebi": "/assets/images/food/sweets/jelabi/thumb.webp",  'dishes/kabul-kabob': '/assets/images/food/dishes/kabul-kabob/thumb.webp', 'dishes/kandahari-rosh': '/assets/images/food/dishes/kandahari-rosh/thumb.webp' };
+const CARD_IMAGE_OVERRIDE = { "produce/jalalabad-sugarcane": "/assets/images/food/produce/jalalabad-sugarcane/card.webp", "drinks/shor-chai-of-badakhshan": "/assets/images/food/drinks/shor-chai-of-badakhshan/thumb.webp", "drinks/sheer-chai": "/assets/images/food/drinks/sheer-chai/thumb.webp", "dried-fruits/samangan-pistachios": "/assets/images/food/dried-fruits/samangan-pistachios/thumb.webp", "dishes/bolani": "/assets/images/food/dishes/bolani/thumb.webp", "desserts/jalebi": "/assets/images/food/sweets/jelabi/thumb.webp",  'dishes/kabul-kabob': '/assets/images/food/dishes/kabul-kabob/thumb.webp', 'dishes/kandahari-rosh': '/assets/images/food/dishes/kandahari-rosh/thumb.webp' };
 // Per-card focal point so the subject stays in frame in the fixed card crop.
+const CONTAIN_CARD = new Set(['produce/jalalabad-sugarcane']);
 const CARD_FOCUS = { 'dried-fruits/paktia-pine-nuts': '50% 12%', 'produce/farah-watermelon': '25% 70%', 'produce/kandahar-grapes': '58% 50%' };
 const publicFile = (src) => !!src && !/\/placeholders\//.test(src) &&
   fs.existsSync(path.join(process.cwd(), 'public', String(src).replace(/^\/+/, '')));
@@ -568,7 +569,7 @@ const categories = [
           <article class="food-card">
             <div class="food-card__image">
               {imageForId(item.id)
-                ? <img src={imageForId(item.id)} alt={item.title} loading="lazy" style={CARD_FOCUS[item.id] ? `object-position:${CARD_FOCUS[item.id]}` : undefined} />
+                ? <img src={imageForId(item.id)} alt={item.title} loading="lazy" style={[CARD_FOCUS[item.id] ? `object-position:${CARD_FOCUS[item.id]}` : "", CONTAIN_CARD.has(item.id) ? "object-fit:contain;background:#fbf6ed" : ""].filter(Boolean).join(";") || undefined} />
                 : <span class="food-card__noimg" aria-hidden="true">{item.title.split(':')[0]}</span>}
             </div>
             <p>{item.location}</p>
@@ -591,7 +592,7 @@ const categories = [
           <article class="food-card">
             <div class="food-card__image">
               {imageForId(item.id)
-                ? <img src={imageForId(item.id)} alt={item.title} loading="lazy" style={CARD_FOCUS[item.id] ? `object-position:${CARD_FOCUS[item.id]}` : undefined} />
+                ? <img src={imageForId(item.id)} alt={item.title} loading="lazy" style={[CARD_FOCUS[item.id] ? `object-position:${CARD_FOCUS[item.id]}` : "", CONTAIN_CARD.has(item.id) ? "object-fit:contain;background:#fbf6ed" : ""].filter(Boolean).join(";") || undefined} />
                 : <span class="food-card__noimg" aria-hidden="true">{item.title.split(':')[0]}</span>}
             </div>
             <p>{item.location}</p>
@@ -632,7 +633,7 @@ const categories = [
           <article class="food-card dark">
             <div class="food-card__image">
               {imageForId(item.id)
-                ? <img src={imageForId(item.id)} alt={item.title} loading="lazy" style={CARD_FOCUS[item.id] ? `object-position:${CARD_FOCUS[item.id]}` : undefined} />
+                ? <img src={imageForId(item.id)} alt={item.title} loading="lazy" style={[CARD_FOCUS[item.id] ? `object-position:${CARD_FOCUS[item.id]}` : "", CONTAIN_CARD.has(item.id) ? "object-fit:contain;background:#fbf6ed" : ""].filter(Boolean).join(";") || undefined} />
                 : <span class="food-card__noimg" aria-hidden="true">{item.title.split(':')[0]}</span>}
             </div>
             <p>{item.location}</p>
@@ -655,7 +656,7 @@ const categories = [
           <article class="food-card">
             <div class="food-card__image">
               {imageForId(item.id)
-                ? <img src={imageForId(item.id)} alt={item.title} loading="lazy" style={CARD_FOCUS[item.id] ? `object-position:${CARD_FOCUS[item.id]}` : undefined} />
+                ? <img src={imageForId(item.id)} alt={item.title} loading="lazy" style={[CARD_FOCUS[item.id] ? `object-position:${CARD_FOCUS[item.id]}` : "", CONTAIN_CARD.has(item.id) ? "object-fit:contain;background:#fbf6ed" : ""].filter(Boolean).join(";") || undefined} />
                 : <span class="food-card__noimg" aria-hidden="true">{item.title.split(':')[0]}</span>}
             </div>
             <p>{item.location}</p>
@@ -678,7 +679,7 @@ const categories = [
           <article class="food-card gold">
             <div class="food-card__image">
               {imageForId(item.id)
-                ? <img src={imageForId(item.id)} alt={item.title} loading="lazy" style={CARD_FOCUS[item.id] ? `object-position:${CARD_FOCUS[item.id]}` : undefined} />
+                ? <img src={imageForId(item.id)} alt={item.title} loading="lazy" style={[CARD_FOCUS[item.id] ? `object-position:${CARD_FOCUS[item.id]}` : "", CONTAIN_CARD.has(item.id) ? "object-fit:contain;background:#fbf6ed" : ""].filter(Boolean).join(";") || undefined} />
                 : <span class="food-card__noimg" aria-hidden="true">{item.title.split(':')[0]}</span>}
             </div>
             <p>{item.location}</p>

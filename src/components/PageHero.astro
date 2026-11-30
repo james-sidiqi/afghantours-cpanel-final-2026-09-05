@@ -1,4 +1,5 @@
 ---
+import { toTitleCase } from "../lib/titleCase";
 const {
   eyebrow = 'AfghanTours',
   title = 'Afghanistan, planned with care',
@@ -65,7 +66,7 @@ const heroMin = Math.max(430, Math.min(650, Math.round(heroVh * 8)));
     </p>
 
     <h1 class="page-hero__title">
-      {title}
+      {toTitleCase(title)}
     </h1>
 
     {text && (
@@ -81,7 +82,7 @@ const heroMin = Math.max(430, Math.min(650, Math.round(heroVh * 8)));
             href={primaryHref}
             class="page-hero__button page-hero__button--primary"
           >
-            {primaryLabel}
+            {toTitleCase(primaryLabel)}
           </a>
         )}
 
@@ -90,7 +91,7 @@ const heroMin = Math.max(430, Math.min(650, Math.round(heroVh * 8)));
             href={secondaryHref}
             class="page-hero__button page-hero__button--secondary"
           >
-            {secondaryLabel}
+            {toTitleCase(secondaryLabel)}
           </a>
         )}
       </div>

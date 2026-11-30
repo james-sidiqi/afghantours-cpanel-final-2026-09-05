@@ -1,15 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const processSteps = [
-  "Documentation Preparation",
-  "Consular or Electronic Submission",
-  "Visa Collection / Approval",
-  "Flight to Afghanistan",
-  "Arrival at Kabul International Airport",
-  "Welcome by AfghanTours",
-  "Begin Your Journey",
-];
 ---
 
 <BaseLayout
@@ -80,13 +71,23 @@ const processSteps = [
           From Paperwork to Arrival
         </h2>
 
-        <div class="visa-steps mt-10 grid gap-4 md:grid-cols-7">
-          {processSteps.map((step, index) => (
-            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
-              <p class="text-sm font-black text-amber-300">Step {index + 1}</p>
-              <p class="mt-2 text-sm font-bold leading-6 text-stone-100">{step}</p>
-            </div>
-          ))}
+        <div class="visa-editorial mt-10 grid gap-8 md:grid-cols-2 md:items-center">
+          <div class="space-y-5 text-lg leading-8 text-stone-200">
+            <p>
+              Entry planning usually begins with documentation: your itinerary, supporting letters, and the papers
+              Afghan missions or electronic channels ask for at the time of application. AfghanTours prepares the
+              Letters of Invitation and confirmations commonly requested, then you submit through a consular post
+              or an approved electronic route, depending on nationality and current procedure.
+            </p>
+            <p>
+              Once a visa is issued or approved, flights can be confirmed with more confidence. On arrival at
+              Kabul International Airport, our team meets you and the journey itself begins — with the paperwork
+              already thought through, rather than left as a surprise at the airport.
+            </p>
+          </div>
+          <figure class="visa-photo m-0">
+            <img src="/assets/images/heroes/visa-entry/arrival-counter.webp" alt="Arrival hall at Kabul International Airport" loading="lazy" />
+          </figure>
         </div>
       </div>
     </section>
@@ -143,7 +144,7 @@ const processSteps = [
 
             <div class="mt-6 grid gap-4">
               <div>
-                <h4 class="font-black">Step 1 — Documentation Preparation</h4>
+                <h4 class="font-black">Documentation Preparation</h4>
                 <p class="mt-2 text-stone-700">
                   AfghanTours provides the Letter of Invitation, itinerary confirmation, hotel confirmations where
                   required, and local sponsor information when applicable.
@@ -151,7 +152,7 @@ const processSteps = [
               </div>
 
               <div>
-                <h4 class="font-black">Step 2 — Consular Submission</h4>
+                <h4 class="font-black">Consular Submission</h4>
                 <p class="mt-2 text-stone-700">
                   Travelers submit their passport, photographs, completed forms, and supporting documentation
                   directly to the relevant consular office.
@@ -159,7 +160,7 @@ const processSteps = [
               </div>
 
               <div>
-                <h4 class="font-black">Step 3 — Visa Collection</h4>
+                <h4 class="font-black">Visa Collection</h4>
                 <p class="mt-2 text-stone-700">
                   Processing timelines vary based on nationality, workload, and current procedures. Travelers should
                   allow adequate flexibility within their travel plans.

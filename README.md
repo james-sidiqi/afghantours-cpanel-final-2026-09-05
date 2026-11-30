@@ -70,14 +70,27 @@ CI runs the same checks and fails if tracked `dist/` drifts from a fresh build.
 
 ## Owner-approved images
 
-A permanent manifest of James’s approved photographs lives at [`src/data/owner-approved-images.csv`](src/data/owner-approved-images.csv). Each row records the original filename and SHA-256, the assigned page/route, whether the file is used as a hero, thumb or gallery image, and the public (or private master) asset path with its SHA-256.
+A central image registry lives at [`src/data/owner-approved-images.csv`](src/data/owner-approved-images.csv). Each row records:
 
-Full-resolution originals are kept in `unpublished-assets/originals/owner-approved-20261129/` and are **not** included in the static release ZIP. Only WebP derivatives under `public/assets/images/` ship to staging.
+- the original source filename and SHA-256
+- subject and associated destination or experience
+- the assigned page/route
+- approved hero, thumbnail, card, gallery or derivative placements
+- owner approval status (`owner-approved`, `proposed`, `pending`, or `rejected`)
+- rejected placements (per placement, not automatically global)
+- the public or private asset path and its SHA-256
+- web-optimized derivatives, when they differ from the original
+
+A photograph rejected for one placement is not necessarily rejected for every placement. Those rules also live in [`src/data/imageRejections.json`](src/data/imageRejections.json).
+
+Full-resolution originals are kept in `unpublished-assets/originals/` and are **not** included in the static release ZIP. Only WebP derivatives under `public/assets/images/` ship to staging.
+
+A separate reusable photography pool — images available for future tours, advertising and new pages — is catalogued in [`src/data/photography-pool.csv`](src/data/photography-pool.csv).
 
 `npm run build` runs `scripts/check-owner-approved-images.mjs` in `prebuild`. The check fails the build if:
 
-- a manifest asset path is missing on disk,
-- the file’s SHA-256 no longer matches the manifest, or
-- a page’s hero or thumb no longer references the approved public path.
+- an `owner-approved` or `proposed` manifest asset path is missing on disk,
+- the file’s SHA-256 no longer matches the manifest (a silent replacement), or
+- a page’s hero, thumb or card no longer references the approved public path.
 
-Items marked `held-pending-confirmation` are stored in the private pool only and are not required to appear on a public page.
+Items marked `pending`, `rejected`, or `held-pending-confirmation` are stored in the private pool or rejection records and are not required to appear on a public page.

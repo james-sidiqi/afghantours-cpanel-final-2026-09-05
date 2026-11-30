@@ -8,9 +8,13 @@ duration: "A few hours within a tour, up to a dedicated fishing journey"
 hero_image: "/assets/images/experiences/activities/fishing/hero.webp"
 hero_alt: "James fishing during an AfghanTours outing"
 gallery_images:
+  - "/assets/images/experiences/activities/fishing/gallery/gallery-01.webp"
   - "/assets/images/experiences/activities/fishing/gallery/gallery-02.webp"
+  - "/assets/images/experiences/activities/fishing/gallery/gallery-03.webp"
 gallery_alt:
+  - "Fishing on a mountain river during an AfghanTours outing"
   - "People fishing in Panjshir Valley"
+  - "Fishing from a stony riverbank"
 ---
 
 Fishing in Afghanistan can be as relaxed or as dedicated as you want it to be.

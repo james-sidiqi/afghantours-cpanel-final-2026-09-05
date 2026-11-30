@@ -13,6 +13,9 @@ best_season: "Spring and autumn migrations"
 duration: "Variable"
 related_tours: ["central-afghanistan-discovery", "custom-tours"]
 nearby: ["Bamyan Highlands", "Ghor Pastures", "Wardak Highlands"]
+gallery_exclude:
+  - "/assets/images/experiences/cultural/kuchi-nomads/gallery/gallery-01.webp"
+  - "/assets/images/experiences/cultural/kuchi-nomads/gallery-01.webp"
 ---
 
 Across Afghanistan's open steppes and mountain routes, Kuchi nomads represent a way of life shaped by movement, livestock, weather, and endurance. Their seasonal migrations have connected lowlands and highlands for generations.

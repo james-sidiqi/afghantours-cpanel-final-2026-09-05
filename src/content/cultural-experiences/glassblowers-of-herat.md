@@ -6,6 +6,7 @@ category: "Cultural Experiences"
 experience_type: "Crafts & Heritage"
 hero_image: "/assets/images/experiences/cultural/glassblowers-of-herat/hero.webp"
 image: "/assets/images/experiences/cultural/glassblowers-of-herat/hero.webp"
+card_image: "/assets/images/experiences/cultural/glassblowers-of-herat/thumb.webp"
 provinces: ["Herat"]
 paired_foods: ["Herati Saffron Tea"]
 best_season: "Year round"
@@ -21,6 +22,8 @@ gallery_exclude:
   - "/assets/images/hubs/herat-city/gallery/gallery-02.webp"
   - "/assets/images/hubs/herat-city/gallery/gallery-03.webp"
   - "/assets/images/hubs/herat-city/gallery/gallery-01.webp"
+  - "/assets/images/experiences/cultural/glassblowers-of-herat/gallery/gallery-03.webp"
+  - "/assets/images/experiences/cultural/glassblowers-of-herat/gallery-03.webp"
 ---
 
 Herat is one of Afghanistan's great craft cities. Its traditional glassblowers connect the city to Silk Road artistry, old bazaars, and the refined material culture of western Afghanistan.
