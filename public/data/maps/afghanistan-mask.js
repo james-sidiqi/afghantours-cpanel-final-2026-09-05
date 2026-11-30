@@ -19,7 +19,7 @@ export async function addAfghanistanMask(L, map, boundaryUrl = '/data/maps/afgha
   });
   if (!holes.length) throw new Error('Missing national boundary polygon');
   const mask=L.polygon([world,...holes],{
-    pane:'afghanistan-mask',stroke:false,fill:true,fillColor:'#343b40',
+    pane:'afghanistan-mask',stroke:false,fill:true,fillColor:'#000000',
     fillOpacity:1,fillRule:'evenodd',interactive:false,smoothFactor:0.2,
     className:'afghanistan-exterior-mask'
   }).addTo(map);
