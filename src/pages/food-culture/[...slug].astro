@@ -168,7 +168,7 @@ const dedicatedHero =
     : '';
 
 // t277: tall subject photos shown as a right-hand panel on desktop so the whole subject stays in frame.
-const PORTRAIT_HEROES = new Set(['/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/hero.webp']);
+const PORTRAIT_HEROES = new Set(['/assets/images/food/produce/jalalabad-sugarcane/hero.webp', '/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/hero.webp']);
 const HERO_FOCUS = { '/assets/images/food/produce/kandahar-grapes/hero.webp': '58% 50%' };
 
 // The watermelon source photo was rejected by the owner as non-Afghan.
@@ -446,7 +446,9 @@ const standardizedFoodFolder = resolvedFoodImageFolder ? resolvedFoodImageFolder
 const standardizedFoodDisk = standardizedFoodFolder ? path.join(process.cwd(),'public',standardizedFoodFolder.slice(1)) : '';
 const standardizedFoodFiles = standardizedFoodDisk && fs.existsSync(standardizedFoodDisk) && !(Array.isArray(data.gallery_images) && data.gallery_images.length)
   ? fs.readdirSync(standardizedFoodDisk).filter(name=>!name.startsWith('.')) : [];
-const galleryImages = standardizedFoodFiles.length && standardizedFoodFiles.every(name=>/^gallery-\d{2,}\.webp$/i.test(name))
+const galleryImages = Array.isArray(data.gallery_images) && data.gallery_images.length
+  ? data.gallery_images.filter((src) => publicAssetExists(src) && !isRejectedImage(src) && src !== heroImage)
+  : standardizedFoodFiles.length && standardizedFoodFiles.every(name=>/^gallery-\d{2,}\.webp$/i.test(name))
   ? standardizedFoodFiles.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(name=>standardizedFoodFolder+name).filter(src=>!isRejectedImage(src))
   : galleryCandidates.filter((src) => !(GALLERY_EXCLUDES_HERO.has(foodPath) && src === heroImage)).slice(0,9);
 
@@ -635,6 +637,7 @@ const contactHref = buildInquiryHref({
               type="button"
               class:list={[
                 'food-gallery-item',
+                foodPath === 'produce/jalalabad-sugarcane' && 'food-gallery-item--full-photo',
                 index === 0 && galleryImages.length >= 3 && 'food-gallery-featured',
               ]}
               data-food-image={src}
@@ -1159,6 +1162,8 @@ const contactHref = buildInquiryHref({
     object-position: center;
     transition: transform .45s ease;
   }
+
+  .food-gallery-item--full-photo img { object-fit: contain; background: var(--at-ink); }
 
   .food-gallery-item:hover img { transform: scale(1.025); }
 

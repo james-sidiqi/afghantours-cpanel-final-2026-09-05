@@ -1,0 +1,37 @@
+import importlib.util
+import tempfile
+import unittest
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location('audit', Path(__file__).with_name('site_integrity_audit.py'))
+audit = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(audit)
+
+class ImageHistoryAuditTests(unittest.TestCase):
+    def test_missing_active_image_is_still_an_error(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            page = root / 'src/content/food/dish.md'
+            page.parent.mkdir(parents=True)
+            page.write_text('hero_image: "/assets/missing.webp"\n')
+            issues = []
+            audit.check_image_refs(root, issues)
+            self.assertEqual(len(issues), 1)
+            self.assertEqual(issues[0][1], 'missing-asset')
+
+    def test_archived_exclusions_do_not_hide_following_active_fields(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            page = root / 'src/content/food/dish.md'
+            page.parent.mkdir(parents=True)
+            page.write_text('gallery_exclude:\n  - "/assets/archived.webp"\nhero_image: "/assets/active-missing.webp"\n')
+            registry = root / 'src/data/imageRejections.json'
+            registry.parent.mkdir(parents=True)
+            registry.write_text('{"path": "/assets/archived.webp"}')
+            issues = []
+            audit.check_image_refs(root, issues)
+            self.assertEqual(len(issues), 1)
+            self.assertIn('active-missing.webp', issues[0][2])
+
+if __name__ == '__main__':
+    unittest.main()

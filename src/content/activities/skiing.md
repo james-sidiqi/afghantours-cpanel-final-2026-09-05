@@ -6,6 +6,14 @@ card_description: "Join the Bamyan Ski Tour, add time on the snow to another iti
 best_season: "Winter–early spring, depending on snow and access"
 duration: "Time within a tour, a dedicated extension, or a private ski journey"
 hero_image: "/assets/images/experiences/activities/skiing/hero.webp"
+gallery_images:
+  - "/assets/images/experiences/activities/skiing/gallery/gallery-01.webp"
+  - "/assets/images/experiences/activities/skiing/gallery/gallery-02.webp"
+  - "/assets/images/experiences/activities/skiing/gallery/gallery-03.webp"
+gallery_alt:
+  - "Skiing in the Bamyan highlands"
+  - "Winter skiing in Bamyan"
+  - "Participants and spectators at a Bamyan ski race"
 ---
 
 Bamyan is our established ski destination, but skiing in Afghanistan is not limited to the [Bamyan Ski Tour](/tours/bamyan-skiing-tour/).

@@ -10,6 +10,13 @@ from pathlib import Path
 
 TEXT_EXTS = {'.astro', '.md', '.csv', '.ts', '.js', '.mjs', '.json', '.html'}
 SKIP_PARTS = {'node_modules', 'dist', '.git', '.astro', '_inactive'}
+# These are provenance/exclusion records, not published image assignments.
+IMAGE_REFERENCE_HISTORY = {
+    'data/entity-gallery-migration.csv',
+    'data/editorial-image-pool.csv',
+    'src/data/imageRejections.json',
+    'src/data/photoCredits.ts',
+}
 FORBIDDEN = [
     'Kunar should be fish',
     'Logar should not duplicate Wardak',
@@ -71,10 +78,14 @@ def check_image_refs(root: Path, issues):
     asset_re = re.compile(r"/assets/[A-Za-z0-9_./()\-]+\.(?:webp|png|jpe?g|gif|svg|mp4|webm|mov)", re.I)
     seen = set()
     for p in iter_text_files(root):
+        if rel(root, p) in IMAGE_REFERENCE_HISTORY:
+            continue
         try:
             text = p.read_text(encoding='utf-8')
         except UnicodeDecodeError:
             continue
+        # Excluded gallery files can intentionally have been archived off-site.
+        text = re.sub(r'(?m)^gallery_exclude:[ \t]*\n(?:[ \t]+[^\n]*(?:\n|$))*', '', text)
         for ref in asset_re.findall(text):
             key = (rel(root, p), ref)
             if key in seen:

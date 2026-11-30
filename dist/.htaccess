@@ -114,13 +114,5 @@ RewriteRule ^food-culture/dried-fruits/badghis-pistachios/?$ /food-culture/saman
 RewriteRule ^food-culture/dishes/ouzi/?$ /food-culture/#dishes [R=301,L,NE]
 RewriteRule ^food-culture/chicken-qabili/?$ /food-culture/#dishes [R=301,L,NE]
 RewriteRule ^food-culture/dishes/chicken-kabuli/?$ /food-culture/#dishes [R=301,L,NE]
-RewriteRule ^food-culture/desserts/ghazni-sheer-pira/?$ /food-culture/desserts/sheer-pira/ [R=301,L,NE]
-RewriteRule ^food-culture/desserts/saffron-ice-cream/?$ /cultural-experiences/culinary/saffron-ice-cream-of-herat/ [R=301,L,NE]
-RewriteRule ^food-culture/herat-ice-cream/?$ /cultural-experiences/culinary/saffron-ice-cream-of-herat/ [R=301,L,NE]
-RewriteRule ^food-culture/herat-baklava/?$ /food-culture/#desserts [R=301,L,NE]
-RewriteRule ^food-culture/kandahar-sweets/?$ /food-culture/#desserts [R=301,L,NE]
-RewriteRule ^food-culture/desserts/cake-sheeri/?$ /food-culture/#desserts [R=301,L,NE]
-RewriteRule ^food-culture/desserts/herat-baklava/?$ /food-culture/#desserts [R=301,L,NE]
-RewriteRule ^food-culture/desserts/kandahar-sweets/?$ /food-culture/#desserts [R=301,L,NE]
 </IfModule>
 # END OWNER-RETIRED-ROUTES

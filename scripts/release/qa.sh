@@ -17,6 +17,7 @@ node --test scripts/booking-test/policy.test.mjs
 node scripts/check-internal-links.mjs
 node scripts/audit-retired-routes.mjs
 python3 scripts/site_integrity_audit.py . --strict
+python3 scripts/test_image_audit_history.py
 node scripts/audit-content-slugs.mjs
 node scripts/audit-images.mjs | tee /tmp/afghantours-image-audit.json
 python3 -c 'import json; d=json.load(open("/tmp/afghantours-image-audit.json")); assert d.get("missing_count") == 0, d'

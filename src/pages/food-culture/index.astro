@@ -558,10 +558,17 @@ const categories = [
     </section>
 
     <section id="dishes" class="content-section" aria-labelledby="dishes-title">
-      <div class="section-head compact">
+      <div class="dishes-intro">
+        <figure class="dishes-intro__image">
+          <img src="/assets/images/experiences/cultural/buzkashi/gallery/04.webp"
+            alt="A shared Afghan table with Qabeli Palaw, naan and side dishes"
+            width="1448" height="1086" loading="lazy" decoding="async" />
+        </figure>
+        <div class="section-head compact">
         <p class="kicker">Dishes</p>
         <h2 id="dishes-title">The Afghan Table Staples</h2>
         <p>The dishes marked vegetarian are generally meat-free, but recipes vary. Vegan travelers should inform AfghanTours in advance. We will confirm with the establishment whether vegetable oil is used instead of ghee or other animal fats, and check for dairy, meat stock and other animal-derived ingredients. Vegan preparation cannot be guaranteed without confirmation.</p>
+      </div>
       </div>
 
       <div class="premium-grid">
@@ -697,6 +704,12 @@ const categories = [
 </BaseLayout>
 
 <style>
+  .dishes-intro { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: center; gap: var(--space-7); margin-bottom: var(--space-6); }
+  .dishes-intro .section-head { min-width: 0; max-width: none; margin-bottom: 0; }
+  .dishes-intro__image { min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--border-soft); border-radius: var(--radius-card); }
+  .dishes-intro__image img { display: block; width: 100%; height: auto; }
+  @media (max-width: 900px) { .dishes-intro { grid-template-columns: 1fr; gap: var(--space-5); } }
+
   .food-page {
     background: #fbf6ed;
     color: #101820;
