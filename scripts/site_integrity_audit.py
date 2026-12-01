@@ -16,6 +16,7 @@ IMAGE_REFERENCE_HISTORY = {
     'data/editorial-image-pool.csv',
     'src/data/imageRejections.json',
     'src/data/photoCredits.ts',
+    'src/data/owner-photo-locks-20261201.json',  # verified independently by check-owner-photo-locks.mjs
 }
 FORBIDDEN = [
     'Kunar should be fish',

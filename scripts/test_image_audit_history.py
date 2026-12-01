@@ -33,5 +33,21 @@ class ImageHistoryAuditTests(unittest.TestCase):
             self.assertEqual(len(issues), 1)
             self.assertIn('active-missing.webp', issues[0][2])
 
+    def test_owner_omission_registry_does_not_mask_real_page_references(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            registry = root / 'src/data/owner-photo-locks-20261201.json'
+            registry.parent.mkdir(parents=True)
+            registry.write_text('{"assets":{"public/assets/omitted.webp":{"status":"omit"}}}')
+            issues = []
+            audit.check_image_refs(root, issues)
+            self.assertEqual(issues, [])
+            page = root / 'src/content/page.md'
+            page.parent.mkdir(parents=True)
+            page.write_text('hero_image: "/assets/omitted.webp"')
+            audit.check_image_refs(root, issues)
+            self.assertEqual(len(issues), 1)
+            self.assertEqual(issues[0][1], 'missing-asset')
+
 if __name__ == '__main__':
     unittest.main()
