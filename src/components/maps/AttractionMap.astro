@@ -87,7 +87,7 @@ const borders = locations
   .filter((l) => l.type === "border_crossing" && num(l.latitude) !== null && num(l.longitude) !== null)
   .map((l) => ({
     id: l.location_code, province: l.parent_code, kind: "border", lat: num(l.latitude), lon: num(l.longitude), name: l.name,
-    category: "Border crossing · reference only", image: "",
+    category: "Border crossing · reference only", image: photo(({TRKB:"/assets/images/page-assets/editorial-pool/border-crossings/torkham.webp",SPBB:"/assets/images/page-assets/editorial-pool/border-crossings/spin-boldak.webp",HRTB:"/assets/images/page-assets/editorial-pool/border-crossings/hairatan.webp"} as Record<string,string>)[l.location_code]),
     summary: "Reference location only. Crossing status, opening hours and access for foreign travelers are not confirmed by this map.",
     href: "", linkLabel: "",
   }));
@@ -193,7 +193,7 @@ const mapData = {
     await addAfghanistanMask(L, map);
     map.setMaxBounds(L.latLngBounds([27.5, 58], [40.5, 77.5]));
 
-    const resetCard = () => { card.replaceChildren(); const copy = el("div", "", "afg-map-card__copy"); copy.append(el("h3", "Explore the Map"), el("p", "Select a Location, Province or Region.")); card.append(copy); card.removeAttribute("data-selection"); card.hidden = false; };
+    const resetCard = () => { card.replaceChildren(); const copy = el("div", "", "afg-map-card__copy"); copy.append(el("h3", "Explore the Map"), el("p", "Select a Location, Province or Region.")); card.append(copy); card.removeAttribute("data-selection"); card.setAttribute("data-no-image",""); card.hidden = false; };
     const showCard = (info: any) => {
       card.dataset.selection = "true";
       card.scrollTop = 0;
@@ -239,13 +239,19 @@ const mapData = {
     };
 
     const divIcon = (html: string, size: number, cls: string) => L.divIcon({ className: "afg-map-icon " + cls, html, iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
-    const glyphIcon = (_color: string, glyph: string, size = 28) => L.divIcon({className:"afg-map-icon afg-map-icon--shield",html:`<svg viewBox="0 0 36 46" width="${size}" height="${Math.round(size*46/36)}"><path d="M18 1C8.5 1 1 8.5 1 18C1 29 18 45 18 45S35 29 35 18C35 8.5 27.5 1 18 1Z" fill="#0e4b5a" stroke="#e7b248" stroke-width="2"/><svg x="7" y="7" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff4da" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${glyph}</svg></svg>`,iconSize:[size,Math.round(size*46/36)],iconAnchor:[size/2,Math.round(size*46/36)-1]});
+    const glyphIcon = (color: string, glyph: string, size = 28) => L.divIcon({className:"afg-map-icon afg-map-icon--shield",html:`<svg viewBox="0 0 36 46" width="${size}" height="${Math.round(size*46/36)}"><path d="M18 1C8.5 1 1 8.5 1 18C1 29 18 45 18 45S35 29 35 18C35 8.5 27.5 1 18 1Z" fill="${/^#[0-9a-f]{6}$/i.test(color)?color:"#0e4b5a"}" stroke="#fff4da" stroke-width="2"/><svg x="7" y="7" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff4da" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${glyph}</svg></svg>`,iconSize:[size,Math.round(size*46/36)],iconAnchor:[size/2,Math.round(size*46/36)-1]});
+    const familyIcon = (url:string,family:"activity"|"experience",color:string) => L.divIcon({
+      className:"afg-map-icon afg-family-icon afg-family-icon--"+family,
+      html:`<span style="--pin-color:${color}"><img src="${url}" alt="" /></span>`,
+      iconSize:[34,34],iconAnchor:[17,17]
+    });
+    const activityColors:Record<string,string>={hiking:"#137d78",trekking:"#236b63",skiing:"#2879a5",cycling:"#246e9b","horse-riding":"#397c80",fishing:"#24678b",birding:"#238284",shopping:"#316c88",sightseeing:"#246e78"};
     // labelKind: "hub" labels are always shown; "city" labels appear progressively as the map is zoomed in
     // (brief 2026-11-29 §22: less label congestion at country zoom, especially on phones).
     const pointMarker = (p: any, icon: any, label = false, labelKind = "hub") => {
       const m = L.marker([p.lat, p.lon], { icon, title: p.name, alt: p.name, keyboard: true, riseOnHover: true });
       m.bindTooltip(p.name, { direction: "right", offset: [8, 0], permanent: label, className: label ? `afg-map-label afg-map-label--${labelKind}` : "" });
-      m.on("click", () => { if(p.kind==="hub" && baseContext.type==="country") focusHub(p); else showCard(p); });
+      m.on("click", () => { if(p.kind==="hub" && baseContext.type==="country") focusHub(p); else {map.panTo([p.lat,p.lon],{animate:!window.matchMedia("(prefers-reduced-motion: reduce)").matches});showCard(p);} });
       return m;
     };
 
@@ -315,7 +321,7 @@ const mapData = {
       hubs:()=>data.cities.filter((c:any)=>c.kind==="hub"&&pointAllowed(c)).map((c:any)=>pointMarker(c,hubIcon,true)),
       cities:()=>data.cities.filter((c:any)=>c.kind==="city"&&pointAllowed(c)).map((c:any)=>pointMarker(c,cityIcon,true,"city")),
       attractions:()=>data.attractions.filter(pointAllowed).map((a:any)=>pointMarker(a,glyphIcon(a.color,a.glyph,26))),
-      experiences:()=>data.experiencePoints.filter(pointAllowed).map((e:any)=>pointMarker(e,L.icon({iconUrl:e.icon,iconSize:[30,38],iconAnchor:[15,37]}),true,"hub")),
+      experiences:()=>data.experiencePoints.filter(pointAllowed).map((e:any)=>pointMarker(e,familyIcon(e.icon,"experience","#b37c24"),true,"hub")),
       hotels:()=>data.hotels.filter(pointAllowed).map((h:any)=>pointMarker(h,glyphIcon("#876c40",data.glyphs.hotel,25))),
       airports:()=>data.airports.filter(pointAllowed).map((a:any)=>pointMarker(a,glyphIcon("#477d91",data.glyphs.airport,30))),
       borders:()=>data.borders.filter(pointAllowed).map((b:any)=>pointMarker(b,divIcon('<span class="afg-border-icon" aria-hidden="true"></span>',18,""))),
@@ -345,18 +351,18 @@ const mapData = {
       activityLayer.clearLayers();
       const a = data.activities.find((x:any)=>x.slug===activitySelect.value);
       if(!a){if(activityStatus)activityStatus.textContent="Choose an activity to see its planning hubs.";return;}
-      const icon=L.icon({iconUrl:"/assets/map-icons/activity-"+a.slug+".webp",iconSize:[30,38],iconAnchor:[15,37]});
+      const icon=familyIcon("/assets/map-icons/activity-"+a.slug+".webp","activity",activityColors[a.slug]||"#137d78");
       for(const h of a.hubs){const city=data.cities.find((c:any)=>c.id===h.location_code);if(!city || !pointAllowed(city))continue;
-        pointMarker({...city,name:a.name+" from "+city.name,category:"Activity planning hub",summary:h.availability_note+" Exact activity sites and access are confirmed during trip planning.",href:"/activities/"+a.slug+"/",linkLabel:"Explore activity"},icon).setZIndexOffset(1200).addTo(activityLayer);
+        pointMarker({...city,kind:"activity",name:a.name+" from "+city.name,category:"Activity planning hub",summary:h.availability_note+" Exact activity sites and access are confirmed during trip planning.",href:"/activities/"+a.slug+"/",linkLabel:"Explore activity"},icon).setZIndexOffset(1200).addTo(activityLayer);
       }
-      if(a.slug==="skiing"){const x=data.attractions.find((v:any)=>v.id==="BMY-005");if(x && pointAllowed(x))pointMarker({...x,category:"Skiing area"},icon).setZIndexOffset(1200).addTo(activityLayer);}
+      if(a.slug==="skiing"){const x=data.attractions.find((v:any)=>v.id==="BMY-005");if(x && pointAllowed(x))pointMarker({...x,kind:"activity",category:"Skiing area"},icon).setZIndexOffset(1200).addTo(activityLayer);}
       if(activityStatus)activityStatus.textContent=a.hubs.length?a.name+" — planning hubs, not fixed activity venues.":"Birding is arranged around suitable habitats; no fixed site has been assigned.";
     });
     const fitScope=(animate=false)=>{
       const fit=(bounds:any,opts:any)=>animate&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches?map.flyToBounds(bounds,{...opts,duration:.7}):map.fitBounds(bounds,opts);
       const visible=L.featureGroup([...allowedCodes].map(code=>provinceLayerByCode.get(code)).filter(Boolean));
       const pts=allPoints.filter(pointAllowed);
-      if(context.type==="hub"&&hub){const dy=Math.max(.05,...pts.map((p:any)=>Math.abs(p.lat-hub.lat))),dx=Math.max(.05,...pts.map((p:any)=>Math.abs(p.lon-hub.lon)));fit(L.latLngBounds([hub.lat-dy,hub.lon-dx],[hub.lat+dy,hub.lon+dx]),{padding:[32,32],maxZoom:12});return;}
+      if(context.type==="hub"&&hub){const bounds=L.latLngBounds([hub.lat,hub.lon],[hub.lat,hub.lon]);if(visible.getLayers().length)bounds.extend(visible.getBounds());for(const p of pts)bounds.extend([p.lat,p.lon]);fit(bounds,{padding:[24,24],maxZoom:10});return;}
       if(context.type==="tour"&&activeDay&&pts.length){fit(L.latLngBounds(pts.map((p:any)=>[p.lat,p.lon])),{padding:[32,32],maxZoom:12});return;}
       if(visible.getLayers().length)fit(visible.getBounds(),{padding:[18,18],maxZoom:10});
       else fit(layers.provinces.getBounds(),{padding:[18,18]});
@@ -509,5 +515,21 @@ const mapData = {
   .afg-map-days{display:flex;gap:.4rem;overflow-x:auto;padding:.65rem;background:#f7f2e8}
   .afg-map-days button{flex:none;border:1px solid #c9c0ae;background:#fff;color:#101820;border-radius:6px;padding:.45rem .7rem;font:inherit;font-size:.8rem;cursor:pointer}
   .afg-map-days button[aria-pressed="true"]{background:#101820;color:#fff}
-  @media(max-width:720px){.afg-map-split{display:block;height:560px}.afg-map-split .afg-map-canvas{height:100%!important}.afg-map-split .afg-map-card:not([hidden]){position:absolute;z-index:500;bottom:0;left:0;right:0;height:auto;max-height:44%;border-radius:12px 12px 0 0;box-shadow:0 -4px 18px #0003}.afg-map-split .afg-map-card :global(img){height:100px}.afg-map-split .afg-map-card :global(.afg-map-card__copy){padding:.65rem 2.5rem .65rem .8rem}}
+  :global(.afg-family-icon > span){display:grid;place-items:center;width:34px;height:34px;box-sizing:border-box;background:var(--pin-color);border:2px solid #fff4da;border-radius:50%;box-shadow:0 1px 4px #0006}
+  :global(.afg-family-icon--experience > span){border-radius:9px;border-color:#ffdb86}
+  :global(.afg-family-icon img){width:26px;height:26px;object-fit:contain}
+  @media(max-width:720px){
+    .afg-map-split{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 148px;height:560px}
+    .afg-map-split .afg-map-canvas{height:100%!important;min-height:0}
+    .afg-map-split .afg-map-card:not([hidden]){position:relative;display:grid;grid-template-columns:100px minmax(0,1fr);align-content:start;align-items:start;gap:0;height:148px;max-height:148px;overflow:auto;overflow-x:hidden;border-top:1px solid #e5dccf;box-shadow:none}
+    .afg-map-split .afg-map-card[data-no-image]:not([hidden]),.afg-map-split .afg-map-card:not([data-selection]):not([hidden]){grid-template-columns:minmax(0,1fr)}
+    .afg-map-split .afg-map-card :global(img){width:92px;height:80px;min-height:0;max-height:80px;object-fit:cover;border-radius:5px;margin:8px 0 0 8px}
+    .afg-map-split .afg-map-card :global(.afg-map-card__copy){padding:8px 48px 8px 8px;min-width:0;overflow-wrap:anywhere}
+    .afg-map-split .afg-map-card :global(h3){font-size:1rem;margin-bottom:3px}
+    .afg-map-split .afg-map-card :global(p){font-size:.78rem;line-height:1.35;margin-bottom:4px}
+    .afg-map-split .afg-map-card :global(.afg-map-card__category){font-size:.66rem}
+    .afg-map-split .afg-map-card :global(.afg-map-card__close){width:44px;height:44px;top:2px;right:2px}
+    .afg-map-selects{max-width:100%;min-width:0}
+    .afg-map-selects select{max-width:100%}
+  }
 </style>
