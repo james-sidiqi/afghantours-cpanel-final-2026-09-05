@@ -1,0 +1,385 @@
+{
+  "baseline": "6da0fe0550d0b31e5cba3edd0294faa8c9f50832",
+  "assets": {
+    "public/assets/images/experiences/culinary/aziz-bakery/hero.webp": {
+      "status": "approved",
+      "sha256": "694f5c218153380f8a0e3cee08bbf56f03ef6bea7412750580f89b315293f833",
+      "git_blob": "305e093a912cfc30a142f20a015bcbf6abbed84a",
+      "note": ""
+    },
+    "public/assets/images/experiences/culinary/aziz-bakery/thumb.webp": {
+      "status": "approved",
+      "sha256": "694f5c218153380f8a0e3cee08bbf56f03ef6bea7412750580f89b315293f833",
+      "git_blob": "305e093a912cfc30a142f20a015bcbf6abbed84a",
+      "note": ""
+    },
+    "public/assets/images/experiences/culinary/kabul-chainaki/gallery/02.webp": {
+      "status": "approved",
+      "sha256": "b62fa365d0c9287a5e83216644c64139adbb115668ec184e16974ac9a165cbdc",
+      "git_blob": "38f512f3e2c4b9286891d8c6a34617a232b10db3",
+      "note": ""
+    },
+    "public/assets/images/experiences/culinary/kabul-chainaki/hero.webp": {
+      "status": "approved",
+      "sha256": "8bda85ce6b4ad09744f5ea018365893c03b5f289b892aafe5470b1da0a61cc72",
+      "git_blob": "8d307aebb08a82d73b396607e635af1e3a30baef",
+      "note": ""
+    },
+    "public/assets/images/experiences/activities/sightseeing/street-life/zarang-crates-kabul-street.webp": {
+      "status": "approved",
+      "sha256": "9a8a9f73219d9c2913baa6bbf80fcd735f28723942cd2e1b0b78a1562c7cb0ef",
+      "git_blob": "4ffcb5abc9683a68560336cb6b1043e1edb8110a",
+      "note": ""
+    },
+    "public/assets/images/attractions/ahmad-shah-massoud-mausoleum/panjshir-tanks.webp": {
+      "status": "approved",
+      "sha256": "e80fa0998a99fd802defba20a64cbf63d4872f92cbf87cb82da86556dad111d9",
+      "git_blob": "402ae27d266526ac69609eb347cdf546cbef1548",
+      "note": ""
+    },
+    "public/assets/images/attractions/dragon-valley-dara-e-ajdahar/gallery-valley-hills.webp": {
+      "status": "omit",
+      "note": ""
+    },
+    "public/assets/images/attractions/herat-minarets-musalla-complex/owner-20261122-gawhar-shad-mausoleum-card.webp": {
+      "status": "approved",
+      "sha256": "0a6793bdc5bb5f80c16f60dd66e468d498903c4345553e191cf1c78b0d811f79",
+      "git_blob": "d7742b75334da64f0b446b0c7bfbc8ea4f835a6d",
+      "note": ""
+    },
+    "public/assets/images/attractions/nuristan-national-park/card.webp": {
+      "status": "approved",
+      "sha256": "4391209e70d1b05f285a804b9520155d0e692c051176e19db27ddad02f063cea",
+      "git_blob": "08696009d42ce11348b14115c3fa12bcd5974132",
+      "note": ""
+    },
+    "public/assets/images/attractions/qargha-lake/gallery-5.webp": {
+      "status": "approved",
+      "sha256": "63a68dae93a23d2752d625f6b6d94df39d70037e23cdfe867c07daaab9e23c32",
+      "git_blob": "89af9257e50bff4545f51811280c5981edc75501",
+      "note": ""
+    },
+    "public/assets/images/attractions/shahr-e-gholghola/gallery-ruins-through-trees.webp": {
+      "status": "approved",
+      "sha256": "ef50ef9b98efd9084cf82882243ca770ebb242c912581c77eeb640e9de727ff1",
+      "git_blob": "4c21a0eaa496837fafefd130936e5d001b6f3508",
+      "note": ""
+    },
+    "public/assets/images/attractions/tv-tower-hill-asmai/gallery-2.webp": {
+      "status": "approved",
+      "sha256": "890af357aaffa63ce05a60e553e0fe4419f386e23b67cb9024adaab9aa32529a",
+      "git_blob": "ba1feb655cb21d83161d0ecc8c06e934ed0e4e72",
+      "note": ""
+    },
+    "public/assets/images/attractions/wakhan-corridor/gallery-1.webp": {
+      "status": "approved",
+      "sha256": "4379765c508c1759bfec5e07aa8e903c4f9966f15087c46972c3e626c4bf0720",
+      "git_blob": "17a1734c3dc9991e1460d0ff600e215f70fc8f3f",
+      "note": ""
+    },
+    "public/assets/images/attractions/wakhan-corridor/gallery-2.webp": {
+      "status": "approved",
+      "sha256": "a94bf9a74a5df4f4cece61c9026bf54b2007ed641433f5122b1b6a0716e4284c",
+      "git_blob": "d118af1405403bf19fc5383909905b450418fa9b",
+      "note": ""
+    },
+    "public/assets/images/attractions/wardak-highlands/gallery-1.webp": {
+      "status": "approved",
+      "sha256": "becadf8117ae7ee185c43d71fa80bf1a0da24de8e0988e2bc1e93f623aad47e2",
+      "git_blob": "6ae3cbb200819de1c68a107a1f54414e8824dec1",
+      "note": ""
+    },
+    "public/assets/images/attractions/wardak-highlands/gallery-2.webp": {
+      "status": "approved",
+      "sha256": "f11c8618ba952d28a171760fda4c119663ba5c578836b812a2373572054bd414",
+      "git_blob": "80c0f96993c22dae46df2c4895e25e231e02fff9",
+      "note": ""
+    },
+    "public/assets/images/experiences/activities/birding/gallery/01.webp": {
+      "status": "approved",
+      "sha256": "63a68dae93a23d2752d625f6b6d94df39d70037e23cdfe867c07daaab9e23c32",
+      "git_blob": "89af9257e50bff4545f51811280c5981edc75501",
+      "note": ""
+    },
+    "public/assets/images/experiences/activities/fishing/gallery/panjshir-river-fishing.webp": {
+      "status": "approved",
+      "sha256": "bbef4a41c9b6f692b1c824056aca77764e0bf1634d4b1abba8e3ee55c99ee71a",
+      "git_blob": "a636175136ce24e45678cbf531bf91092a060c60",
+      "note": ""
+    },
+    "public/assets/images/experiences/activities/shopping/night-cherry-cart-kabul-jsp016.webp": {
+      "status": "approved",
+      "sha256": "7de8234fd35697617551933a7c26cf52ea0418efbabbbc1e492e0929d80eda57",
+      "git_blob": "78801e4f4a6b1bd33323237cb18b7fb3ad274bcb",
+      "note": ""
+    },
+    "public/assets/images/experiences/activities/sightseeing/shah-e-do-shamshira-kabul-jsp015.webp": {
+      "status": "approved",
+      "sha256": "508c54843e6d7b6b8a8ce33bfd453c34c3dc8f4e5d04e4a01f2a8d491e1a5658",
+      "git_blob": "9d886d826e9d9c904d1215d57cd85fddae536e43",
+      "note": ""
+    },
+    "public/assets/images/experiences/activities/sightseeing/street-life/street-kid-brothers.webp": {
+      "status": "approved",
+      "sha256": "3e1db22bc51c82b5b1d177c62067d303885ca134b3dfcce8ec061730d22fc698",
+      "git_blob": "32ba68cbc380b4ebf958ed46fbf9590a538cda31",
+      "note": ""
+    },
+    "public/assets/images/experiences/culinary/spoghmai-restaurant-qargha/gallery/01-pines-seating.webp": {
+      "status": "approved",
+      "sha256": "b0d9a0b21020812ef77a24a391932116f156b28560c9ee9af60c20fa9757be42",
+      "git_blob": "55fafcc3c6fbf0ee3a682dbd4110e22038cbb690",
+      "note": "use one copy only in gallery"
+    },
+    "public/assets/images/experiences/culinary/spoghmai-restaurant-qargha/gallery/03-peninsula-red-roofs.webp": {
+      "status": "approved",
+      "sha256": "4134555bef3a0d1a6f39a350ae49b626398a9fbedd930e17bd31f5ab180bccf6",
+      "git_blob": "f5e19c178e01c1fe4af89ae2fbef00c8b2c77097",
+      "note": "hero and card"
+    },
+    "public/assets/images/experiences/cultural/afghan-carpets/gallery/01-carpet-shop-unfurling.webp": {
+      "status": "approved",
+      "sha256": "d62d5b4cd5f5091c6a3f97e9801d756c460f41f01b6fa85bee8c2268335f49be",
+      "git_blob": "324b3fbd65ee7f91f4b7f1cecd862edf19629af9",
+      "note": ""
+    },
+    "public/assets/images/experiences/cultural/afghan-weddings/city-star-wedding-hall-night.webp": {
+      "status": "omit",
+      "note": ""
+    },
+    "public/assets/images/experiences/cultural/afghan-weddings/crops/city-star-wedding-hall-night-card.webp": {
+      "status": "omit",
+      "note": ""
+    },
+    "public/assets/images/experiences/cultural/afghan-weddings/crops/city-star-wedding-hall-night-hero.webp": {
+      "status": "approved",
+      "sha256": "7848a62bc41cd81819689f0a705e7a7d67103b4401f67af4465edb1206c92187",
+      "git_blob": "ff16000b37fe212933a0c5c324f6af4f8069c12c",
+      "note": "use for hero"
+    },
+    "public/assets/images/experiences/cultural/afghan-weddings/crops/wedding-guests-table-card.webp": {
+      "status": "omit",
+      "note": ""
+    },
+    "public/assets/images/experiences/cultural/afghan-weddings/crops/wedding-guests-table-hero.webp": {
+      "status": "approved",
+      "sha256": "f81c3bb1736726c0cdd073c942ea857e4153eaa013673129aca6d9e2102a646c",
+      "git_blob": "5e6f754595605464408af979210395919358447a",
+      "note": ""
+    },
+    "public/assets/images/experiences/cultural/afghan-weddings/crops/wedding-hall-interior-card.webp": {
+      "status": "omit",
+      "note": ""
+    },
+    "public/assets/images/experiences/cultural/afghan-weddings/crops/wedding-hall-interior-hero.webp": {
+      "status": "omit",
+      "note": ""
+    },
+    "public/assets/images/experiences/cultural/afghan-weddings/wedding-guests-table.webp": {
+      "status": "omit",
+      "note": ""
+    },
+    "public/assets/images/experiences/cultural/afghan-weddings/wedding-hall-interior.webp": {
+      "status": "approved",
+      "sha256": "b18de16ae78d3c368e90984d6792070f520c87cb3064d8c9bb0b7e6e3d5310c6",
+      "git_blob": "b5255eee19854cfbd1668bdfe563c4b1c51d1704",
+      "note": ""
+    },
+    "public/assets/images/experiences/cultural/buzkashi/gallery/06.webp": {
+      "status": "approved",
+      "sha256": "d3a9d5d890bfa5d2405d7f969eb9e74a83b6204ff286f7ddf60a8427b5245ec1",
+      "git_blob": "e39be7c15bc9b35dc06448e3bdb8b8bbf8811d02",
+      "note": "gallery"
+    },
+    "public/assets/images/experiences/cultural/buzkashi/gallery/09.webp": {
+      "status": "approved",
+      "sha256": "dda4d35dbb42e5d05421b3c56911006cdc0b4eb5344d15df5d4118c3d748bf99",
+      "git_blob": "28b2367b30447859d55d21ea71cf67781c759c15",
+      "note": ""
+    },
+    "public/assets/images/experiences/cultural/buzkashi/gallery/10.webp": {
+      "status": "approved",
+      "sha256": "b9abecdf1e861677c142f02722ea5be1afd0bbb22f4f399dbf066c37e3288621",
+      "git_blob": "b75738b9f0ae896b5b0f6f5dd8f3b31de1933682",
+      "note": ""
+    },
+    "public/assets/images/featured-tours/afghanistan-discovery-tour-fall/01.webp": {
+      "status": "approved",
+      "sha256": "35e60b733dce61c943c07ca9f124a4970875f8ebdd70a26bb11c589a61c6e4cc",
+      "git_blob": "91c83201ad7961bdef21dd2532ed71306ee70b3d",
+      "note": ""
+    },
+    "public/assets/images/featured-tours/central-afghanistan-discovery/hilltop-ruin-sunset-thumb.webp": {
+      "status": "approved",
+      "sha256": "7f416194f9443fc389e56fc10e4ee62b67da34b2f3859f7839217f4eb65be268",
+      "git_blob": "e1b5ef5fc33d01fc3e610c303450c83360960351",
+      "note": ""
+    },
+    "public/assets/images/featured-tours/panjshir-valley-emeralds-history/rough-emeralds-hero.webp": {
+      "status": "approved",
+      "sha256": "8d13f44eb987e9369e0a1197304cb95fe546598ebaa8363b76dc809d634478f4",
+      "git_blob": "3b227ce410b20351fa61ceb54b8751198ffd0478",
+      "note": "hero"
+    },
+    "public/assets/images/featured-tours/panjshir-valley-emeralds-history/rough-emeralds-thumb.webp": {
+      "status": "approved",
+      "sha256": "64bc79424cb4abceff6eb7bf56a5e641263d43c0b050e179d7fbb7b9e2f51ab5",
+      "git_blob": "2921d1193570bc483994d0f89917df7d3c0ab411",
+      "note": "card"
+    },
+    "public/assets/images/featured-tours/treasures-of-silk-road-afghanistan/herat-friday-mosque-hero.webp": {
+      "status": "approved",
+      "sha256": "71ccea229c7f1f7bab0be84b3c8a27f2b02b040a8d4fe747913c4c3c3b0aeef7",
+      "git_blob": "5fad9eb511a97975e81ea07e5f7ba580565de7ff",
+      "note": "hero"
+    },
+    "public/assets/images/featured-tours/treasures-of-silk-road-afghanistan/herat-friday-mosque-overview.webp": {
+      "status": "omit",
+      "note": ""
+    },
+    "public/assets/images/featured-tours/treasures-of-silk-road-afghanistan/herat-friday-mosque-thumb.webp": {
+      "status": "approved",
+      "sha256": "1a2651e4bbf78967150fe066005dee14da27d1a74ff77662be7135a7e000e090",
+      "git_blob": "22fb54c9a827d0c114dc4352cd12c1bb212db597",
+      "note": "card"
+    },
+    "public/assets/images/featured-tours/winter-circuit/01.webp": {
+      "status": "approved",
+      "sha256": "60925eeb6258871cb249b2c153765b6a0e52ff814acee02489261095c9792600",
+      "git_blob": "9ba76178b8e97be9af373810beaa857487f1b389",
+      "note": ""
+    },
+    "public/assets/images/food/dried-fruit/panjshir-walnuts/fresh-walnuts-original.webp": {
+      "status": "omit",
+      "note": ""
+    },
+    "public/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/gallery-1.webp": {
+      "status": "approved",
+      "sha256": "b8a23ad8335b9713a9cf9b1275bfadba5c26239a975c163065ad531b21ded8cd",
+      "git_blob": "13c05b745fc5558d4efbc3105a5d20e07d350345",
+      "note": ""
+    },
+    "public/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/gallery-2.webp": {
+      "status": "approved",
+      "sha256": "369bdeff199dca4ee2ea0992cc8c9d4cb0f0e68f4f8b21f5c73f2f51b9fdcd86",
+      "git_blob": "76ebb70bca1900af26333be540d3aa2c4b3de960",
+      "note": ""
+    },
+    "public/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/gallery-3.webp": {
+      "status": "approved",
+      "sha256": "6b19817a91fbd1657f8381633f8dc0cc5a5c968356bf0db9eceb44062b6870f0",
+      "git_blob": "92e00886df99fe9d62e5be270bde3252fc95725e",
+      "note": ""
+    },
+    "public/assets/images/food/produce/mulberries/black-mulberries-jsp013.webp": {
+      "status": "omit",
+      "note": ""
+    },
+    "public/assets/images/food/produce/mulberries/crops/black-mulberries-jsp013-card.webp": {
+      "status": "omit",
+      "note": ""
+    },
+    "public/assets/images/food/produce/mulberries/crops/black-mulberries-jsp013-hero.webp": {
+      "status": "approved",
+      "sha256": "5b26afd15d7954cf6d7d9a6d6c13b055da53aa36e48750ff35b8d756713edc1c",
+      "git_blob": "15800fb0c214d0571becfc2b36c41b903f365647",
+      "note": ""
+    },
+    "public/assets/images/food/produce/mulberries/crops/mulberry-basket-card.webp": {
+      "status": "omit",
+      "note": ""
+    },
+    "public/assets/images/food/produce/mulberries/crops/mulberry-basket-hero.webp": {
+      "status": "approved",
+      "sha256": "b436e3ab0c6cbfdd6f0d25674ba516a1c7d57efa381f65e6442428dec6e5864f",
+      "git_blob": "6094dc65004dfaaa99d11a777ffdf3ce96698118",
+      "note": "hero"
+    },
+    "public/assets/images/food/produce/mulberries/mulberry-basket.webp": {
+      "status": "omit",
+      "note": ""
+    },
+    "public/assets/images/food/sweets/gosh-e-fil/hero-owner-20261121.webp": {
+      "status": "approved",
+      "sha256": "f4830740b5df8afdb0a5f96ce1df5301b5f4a650c54119fec60054ec8ce4d6a3",
+      "git_blob": "e22a1d9ae08774b76beadeed38700878b099942c",
+      "note": ""
+    },
+    "public/assets/images/food/sweets/kulcha-cookie/gallery-owner-1-collage-20261121.webp": {
+      "status": "omit",
+      "note": ""
+    },
+    "public/assets/images/food/sweets/kulcha-cookie/gallery-owner-2-20261121.webp": {
+      "status": "approved",
+      "sha256": "9bb3e4bca0bae8a8c49dcb52f1d2f6900719f7b1378ef7857f44ec25c4baafff",
+      "git_blob": "898c464caaa01d209078b8da8059a7841d2f41c5",
+      "note": ""
+    },
+    "public/assets/images/food/sweets/kulcha-cookie/gallery-owner-4-box-20261121.webp": {
+      "status": "approved",
+      "sha256": "f13a4e88f3c6c8386c098f726a1f1486e449300c2a05266381f910b5ea86038f",
+      "git_blob": "9a8e0b9c66f2e3eadd725a31c7283ccb443eb2a3",
+      "note": ""
+    },
+    "public/assets/images/food/sweets/kulcha-cookie/gallery-owner-5-bakery-shelf-20261121.webp": {
+      "status": "approved",
+      "sha256": "823efb3fa79b5f1c4f397800f8b8d2aedf8584ba45e3df5d7e3cdc65933f6dfe",
+      "git_blob": "b3cd9bbff5f1b8341aa52562c39c3fb7fa445d24",
+      "note": ""
+    },
+    "public/assets/images/food/sweets/saffron-ice-cream/hero-owner-20261121.webp": {
+      "status": "approved",
+      "sha256": "ff9838aad527894cd9ba315f5f42579af8f01c981522b327b2adaff30c7f9a34",
+      "git_blob": "434a1136b85f03da0f0ed0555b4bca44f679dc1f",
+      "note": ""
+    },
+    "public/assets/images/food/sweets/sheer-yakh/sheer-e-yakh-owner-20261121.webp": {
+      "status": "approved",
+      "sha256": "fa0c7771681e91ca396943ef8f9fe4c31f743e22831797d6b767693716c972a3",
+      "git_blob": "f7e8984d8c05b0b9508600507c831fca44887fbe",
+      "note": ""
+    },
+    "public/assets/images/return-journeys/diaspora/39-kabul-21765acffa.webp": {
+      "status": "approved",
+      "sha256": "905f29e1685debdbe0beb04d28af741cecad9d8220e9d03d631bb33b7763df31",
+      "git_blob": "668105a3103145be158656fb46ae340ac3dd8baa",
+      "note": ""
+    },
+    "public/assets/images/attractions/wakhan-corridor/gallery/gallery-02.webp": {
+      "status": "approved",
+      "sha256": "4379765c508c1759bfec5e07aa8e903c4f9966f15087c46972c3e626c4bf0720",
+      "note": "Active gallery placement of public/assets/images/attractions/wakhan-corridor/gallery-1.webp"
+    },
+    "public/assets/images/attractions/wakhan-corridor/gallery/gallery-07.webp": {
+      "status": "approved",
+      "sha256": "a94bf9a74a5df4f4cece61c9026bf54b2007ed641433f5122b1b6a0716e4284c",
+      "note": "Active gallery placement of public/assets/images/attractions/wakhan-corridor/gallery-2.webp"
+    },
+    "public/assets/images/attractions/wardak-highlands/gallery/gallery-03.webp": {
+      "status": "approved",
+      "sha256": "becadf8117ae7ee185c43d71fa80bf1a0da24de8e0988e2bc1e93f623aad47e2",
+      "note": "Active gallery placement of public/assets/images/attractions/wardak-highlands/gallery-1.webp"
+    },
+    "public/assets/images/attractions/wardak-highlands/gallery/gallery-04.webp": {
+      "status": "approved",
+      "sha256": "f11c8618ba952d28a171760fda4c119663ba5c578836b812a2373572054bd414",
+      "note": "Active gallery placement of public/assets/images/attractions/wardak-highlands/gallery-2.webp"
+    },
+    "unpublished-assets/originals/owner-approved-20261201/veterans-contractors-diplomats/return.jpg": {
+      "status": "approved",
+      "sha256": "f451e68b2d0aa734919be6335ba09507e7c19e10a6b5362cd3d7d15758cffd4d",
+      "note": "Owner instruction: Desktop return.jpg for veteran return; hero/card center crop, private original preserved"
+    },
+    "public/assets/images/return-journeys/veterans-contractors-diplomats/hero.webp": {
+      "status": "approved",
+      "sha256": "f7a09779fbf0f3286f6881cf2984fcb8d55ef05c10047845a6021a3220578e42",
+      "note": "Owner instruction: Desktop return.jpg for veteran return; hero/card center crop, private original preserved"
+    },
+    "public/assets/images/return-journeys/veterans-contractors-diplomats/card.webp": {
+      "status": "approved",
+      "sha256": "8a80f5368a955c65c32bab2b3776a1977945717615902fd921703017a676ff77",
+      "note": "Owner instruction: Desktop return.jpg for veteran return; hero/card center crop, private original preserved"
+    }
+  },
+  "unresolved": []
+}

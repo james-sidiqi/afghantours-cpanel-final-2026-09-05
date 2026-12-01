@@ -1,0 +1,3 @@
+import fs from 'node:fs';import crypto from 'node:crypto';
+const registry=JSON.parse(fs.readFileSync('src/data/owner-photo-locks-20261201.json','utf8'));
+const errors=[];for(const [file,item] of Object.entries(registry.assets)){if(item.status==='omit'){if(fs.existsSync(file))errors.push('Omitted asset restored: '+file);continue;}if(!fs.existsSync(file)){errors.push('Missing approved asset: '+file);continue;}const hash=crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');if(hash!==item.sha256)errors.push('Approved asset changed: '+file);}if(errors.length){console.error(errors.join('\n'));process.exit(1);}console.log('Owner photo locks verified: '+Object.keys(registry.assets).length);

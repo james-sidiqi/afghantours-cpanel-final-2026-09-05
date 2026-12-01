@@ -8,6 +8,7 @@ duration: "Extra observation time within a tour, up to a private birding itinera
 hero_image: "/assets/images/experiences/activities/birding/peacock-kabul-jsp012.webp"
 hero_alt: "Peacock displaying its fanned tail on a dirt yard in Kabul"
 hero_credit: "AfghanTours"
+gallery_images: ["/assets/images/experiences/activities/birding/gallery/01.webp"]
 ---
 
 Birding can be incorporated naturally into many AfghanTours itineraries.

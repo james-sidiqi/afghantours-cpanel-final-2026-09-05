@@ -1,0 +1,323 @@
+{
+  "baseline": "6da0fe0550d0b31e5cba3edd0294faa8c9f50832",
+  "decisions": [
+    {
+      "path": "public/assets/images/experiences/culinary/aziz-bakery/hero.webp",
+      "current": "5af539eba3a72f8d2f438b80d614677bd97eeeb5",
+      "decision": "305e093a912cfc30a142f20a015bcbf6abbed84a"
+    },
+    {
+      "path": "public/assets/images/experiences/culinary/aziz-bakery/thumb.webp",
+      "current": "5af539eba3a72f8d2f438b80d614677bd97eeeb5",
+      "decision": "305e093a912cfc30a142f20a015bcbf6abbed84a"
+    },
+    {
+      "path": "public/assets/images/experiences/culinary/kabul-chainaki/gallery/02.webp",
+      "current": null,
+      "decision": "38f512f3e2c4b9286891d8c6a34617a232b10db3"
+    },
+    {
+      "path": "public/assets/images/experiences/culinary/kabul-chainaki/hero.webp",
+      "current": "78df6c107bf267fea8932342df534aa8b4d06666",
+      "decision": "8d307aebb08a82d73b396607e635af1e3a30baef"
+    },
+    {
+      "path": "public/assets/images/experiences/activities/sightseeing/street-life/zarang-crates-kabul-street.webp",
+      "current": null,
+      "decision": "4ffcb5abc9683a68560336cb6b1043e1edb8110a"
+    },
+    {
+      "path": "public/assets/images/attractions/ahmad-shah-massoud-mausoleum/panjshir-tanks.webp",
+      "current": null,
+      "decision": "402ae27d266526ac69609eb347cdf546cbef1548"
+    },
+    {
+      "path": "public/assets/images/attractions/dragon-valley-dara-e-ajdahar/gallery-valley-hills.webp",
+      "current": null,
+      "decision": "omit"
+    },
+    {
+      "path": "public/assets/images/attractions/herat-minarets-musalla-complex/owner-20261122-gawhar-shad-mausoleum-card.webp",
+      "current": null,
+      "decision": "d7742b75334da64f0b446b0c7bfbc8ea4f835a6d"
+    },
+    {
+      "path": "public/assets/images/attractions/nuristan-national-park/card.webp",
+      "current": null,
+      "decision": "08696009d42ce11348b14115c3fa12bcd5974132"
+    },
+    {
+      "path": "public/assets/images/attractions/qargha-lake/gallery-5.webp",
+      "current": null,
+      "decision": "89af9257e50bff4545f51811280c5981edc75501"
+    },
+    {
+      "path": "public/assets/images/attractions/shahr-e-gholghola/gallery-ruins-through-trees.webp",
+      "current": null,
+      "decision": "4c21a0eaa496837fafefd130936e5d001b6f3508"
+    },
+    {
+      "path": "public/assets/images/attractions/tv-tower-hill-asmai/gallery-2.webp",
+      "current": null,
+      "decision": "ba1feb655cb21d83161d0ecc8c06e934ed0e4e72"
+    },
+    {
+      "path": "public/assets/images/attractions/wakhan-corridor/gallery-1.webp",
+      "current": "94ffeeeb9ecdcf7eeccb7e16c717bf0d23d6e4c6",
+      "decision": "17a1734c3dc9991e1460d0ff600e215f70fc8f3f"
+    },
+    {
+      "path": "public/assets/images/attractions/wakhan-corridor/gallery-2.webp",
+      "current": null,
+      "decision": "d118af1405403bf19fc5383909905b450418fa9b"
+    },
+    {
+      "path": "public/assets/images/attractions/wardak-highlands/gallery-1.webp",
+      "current": "6ae3cbb200819de1c68a107a1f54414e8824dec1",
+      "decision": "6ae3cbb200819de1c68a107a1f54414e8824dec1"
+    },
+    {
+      "path": "public/assets/images/attractions/wardak-highlands/gallery-2.webp",
+      "current": null,
+      "decision": "80c0f96993c22dae46df2c4895e25e231e02fff9"
+    },
+    {
+      "path": "public/assets/images/experiences/activities/birding/gallery/01.webp",
+      "current": null,
+      "decision": "89af9257e50bff4545f51811280c5981edc75501"
+    },
+    {
+      "path": "public/assets/images/experiences/activities/fishing/gallery/panjshir-river-fishing.webp",
+      "current": null,
+      "decision": "a636175136ce24e45678cbf531bf91092a060c60"
+    },
+    {
+      "path": "public/assets/images/experiences/activities/shopping/night-cherry-cart-kabul-jsp016.webp",
+      "current": null,
+      "decision": "78801e4f4a6b1bd33323237cb18b7fb3ad274bcb"
+    },
+    {
+      "path": "public/assets/images/experiences/activities/sightseeing/shah-e-do-shamshira-kabul-jsp015.webp",
+      "current": null,
+      "decision": "9d886d826e9d9c904d1215d57cd85fddae536e43"
+    },
+    {
+      "path": "public/assets/images/experiences/activities/sightseeing/street-life/street-kid-brothers.webp",
+      "current": null,
+      "decision": "32ba68cbc380b4ebf958ed46fbf9590a538cda31"
+    },
+    {
+      "path": "public/assets/images/experiences/culinary/spoghmai-restaurant-qargha/gallery/01-pines-seating.webp",
+      "current": null,
+      "note": "use one copy only in gallery"
+    },
+    {
+      "path": "public/assets/images/experiences/culinary/spoghmai-restaurant-qargha/gallery/03-peninsula-red-roofs.webp",
+      "current": null,
+      "decision": "f5e19c178e01c1fe4af89ae2fbef00c8b2c77097",
+      "note": "hero and card"
+    },
+    {
+      "path": "public/assets/images/experiences/cultural/afghan-carpets/gallery/01-carpet-shop-unfurling.webp",
+      "current": null,
+      "decision": "324b3fbd65ee7f91f4b7f1cecd862edf19629af9"
+    },
+    {
+      "path": "public/assets/images/experiences/cultural/afghan-weddings/city-star-wedding-hall-night.webp",
+      "current": null,
+      "decision": "omit"
+    },
+    {
+      "path": "public/assets/images/experiences/cultural/afghan-weddings/crops/city-star-wedding-hall-night-card.webp",
+      "current": null,
+      "decision": "omit"
+    },
+    {
+      "path": "public/assets/images/experiences/cultural/afghan-weddings/crops/city-star-wedding-hall-night-hero.webp",
+      "current": null,
+      "note": "use for hero",
+      "decision": "ff16000b37fe212933a0c5c324f6af4f8069c12c"
+    },
+    {
+      "path": "public/assets/images/experiences/cultural/afghan-weddings/crops/wedding-guests-table-card.webp",
+      "current": null,
+      "decision": "omit"
+    },
+    {
+      "path": "public/assets/images/experiences/cultural/afghan-weddings/crops/wedding-guests-table-hero.webp",
+      "current": null,
+      "decision": "5e6f754595605464408af979210395919358447a"
+    },
+    {
+      "path": "public/assets/images/experiences/cultural/afghan-weddings/crops/wedding-hall-interior-card.webp",
+      "current": null,
+      "decision": "omit"
+    },
+    {
+      "path": "public/assets/images/experiences/cultural/afghan-weddings/crops/wedding-hall-interior-hero.webp",
+      "current": null,
+      "decision": "omit"
+    },
+    {
+      "path": "public/assets/images/experiences/cultural/afghan-weddings/wedding-guests-table.webp",
+      "current": null,
+      "decision": "omit"
+    },
+    {
+      "path": "public/assets/images/experiences/cultural/afghan-weddings/wedding-hall-interior.webp",
+      "current": null,
+      "decision": "b5255eee19854cfbd1668bdfe563c4b1c51d1704"
+    },
+    {
+      "path": "public/assets/images/experiences/cultural/buzkashi/gallery/06.webp",
+      "current": null,
+      "decision": "e39be7c15bc9b35dc06448e3bdb8b8bbf8811d02",
+      "note": "gallery"
+    },
+    {
+      "path": "public/assets/images/experiences/cultural/buzkashi/gallery/09.webp",
+      "current": null,
+      "decision": "28b2367b30447859d55d21ea71cf67781c759c15"
+    },
+    {
+      "path": "public/assets/images/experiences/cultural/buzkashi/gallery/10.webp",
+      "current": null,
+      "decision": "b75738b9f0ae896b5b0f6f5dd8f3b31de1933682"
+    },
+    {
+      "path": "public/assets/images/featured-tours/afghanistan-discovery-tour-fall/01.webp",
+      "current": null,
+      "decision": "91c83201ad7961bdef21dd2532ed71306ee70b3d"
+    },
+    {
+      "path": "public/assets/images/featured-tours/central-afghanistan-discovery/hilltop-ruin-sunset-thumb.webp",
+      "current": null,
+      "decision": "e1b5ef5fc33d01fc3e610c303450c83360960351"
+    },
+    {
+      "path": "public/assets/images/featured-tours/panjshir-valley-emeralds-history/rough-emeralds-hero.webp",
+      "current": null,
+      "decision": "3b227ce410b20351fa61ceb54b8751198ffd0478",
+      "note": "hero"
+    },
+    {
+      "path": "public/assets/images/featured-tours/panjshir-valley-emeralds-history/rough-emeralds-thumb.webp",
+      "current": null,
+      "decision": "2921d1193570bc483994d0f89917df7d3c0ab411",
+      "note": "card"
+    },
+    {
+      "path": "public/assets/images/featured-tours/treasures-of-silk-road-afghanistan/herat-friday-mosque-hero.webp",
+      "current": null,
+      "decision": "5fad9eb511a97975e81ea07e5f7ba580565de7ff",
+      "note": "hero"
+    },
+    {
+      "path": "public/assets/images/featured-tours/treasures-of-silk-road-afghanistan/herat-friday-mosque-overview.webp",
+      "current": null,
+      "decision": "omit"
+    },
+    {
+      "path": "public/assets/images/featured-tours/treasures-of-silk-road-afghanistan/herat-friday-mosque-thumb.webp",
+      "current": null,
+      "decision": "22fb54c9a827d0c114dc4352cd12c1bb212db597",
+      "note": "card"
+    },
+    {
+      "path": "public/assets/images/featured-tours/winter-circuit/01.webp",
+      "current": null,
+      "decision": "9ba76178b8e97be9af373810beaa857487f1b389"
+    },
+    {
+      "path": "public/assets/images/food/dried-fruit/panjshir-walnuts/fresh-walnuts-original.webp",
+      "current": null,
+      "decision": "omit"
+    },
+    {
+      "path": "public/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/gallery-1.webp",
+      "current": null,
+      "decision": "13c05b745fc5558d4efbc3105a5d20e07d350345"
+    },
+    {
+      "path": "public/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/gallery-2.webp",
+      "current": null,
+      "decision": "76ebb70bca1900af26333be540d3aa2c4b3de960"
+    },
+    {
+      "path": "public/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/gallery-3.webp",
+      "current": null,
+      "decision": "92e00886df99fe9d62e5be270bde3252fc95725e"
+    },
+    {
+      "path": "public/assets/images/food/produce/mulberries/black-mulberries-jsp013.webp",
+      "current": null,
+      "decision": "omit"
+    },
+    {
+      "path": "public/assets/images/food/produce/mulberries/crops/black-mulberries-jsp013-card.webp",
+      "current": null,
+      "decision": "omit"
+    },
+    {
+      "path": "public/assets/images/food/produce/mulberries/crops/black-mulberries-jsp013-hero.webp",
+      "current": null,
+      "decision": "15800fb0c214d0571becfc2b36c41b903f365647"
+    },
+    {
+      "path": "public/assets/images/food/produce/mulberries/crops/mulberry-basket-card.webp",
+      "current": null,
+      "decision": "omit"
+    },
+    {
+      "path": "public/assets/images/food/produce/mulberries/crops/mulberry-basket-hero.webp",
+      "current": null,
+      "decision": "6094dc65004dfaaa99d11a777ffdf3ce96698118",
+      "note": "hero"
+    },
+    {
+      "path": "public/assets/images/food/produce/mulberries/mulberry-basket.webp",
+      "current": null,
+      "decision": "omit"
+    },
+    {
+      "path": "public/assets/images/food/sweets/gosh-e-fil/hero-owner-20261121.webp",
+      "current": null,
+      "decision": "e22a1d9ae08774b76beadeed38700878b099942c"
+    },
+    {
+      "path": "public/assets/images/food/sweets/kulcha-cookie/gallery-owner-1-collage-20261121.webp",
+      "current": null,
+      "decision": "omit"
+    },
+    {
+      "path": "public/assets/images/food/sweets/kulcha-cookie/gallery-owner-2-20261121.webp",
+      "current": null,
+      "decision": "898c464caaa01d209078b8da8059a7841d2f41c5"
+    },
+    {
+      "path": "public/assets/images/food/sweets/kulcha-cookie/gallery-owner-4-box-20261121.webp",
+      "current": null,
+      "decision": "9a8e0b9c66f2e3eadd725a31c7283ccb443eb2a3"
+    },
+    {
+      "path": "public/assets/images/food/sweets/kulcha-cookie/gallery-owner-5-bakery-shelf-20261121.webp",
+      "current": null,
+      "decision": "b3cd9bbff5f1b8341aa52562c39c3fb7fa445d24"
+    },
+    {
+      "path": "public/assets/images/food/sweets/saffron-ice-cream/hero-owner-20261121.webp",
+      "current": null,
+      "decision": "434a1136b85f03da0f0ed0555b4bca44f679dc1f"
+    },
+    {
+      "path": "public/assets/images/food/sweets/sheer-yakh/sheer-e-yakh-owner-20261121.webp",
+      "current": null,
+      "decision": "f7e8984d8c05b0b9508600507c831fca44887fbe"
+    },
+    {
+      "path": "public/assets/images/return-journeys/diaspora/39-kabul-21765acffa.webp",
+      "current": "668105a3103145be158656fb46ae340ac3dd8baa",
+      "decision": "668105a3103145be158656fb46ae340ac3dd8baa"
+    }
+  ]
+}

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "prebuild": "node scripts/build-map-data.mjs && node scripts/check-owner-approved-images.mjs",
+    "prebuild": "node scripts/build-map-data.mjs && node scripts/check-owner-approved-images.mjs && node scripts/check-owner-photo-locks.mjs",
     "build": "astro build && node scripts/clean-static-build.mjs && node scripts/inject-photo-credits.mjs",
     "preview": "astro preview",
     "postbuild": "node scripts/generate-sitemap.mjs && node scripts/booking-copy-seed.mjs",

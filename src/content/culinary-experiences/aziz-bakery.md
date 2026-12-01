@@ -15,6 +15,7 @@ best_season: "Year round"
 duration: "30–60 minutes"
 hero_image: "/assets/images/experiences/culinary/aziz-bakery/hero.webp"
 nearby: ["Chicken Street", "Shah-e-Du Shamshira", "Murad Khane"]
+image: "/assets/images/experiences/culinary/aziz-bakery/thumb.webp"
 ---
 
 Chicken Street is known for carpets, antiques, jewelry, gifts, and handicrafts. Aziz Bakery adds another layer to the experience: Kabul sweets.

@@ -1,0 +1,101 @@
+[
+  {
+    "id": "htk",
+    "name": "Taj Hotel",
+    "destination_code": "KBLC",
+    "latitude": 34.53035,
+    "longitude": 69.17362,
+    "status": "owner_supplied",
+    "slug": "taj_kabul",
+    "image": "/assets/images/hotels/kabul/taj/hero.webp",
+    "summary": "A premium city-center hotel offering elegant suites with modern Afghan decor and high-security standards."
+  },
+  {
+    "id": "hgk",
+    "name": "Kabul Grand Hotel",
+    "destination_code": "KBLC",
+    "latitude": 34.5202,
+    "longitude": 69.17813,
+    "status": "owner_supplied",
+    "slug": "kabul_grand",
+    "image": "/assets/images/hotels/kabul/kabul-grand/hero.webp",
+    "summary": "The pinnacle of luxury in Kabul featuring suites, gardens, an outdoor pool, restaurant, cafe, and premium facilities in the heart of the city."
+  },
+  {
+    "id": "hik",
+    "name": "Kabul Intercontinental Hotel",
+    "destination_code": "KBLC",
+    "latitude": 34.53631,
+    "longitude": 69.12541,
+    "status": "owner_supplied",
+    "slug": "intercon_kabul",
+    "image": "/assets/images/hotels/kabul/intercontinental/hero.webp",
+    "summary": "Historic hilltop hotel offering panoramic views and classic international hospitality."
+  },
+  {
+    "id": "hpk",
+    "name": "Park Star Hotel",
+    "destination_code": "KBLC",
+    "latitude": 34.53058,
+    "longitude": 69.16555,
+    "status": "owner_supplied",
+    "slug": "park_star",
+    "image": "/assets/images/hotels/kabul/park-star/hero.webp",
+    "summary": "A reliable standard hotel with fitness facilities and easy access to Kabul's business district."
+  },
+  {
+    "id": "hkk",
+    "name": "Khyber Hotel",
+    "destination_code": "KBLC",
+    "latitude": 34.53171,
+    "longitude": 69.16463,
+    "status": "owner_supplied",
+    "slug": "khyber_kabul",
+    "image": "/assets/images/hotels/kabul/khyber/hero.webp",
+    "summary": "Budget-friendly accommodation offering basic amenities and central location."
+  },
+  {
+    "id": "hah",
+    "name": "Arg Hotel",
+    "destination_code": "HERC",
+    "latitude": 34.364864,
+    "longitude": 62.212917,
+    "status": "candidate_reference",
+    "slug": "arg_herat",
+    "image": "/assets/images/hotels/herat/arg/hero.webp",
+    "summary": "Premium hotel in Herat featuring a fitness center and rooms with mountain views."
+  },
+  {
+    "id": "hdf",
+    "name": "Bam Dunya Hotel",
+    "destination_code": "FAIC",
+    "latitude": 37.10867,
+    "longitude": 70.55771,
+    "status": "owner_supplied",
+    "slug": "dunya_faizabad",
+    "image": "/assets/images/hotels/faizabad/bam-dunya/hero.webp",
+    "summary": "A peaceful retreat in Faizabad with mountain views and a quiet garden."
+  },
+  {
+    "id": "hqf",
+    "name": "Qasri Kokcha",
+    "destination_code": "FAIC",
+    "latitude": 37.11021,
+    "longitude": 70.5585,
+    "status": "owner_supplied",
+    "slug": "qasri_kokcha",
+    "image": "/assets/images/hotels/faizabad/qasri-kokcha/hero.webp",
+    "summary": "Boutique property with panoramic views of the Kokcha River."
+  },
+  {
+    "id": "hrb",
+    "name": "Royal Hotel",
+    "destination_code": "BMYC",
+    "latitude": 34.82129,
+    "longitude": 67.83268,
+    "status": "candidate_reference",
+    "slug": "royal_bamyan",
+    "image": "/assets/images/hotels/bamyan/royal/hero.webp",
+    "summary": "Warm hospitality in Bamyan featuring traditional decor and heated winter rooms."
+  }
+]

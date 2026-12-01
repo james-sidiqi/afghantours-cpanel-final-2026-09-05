@@ -27,6 +27,8 @@ const activityCatalog = (activityCatalogRaw as any[]).map((a) => ({
       availability_note: h.availability_note,
     })),
 }));
+import hotelMapRaw from "../../../public/data/maps/afghanToursHotels.json";
+import accessRaw from "../../../data/hub_to_attraction_access.csv?raw";
 import locationsRaw from "../../../data/locations.csv?raw";
 import attractionsRaw from "../../../data/attractions_master.csv?raw";
 import regionsRaw from "../../../data/regions.csv?raw";
@@ -116,8 +118,16 @@ const attractionPoints = parseCSV(attractionsRaw)
     };
   });
 
+const hotels = (hotelMapRaw as any[]).map(h => {
+  const city = locations.find(l => l.location_code === h.destination_code);
+  return {id:h.id,kind:"hotel",province:city?.parent_code,loc:h.destination_code,lat:h.latitude,lon:h.longitude,name:h.name,
+    category:h.status === "owner_supplied" ? "Hotel" : "Hotel · approximate location",
+    image:photo(h.image),summary:h.summary+(h.status === "owner_supplied"?"":" Location is a reference estimate; confirm before travel."),
+    href:"/hotels/"+h.slug+"/",linkLabel:"View hotel"};
+});
+const hubAccess = parseCSV(accessRaw).filter(a=>String(a.is_active)==="1").map(a=>[a.base_location_code,a.attraction_code]);
 const mapData = {
-  scope, tourDays, regions, provinces: provinceCards, cities, borders, airports: airportPoints, attractions: attractionPoints,
+  scope, tourDays, regions, provinces: provinceCards, cities, borders, airports: airportPoints, attractions: attractionPoints, hotels, hubAccess,
   activities: showExperiences ? activityCatalog : [],
   experiencePoints: showExperiences ? (experiencePoints as any[]).map((e) => ({
     id: e.id, province: ({"CUL-BUZ-FAI":"BDK","CUL-BUZ-MZR":"BAL","CUL-BUZ-KBL":"KBL"} as Record<string,string>)[e.id], loc: ({"CUL-BUZ-FAI":"FAIC","CUL-BUZ-MZR":"MAZC","CUL-BUZ-KBL":"KBLC"} as Record<string,string>)[e.id], kind: "experience", lat: e.latitude, lon: e.longitude, name: e.name,
@@ -142,13 +152,14 @@ const mapData = {
       {showExperiences && <label><input type="checkbox" data-layer="experiences" checked /> Experiences</label>}
       <label><input type="checkbox" data-layer="airports" checked /> Airports</label>
       <label><input type="checkbox" data-layer="borders" /> Border crossings</label>
-      {scope.type === "country" && <label><input type="checkbox" data-layer="routes" /> Reference Road Tracks</label>}
-      <label class="is-disabled" title="Hotel coordinates are held for operational review and are not published on this map yet. The layer stays off until those locations are approved."><input type="checkbox" data-layer="hotels" disabled /> Hotels (off — locations not yet released)</label>
+      <label><input type="checkbox" data-layer="roads" checked /> Main roads</label><label><input type="checkbox" data-layer="routes" /> Reference road tracks</label>
+      <label><input type="checkbox" data-layer="hotels" checked /> Hotels</label>
     </fieldset>
     <div class="afg-map-selects">
       <button type="button" data-map-reset>Reset Map</button>
       {scope.type === "country" && <select data-region-select aria-label="Select Region"><option value="">Select Region</option></select>}
       {showExperiences && <select data-activity-select aria-label="Find activity by planning hub"><option value="">All experiences</option>{activityCatalog.map((a:any)=><option value={a.slug}>{a.name}</option>)}</select>}
+      {scope.type === "country" && <select data-hub-select aria-label="Select travel hub"><option value="">Select Travel Hub</option></select>}
       <select data-province-select aria-label="Zoom to province"><option value="">Zoom to province</option></select>
     </div>
   </div>
@@ -207,7 +218,7 @@ const mapData = {
       // Selected-location controls: nearby markers often overlap at country zoom.
       const related = info.provinceCode
         ? data.attractions.filter((a: any) => a.province === info.provinceCode && pointAllowed(a))
-        : info.kind === "hub" ? data.attractions.filter((a: any) => (a.loc === info.id || a.accessHub === info.id) && pointAllowed(a)) : [];
+        : info.kind === "hub" ? data.attractions.filter((a: any) => hubLinked(a) && pointAllowed(a)) : [];
       if (related.length) {
         const wrap = el("div", "", "afg-map-card__places");
         wrap.append(el("p", info.provinceCode ? "Attractions in this province" : "Attractions from this hub", "afg-map-card__places-title"));
@@ -217,6 +228,10 @@ const mapData = {
           wrap.append(b);
         });
         copy.append(wrap);
+      }
+      if(info.kind==="hub"||info.provinceCode||info.regionKey){
+        const localHotels=data.hotels.filter(pointAllowed);
+        if(localHotels.length){const wrap=el("div","","afg-map-card__places");wrap.append(el("p","Hotels in this area","afg-map-card__places-title"));for(const h of localHotels){const b=el("button",h.name) as HTMLButtonElement;b.type="button";b.addEventListener("click",()=>{map.setView([h.lat,h.lon],Math.max(map.getZoom(),12));showCard(h);});wrap.append(b);}copy.append(wrap);}
       }
       const close = el("button", "×", "afg-map-card__close") as HTMLButtonElement; close.type = "button"; close.setAttribute("aria-label", "Close information card");
       close.addEventListener("click", resetCard);
@@ -230,7 +245,7 @@ const mapData = {
     const pointMarker = (p: any, icon: any, label = false, labelKind = "hub") => {
       const m = L.marker([p.lat, p.lon], { icon, title: p.name, alt: p.name, keyboard: true, riseOnHover: true });
       m.bindTooltip(p.name, { direction: "right", offset: [8, 0], permanent: label, className: label ? `afg-map-label afg-map-label--${labelKind}` : "" });
-      m.on("click", () => showCard(p));
+      m.on("click", () => { if(p.kind==="hub" && baseContext.type==="country") focusHub(p); else showCard(p); });
       return m;
     };
 
@@ -239,15 +254,16 @@ const mapData = {
     const [regionGeo, provinceGeo, routeGeo] = await Promise.all([
       fetch("/data/maps/afghantours-regions.geojson").then((r) => r.json()),
       fetch("/data/maps/afghantours-provinces.geojson").then((r) => r.json()),
-      fetch("/data/maps/afghanToursReviewedRoutes.geojson").then((r) => r.json()),
+      fetch("/data/maps/afghanToursAdditionalTracks.geojson").then((r) => r.json()),
     ]);
     const regionColors: Record<string, string> = { central: "#b17d42", east: "#487d6e", north: "#6174a5", south: "#a85f6c", west: "#818952" };
     const features=provinceGeo.features;
     const allCodes=new Set<string>(features.map((f:any)=>f.properties.province_code));
-    const allPoints=[...data.cities,...data.attractions,...data.airports,...data.borders,...data.experiencePoints];
-    const context=data.scope||{type:"country"};
-    const hub=data.cities.find((p:any)=>p.kind==="hub"&&(p.id===context.key||p.slug===context.key));
-    const hubLinked=(p:any)=>!!hub&&(p.id===hub.id||p.loc===hub.id||p.accessHub===hub.id);
+    const allPoints=[...data.cities,...data.attractions,...data.airports,...data.borders,...data.experiencePoints,...data.hotels];
+    const baseContext=data.scope||{type:"country"};
+    let context={...baseContext};
+    let hub=data.cities.find((p:any)=>p.kind==="hub"&&(p.id===context.key||p.slug===context.key));
+    const hubLinked=(p:any)=>!!hub&&(p.id===hub.id||p.loc===hub.id||p.accessHub===hub.id||data.hubAccess.some(([code,id]:string[])=>code===hub.id&&id===p.id));
     let activeDay=0;
     let selection=new Set<string>(),allowedCodes=new Set<string>(allCodes),dayIds=new Set<string>();
     const resolveProvince=(v:string)=>features.find((f:any)=>[f.properties.province_code,f.properties.province_slug,f.properties.province_name].some(x=>String(x).toLowerCase()===String(v).trim().toLowerCase()))?.properties.province_code;
@@ -269,21 +285,29 @@ const mapData = {
       return {color:picked?"#ffd470":active?"#f4efe1":"#737779",weight:picked?3:active?1.2:.65,opacity:1,fillColor:active?(regionColors[String(f.properties.region).toLowerCase()]||"#a59a80"):"#686b6d",fillOpacity:picked ? .8 : active ? .62 : 1};
     };
     const provinceLayerByCode=new Map<string,any>();
-    const restyle=()=>layers.provinces.setStyle(provinceStyle);
+    const dimPane=map.createPane("afg-scope-dim");dimPane.style.zIndex="425";dimPane.style.pointerEvents="none";
+    const dimLayer=L.geoJSON(null,{pane:"afg-scope-dim",interactive:false,style:{color:"#737779",weight:.7,fillColor:"#686b6d",fillOpacity:1}});
+    dimLayer.addTo(map);
+    const restyle=()=>{layers.provinces.setStyle(provinceStyle);dimLayer.clearLayers();dimLayer.addData(features.filter((f:any)=>!allowedCodes.has(f.properties.province_code)));};
     const selectArea=(codes:string[],info:any)=>{
-      selection=new Set(codes.filter(c=>allowedCodes.has(c)));restyle();
-      if(selection.size){const group=L.featureGroup([...selection].map(c=>provinceLayerByCode.get(c)).filter(Boolean));if(group.getLayers().length)map.fitBounds(group.getBounds(),{padding:[22,22],maxZoom:10});}
+      if(baseContext.type==="country"){
+        context=info.provinceCode?{type:"province",key:info.provinceCode}:{type:"region",key:info.regionKey};
+        hub=undefined;applyFocus();
+      } else {
+        selection=new Set(codes.filter(c=>allowedCodes.has(c)));restyle();
+        if(selection.size){const group=L.featureGroup([...selection].map(c=>provinceLayerByCode.get(c)).filter(Boolean));if(group.getLayers().length)map.flyToBounds(group.getBounds(),{padding:[22,22],maxZoom:10,duration:.7});}
+      }
       showCard(info);
     };
     layers.regions=L.geoJSON(regionGeo,{
       style:(f:any)=>({color:"#eee4cf",weight:2,fillColor:regionColors[f.properties.region_slug]||"#888",fillOpacity:.03}),
-      filter:(f:any)=>context.type==="country",
-      onEachFeature:(f:any,layer:any)=>{const info=data.regions[f.properties.region_slug]||{name:f.properties.region_name,category:"Region"};layer.bindTooltip(info.name,{sticky:true});layer.on("click",()=>selectArea(f.properties.province_codes,info));}
+      filter:(f:any)=>baseContext.type==="country",
+      onEachFeature:(f:any,layer:any)=>{const info=data.regions[f.properties.region_slug]||{name:f.properties.region_name,category:"Region"};layer.bindTooltip(info.name,{sticky:true});layer.on("click",()=>selectArea(f.properties.province_codes,{...info,regionKey:f.properties.region_slug}));}
     });
     layers.provinces=L.geoJSON(provinceGeo,{style:provinceStyle,onEachFeature:(f:any,layer:any)=>{
       const code=f.properties.province_code,info=data.provinces[code]||{name:f.properties.province_name,category:"Province"};
       provinceLayerByCode.set(code,layer);layer.bindTooltip(info.name,{sticky:true});
-      layer.on("click",()=>{if(allowedCodes.has(code))selectArea([code],{...info,provinceSlug:info.slug,provinceCode:code});});
+      layer.on("click",()=>{if(baseContext.type==="country"||allowedCodes.has(code))selectArea([code],{...info,provinceSlug:info.slug,provinceCode:code});});
     }});
     const hubIcon=L.icon({iconUrl:"/assets/map-icons/city-hub-gold.svg",iconSize:[28,32],iconAnchor:[14,31]});
     const cityIcon=L.icon({iconUrl:"/assets/map-icons/city-secondary-teal.svg",iconSize:[20,27],iconAnchor:[10,26]});
@@ -292,6 +316,7 @@ const mapData = {
       cities:()=>data.cities.filter((c:any)=>c.kind==="city"&&pointAllowed(c)).map((c:any)=>pointMarker(c,cityIcon,true,"city")),
       attractions:()=>data.attractions.filter(pointAllowed).map((a:any)=>pointMarker(a,glyphIcon(a.color,a.glyph,26))),
       experiences:()=>data.experiencePoints.filter(pointAllowed).map((e:any)=>pointMarker(e,L.icon({iconUrl:e.icon,iconSize:[30,38],iconAnchor:[15,37]}),true,"hub")),
+      hotels:()=>data.hotels.filter(pointAllowed).map((h:any)=>pointMarker(h,glyphIcon("#876c40",data.glyphs.hotel,25))),
       airports:()=>data.airports.filter(pointAllowed).map((a:any)=>pointMarker(a,glyphIcon("#477d91",data.glyphs.airport,30))),
       borders:()=>data.borders.filter(pointAllowed).map((b:any)=>pointMarker(b,divIcon('<span class="afg-border-icon" aria-hidden="true"></span>',18,""))),
     };
@@ -299,9 +324,13 @@ const mapData = {
     const rebuildPoints=()=>{for(const [key,build] of Object.entries(builders)){layers[key].clearLayers();for(const m of build())layers[key].addLayer(m);}};
     rebuildPoints();
     layers.routes=L.geoJSON(routeGeo,{style:()=>({color:"#5b4a2f",weight:3,opacity:.85,dashArray:"6 5"}),onEachFeature:(f:any,layer:any)=>{layer.bindTooltip(f.properties.name,{sticky:true});layer.on("click",()=>showCard({name:f.properties.name,category:"Reference Road Track",summary:"Recorded road track for orientation; route and access are subject to confirmation."}));}});
-    const order = ["regions", "provinces", "routes", "borders", "cities", "hubs", "attractions", "experiences", "airports"];
+    const roadRenderer=L.canvas({padding:.2});
+    layers.roads=L.geoJSON(null,{renderer:roadRenderer,interactive:false,style:(f:any)=>({color:["motorway","trunk","primary"].includes(f.properties.class)?"#806348":"#91806a",weight:["motorway","trunk","primary"].includes(f.properties.class)?1.7:.8,opacity:.75})});
+    let roadsLoaded=false;
+    const loadRoads=()=>{if(roadsLoaded)return;roadsLoaded=true;fetch("/data/maps/afghanToursRoadNetwork.geojson").then(r=>{if(!r.ok)throw Error("Road data unavailable");return r.json();}).then(g=>layers.roads.addData(g)).catch(()=>{roadsLoaded=false;});};
+    const order = ["regions", "provinces", "roads", "routes", "borders", "cities", "hubs", "attractions", "experiences", "airports", "hotels"];
     const sync = () => {
-      order.forEach((key) => { const input = root.querySelector<HTMLInputElement>(`[data-layer="${key}"]`); const on = key==="provinces"&&context.type!=="country" ? true : !!input?.checked; on ? layers[key].addTo(map) : layers[key].remove(); });
+      order.forEach((key) => { const input = root.querySelector<HTMLInputElement>(`[data-layer="${key}"]`); const on = key==="provinces"&&context.type!=="country" ? true : !!input?.checked; on ? layers[key].addTo(map) : layers[key].remove(); if(on&&key==="roads")loadRoads(); });
       root.querySelector<HTMLInputElement>('[data-layer="hubs"]')?.checked && (layers.hubs as any).eachLayer((m: any) => m.setZIndexOffset(500));
       (layers.airports as any).eachLayer((m: any) => m.setZIndexOffset(800));
       if(map.hasLayer(layers.regions))layers.regions.bringToFront();
@@ -323,12 +352,14 @@ const mapData = {
       if(a.slug==="skiing"){const x=data.attractions.find((v:any)=>v.id==="BMY-005");if(x && pointAllowed(x))pointMarker({...x,category:"Skiing area"},icon).setZIndexOffset(1200).addTo(activityLayer);}
       if(activityStatus)activityStatus.textContent=a.hubs.length?a.name+" — planning hubs, not fixed activity venues.":"Birding is arranged around suitable habitats; no fixed site has been assigned.";
     });
-    const fitScope=()=>{
+    const fitScope=(animate=false)=>{
+      const fit=(bounds:any,opts:any)=>animate&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches?map.flyToBounds(bounds,{...opts,duration:.7}):map.fitBounds(bounds,opts);
       const visible=L.featureGroup([...allowedCodes].map(code=>provinceLayerByCode.get(code)).filter(Boolean));
       const pts=allPoints.filter(pointAllowed);
-      if(context.type==="tour"&&activeDay&&pts.length){map.fitBounds(L.latLngBounds(pts.map((p:any)=>[p.lat,p.lon])),{padding:[32,32],maxZoom:12});return;}
-      if(visible.getLayers().length)map.fitBounds(visible.getBounds(),{padding:[18,18],maxZoom:10});
-      else map.fitBounds(layers.provinces.getBounds(),{padding:[18,18]});
+      if(context.type==="hub"&&hub){const dy=Math.max(.05,...pts.map((p:any)=>Math.abs(p.lat-hub.lat))),dx=Math.max(.05,...pts.map((p:any)=>Math.abs(p.lon-hub.lon)));fit(L.latLngBounds([hub.lat-dy,hub.lon-dx],[hub.lat+dy,hub.lon+dx]),{padding:[32,32],maxZoom:12});return;}
+      if(context.type==="tour"&&activeDay&&pts.length){fit(L.latLngBounds(pts.map((p:any)=>[p.lat,p.lon])),{padding:[32,32],maxZoom:12});return;}
+      if(visible.getLayers().length)fit(visible.getBounds(),{padding:[18,18],maxZoom:10});
+      else fit(layers.provinces.getBounds(),{padding:[18,18]});
     };
     const itineraryRoutes=L.layerGroup().addTo(map);
     const tracksFor=(d:any)=>routeGeo.features.filter((f:any)=>{
@@ -358,7 +389,20 @@ const mapData = {
       copy.append(list);
     };
     const select=root.querySelector<HTMLSelectElement>("[data-province-select]")!;
-    const refreshProvinceOptions=()=>{select.replaceChildren(new Option("Select Province",""));Object.entries(data.provinces).filter(([code])=>allowedCodes.has(code)).sort((a:any,b:any)=>a[1].name.localeCompare(b[1].name)).forEach(([code,p]:any)=>select.add(new Option(p.name,code)));};
+    const refreshProvinceOptions=()=>{select.replaceChildren(new Option("Select Province",""));Object.entries(data.provinces).filter(([code])=>baseContext.type==="country"||allowedCodes.has(code)).sort((a:any,b:any)=>a[1].name.localeCompare(b[1].name)).forEach(([code,p]:any)=>select.add(new Option(p.name,code)));};
+    const hubSelect=root.querySelector<HTMLSelectElement>("[data-hub-select]");
+    const regionSelect=root.querySelector<HTMLSelectElement>("[data-region-select]");
+    const applyFocus=()=>{
+      selection.clear();updateScope();restyle();rebuildPoints();sync();activityLayer.clearLayers();if(activitySelect)activitySelect.value="";
+      refreshProvinceOptions();
+      if(regionSelect)regionSelect.value=context.type==="region"?context.key:"";
+      if(hubSelect)hubSelect.value=context.type==="hub"?hub?.id||"":"";
+      select.value=context.type==="province"?resolveProvince(context.key)||"":"";
+      root.dataset.activeScope=context.type;root.dataset.activeKey=context.key||"";
+      fitScope(true);
+    };
+    const focusHub=(p:any)=>{hub=p;context={type:"hub",key:p.id};applyFocus();showCard(p);};
+    if(hubSelect){data.cities.filter((p:any)=>p.kind==="hub").forEach((p:any)=>hubSelect.add(new Option(p.name,p.id)));hubSelect.addEventListener("change",()=>{const p=data.cities.find((p:any)=>p.id===hubSelect.value);if(p)focusHub(p);else{context={...baseContext};hub=undefined;applyFocus();resetCard();}});}
     const chooseDay=(n:number)=>{
       if(n!==0&&!data.tourDays.some((d:any)=>d.day===n))return;
       activeDay=n;selection.clear();updateScope();restyle();rebuildPoints();sync();activityLayer.clearLayers();refreshProvinceOptions();
@@ -366,12 +410,11 @@ const mapData = {
       fitScope();showDay();
     };
     root.querySelectorAll<HTMLButtonElement>("[data-map-day]").forEach(b=>b.addEventListener("click",()=>chooseDay(Number(b.dataset.mapDay))));
-    root.querySelector("[data-map-reset]")?.addEventListener("click",()=>{selection.clear();restyle();activityLayer.clearLayers();if(activitySelect)activitySelect.value="";select.value="";const rr=root.querySelector<HTMLSelectElement>("[data-region-select]");if(rr)rr.value="";if(context.type==="tour")chooseDay(0);else{fitScope();resetCard();}});
+    root.querySelector("[data-map-reset]")?.addEventListener("click",()=>{context={...baseContext};hub=data.cities.find((p:any)=>p.kind==="hub"&&(p.id===context.key||p.slug===context.key));if(context.type==="tour")chooseDay(0);else{applyFocus();resetCard();}});
     refreshProvinceOptions();
-    select.addEventListener("change",()=>{if(!select.value){selection.clear();restyle();fitScope();return;}const info=data.provinces[select.value];if(info)selectArea([select.value],{...info,provinceSlug:info.slug,provinceCode:select.value});});
-    const regionSelect=root.querySelector<HTMLSelectElement>("[data-region-select]");
-    if(regionSelect){for(const f of regionGeo.features)regionSelect.add(new Option(f.properties.region_name,f.properties.region_slug));regionSelect.addEventListener("change",()=>{const f=regionGeo.features.find((x:any)=>x.properties.region_slug===regionSelect.value);if(f)selectArea(f.properties.province_codes,data.regions[f.properties.region_slug]||{name:f.properties.region_name,category:"Region"});else{selection.clear();restyle();fitScope();}});}
-    fitScope();
+    select.addEventListener("change",()=>{if(!select.value){context={...baseContext};applyFocus();resetCard();return;}const info=data.provinces[select.value];if(info)selectArea([select.value],{...info,provinceSlug:info.slug,provinceCode:select.value});});
+    if(regionSelect){for(const f of regionGeo.features)regionSelect.add(new Option(f.properties.region_name,f.properties.region_slug));regionSelect.addEventListener("change",()=>{const f=regionGeo.features.find((x:any)=>x.properties.region_slug===regionSelect.value);if(f)selectArea(f.properties.province_codes,{...(data.regions[f.properties.region_slug]||{name:f.properties.region_name,category:"Region"}),regionKey:f.properties.region_slug});else{context={...baseContext};applyFocus();resetCard();}});}
+    restyle();root.dataset.activeScope=context.type;root.dataset.activeKey=context.key||"";fitScope();
     if(context.type==="tour"){showDay();window.addEventListener("afghantours:map-day",(e:any)=>{chooseDay(Number(e.detail?.day));root.scrollIntoView({block:"start",behavior:"auto"});});}
     else if(context.type==="province"){const code=[...allowedCodes][0];if(data.provinces[code])showCard({...data.provinces[code],provinceCode:code});}
     else if(context.type==="region"&&data.regions[context.key])showCard(data.regions[context.key]);
@@ -389,7 +432,7 @@ const mapData = {
     window.addEventListener("afghantours:focus-province", (event: any) => {
       const slug = event.detail?.slug;
       const entry = Object.entries(data.provinces).find(([, p]: any) => p.slug === slug) as any;
-      if (!entry || !allowedCodes.has(entry[0])) return;
+      if (!entry || (baseContext.type!=="country"&&!allowedCodes.has(entry[0]))) return;
       const [code, info] = entry;
       const layer = provinceLayerByCode.get(code);
       const provincesInput = root.querySelector<HTMLInputElement>('[data-layer="provinces"]');
@@ -398,8 +441,7 @@ const mapData = {
       requestAnimationFrame(() => {
         map.invalidateSize();
         if (layer) {
-          map.fitBounds(layer.getBounds(), { padding: [20, 20], maxZoom: 10 });
-          selection = new Set([code]); restyle();
+          selectArea([code],{...info,provinceCode:code,provinceSlug:info.slug});
         }
         select.value = code;
         showCard({ ...info, provinceSlug: info.slug, provinceCode: code });

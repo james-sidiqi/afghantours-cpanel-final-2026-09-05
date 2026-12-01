@@ -163,7 +163,7 @@ const hotels = getHotels().filter((hotel) => {
   description={shortText}
   image={image}
 >
-  {province.slug === 'kabul' ? (
+  {['kabul', 'sar-e-pol'].includes(province.slug) ? (
     <HeroPhotoGallery title={provinceName} eyebrow={regionName} description={shortText} hero={image}
       photos={listStandardGallery(`/assets/images/provinces/${province.slug}`) || []}
       breadcrumb={[{href:'/',label:'Home'},{href:'/destinations/',label:'Destinations'},{href:`/regions/${regionSlug}/`,label:regionName}]} />

@@ -308,7 +308,7 @@ export function getCulinaryGallery(item: any): string[] {
       ]
     : [];
 
-  return [...new Set([...explicit, ...discovered].filter(Boolean))];
+  return distinctPhotos([...explicit, ...discovered]);
 }
 
 export function getCulturalExperienceImage(item: any): string {
@@ -339,7 +339,7 @@ export function getCulturalExperienceGallery(item: any): string[] {
       ]
     : [];
 
-  return [...new Set([...explicit, ...discovered].filter(Boolean))];
+  return distinctPhotos([...explicit, ...discovered]);
 }
 
 export function getActivityImage(item: any): string {
@@ -375,6 +375,6 @@ export function getActivityGallery(item: any): string[] {
     : [];
 
   const hero = getActivityImage(item);
-  return [...new Set([...explicit, ...discovered].filter((src) => src && src !== hero))];
+  return distinctPhotos([...explicit, ...discovered].filter((src) => src && src !== hero));
 }
 

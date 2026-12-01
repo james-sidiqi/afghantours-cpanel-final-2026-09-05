@@ -22,7 +22,7 @@ James Tourist & Travel Agency
 Email:
 info@afghantours.com
 
-WhatsApp:
+Phone:
 +93 780 123 456
 
 Location:

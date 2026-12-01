@@ -5,9 +5,9 @@ subtitle: "Family ceremony, hospitality, dress, and the grand Afghan table."
 card_description: "Learn about Afghan wedding traditions, feast culture, family ceremony, and the hospitality surrounding major celebrations."
 category: "Cultural Experiences"
 experience_type: "Living Traditions"
-hero_image: "/assets/images/experiences/cultural/afghan-weddings/crops/gallery-01.webp"
+hero_image: "/assets/images/experiences/cultural/afghan-weddings/crops/city-star-wedding-hall-night-hero.webp"
 image: "/assets/images/experiences/cultural/afghan-weddings/crops/hero.webp"
-gallery_images: ["/assets/images/experiences/cultural/afghan-weddings/gallery-02.webp", "/assets/images/experiences/cultural/afghan-weddings/gallery-01.webp", "/assets/images/experiences/cultural/afghan-weddings/hero.webp"]
+gallery_images: ["/assets/images/experiences/cultural/afghan-weddings/gallery-02.webp", "/assets/images/experiences/cultural/afghan-weddings/gallery-01.webp", "/assets/images/experiences/cultural/afghan-weddings/hero.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/wedding-guests-table-hero.webp"]
 provinces: ["Kabul", "Balkh", "Herat", "Kandahar"]
 paired_foods: ["Narenj Palaw", "Mantu", "Kabob-e-Tekka"]
 best_season: "By advance request"

@@ -13,13 +13,9 @@ related_food_slugs: []
 provinces: ["Kabul"]
 best_season: "Spring–autumn"
 duration: "1–3 hours"
-hero_image: "/assets/images/experiences/culinary/spoghmai-restaurant-qargha/hero.webp"
-image: "/assets/images/experiences/culinary/spoghmai-restaurant-qargha/thumb.webp"
-gallery_images:
-  - "/assets/images/experiences/culinary/spoghmai-restaurant-qargha/gallery-01.webp"
-  - "/assets/images/experiences/culinary/spoghmai-restaurant-qargha/gallery/02-lake-panorama.webp"
-  - "/assets/images/experiences/culinary/spoghmai-restaurant-qargha/gallery-03.webp"
-  - "/assets/images/experiences/culinary/spoghmai-restaurant-qargha/gallery/04-walkway-pelican.webp"
+hero_image: "/assets/images/experiences/culinary/spoghmai-restaurant-qargha/gallery/03-peninsula-red-roofs.webp"
+image: "/assets/images/experiences/culinary/spoghmai-restaurant-qargha/gallery/03-peninsula-red-roofs.webp"
+gallery_images: ["/assets/images/experiences/culinary/spoghmai-restaurant-qargha/gallery-01.webp", "/assets/images/experiences/culinary/spoghmai-restaurant-qargha/gallery/02-lake-panorama.webp", "/assets/images/experiences/culinary/spoghmai-restaurant-qargha/gallery-03.webp", "/assets/images/experiences/culinary/spoghmai-restaurant-qargha/gallery/04-walkway-pelican.webp", "/assets/images/experiences/culinary/spoghmai-restaurant-qargha/gallery/05-lakeside-dining.webp"]
 nearby: ["Qargha Lake", "Paghman", "Istalif"]
 related_tours: ["weekend-in-kabul", "kabul-surroundings"]
 ---

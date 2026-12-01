@@ -6,6 +6,7 @@ card_description: "Guided bazaar and craft shopping — carpets, copper, dried f
 best_season: "Year round (subject to local conditions)"
 duration: "Varies — typically 1–3 hours; discuss during planning"
 hero_image: "/assets/images/experiences/activities/shopping/gallery-01.webp"
+gallery_images: ["/assets/images/experiences/activities/shopping/night-cherry-cart-kabul-jsp016.webp"]
 ---
 
 Shopping is part of every Afghan journey — bazaars, craft streets and markets, explored with a local guide.
