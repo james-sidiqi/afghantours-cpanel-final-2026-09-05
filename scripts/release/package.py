@@ -10,13 +10,30 @@ import sys
 import zipfile
 from pathlib import Path, PurePosixPath
 
-PAGES = set('about activities attractions cancellation-refund-rescheduling contact cultural-experiences custom-requests destinations experiences faq faqs food-culture hotels hubs privacy regions restaurants return-journeys safety specialist-services terms tours transportation visa-entry'.split())
+PAGES = set('about activities attractions border-crossings cancellation-refund-rescheduling contact cultural-experiences custom-requests destinations experiences faq faqs food-culture hotels hubs privacy regions restaurants return-journeys safety specialist-services terms tours transportation visa-entry'.split())
 ROOT_FILES = {'index.html', '404.html', 'robots.txt', 'sitemap.xml', 'version.json'}
 ASSET_EXTS = set('.css .js .webp .png .jpg .jpeg .gif .avif .svg .ico .woff .woff2 .ttf .mp4 .webm .webmanifest'.split())
 PROTECTED = set('booking manage payments photo-credits private afghantours-private config backup backups'.split())
 SHA = re.compile(r'^[0-9a-f]{64}$')
 COMMIT = re.compile(r'^[0-9a-f]{40}$')
 RELEASE = re.compile(r'^at-[0-9]{8}-[0-9a-f]{8,40}$')
+EXPLORER_ROOT = {
+    'index.html', 'catalog.js', 'activities.js', 'maplibre-gl.js',
+    'maplibre-gl.css', 'maplibre-LICENSE.txt', 'review.css', 'review.js',
+    'camel-waypoint.svg',
+}
+EXPLORER_MEDIA = {
+    'photos': {'.webp', '.png', '.jpg', '.jpeg', '.avif'},
+    'pins': {'.webp', '.png', '.svg'},
+    'shapes': {'.geojson'},
+}
+EXPLORER_REQUIRED = {
+    'index.html', 'catalog.js', 'maplibre-gl.js', 'maplibre-gl.css',
+    'review.css', 'review.js', 'shapes/afghantours-provinces.geojson',
+    'shapes/afghantours-regions.geojson',
+}
+TOUR_MAP_FILES = {'itinerary.css', 'itinerary.js'}
+
 
 
 def digest(data):
@@ -43,7 +60,14 @@ def allowed(name):
         return p.suffix.lower() in ASSET_EXTS
     if p.parts[:2] == ('data', 'maps'):
         return p.suffix.lower() in {'.json', '.geojson', '.js'}
+    if p.parts[0] == 'maplibre-explorer':
+        if len(p.parts) == 2:
+            return p.name in EXPLORER_ROOT
+        return len(p.parts) == 3 and p.suffix.lower() in EXPLORER_MEDIA.get(p.parts[1], ())
+    if p.parts[0] == 'maplibre-tour':
+        return len(p.parts) == 2 and p.name in TOUR_MAP_FILES
     return p.parts[0] in PAGES and p.suffix == '.html'
+
 
 
 def validate_manifest(m, require_full=False):
@@ -110,6 +134,27 @@ def write_archive(out, identity, files, kind):
     return manifest
 
 
+def check_map_dependencies(files):
+    explorer = 'maplibre-explorer/index.html'
+    tour_script = 'maplibre-tour/itinerary.js'
+    html = [b for n,b in files.items() if n.endswith('.html')]
+    required = set()
+    if explorer in files or any(b'/maplibre-explorer/index.html' in b for b in html):
+        required.update('maplibre-explorer/' + n for n in EXPLORER_REQUIRED)
+        if b'./activities.js' in files.get(explorer, b''):
+            required.add('maplibre-explorer/activities.js')
+    if tour_script in files or any(b'/maplibre-tour/itinerary.js' in b for b in html):
+        required.update('maplibre-tour/' + n for n in TOUR_MAP_FILES)
+        required.update({
+            'maplibre-explorer/maplibre-gl.css', 'maplibre-explorer/maplibre-gl.js',
+            'data/maps/afghantours-provinces.geojson',
+            'data/maps/afghanToursAdditionalTracks.geojson',
+        })
+    missing = required - files.keys()
+    if missing:
+        raise ValueError('Missing rendered map dependencies: ' + ', '.join(sorted(missing)))
+
+
 def build(dist, out, commit, release_id, built_at, base=None):
     dist, out = Path(dist).resolve(), Path(out)
     if out.is_symlink() or out.resolve().is_relative_to(dist):
@@ -138,6 +183,7 @@ def build(dist, out, commit, release_id, built_at, base=None):
             excluded.append(name)
     if not {'index.html', 'robots.txt', 'sitemap.xml'} <= files.keys():
         raise ValueError('Incomplete build: index.html, robots.txt and sitemap.xml required')
+    check_map_dependencies(files)
     previous = read_manifest(base, True) if base else None
     if previous and previous['release_id'] == release_id:
         raise ValueError('Previous and new release IDs must differ')

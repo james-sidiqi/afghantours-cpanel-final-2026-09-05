@@ -1,5 +1,5 @@
 ---
-import AttractionMap from "../../components/maps/AttractionMap.astro";
+import MapLibreExplorer from "../../components/maps/MapLibreExplorer.astro";
 import HeroPhotoGallery from "../../components/HeroPhotoGallery.astro";
 import { listStandardGallery, getProvinceImage } from "../../lib/images";
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -197,7 +197,7 @@ const hotels = getHotels().filter((hotel) => {
   </section>
   )}
 
-  <section aria-label="Explore Province Map" style="max-width:1240px;margin:2rem auto;padding:0 1rem"><AttractionMap scope={{type:"province",key:provinceCode}} showExperiences /></section>
+  <section aria-label="Explore Province Map" style="max-width:1240px;margin:2rem auto;padding:0 1rem"><MapLibreExplorer initialScope={"province-"+provinceCode.toUpperCase()} title={"Explore "+provinceName+" Province"} /></section>
   <section class="destination-overview">
     <div class="destination-wrap">
       <article class="destination-copy">

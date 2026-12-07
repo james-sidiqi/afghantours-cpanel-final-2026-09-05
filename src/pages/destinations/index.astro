@@ -857,18 +857,6 @@ const provinceCards = provinces.map((province) => {
 <style is:global>
 /* Keep the Destinations map below the sticky tabs and credits on its lower edge. */
 .dest-page #map { scroll-margin-top: 9.75rem; }
-#map [data-national-map] .leaflet-bottom.leaflet-right {
-  margin-bottom: .3rem;
-  margin-right: .35rem;
-  max-width: calc(100% - .7rem);
-}
-#map [data-national-map] .leaflet-control-attribution { white-space: normal; }
-@media (max-width: 720px) {
-  #map [data-national-map] .leaflet-bottom.leaflet-right {
-    margin-right: calc(3.6rem + env(safe-area-inset-right, 0px));
-    max-width: calc(100% - 4rem);
-  }
-}
 </style>
 
 <style>

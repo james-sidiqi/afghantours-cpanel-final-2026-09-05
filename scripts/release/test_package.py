@@ -60,6 +60,47 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(set(delta['files']), {'index.html', 'assets/new.css', 'version.json'})
         pkg.verify(second / delta['archive'], second / 'changes-manifest.json')
 
+    def test_border_crossings_and_maplibre_assets_ship_in_full_and_delta(self):
+        initial = self.build()
+        for name in (
+            'border-crossings/index.html', 'border-crossings/torkham/index.html',
+            'assets/images/border-crossings/torkham.webp',
+            'maplibre-explorer/photos/Torkham.webp', 'maplibre-explorer/pins/airport.svg',
+            'maplibre-explorer/maplibre-LICENSE.txt',
+            'data/maps/afghantours-provinces.geojson', 'data/maps/afghanToursAdditionalTracks.geojson',
+            'maplibre-explorer/activities.js',
+            *('maplibre-explorer/' + n for n in pkg.EXPLORER_REQUIRED),
+            *('maplibre-tour/' + n for n in pkg.TOUR_MAP_FILES),
+        ):
+            self.put(name, 'public fixture')
+        self.put('destinations/index.html', '<iframe src="/maplibre-explorer/index.html"></iframe>')
+        self.put('tours/test/index.html', '<script src="/maplibre-tour/itinerary.js"></script>')
+        self.put('maplibre-explorer/index.html', '<script src="./activities.js"></script>')
+        for name in (
+            'maplibre-explorer/.env', 'maplibre-explorer/test.php', 'maplibre-explorer/config/test.js',
+            'maplibre-explorer/photos/custom.json', 'maplibre-explorer/notes.txt',
+            'maplibre-tour/test.js', 'maplibre-tour/private/itinerary.js',
+            'border-crossings/test.php',
+        ):
+            self.put(name, 'DO NOT SHIP')
+        second = self.root / 'maps'
+        full = self.build(second, 'b' * 40, self.out / 'manifest.json')
+        delta = pkg.read_manifest(second / 'changes-manifest.json')
+        for manifest, name in ((full, 'manifest.json'), (delta, 'changes-manifest.json')):
+            pkg.verify(second / manifest['archive'], second / name)
+            with zipfile.ZipFile(second / manifest['archive']) as z:
+                self.assertIn('border-crossings/torkham/index.html', z.namelist())
+                self.assertIn('maplibre-explorer/photos/Torkham.webp', z.namelist())
+                self.assertIn('maplibre-explorer/activities.js', z.namelist())
+                self.assertIn('maplibre-tour/itinerary.js', z.namelist())
+                self.assertFalse(any(b'DO NOT SHIP' in z.read(n) for n in z.namelist()))
+
+    def test_packaging_rejects_a_map_that_would_render_blank(self):
+        self.put('destinations/index.html', '<iframe src="/maplibre-explorer/index.html"></iframe>')
+        self.put('maplibre-explorer/index.html', '<script src="./review.js"></script>')
+        with self.assertRaisesRegex(ValueError, 'Missing rendered map dependencies:'):
+            self.build()
+
     def test_tampered_zip_fails(self):
         m = self.build()
         path = self.out / m['archive']

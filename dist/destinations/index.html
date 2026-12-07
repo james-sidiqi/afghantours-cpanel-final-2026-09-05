@@ -1,5 +1,7 @@
 <!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Destinations | AfghanTours</title><meta name="description" content="Explore Afghanistan by regions, provinces, operational travel hubs, and food and culture context."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://afghantours.com/destinations/"><meta property="og:title" content="Destinations | AfghanTours"><meta property="og:description" content="Explore Afghanistan by regions, provinces, operational travel hubs, and food and culture context."><meta property="og:image" content="https://afghantours.com/assets/images/heroes/destinations/hero.webp"><meta property="og:url" content="https://afghantours.com/destinations/"><meta property="og:site_name" content="AfghanTours.com"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Destinations | AfghanTours"><meta name="twitter:description" content="Explore Afghanistan by regions, provinces, operational travel hubs, and food and culture context."><meta name="twitter:image" content="https://afghantours.com/assets/images/heroes/destinations/hero.webp"><meta property="og:type" content="website"><link rel="icon" href="/favicon/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png"><link rel="manifest" href="/favicon/site.webmanifest"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TravelAgency","name":"AfghanTours.com","alternateName":"James Tourist & Travel Agency","url":"https://afghantours.com/","logo":"https://afghantours.com/assets/images/logo/header-logo.webp","image":"https://afghantours.com/assets/images/heroes/destinations/hero.webp","email":"info@afghantours.com","telephone":"+93780123456","contactPoint":[{"@type":"ContactPoint","contactType":"customer service","email":"info@afghantours.com","telephone":"+93780123456"},{"@type":"ContactPoint","contactType":"reservations","email":"reservations@afghantours.com","telephone":"+93780123456"}],"identifier":{"@type":"PropertyValue","name":"Afghanistan tour operator license","value":"ATO-KBL-1617"},"address":{"@type":"PostalAddress","streetAddress":"2nd Floor, Majid Mall, Shahr-e-Naw, District 10","addressLocality":"Kabul","addressCountry":"AF"},"areaServed":{"@type":"Country","name":"Afghanistan"}}</script><link rel="stylesheet" href="/_astro/_slug_.stAxqLbf.css">
-<link rel="stylesheet" href="/_astro/index.B7v2Hqkd.css"><script type="module" src="/_astro/hoisted.BI07cfdP.js"></script></head> <body> <script>
+<style>.maplibre-explorer[data-astro-cid-7c65if4b]{max-width:1280px;margin:0 auto}iframe[data-astro-cid-7c65if4b]{width:100%;height:clamp(570px,82dvh,780px);display:block;border:1px solid #e4ddcf;border-radius:16px;background:#fbf6ed}p[data-astro-cid-7c65if4b]{text-align:right;font-size:.86rem;margin:.55rem .3rem 0}@media (max-width:720px){iframe[data-astro-cid-7c65if4b]{height:max(480px,78dvh);border-radius:12px}}
+</style>
+<link rel="stylesheet" href="/_astro/index.BHYpGdAM.css"><script type="module" src="/_astro/hoisted.BI07cfdP.js"></script></head> <body> <script>
       // Shared fallback: a failed image never shows a broken icon; its frame gets the brand no-image style.
       document.addEventListener('error', function (e) {
         var t = e.target;
@@ -392,7 +394,7 @@ Kabul, Afghanistan
         var wa = document.querySelector('.floating-whatsapp');
         if (!wa || !document.elementsFromPoint) return;
         var mq = window.matchMedia('(max-width: 720px)');
-        var interactive = 'a[href], button, input, select, textarea, summary, label, [role="button"], .leaflet-control';
+        var interactive = 'a[href], button, input, select, textarea, summary, label, [role="button"], [data-afghantours-map-frame]';
         var queued = false;
         var check = function () {
           queued = false;
@@ -407,7 +409,7 @@ Kabul, Afghanistan
               if (!(el.closest && el.closest(interactive))) continue;
               // On desktop, only yield when covering a map control or attribution;
               // phones still yield for any tappable control in the button's box.
-              if (!mq.matches && !(el.closest('.leaflet-control, .leaflet-control-attribution, .leaflet-bottom, .leaflet-top'))) continue;
+              if (!mq.matches && !(el.closest('[data-afghantours-map-frame], [data-maplibre-itinerary]'))) continue;
               return true;
             }
             return false;

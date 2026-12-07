@@ -1,7 +1,7 @@
 ---
-interface Props { initialScope?: string; title?: string }
-const { initialScope = 'country', title = 'Explore Afghanistan' } = Astro.props;
-const url = '/maplibre-explorer/index.html?scope=' + encodeURIComponent(initialScope);
+interface Props { initialScope?: string; title?: string; mode?: "destinations" | "experiences" }
+const { initialScope = 'country', title = 'Explore Afghanistan', mode = 'destinations' } = Astro.props;
+const url = '/maplibre-explorer/index.html?scope=' + encodeURIComponent(initialScope) + (mode === 'experiences' ? '&mode=experiences' : '');
 ---
 <section class="maplibre-explorer" aria-label={title}>
   <iframe data-hide-whatsapp data-afghantours-map-frame title={title} src={url} loading="lazy" referrerpolicy="same-origin" allow="fullscreen"></iframe>

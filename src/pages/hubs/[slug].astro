@@ -1,5 +1,5 @@
 ---
-import AttractionMap from "../../components/maps/AttractionMap.astro";
+import MapLibreExplorer from "../../components/maps/MapLibreExplorer.astro";
 import { hubDisplayName } from '../../lib/hubNames';
 import GuestFilms from '../../components/GuestFilms.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -168,7 +168,7 @@ const image = getHubImage(hub);
 
 
 
-  <section aria-label="Explore Hub Map" style="max-width:1240px;margin:2rem auto;padding:0 1rem"><AttractionMap scope={{type:"hub",key:hubCode || hubSlug}} showExperiences /></section>
+  <section aria-label="Explore Hub Map" style="max-width:1240px;margin:2rem auto;padding:0 1rem"><MapLibreExplorer initialScope={String(hubCode || hubSlug)} title={"Explore from "+hubName} /></section>
   <div id="hub-attractions"><AttractionPopupGrid
     attractions={attractions}
     title={`Attractions accessed from ${hubName}`}

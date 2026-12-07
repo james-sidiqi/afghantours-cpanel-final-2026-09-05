@@ -144,7 +144,7 @@ const organizationSchema = {
         var wa = document.querySelector('.floating-whatsapp');
         if (!wa || !document.elementsFromPoint) return;
         var mq = window.matchMedia('(max-width: 720px)');
-        var interactive = 'a[href], button, input, select, textarea, summary, label, [role="button"], .leaflet-control';
+        var interactive = 'a[href], button, input, select, textarea, summary, label, [role="button"], [data-afghantours-map-frame]';
         var queued = false;
         var check = function () {
           queued = false;
@@ -159,7 +159,7 @@ const organizationSchema = {
               if (!(el.closest && el.closest(interactive))) continue;
               // On desktop, only yield when covering a map control or attribution;
               // phones still yield for any tappable control in the button's box.
-              if (!mq.matches && !(el.closest('.leaflet-control, .leaflet-control-attribution, .leaflet-bottom, .leaflet-top'))) continue;
+              if (!mq.matches && !(el.closest('[data-afghantours-map-frame], [data-maplibre-itinerary]'))) continue;
               return true;
             }
             return false;

@@ -5,26 +5,45 @@ const byHub=Q('hub'), query=Q('query'), category=Q('category'), cards=Q('cards')
 const small=matchMedia('(max-width:720px)'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const country=[[60.35,29.25],[75.15,38.75]];
 const countryViewport=[[57.8,12],[77.7,53]];
-const requested=new URLSearchParams(location.search).get('scope');
-let nationalLabels=[], nationalRing=[];
-let activeHub='BMYC', provinceShapes=null, regionShapes=null, filtered=[], selected=null, map, ready=false, markers=new Map(), rows=new Map(), skipUntil=0, scrollTimer;
+const params=new URLSearchParams(location.search), requested=params.get('scope'), mode=params.get('mode')==='experiences'?'experiences':'destinations';
+const activitySelect=Q('activity-select'), activityNote=Q('activity-note'), reference=Q('show-reference');
+const activityCatalog=window.afghanToursPlanningActivities||{};
+let nationalLabels=[], nationalRing=[], simplified=false;
+let activeHub='country', provinceShapes=null, regionShapes=null, filtered=[], selected=null, map, ready=false, markers=new Map(), rows=new Map(), skipUntil=0, scrollTimer;
 const pageOrigin=['4333','4334'].includes(location.port)?'http://'+location.hostname+':4332':location.origin;
 for(const [label,rows] of [['Travel hubs',Object.entries(D.hubs).map(([id,h])=>[id,h.place.name])],['Regions',Object.entries(D.regions).map(([id,r])=>['region-'+id,r.name])],['Provinces',Object.entries(D.provinces).map(([id,p])=>['province-'+id,p.name]).sort((a,b)=>a[1].localeCompare(b[1]))]]){
  const g=document.createElement('optgroup');g.label=label;for(const [id,n] of rows)g.append(new Option(n,id));byHub.append(g);
 }
 const type=()=>activeHub==='country'?'country':activeHub.startsWith('province-')?'province':activeHub.startsWith('region-')?'region':'hub';
 const key=()=>activeHub.slice(activeHub.indexOf('-')+1);
-const allowed=()=>type()==='province'?[key()]:type()==='region'?(D.regions[key()]?.codes??[]):null;
+const allowed=()=>type()==='province'?[key()]:type()==='region'?(D.regions[key()]?.codes??[]):type()==='hub'?[...new Set([D.hubs[activeHub].place.province,...D.hubs[activeHub].places.map(p=>p.province)].filter(Boolean))]:null;
 const title=()=>type()==='country'?'Afghanistan':type()==='hub'?D.hubs[activeHub].place.name.replace(/ City$/,''):type()==='province'?D.provinces[key()].name:D.regions[key()].name;
 function valid(id){return id==='country'||!!D.hubs[id]||id?.startsWith('province-')&&!!D.provinces[id.slice(9)]||id?.startsWith('region-')&&!!D.regions[id.slice(7)];}
 if(valid(requested))activeHub=requested;
+else if(requested){const hit=Object.entries(D.hubs).find(([id,h])=>id.toLowerCase()===requested.toLowerCase()||h.place.url?.split('/').filter(Boolean).at(-1)===requested.toLowerCase());if(hit)activeHub=hit[0];}
+const initialScope=activeHub;
+if(mode==='experiences'){Q('activity-nav').hidden=false;for(const [id,a] of Object.entries(activityCatalog))activitySelect.add(new Option(a.name,id));}
+const isReference=p=>['airport','border'].includes(p.kind);
 byHub.value=activeHub;
 const regions=Object.values(D.regions), provinces=Object.values(D.provinces).sort((a,b)=>a.name.localeCompare(b.name)), hubs=Object.values(D.hubs).map(h=>h.place);
 const current=(search=false)=>{
- if(type()==='country')return search?[...regions,...provinces,...hubs,...D.points]:[...regions,...hubs];
- if(type()==='hub')return D.hubs[activeHub].places;
- const ids=allowed(), points=D.points.filter(p=>ids.includes(p.province));
- return type()==='region'?[...provinces.filter(p=>ids.includes(p.id.slice(9))),...points]:points;
+ const ids=allowed(), showRef=search||reference.checked;
+ if(mode==='experiences'&&activitySelect.value){
+  const entry=activityCatalog[activitySelect.value];
+  if(!entry)return [];
+  const found=hubs.filter(h=>entry.hubs.includes(h.id)&&(!ids||ids.includes(h.province)));
+  const rows=found.map(h=>({...h,id:'activity-'+activitySelect.value+'-'+h.id,kind:'activity-planning',name:entry.name+' from '+h.name,category:'Activity planning hub',description:'Planning hub, not a fixed venue. Confirm exact sites and access during trip planning.',url:'/activities/'+activitySelect.value+'/'}));
+  if(activitySelect.value==='skiing'){
+   const point=D.points.find(p=>p.id==='BMY-005');
+   if(point&&(!ids||ids.includes(point.province)))rows.push({...point,kind:'activity-site',name:'Skiing in the Koh-e Baba Range',category:'Skiing area'});
+  }
+  return rows;
+ }
+ if(mode==='experiences')return D.points.filter(p=>(p.kind==='experience'||p.category==='Cultural experience')&&(!ids||ids.includes(p.province)));
+ if(type()==='country')return showRef?[...regions,...provinces,...hubs,...D.points.filter(p=>search||isReference(p))]:[...regions,...hubs];
+ if(type()==='hub')return [D.hubs[activeHub].place,...D.hubs[activeHub].places.filter(p=>p.id!==activeHub&&(showRef||!isReference(p)))];
+ const pts=[...hubs,...D.points].filter(p=>ids.includes(p.province)&&(showRef||!isReference(p)));
+ return type()==='region'?[...provinces.filter(p=>ids.includes(p.id.slice(9))),...pts]:pts;
 };
 function setCategories(){
  category.replaceChildren(new Option('All categories',''));
@@ -34,13 +53,18 @@ function node(tag,cls,content){const n=document.createElement(tag);if(cls)n.clas
 function showCards(){
  const phrase=query.value.trim().toLowerCase();
  filtered=current(Boolean(phrase||category.value)).filter(p=>(!category.value||p.category===category.value)&&(!phrase||[p.name,p.description,p.category,p.province&&D.provinces[p.province]?.name].some(t=>String(t||'').toLowerCase().includes(phrase))));
- if(!filtered.some(p=>p.id===selected))selected=filtered[0]?.id??null;
+ // Promoting an exact search result makes its pin tappable even when
+ // nearby places overlap at country zoom (e.g. Kunduz City and city farmlands).
+ const exact=phrase?filtered.findIndex(p=>p.name.toLowerCase()===phrase):-1;
+ if(exact>=0){const [match]=filtered.splice(exact,1);filtered.unshift(match);selected=match.id;}
+ else if(!filtered.some(p=>p.id===selected))selected=filtered[0]?.id??null;
  rows.clear();cards.replaceChildren();
  filtered.forEach((p,i)=>{
   const row=node('article','card');row.dataset.id=p.id;
   const select=node('button','card-select');select.type='button';select.addEventListener('click',()=>p.kind==='area'?changeHub(p.id):p.kind==='hub'?changeHub(p.id):selectPlace(p.id,true,'focus'));
-  const img=p.image?node('img'):node('span','no-photo','No photo');if(p.image){img.src=p.image;img.alt='';img.loading=i<2?'eager':'lazy';img.decoding='async';img.addEventListener('error',()=>{img.replaceWith(node('span','no-photo','No photo'));});}
+  const img=p.image?node('img'):node('span','no-photo','Photo needed');if(p.image){img.src=p.image;img.alt=p.imageAlt||'';img.loading=i<2?'eager':'lazy';img.decoding='async';img.addEventListener('error',()=>{img.replaceWith(node('span','no-photo','Photo needed'));});}
   const copy=node('span','card-copy');copy.append(node('strong','',p.name),node('small','',p.category),node('em','',p.description));
+  if(p.kind==='activity-planning'&&p.image)copy.append(node('small','photo-caption','Photo: '+p.name.split(' from ').at(-1)+' planning hub'));
   select.append(img,copy);row.append(select);
   if(p.kind==='area'||p.kind==='hub'){
   const drill=node('button','place-link outline-link','Explore on map →');drill.type='button';drill.addEventListener('click',()=>changeHub(p.id));row.append(drill);
@@ -49,7 +73,7 @@ function showCards(){
   const details=node('a','place-link outline-link','Office details ↗');details.href=pageOrigin+p.url;details.target='_blank';details.rel='noopener';row.append(details);
   const directions=node('a','place-link area-guide','Get directions ↗');directions.href=p.directions;directions.target='_blank';directions.rel='noopener';row.append(directions);
  }else if(p.url){
-  const detail=node('a','place-link','View place ↗');detail.href=pageOrigin+p.url;detail.target='_blank';detail.rel='noopener';row.append(detail);
+  const detail=node('a','place-link',(p.linkLabel||'View place')+' ↗');detail.href=pageOrigin+p.url;detail.target='_blank';detail.rel='noopener';row.append(detail);
  }
   rows.set(p.id,row);cards.append(row);
  });
@@ -151,6 +175,7 @@ function nationalGeometry(shapes){
 }
 function nationalMode(){
  const on=type()==='country';
+ if(simplified&&ready)statusBox.hidden=on;
  for(const name of ['national-backdrop','national-land','national-seams','national-border']){
   if(map.getLayer(name))map.setLayoutProperty(name,'visibility',on?'visible':'none');
  }
@@ -204,7 +229,8 @@ function frame(){
  if(map.getLayer('outside-scope')){
    map.setFilter('outside-scope',codes?['!', ['in', ['get','province_code'],['literal',codes]]]:['==',['get','province_code'],'__none__']);
  }
- if(map.getLayer('province-outline'))map.setPaintProperty('province-outline','line-opacity',.33);
+ if(map.getLayer('province-outline'))map.setPaintProperty('province-outline','line-opacity',.50);
+ if(map.getLayer('outside-scope'))map.setPaintProperty('outside-scope','fill-opacity',.92);
  nationalMode();
  if(activeHub==='country'){
   map.dragPan.disable();map.fitBounds(country,{padding:small.matches?{top:142,bottom:205,left:14,right:14}:40,duration:0,maxZoom:6.3});map.setMinZoom(map.getZoom());return;
@@ -231,16 +257,23 @@ byHub.addEventListener('change',()=>changeHub(byHub.value));
 const filters=Q('toggle-filters'), extras=Q('filter-box');
 filters.addEventListener('click',()=>{
  let expanded=filters.getAttribute('aria-expanded')==='true';
- filters.setAttribute('aria-expanded',String(!expanded));extras.classList.toggle('filters-open',!expanded);
+ filters.setAttribute('aria-expanded',String(!expanded));extras.classList.toggle('filters-open',!expanded);extras.parentElement.parentElement.classList.toggle('is-filter-open',!expanded);
 });
 window.addEventListener('message',e=>{
  if(e.source!==parent||e.origin!==location.origin||e.data?.kind!=='afghantours:focus-province')return;
  const match=provinces.find(p=>p.slug===e.data.slug);if(match)changeHub(match.id);
 });
 query.addEventListener('input',showCards);category.addEventListener('change',showCards);
+reference.addEventListener('change',showCards);
+activitySelect.addEventListener('change',()=>{
+ query.value='';selected=null;setCategories();showCards();
+ const a=activityCatalog[activitySelect.value];
+ activityNote.textContent=a?(a.hubs.length?'Pins show planning hubs, not exact activity sites.':'This activity has no fixed mapped site.'):'Pins show experiences with mapped locations.';
+ if(filtered.length===1)selectPlace(filtered[0].id,false,'focus');
+});
 Q('clear-explorer-filters').addEventListener('click',()=>{query.value='';category.value='';showCards();query.focus({preventScroll:true});});
 Q('prev').onclick=()=>step(-1);Q('next').onclick=()=>step(1);
-Q('zoom-in').onclick=()=>ready&&map.zoomIn();Q('zoom-out').onclick=()=>ready&&map.zoomOut();Q('reset').onclick=()=>{if(type()==='country'){query.value='';showCards();frame();}else changeHub('country');};
+Q('zoom-in').onclick=()=>ready&&map.zoomIn();Q('zoom-out').onclick=()=>ready&&map.zoomOut();Q('reset').onclick=()=>{activitySelect.value='';activityNote.textContent='Pins show experiences with mapped locations.';reference.checked=false;changeHub(initialScope);};
 cards.addEventListener('scroll',()=>{
  if(!small.matches||performance.now()<skipUntil)return;
  clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{
@@ -251,6 +284,23 @@ cards.addEventListener('scroll',()=>{
   if(nearest)selectPlace(nearest,false,'focus');
  },120);
 },{passive:true});
+const layers=[
+ {check:'show-roads',id:'main-roads',url:'/data/maps/afghanToursRoadNetwork.geojson',paint:{'line-color':'#68705c','line-width':['interpolate',['linear'],['zoom'],4,.5,10,1.55],'line-opacity':.67}},
+ {check:'show-tracks',id:'reference-tracks',url:'/data/maps/afghanToursAdditionalTracks.geojson',paint:{'line-color':'#946829','line-width':['interpolate',['linear'],['zoom'],4,1,10,3.1],'line-opacity':.86,'line-dasharray':[2,2]}}
+];
+for(const def of layers)Q(def.check).addEventListener('change',async e=>{
+ if(!ready){e.target.checked=false;return;}
+ const on=e.target.checked;
+ if(def.id==='reference-tracks')Q('track-note').hidden=!on;
+ if(map.getLayer(def.id)){map.setLayoutProperty(def.id,'visibility',on?'visible':'none');return;}
+ if(!on)return;
+ try{
+  const res=await fetch(def.url);if(!res.ok)throw Error('map layer');
+  const layer=await res.json();
+  if(!map.getSource(def.id))map.addSource(def.id,{type:'geojson',data:layer});
+  if(!map.getLayer(def.id))map.addLayer({id:def.id,type:'line',source:def.id,layout:{visibility:Q(def.check).checked?'visible':'none'},paint:def.paint});
+ }catch(_){Q(def.check).checked=false;Q('track-note').hidden=true;statusBox.hidden=false;statusBox.textContent='This map layer is unavailable. You can still browse the places.';}
+});
 function controls(enabled){['zoom-in','zoom-out','reset'].forEach(id=>Q(id).disabled=!enabled);}
 function appFallback(){statusBox.hidden=false;statusBox.textContent='Map unavailable. You can still browse the places and photos.';controls(false);}
 controls(false);setCategories();showCards();
@@ -261,7 +311,13 @@ try{
  if(area>0)outline.reverse();
  map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:D.hubs.BMYC.place.coords,zoom:6.5,minZoom:3.2,maxZoom:12.5,maxBounds:countryViewport,pitch:0,maxPitch:0,bearing:0,dragRotate:false,touchPitch:false,scrollZoom:false,attributionControl:false,keyboard:false,renderWorldCopies:false,cooperativeGestures:true});
  map.touchZoomRotate.disableRotation();
- const timer=setTimeout(()=>{if(!ready)appFallback()},9000);
+ // A tile-service outage must not hide the site-owned boundaries, pins, or photo cards.
+ const terrainTimer=setTimeout(()=>{
+  if(ready)return;
+  simplified=true;
+  map.setStyle({version:8,sources:{},layers:[{id:'local-terrain',type:'background',paint:{'background-color':'#efe9dc'}}]},{diff:false});
+ },4800);
+ const timer=setTimeout(()=>{if(!ready)appFallback()},12000);
  Promise.all(['afghantours-provinces.geojson','afghantours-regions.geojson'].map(n=>fetch('./shapes/'+n).then(r=>{if(!r.ok)throw new Error(n);return r.json();}))).then(([p,r])=>{
   provinceShapes=p;regionShapes=r;if(ready){addBoundaries();frame();}
  }).catch(()=>{statusBox.hidden=false;statusBox.textContent='Province outlines are unavailable. Photos and location pins still work.';});
@@ -297,7 +353,7 @@ try{
   map.on('mouseleave','province-click-area',()=>{map.getCanvas().style.cursor='';});
  }
  map.once('load',()=>{
-  clearTimeout(timer);
+  clearTimeout(timer);clearTimeout(terrainTimer);
   map.addSource('afghan-mask',{type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[outside,outline]}}});
   map.addLayer({id:'afghan-outside',type:'fill',source:'afghan-mask',paint:{'fill-color':'#182923','fill-opacity':1}});
   map.addSource('afghan-outline',{type:'geojson',data:{type:'Feature',properties:{},geometry:D.boundary}});
@@ -305,6 +361,6 @@ try{
   // The opaque backdrop sits above *all* basemap layers, so basemap labels,
   // roads, and mismatched border geometry cannot leak through at any zoom.
   map.addLayer({id:'national-backdrop',type:'background',layout:{visibility:type()==='country'?'visible':'none'},paint:{'background-color':'#182923','background-opacity':1}});
-  ready=true;statusBox.hidden=true;controls(true);addBoundaries();refreshMarkers();paint();frame();
+  ready=true;statusBox.hidden=!simplified;if(simplified)statusBox.textContent='Simplified base map. AfghanTours pins and photos are still available.';controls(true);addBoundaries();refreshMarkers();paint();frame();
  });
 }catch(e){appFallback();}

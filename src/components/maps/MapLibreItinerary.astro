@@ -1,0 +1,51 @@
+---
+import { existsSync } from "node:fs";
+import { getAttractionImage, isUsablePhoto } from "../../lib/images";
+import { getHubBySlug } from "../../lib/buildRelations";
+import attractions from "../../../public/data/maps/afghanToursAttractions.json";
+import locations from "../../../public/data/maps/afghanToursLocations.json";
+import airports from "../../../data/geo/public-airports.json";
+
+type Day = { day:number; title:string; summary?:string; overnight?:string; ids:string[]; provinces?:string[]; from?:string; to?:string; mode?:string };
+interface Props { tourDays:Day[]; height?:string }
+const {tourDays,height="520px"}=Astro.props;
+const ids=new Set(tourDays.flatMap(d=>[...d.ids,d.from,d.to]).filter(Boolean));
+const photo=(...paths:(string|undefined)[])=>paths.find(p=>p?.startsWith("/assets/images/")&&isUsablePhoto(p))||"";
+const borderImages:Record<string,string>={TRKB:"torkham",SPBB:"spin-boldak-wesh",HRTB:"hairatan",ISQB:"islam-qala",SHKB:"sher-khan-bandar"};
+const points=[
+ ...attractions.filter(a=>ids.has(a.code)).map(a=>({id:a.code,name:a.name,coords:[a.longitude,a.latitude],province:a.province_code,kind:"attraction",image:photo(getAttractionImage(a),a.card_image,a.hero_image),summary:a.desc_short,href:"/attractions/"+a.slug+"/"})),
+ ...Object.values(airports).filter(a=>ids.has(a.id)).map(a=>({id:a.id,name:a.name,coords:a.coordinates,province:a.province_code,kind:"airport",image:photo(a.thumbnail,a.image),summary:a.summary,href:""})),
+ ...locations.filter(l=>ids.has(l.code)&&l.is_active&&["destination","border_crossing"].includes(l.type)&&!Object.hasOwn(airports,l.code)).map(l=>{
+   const hub=l.is_hub?getHubBySlug(l.slug):undefined,border=borderImages[l.code];
+   return {id:l.code,name:l.name,coords:[l.longitude,l.latitude],province:l.parent_code,kind:l.type==="border_crossing"?"border":l.is_hub?"hub":"city",
+    image:photo(hub?.image,l.image_path,border?"/assets/images/border-crossings/"+border+".webp":undefined),
+    summary:l.type==="border_crossing"?"Reference location. Access and operating hours must be confirmed.":"",
+    href:hub?.slug?"/hubs/"+hub.slug+"/":""};
+ })
+].filter(p=>p.coords.every(x=>typeof x==="number"&&Number.isFinite(x))).map(p=>{
+ const icon="/maplibre-explorer/pins/"+(p.kind==="hub"?"city-hub-gold":p.id)+".svg";
+ return {...p,icon:existsSync("public"+icon)?icon:""};
+});
+const payload=JSON.stringify({days:tourDays,points}).replace(/</g,"\\u003c");
+---
+<link rel="stylesheet" href="/maplibre-explorer/maplibre-gl.css">
+<link rel="stylesheet" href="/maplibre-tour/itinerary.css">
+<section class="tour-maplibre" data-maplibre-itinerary aria-label="Interactive tour itinerary map" style={"--td-map-height:"+height}>
+  <script is:inline type="application/json" data-itinerary-map-data set:html={payload}></script>
+  <nav class="td-map-days" aria-label="Itinerary map days">
+    <button data-map-day="0" type="button" aria-pressed="true">Full itinerary</button>
+    {tourDays.map(d=><button data-map-day={d.day} type="button" aria-pressed="false">Day {d.day}</button>)}
+  </nav>
+  <div class="td-map-layout">
+    <div class="td-map-canvas" data-itinerary-canvas aria-label="Itinerary stops and reference routes"></div>
+    <aside class="td-map-panel" aria-label="Itinerary photo cards">
+      <div class="td-map-summary" aria-live="polite"><h3>Full itinerary</h3><p>Select a day or one of the stops to explore the journey.</p></div>
+      <div class="td-map-places"></div>
+    </aside>
+  </div>
+  <div class="td-map-footer"><span>AfghanTours · Reference routes are subject to confirmation</span><a href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">Boundaries: geoBoundaries</a><button type="button" data-itinerary-reset>Reset view</button></div>
+  <p class="td-map-status" role="status" hidden></p>
+  <noscript><p>Enable JavaScript for the map. The full itinerary remains available below.</p></noscript>
+</section>
+<script is:inline defer src="/maplibre-explorer/maplibre-gl.js"></script>
+<script is:inline defer src="/maplibre-tour/itinerary.js"></script>

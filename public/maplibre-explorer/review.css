@@ -26,3 +26,8 @@
 /* National atlas labels use only catalog names, never basemap symbols. */
 .national-labels{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .national-label{position:absolute;top:0;left:0;white-space:nowrap;color:#2e493c;text-shadow:0 1px 1px #fff9e9,0 -1px 1px #fff9e9;font-size:clamp(9px,1vw,12px);font-weight:720;letter-spacing:.018em;line-height:1.15}
+
+.activity-nav{margin:.55rem 0 0}.activity-nav small,.layer-options small{display:block;margin:.35rem 0 0;color:var(--muted);font-size:.74rem}
+.layer-options{margin:.4rem 0 0;font-size:.78rem}.layer-options summary{background:#efe7d6;border-radius:7px;padding:4px 7px;width:max-content;cursor:pointer;font-weight:700}
+.layer-controls{display:flex;gap:8px;flex-wrap:wrap;padding:4px 0}.layer-controls label{display:flex;gap:4px;align-items:center}.layer-controls input{accent-color:var(--pine);padding:0;width:auto}
+@media(max-width:720px){.layer-options{display:none}.picker.is-filter-open .layer-options{display:block}.activity-nav{margin:.2rem 0 0}.activity-nav small{font-size:.66rem}.layer-options{padding-bottom:3px}}

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import AttractionMap from '../../components/maps/AttractionMap.astro';
+import MapLibreExplorer from '../../components/maps/MapLibreExplorer.astro';
 import fs from 'node:fs';
 import path from 'node:path';
 import activitiesRaw from '../../../data/activities.csv?raw';
@@ -55,7 +55,7 @@ const exists=(s:string)=>fs.existsSync(path.join(process.cwd(),'public',s.replac
  <section id="experience-categories" class="experience-wrap"><p class="eyebrow">Find your interests</p><h2>What would you like to experience?</h2><div class="experience-grid">
  {sections.map(s=><article id={s.id} class="experience-card">{s.aliases.map(alias => <span id={alias} class="legacy-anchor"></span>)}<a href={s.href} class="card-photo"><img src={exists(s.image)?s.image:'/assets/images/regions/afghanistan.webp'} alt={s.title} loading="lazy"/></a><div class="card-copy"><h3>{s.title}</h3><p>{s.desc}</p><div class="experience-links">{s.links.map(l=><a href={l.href}>{'icon' in l && l.icon && <img src={'/assets/map-icons/activity-'+l.icon+'.webp'} alt="" width="20" height="25"/>}{l.label}</a>)}</div><a class="card-cta" href={s.href}>Explore {s.title.toLowerCase()} →</a></div></article>)}
  </div></section>
- <section class="experience-wrap" id="experience-map"><p class="eyebrow">Explore by location</p><h2>Find your next experience</h2><p>Explore destinations and attractions on the interactive map. Specific activity locations and access are confirmed during trip planning.</p><AttractionMap showExperiences={true} showAttractions={false} /></section>
+ <section class="experience-wrap" id="experience-map"><p class="eyebrow">Explore by location</p><h2>Find your next experience</h2><p>Explore destinations and attractions on the interactive map. Specific activity locations and access are confirmed during trip planning.</p><MapLibreExplorer initialScope="country" mode="experiences" title="Explore activities and cultural experiences by location" /></section>
  <section class="journey-cta"><div><p class="eyebrow">Your interests. Your journey.</p><h2>Make it your own.</h2><p>Combine experiences from different regions in a private itinerary or explore our planned tours.</p><a class="primary" href="/custom-requests/">Build your own tour</a><a class="secondary" href="/tours/">Browse tours</a></div></section>
 </main>
 </BaseLayout>

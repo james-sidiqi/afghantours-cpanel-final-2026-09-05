@@ -10,7 +10,7 @@ import transportRaw from "../../../data/ground_transport.csv?raw";
 import inclusionsRaw from "../../../data/tour_inclusions.csv?raw";
 import { buildTourInquiryHref, buildCustomInquiryHref } from "../../lib/inquiry";
 import TourDepartures from "../../components/booking/TourDepartures.astro";
-import AttractionMap from "../../components/maps/AttractionMap.astro";
+import MapLibreItinerary from "../../components/maps/MapLibreItinerary.astro";
 import mapReview from "../../../data/geo/review/daily-itinerary-review.json";
 import { getCatalogTour, getCategory, tourPriceLabel, bookingSettings, bookingCatalog } from "../../lib/booking/site";
 import { buildAttractionTopMeta, buildAttractionTravelerNotes, formatVisitDuration } from '../../lib/attractionMeta';
@@ -750,7 +750,7 @@ const contactHref = buildTourInquiryHref(tour);
 
           {itinerary.length > 0 ? (
             <>
-              <AttractionMap scope={{type:"tour"}} height="520px" tourDays={itineraryFlow.map(entry => {
+              <MapLibreItinerary height="520px" tourDays={itineraryFlow.map(entry => {
                 const row = mapReview.days.find(d => d.tour_code === String(tour.tour_code || tour.code || "") && d.day === entry.dayNumber);
                 const ids = [...new Set([row?.start_id, row?.reference_start_id, ...list(entry.day.attraction_codes), row?.reference_end_id, row?.end_id].filter(Boolean))] as string[];
                 return {day:entry.dayNumber,title:cleanText(entry.day.title || entry.day.location || "Touring Day"),summary:cleanText(entry.day.description),overnight:entry.isLastDay?"No Overnight":entry.hubLabel,ids,provinces:list(entry.day.provinces_traversed || entry.day.province),from:row?.reference_start_id || undefined,to:row?.reference_end_id || undefined,mode:row?.mode};
