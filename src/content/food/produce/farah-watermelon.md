@@ -1,8 +1,7 @@
 ---
 title: "Watermelons"
 food_slug: farah-watermelon
-# t495: card/thumb only (295x355 source is too small for the full-bleed detail hero; provenance to be verified by the owner).
-card_image: "/assets/images/food/produce/watermelons/hero.webp"
+card_image: "/assets/images/food/produce/watermelons/market-sellers-720w.webp"
 section: food_content
 save_to: src/content/food/produce/farah-watermelon.md
 ---

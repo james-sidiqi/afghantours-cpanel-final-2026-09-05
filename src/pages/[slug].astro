@@ -64,8 +64,12 @@ const page = pages[Astro.params.slug] || pages.about;
 
 const faqSections = [
   {
+    id: 'planning-and-booking',
     title: 'Planning & Booking',
-    image: '/assets/images/heroes/tour-guide-and-tourists.webp',
+    image: '/assets/images/page-assets/faqs/planning-and-booking-featured-tours.webp',
+    imageAlt: 'AfghanTours Featured Tours page with the Tours menu open above example itineraries.',
+    imageWidth: 720,
+    imageHeight: 919,
     items: [
       ['Are your tours fixed or private?', 'Most AfghanTours itineraries are designed for private parties and can be adjusted around dates, interests, comfort level, and practical route conditions.'],
       ['Can you build a fully custom itinerary?', 'Yes. Tell us your dates, priorities, preferred comfort level, and places you want to visit. We can build a journey from scratch or modify an existing itinerary.'],
@@ -93,8 +97,12 @@ const faqSections = [
     ],
   },
   {
+    id: 'hotels-and-upgrades',
     title: 'Hotels & Upgrades',
-    image: "/assets/images/page-assets/faqs/hotels-upgrades.webp",
+    image: '/assets/images/page-assets/faqs/hotels-upgrades-room.webp',
+    imageAlt: 'Hotel room with warm lighting, patterned textiles and a balcony.',
+    imageWidth: 1040,
+    imageHeight: 546,
     items: [
       ['What accommodation is included?', 'Each itinerary identifies the standard accommodation planned for the journey. Hotel standards vary by city and province.'],
       ['Can I request premium or luxury hotels?', 'Yes. Where suitable options are available, premium or luxury upgrades can be requested for all or selected nights at additional cost.'],
@@ -318,7 +326,7 @@ const trustItems = [
         </form>
       </section>
 
-      <section class="contact-details-map">
+      <section class="contact-details-map" id="kabul-office">
         <article class="office-card">
           <p class="eyebrow">Kabul Office</p>
           <h2>Visit Our Office</h2>
@@ -360,8 +368,8 @@ const trustItems = [
             <p>Practical answers from a Kabul-based tour operator, organized around the decisions travelers make before booking and before arrival.</p>
           </div>
           {faqSections.map((section) => (
-            <section class="faq-section">
-              <figure class="faq-section__image"><img src={section.image} alt={section.title} loading="lazy" /></figure>
+            <section id={section.id} class:list={["faq-section", { "faq-section--planning": section.id === "planning-and-booking" }]}>
+              <figure class="faq-section__image"><img src={section.image} alt={section.imageAlt ?? section.title} width={section.imageWidth} height={section.imageHeight} loading="lazy" decoding="async" /></figure>
               <div class="faq-section__content">
                 <h2>{section.title}</h2>
                 {section.items.map(([q, a]) => (
@@ -825,6 +833,10 @@ const trustItems = [
   .faq-section{display:grid;grid-template-columns:minmax(260px,.7fr) minmax(0,1.3fr);overflow:hidden;border:1px solid rgba(16,24,32,.1);border-radius:1.5rem;background:#fff;box-shadow:0 14px 38px rgba(21,16,9,.08)}
   .faq-section__image{margin:0;min-height:100%}
   .faq-section__image img{display:block;width:100%;height:100%;min-height:300px;object-fit:cover}
+  .faq-section[id]{scroll-margin-top:7rem}
+  .faq-section--planning .faq-section__image{position:relative;min-height:300px;background:#f7f3ea}
+  .faq-section--planning .faq-section__image img{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;object-fit:contain;object-position:center}
+  @media(max-width:900px){.faq-section--planning .faq-section__image{min-height:0;height:clamp(220px,50vw,300px)}}
   .faq-section__content{padding:clamp(1.25rem,3vw,2.25rem)}
   .faq-section__content h2{margin:.1rem 0 1rem;font-size:clamp(1.9rem,3vw,2.8rem);color:#101820}
   .faq-section details{padding:1rem 0}

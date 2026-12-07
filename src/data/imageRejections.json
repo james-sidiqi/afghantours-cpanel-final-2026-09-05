@@ -6,6 +6,18 @@
       "sha256": "608e7edc5cc6f31779c8c4d6976669895e462f1e5518a1eee27e79649a1af97d",
       "reason": "Owner requested removal of Chehel Burj displayed photo 3 on 2026-11-30. Original retained in private local backup.",
       "date": "2026-11-30"
+    },
+    {
+      "path": "/assets/images/attractions/dragon-valley-dara-e-ajdahar/gallery/gallery-01.webp",
+      "sha256": "08c93ed869231a4be955aedf29d74fbb4323ee43592031f7a97bd93a90ca3ecf",
+      "reason": "Owner rejected Dragon Valley photo 2 sitewide. Removed from active image folders.",
+      "date": "2026-12-07"
+    },
+    {
+      "path": "/assets/images/attractions/dragon-valley-dara-e-ajdahar/gallery-01.webp",
+      "sha256": "08c93ed869231a4be955aedf29d74fbb4323ee43592031f7a97bd93a90ca3ecf",
+      "reason": "Owner rejected Dragon Valley photo 2 sitewide. Removed from active image folders.",
+      "date": "2026-12-07"
     }
   ],
   "placement": [

@@ -31,13 +31,19 @@ const hero = journey?.hero_image_path || '/assets/images/experiences/activities/
         </p>
       </div>
 
-      <h2>How planning works</h2>
-      <ol>
-        <li>Tell us your dates, regions, pace, group size, and goals.</li>
-        <li>Our Kabul team reviews feasibility around current access and conditions.</li>
-        <li>We reply with a scoped route proposal and a written quotation.</li>
-        <li>We refine together before anything is confirmed.</li>
-      </ol>
+      <section class="planner-steps" data-hide-whatsapp aria-labelledby="planning-works">
+        <div class="planner-intro">
+          <span class="planner-badge"><img src="/assets/images/brand/camel-guide.svg" alt="" width="32" height="26" /></span>
+          <div><h2 id="planning-works">How planning works</h2>
+          <p>Start with what you want from the trip. We’ll work through the details together.</p></div>
+        </div>
+        <ol class="planner-grid">
+          <li><strong>Share your plans</strong><span>Tell us your dates, places, group size, and pace.</span></li>
+          <li><strong>We check what fits</strong><span>Our Kabul team reviews the route, timing, and current access.</span></li>
+          <li><strong>Get a proposal</strong><span>We send a suggested itinerary and a written quote.</span></li>
+          <li><strong>Refine the details</strong><span>We adjust the plan together before you confirm.</span></li>
+        </ol>
+      </section>
 
       <p>{journey?.description}</p>
 
@@ -73,4 +79,17 @@ const hero = journey?.hero_image_path || '/assets/images/experiences/activities/
   .cta-band p { color: rgba(255,255,255,.82); max-width: 52ch; margin: 0 auto 1.2rem; }
   .cta-note { font-size: .85rem !important; margin-top: 1rem !important; }
   .cta-note a { color: #d6a548; }
+
+  .planner-steps { margin: 1.75rem 0 1.65rem; }
+  .planner-intro { display:flex; gap:.9rem; align-items:center; margin-bottom:1rem; }
+  .planner-badge { width:3.2rem; height:3.2rem; flex:none; display:grid; place-items:center; border-radius:.8rem; background:#f4ead8; border:1px solid #e9dcc6; }
+  .planner-badge img { display:block; width:2rem; height:1.625rem; object-fit:contain; }
+  .cj-body .planner-intro h2 { color:#183128; margin:0; }
+  .planner-intro p { margin:.15rem 0 0; font-size:.93rem; }
+  .cj-body .planner-grid { list-style:none; margin:0; padding:0; grid-template-columns:1fr 1fr; gap:.65rem; counter-reset: plan-step; }
+  .planner-grid li { counter-increment:plan-step; position:relative; margin:0; min-width:0; padding:.8rem .8rem .8rem 2.9rem; background:var(--at-paper); border:1px solid #e8dece; border-radius:.8rem; }
+  .planner-grid li::before { content:counter(plan-step,decimal-leading-zero); position:absolute; left:.82rem; top:.95rem; color:#765218; font-size:.75rem; font-weight:850; }
+  .planner-grid li strong { display:block; color:#183128; font-size:.96rem; }
+  .planner-grid li span { display:block; font-size:.89rem; line-height:1.47; }
+  @media(max-width:590px) { .cj-body .planner-grid { grid-template-columns:1fr; } }
 </style>

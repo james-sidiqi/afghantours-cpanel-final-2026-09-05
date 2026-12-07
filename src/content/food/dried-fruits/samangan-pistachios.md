@@ -3,9 +3,14 @@ title: "Pistachios"
 slug: "samangan-pistachios"
 food_slug: "samangan-pistachios"
 category: "Dried Fruits"
-hero_image: "/assets/images/food/dried-fruits/samangan-pistachios/hero.webp"
-image: "/assets/images/food/dried-fruits/samangan-pistachios/hero.webp"
-card_image: "/assets/images/food/dried-fruits/samangan-pistachios/thumb.webp"
+hero_image: "/assets/images/food/dried-fruits/samangan-pistachios/pistachio-closeup-hero.webp"
+image: "/assets/images/food/dried-fruits/samangan-pistachios/pistachio-closeup-hero.webp"
+card_image: "/assets/images/food/dried-fruits/samangan-pistachios/pistachio-closeup-card.webp"
+gallery_images:
+  - "/assets/images/food/dried-fruits/samangan-pistachios/pistachio-market.webp"
+  - "/assets/images/food/dried-fruits/samangan-pistachios/badghis-pistachio-tree.webp"
+  - "/assets/images/food/dried-fruits/samangan-pistachios/gallery-01.webp"
+  - "/assets/images/food/dried-fruits/samangan-pistachios/gallery-02.webp"
 ---
 
 ### Pistachios

@@ -48,10 +48,10 @@
       "note": ""
     },
     "public/assets/images/attractions/nuristan-national-park/card.webp": {
-      "status": "approved",
+      "status": "omit",
       "sha256": "4391209e70d1b05f285a804b9520155d0e692c051176e19db27ddad02f063cea",
       "git_blob": "08696009d42ce11348b14115c3fa12bcd5974132",
-      "note": ""
+      "note": "Owner Finder review 2026-12-06; prior bytes preserved."
     },
     "public/assets/images/attractions/qargha-lake/gallery-5.webp": {
       "status": "approved",
@@ -348,22 +348,24 @@
     "public/assets/images/attractions/wakhan-corridor/gallery/gallery-02.webp": {
       "status": "approved",
       "sha256": "4379765c508c1759bfec5e07aa8e903c4f9966f15087c46972c3e626c4bf0720",
-      "note": "Active gallery placement of public/assets/images/attractions/wakhan-corridor/gallery-1.webp"
+      "note": "Owner Finder review 2026-12-06.",
+      "git_blob": ""
     },
     "public/assets/images/attractions/wakhan-corridor/gallery/gallery-07.webp": {
       "status": "approved",
       "sha256": "a94bf9a74a5df4f4cece61c9026bf54b2007ed641433f5122b1b6a0716e4284c",
-      "note": "Active gallery placement of public/assets/images/attractions/wakhan-corridor/gallery-2.webp"
+      "note": "Owner Finder review 2026-12-06.",
+      "git_blob": ""
     },
     "public/assets/images/attractions/wardak-highlands/gallery/gallery-03.webp": {
-      "status": "approved",
+      "status": "omit",
       "sha256": "becadf8117ae7ee185c43d71fa80bf1a0da24de8e0988e2bc1e93f623aad47e2",
-      "note": "Active gallery placement of public/assets/images/attractions/wardak-highlands/gallery-1.webp"
+      "note": "Owner Finder review 2026-12-06; prior bytes preserved."
     },
     "public/assets/images/attractions/wardak-highlands/gallery/gallery-04.webp": {
-      "status": "approved",
+      "status": "omit",
       "sha256": "f11c8618ba952d28a171760fda4c119663ba5c578836b812a2373572054bd414",
-      "note": "Active gallery placement of public/assets/images/attractions/wardak-highlands/gallery-2.webp"
+      "note": "Owner Finder review 2026-12-06; prior bytes preserved."
     },
     "unpublished-assets/originals/owner-approved-20261201/veterans-contractors-diplomats/return.jpg": {
       "status": "approved",

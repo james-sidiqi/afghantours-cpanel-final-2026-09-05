@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { borderCrossings } from '../../lib/borderCrossings';
+---
+<BaseLayout title="Afghanistan Land Border Crossings | AfghanTours" description="Photos and reference locations for selected land border crossings into Afghanistan.">
+  <main class="bg-stone-50 py-16 text-stone-950">
+    <div class="mx-auto max-w-6xl px-6">
+      <a class="text-sm font-bold text-emerald-800 underline" href="/visa-entry/">Visa &amp; Entry Guide</a>
+      <h1 class="editorial-title mt-3 text-4xl font-black md:text-5xl">Land Border Crossings</h1>
+      <p class="mt-5 max-w-3xl text-lg leading-8 text-stone-700">Photos and map references for four land gateways. These pages do not confirm that a crossing is open, that a visa will be accepted, or that foreign travelers may use it. Check current requirements before making travel plans.</p>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2">
+        {borderCrossings.map(crossing => (
+          <a href={crossing.url} class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm hover:border-amber-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-800">
+            {crossing.image && <img class="aspect-video w-full object-cover" src={crossing.image} alt="" width={crossing.width} height={crossing.height} loading="lazy" decoding="async" />}
+            <div class="p-6">
+              <p class="text-sm font-semibold text-emerald-800">{crossing.province} · {crossing.country} border</p>
+              <h2 class="mt-1 text-2xl font-black">{crossing.name}</h2>
+            </div>
+          </a>
+        ))}
+      </div>
+      <p class="mt-10"><a class="font-bold text-emerald-800 underline" href="/contact/">Contact AfghanTours about your planned route</a></p>
+    </div>
+  </main>
+</BaseLayout>

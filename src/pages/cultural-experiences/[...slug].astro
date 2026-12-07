@@ -271,7 +271,7 @@ const standardGalleryFiles = !curatedGallery && fs.existsSync(standardGalleryDis
   : [];
 const galleryImages = (standardGalleryFiles.length && standardGalleryFiles.every(name => /^gallery-\d{2,}\.webp$/i.test(name))
   ? standardGalleryFiles.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(name=>standardGalleryFolder+name).filter(src=>!galleryExclude.has(src) && !isRejectedFor(`cultural:${slug}`, src))
-  : distinctImages.slice(0,9)
+  : distinctImages.slice(0, data.gallery_limit ?? 9)
   ).filter((src) => !heroImage || (src !== heroImage && imageSha256(src) !== imageSha256(heroImage)));
 
 

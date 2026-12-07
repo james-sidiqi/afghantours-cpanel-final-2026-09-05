@@ -1,0 +1,15 @@
+---
+interface Props { initialScope?: string; title?: string }
+const { initialScope = 'country', title = 'Explore Afghanistan' } = Astro.props;
+const url = '/maplibre-explorer/index.html?scope=' + encodeURIComponent(initialScope);
+---
+<section class="maplibre-explorer" aria-label={title}>
+  <iframe data-hide-whatsapp data-afghantours-map-frame title={title} src={url} loading="lazy" referrerpolicy="same-origin" allow="fullscreen"></iframe>
+  <p><a href={url} target="_blank" rel="noopener">Open the map on its own</a></p>
+</section>
+<style>
+.maplibre-explorer { max-width: 1280px; margin: 0 auto; }
+iframe { width: 100%; height: clamp(570px, 82dvh, 780px); display: block; border: 1px solid #e4ddcf; border-radius: 16px; background: #fbf6ed; }
+p { text-align: right; font-size: .86rem; margin: .55rem .3rem 0; }
+@media (max-width:720px) { iframe { height: max(480px,78dvh); border-radius:12px; } }
+</style>

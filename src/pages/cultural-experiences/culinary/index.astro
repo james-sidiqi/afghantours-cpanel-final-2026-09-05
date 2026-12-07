@@ -81,11 +81,19 @@ const items = csvItems.map((row) => {
         ))}
       </div>
     </div>
-    <section class="culin-food-band">
-      <p>Food &amp; Culture</p>
-      <h2>Dishes, produce and regional harvests.</h2>
-      <span>Culinary experiences include Afghanistan’s food and culture notes: traditional dishes, tea, markets, produce and dried fruits, connected to the places travelers actually visit.</span>
-      <a href="/food-culture/">Explore Food &amp; Culture notes →</a>
+    <section class="culin-food-band" id="food-and-culture">
+      <div class="culin-food-band-copy">
+        <p>Food &amp; Culture</p>
+        <h2>Dishes, produce and regional harvests.</h2>
+        <span>Culinary experiences include Afghanistan’s food and culture notes: traditional dishes, tea, markets, produce and dried fruits, connected to the places travelers actually visit.</span>
+        <a href="/food-culture/">Explore Food &amp; Culture notes →</a>
+      </div>
+      <img class="culin-food-band-image"
+        src="/assets/images/experiences/food-culture-shared-meal.webp"
+        srcset="/assets/images/experiences/food-culture-shared-meal-640w.webp 640w, /assets/images/experiences/food-culture-shared-meal.webp 1132w"
+        sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1212px) 74vw, 875px"
+        width="1132" height="597" loading="lazy" decoding="async"
+        alt="A group gathered outdoors around a spread of flatbread, fruit and shared dishes." />
     </section>
   </div>
 </BaseLayout>
@@ -256,9 +264,48 @@ const items = csvItems.map((row) => {
     .culin-index-copy strong { margin-top: .4rem; font-size: .76rem; }
   }
 
-  .culin-food-band { width: min(1180px, calc(100% - 2rem)); margin: 0 auto 3rem; padding: 1.75rem 1.5rem; border: 1px solid #e4dbcb; border-radius: 13px; background: #fffdf8; }
-  .culin-food-band p { margin: 0; color: #9c620d; font-size: .72rem; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; }
-  .culin-food-band h2 { margin: .45rem 0 .7rem; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; }
-  .culin-food-band span { display: block; max-width: 60ch; line-height: 1.6; color: #485a58; }
-  .culin-food-band a { display: inline-block; margin-top: 1rem; color: #9c620d; font-weight: 800; text-decoration: none; }
+  .culin-food-band {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    align-items: center;
+    min-height: clamp(21rem, 34vw, 27rem);
+    width: min(1180px, calc(100% - 2rem));
+    margin: 1.5rem auto 3rem;
+    border: 1px solid rgba(218, 169, 77, .28);
+    border-radius: 13px;
+    background: #06110d;
+    color: #fff8ed;
+    scroll-margin-top: 7rem;
+  }
+  .culin-food-band-image {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 74%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 56% 24%;
+    z-index: -2;
+  }
+  .culin-food-band::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, #06110d 0%, rgba(5, 14, 11, .97) 28%, rgba(5, 14, 11, .86) 47%, rgba(5, 14, 11, .37) 75%, rgba(5, 14, 11, .30) 100%);
+  }
+  .culin-food-band-copy { width: min(55%, 39rem); padding: clamp(1.5rem, 4vw, 4rem); }
+  .culin-food-band p { margin: 0; color: #e0ad4a; font-size: .72rem; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; }
+  .culin-food-band h2 { margin: .45rem 0 .7rem; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.6rem, 3vw, 2.7rem); line-height: 1.15; }
+  .culin-food-band span { display: block; max-width: 52ch; line-height: 1.6; color: #efe7d8; }
+  .culin-food-band a { display: inline-block; margin-top: 1rem; color: #f1c56b; font-weight: 800; text-decoration: underline; text-underline-offset: .23em; }
+  .culin-food-band a:focus-visible { outline: 2px solid #f1c56b; outline-offset: 5px; }
+  @media (max-width: 760px) {
+    .culin-food-band { min-height: 26rem; align-items: end; }
+    .culin-food-band-image { width: 100%; object-position: 58% 33%; }
+    .culin-food-band::before { background: linear-gradient(180deg, rgba(5, 14, 11, .16) 0%, rgba(5, 14, 11, .38) 32%, rgba(5, 14, 11, .92) 58%, #06110d 100%); }
+    .culin-food-band-copy { width: 100%; padding: 9rem 1.25rem 1.6rem; }
+  }
 </style>

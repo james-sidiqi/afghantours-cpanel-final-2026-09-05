@@ -7,7 +7,7 @@ experience_type: "Food & Culture Experience"
 hero_image: "/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/hero.webp"
 image: "/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/hero.webp"
 card_image: "/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/hero.webp"
-gallery_images: ["/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/gallery-01.webp", "/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/gallery-02.webp", "/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/gallery-03.webp", "/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/gallery/gallery-04.webp"]
+gallery_images: ["/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/pine-nuts-in-shell.webp", "/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/shelled-pine-nuts.webp", "/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/gallery-01.webp", "/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/gallery-02.webp", "/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/gallery-03.webp", "/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/gallery/gallery-04.webp"]
 provinces: ["Paktia"]
 paired_foods: ["Pine Nuts", "Green Tea"]
 best_season: "Autumn harvest / market season"

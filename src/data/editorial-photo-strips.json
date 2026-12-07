@@ -1,0 +1,38 @@
+{
+  "herat": [
+    {
+      "src": "/assets/images/provinces/herat/editorial/pul-e-malan.webp",
+      "alt": "The arches of Pul-e Malan crossing a wide riverbed in Herat",
+      "caption": "Pul-e Malan"
+    },
+    {
+      "src": "/assets/images/attractions/khwaja-abdullah-ansari-shrine/gallery-02.webp",
+      "alt": "Courtyard and tiled entrance of the Khwaja Abdullah Ansari Shrine",
+      "caption": "Khwaja Abdullah Ansari Shrine"
+    }
+  ],
+  "balkh": [
+    {
+      "src": "/assets/images/provinces/balkh/editorial/sheep-herd-panorama.webp",
+      "alt": "A wide view of a sheep herd on the Balkh plain",
+      "caption": "Sheep grazing on the Balkh plain"
+    }
+  ],
+  "afghanTable": [
+    {
+      "src": "/assets/images/page-assets/food-culture/local-restaurant-platter.webp",
+      "alt": "A restaurant platter with salad and assorted sides",
+      "caption": "A spread at a local restaurant"
+    },
+    {
+      "src": "/assets/images/page-assets/food-culture/kabob-with-naan.webp",
+      "alt": "Grilled skewers served with naan, vegetables and sides",
+      "caption": "Kabob and naan"
+    },
+    {
+      "src": "/assets/images/page-assets/food-culture/orchard-apple-harvest.webp",
+      "alt": "Freshly gathered apples between orchard trees",
+      "caption": "Apples at harvest"
+    }
+  ]
+}

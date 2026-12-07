@@ -1,0 +1,310 @@
+'use strict';
+const D=window.afghanToursCatalog;
+const Q=id=>document.getElementById(id);
+const byHub=Q('hub'), query=Q('query'), category=Q('category'), cards=Q('cards'), statusBox=Q('map-status');
+const small=matchMedia('(max-width:720px)'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const country=[[60.35,29.25],[75.15,38.75]];
+const countryViewport=[[57.8,12],[77.7,53]];
+const requested=new URLSearchParams(location.search).get('scope');
+let nationalLabels=[], nationalRing=[];
+let activeHub='BMYC', provinceShapes=null, regionShapes=null, filtered=[], selected=null, map, ready=false, markers=new Map(), rows=new Map(), skipUntil=0, scrollTimer;
+const pageOrigin=['4333','4334'].includes(location.port)?'http://'+location.hostname+':4332':location.origin;
+for(const [label,rows] of [['Travel hubs',Object.entries(D.hubs).map(([id,h])=>[id,h.place.name])],['Regions',Object.entries(D.regions).map(([id,r])=>['region-'+id,r.name])],['Provinces',Object.entries(D.provinces).map(([id,p])=>['province-'+id,p.name]).sort((a,b)=>a[1].localeCompare(b[1]))]]){
+ const g=document.createElement('optgroup');g.label=label;for(const [id,n] of rows)g.append(new Option(n,id));byHub.append(g);
+}
+const type=()=>activeHub==='country'?'country':activeHub.startsWith('province-')?'province':activeHub.startsWith('region-')?'region':'hub';
+const key=()=>activeHub.slice(activeHub.indexOf('-')+1);
+const allowed=()=>type()==='province'?[key()]:type()==='region'?(D.regions[key()]?.codes??[]):null;
+const title=()=>type()==='country'?'Afghanistan':type()==='hub'?D.hubs[activeHub].place.name.replace(/ City$/,''):type()==='province'?D.provinces[key()].name:D.regions[key()].name;
+function valid(id){return id==='country'||!!D.hubs[id]||id?.startsWith('province-')&&!!D.provinces[id.slice(9)]||id?.startsWith('region-')&&!!D.regions[id.slice(7)];}
+if(valid(requested))activeHub=requested;
+byHub.value=activeHub;
+const regions=Object.values(D.regions), provinces=Object.values(D.provinces).sort((a,b)=>a.name.localeCompare(b.name)), hubs=Object.values(D.hubs).map(h=>h.place);
+const current=(search=false)=>{
+ if(type()==='country')return search?[...regions,...provinces,...hubs,...D.points]:[...regions,...hubs];
+ if(type()==='hub')return D.hubs[activeHub].places;
+ const ids=allowed(), points=D.points.filter(p=>ids.includes(p.province));
+ return type()==='region'?[...provinces.filter(p=>ids.includes(p.id.slice(9))),...points]:points;
+};
+function setCategories(){
+ category.replaceChildren(new Option('All categories',''));
+ [...new Set(current(true).map(p=>p.category))].sort().forEach(s=>category.add(new Option(s,s)));
+}
+function node(tag,cls,content){const n=document.createElement(tag);if(cls)n.className=cls;if(content)n.textContent=content;return n;}
+function showCards(){
+ const phrase=query.value.trim().toLowerCase();
+ filtered=current(Boolean(phrase||category.value)).filter(p=>(!category.value||p.category===category.value)&&(!phrase||[p.name,p.description,p.category,p.province&&D.provinces[p.province]?.name].some(t=>String(t||'').toLowerCase().includes(phrase))));
+ if(!filtered.some(p=>p.id===selected))selected=filtered[0]?.id??null;
+ rows.clear();cards.replaceChildren();
+ filtered.forEach((p,i)=>{
+  const row=node('article','card');row.dataset.id=p.id;
+  const select=node('button','card-select');select.type='button';select.addEventListener('click',()=>p.kind==='area'?changeHub(p.id):p.kind==='hub'?changeHub(p.id):selectPlace(p.id,true,'focus'));
+  const img=p.image?node('img'):node('span','no-photo','No photo');if(p.image){img.src=p.image;img.alt='';img.loading=i<2?'eager':'lazy';img.decoding='async';img.addEventListener('error',()=>{img.replaceWith(node('span','no-photo','No photo'));});}
+  const copy=node('span','card-copy');copy.append(node('strong','',p.name),node('small','',p.category),node('em','',p.description));
+  select.append(img,copy);row.append(select);
+  if(p.kind==='area'||p.kind==='hub'){
+  const drill=node('button','place-link outline-link','Explore on map →');drill.type='button';drill.addEventListener('click',()=>changeHub(p.id));row.append(drill);
+  if(p.url){const detail=node('a','place-link area-guide','Read guide ↗');detail.href=pageOrigin+p.url;detail.target='_blank';detail.rel='noopener';row.append(detail);}
+ }else if(p.kind==='office'){
+  const details=node('a','place-link outline-link','Office details ↗');details.href=pageOrigin+p.url;details.target='_blank';details.rel='noopener';row.append(details);
+  const directions=node('a','place-link area-guide','Get directions ↗');directions.href=p.directions;directions.target='_blank';directions.rel='noopener';row.append(directions);
+ }else if(p.url){
+  const detail=node('a','place-link','View place ↗');detail.href=pageOrigin+p.url;detail.target='_blank';detail.rel='noopener';row.append(detail);
+ }
+  rows.set(p.id,row);cards.append(row);
+ });
+ Q('empty').hidden=filtered.length>0;
+ Q('scope').textContent={country:'Country',hub:'Travel hub',province:'Province',region:'Region'}[type()];
+ Q('heading').textContent=(type()==='country'?'Explore ':'Discover ')+title();
+ cards.scrollTop=0;cards.scrollLeft=0;refreshMarkers();paint();layoutNationalLabels();
+}
+function paint(){
+ for(const [id,row] of rows){
+  row.classList.toggle('active',id===selected);row.firstElementChild.setAttribute('aria-pressed',String(id===selected));
+ }
+ for(const [id,m] of markers){
+  m.getElement().setAttribute('aria-pressed',String(id===selected));
+ }
+ const i=filtered.findIndex(p=>p.id===selected);
+ Q('prev').disabled=i<1;Q('next').disabled=i<0||i>=filtered.length-1;
+}
+function scrollCard(id){
+ const target=rows.get(id);if(!target)return;
+ if(small.matches){
+  skipUntil=performance.now()+600;
+  const x=target.offsetLeft-cards.offsetLeft-(cards.clientWidth-target.offsetWidth)/2;
+  cards.scrollTo({left:Math.max(0,x),behavior:reduced.matches?'instant':'smooth'});
+ }else{
+  const y=target.getBoundingClientRect().top-cards.getBoundingClientRect().top;
+  if(y<0||y+target.offsetHeight>cards.clientHeight)cards.scrollTo({top:cards.scrollTop+y,behavior:reduced.matches?'instant':'smooth'});
+ }
+}
+function selectPlace(id,scroll,focus){
+ const p=filtered.find(q=>q.id===id);if(!p)return;
+ const changed=selected!==id;selected=id;paint();if(scroll)scrollCard(id);
+ if(ready&&focus&&p.kind!=='area'&&(changed||scroll)){
+  const max=activeHub==='country'?6.2:11.8;
+  if(activeHub==='country'){
+   map.easeTo({center:p.coords,zoom:Math.min(Math.max(map.getZoom(),5.5),max),duration:reduced.matches?0:420});
+  }else{
+   map.easeTo({center:p.coords,zoom:Math.min(Math.max(map.getZoom(),9.2),max),padding:small.matches?{top:110,bottom:175,left:0,right:0}:0,duration:reduced.matches?0:420});
+  }
+ }
+}
+function changeHub(id){
+ if(!valid(id))return;
+ byHub.value=id;activeHub=id;query.value='';selected=null;setCategories();showCards();frame();
+}
+function refreshMarkers(){
+ for(const m of markers.values())m.remove(); markers.clear();
+ if(!ready)return;
+ for(const p of filtered){
+  if(p.kind==='area'||!p.icon)continue;
+  const el=node('button','pin');el.type='button';el.title=p.name;el.setAttribute('aria-label',p.name);
+  const im=node('img');im.src=p.icon;im.alt='';el.append(im);
+  el.addEventListener('click',e=>{e.stopPropagation();selectPlace(p.id,true,'focus');});
+  const m=new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat(p.coords).addTo(map);el.setAttribute('aria-label',p.name);markers.set(p.id,m);
+ }
+}
+// Derive the exterior and shared seams from the exact same polygons used for
+// province selection. Never trace a separately simplified national boundary.
+function nationalGeometry(shapes){
+ const edges=new Map();
+ const pos=k=>k.split(',').map(Number);
+ for(const f of shapes.features)for(const ring of f.geometry.coordinates)for(let i=1;i<ring.length;i++){
+  const [a,b]=[ring[i-1].join(','),ring[i].join(',')].sort();
+  if(a===b)continue;
+  const k=a+'|'+b, edge=edges.get(k);
+  if(edge)edge.count++;else edges.set(k,{a,b,count:1});
+ }
+ const buildLines=segments=>{
+  const neighbors=new Map(), remaining=new Set();
+  const id=(a,b)=>a<b?a+'|'+b:b+'|'+a;
+  for(const {a,b} of segments){
+   if(!neighbors.has(a))neighbors.set(a,[]);if(!neighbors.has(b))neighbors.set(b,[]);
+   neighbors.get(a).push(b);neighbors.get(b).push(a);remaining.add(id(a,b));
+  }
+  const paths=[];
+  function trace(start,next){
+   const line=[start];let node=start;
+   while(remaining.delete(id(node,next))){
+    line.push(next);node=next;
+    if(neighbors.get(node).length!==2)break;
+    next=neighbors.get(node).find(n=>remaining.has(id(node,n)));if(next===undefined)break;
+   }
+   paths.push(line.map(pos));
+  }
+  for(const [a,list] of neighbors)if(list.length!==2)for(const b of list)if(remaining.has(id(a,b)))trace(a,b);
+  for(const {a,b} of segments)if(remaining.has(id(a,b)))trace(a,b);
+  return paths;
+ };
+ const values=[...edges.values()];
+ const exterior=buildLines(values.filter(e=>e.count===1));
+ const area=ring=>ring.reduce((sum,p,i)=>i?sum+ring[i-1][0]*p[1]-p[0]*ring[i-1][1]:sum,0);
+ exterior.sort((a,b)=>Math.abs(area(b))-Math.abs(area(a)));
+ const [ring,...internal]=exterior;
+ if(!ring||String(ring[0])!==String(ring.at(-1)))throw new Error('National boundary does not form a closed ring');
+ // Some interior seams use different vertex spacing on either side.
+ // Keep the surveyed seam, but never punch slivers through the solid fill.
+ if(area(ring)<0)ring.reverse();
+ return {outline:{type:'Polygon',coordinates:[ring]},seams:{type:'MultiLineString',coordinates:[...buildLines(values.filter(e=>e.count===2)),...internal]}};
+}
+function nationalMode(){
+ const on=type()==='country';
+ for(const name of ['national-backdrop','national-land','national-seams','national-border']){
+  if(map.getLayer(name))map.setLayoutProperty(name,'visibility',on?'visible':'none');
+ }
+ for(const name of ['afghan-outside','afghan-border','province-outline','region-outline']){
+  if(map.getLayer(name))map.setLayoutProperty(name,'visibility',on?'none':'visible');
+ }
+ layoutNationalLabels();
+}
+function layoutNationalLabels(){
+ if(!ready||!nationalLabels.length)return;
+ const on=type()==='country';
+ const container=map.getContainer();
+ const rejects=[...markers.entries()].map(([id,m])=>{
+  const p=map.project(m.getLngLat()), selectedPin=id===selected;
+  return [p.x-(selectedPin?24:19),p.y-(selectedPin?52:43),p.x+(selectedPin?24:19),p.y+3];
+ });
+ const inside=(x,y,ring)=>{
+  let hit=false;
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+   const a=ring[i],b=ring[j];
+   if((a.y>y)!==(b.y>y)&&x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)hit=!hit;
+  }
+  return hit;
+ };
+ const nationwide=on&&small.matches?nationalRing.map(p=>map.project(p)):null;
+ for(const {el,coords,ring} of nationalLabels){
+  el.hidden=!on;if(!on)continue;
+  const polygon=ring.map(p=>map.project(p));
+  const xs=polygon.map(p=>p.x), ys=polygon.map(p=>p.y);
+  const w=el.offsetWidth/2+3,h=el.offsetHeight/2+2;
+  const loX=Math.min(...xs)+(nationwide?0:w), hiX=Math.max(...xs)-(nationwide?0:w), loY=Math.min(...ys)+(nationwide?0:h), hiY=Math.max(...ys)-(nationwide?0:h);
+  if(loX>hiX||loY>hiY){el.hidden=true;continue;}
+  const anchor=map.project(coords);
+  const base=[Math.min(hiX,Math.max(loX,anchor.x)),Math.min(hiY,Math.max(loY,anchor.y))];
+  const offsets=[[0,0],[0,11],[0,-11],[-12,0],[12,0],[-12,11],[12,11],[-12,-11],[12,-11],[0,22],[0,-22],[-25,0],[25,0],[-27,15],[27,15],[-27,-15],[27,-15]];
+  const box=offsets.map(([dx,dy])=>[base[0]+dx-w,base[1]+dy-h,base[0]+dx+w,base[1]+dy+h]).find(([l,t,r,b])=>
+   l>=8&&r<=container.clientWidth-8&&t>=(small.matches?125:8)&&b<=container.clientHeight-(small.matches?180:8)&&
+   !rejects.some(z=>l<z[2]&&r>z[0]&&t<z[3]&&b>z[1])&&
+   (!nationwide||inside((l+r)/2,(t+b)/2,polygon))&&
+   [[l,t],[l,b],[r,t],[r,b]].every(([x,y])=>inside(x,y,nationwide||polygon))
+  );
+  if(!box){el.hidden=true;continue;}
+  el.style.transform='translate('+Math.round(box[0]+3)+'px,'+Math.round(box[1]+2)+'px)';
+  rejects.push(box);
+ }
+}
+function frame(){
+ if(!ready)return;
+ map.stop();map.setMinZoom(3.2);map.setPadding({top:0,bottom:0,left:0,right:0});map.setMaxBounds(countryViewport);
+ const codes=allowed();
+ if(map.getLayer('outside-scope')){
+   map.setFilter('outside-scope',codes?['!', ['in', ['get','province_code'],['literal',codes]]]:['==',['get','province_code'],'__none__']);
+ }
+ if(map.getLayer('province-outline'))map.setPaintProperty('province-outline','line-opacity',.33);
+ nationalMode();
+ if(activeHub==='country'){
+  map.dragPan.disable();map.fitBounds(country,{padding:small.matches?{top:142,bottom:205,left:14,right:14}:40,duration:0,maxZoom:6.3});map.setMinZoom(map.getZoom());return;
+ }
+ map.dragPan.enable();
+ let points=type()==='hub'?current().map(p=>p.coords).concat([D.hubs[activeHub].place.coords]):[];
+ if(codes&&provinceShapes){
+  for(const f of provinceShapes.features)if(codes.includes(f.properties.province_code)){
+   const visit=a=>Array.isArray(a)&&typeof a[0]==='number'?points.push(a):a?.forEach?.(visit);
+   visit(f.geometry.coordinates);
+  }
+ }
+ if(!points.length)points=current().map(p=>p.coords);
+ if(!points.length&&type()==='province'&&D.provinces[key()].coords.every(Number.isFinite))points=[D.provinces[key()].coords];
+ if(!points.length){map.fitBounds(country,{padding:40,duration:0});return;}
+ let lo=[Math.min(...points.map(p=>p[0])),Math.min(...points.map(p=>p[1]))],hi=[Math.max(...points.map(p=>p[0])),Math.max(...points.map(p=>p[1]))];
+ const pad=(a,b,d)=>Math.max((b-a)*d,.18);
+ const a=pad(lo[0],hi[0],.48), c=pad(lo[1],hi[1],.55);
+ map.fitBounds([lo,hi],{padding:small.matches?{top:150,bottom:200,left:30,right:40}:85,maxZoom:10.5,duration:0});
+ map.setMaxBounds([[Math.max(country[0][0],lo[0]-a),Math.max(country[0][1],lo[1]-c)],[Math.min(country[1][0],hi[0]+a),Math.min(country[1][1],hi[1]+c)]]);
+}
+const step=delta=>{const i=filtered.findIndex(p=>p.id===selected)+delta;if(filtered[i])selectPlace(filtered[i].id,true,'focus');};
+byHub.addEventListener('change',()=>changeHub(byHub.value));
+const filters=Q('toggle-filters'), extras=Q('filter-box');
+filters.addEventListener('click',()=>{
+ let expanded=filters.getAttribute('aria-expanded')==='true';
+ filters.setAttribute('aria-expanded',String(!expanded));extras.classList.toggle('filters-open',!expanded);
+});
+window.addEventListener('message',e=>{
+ if(e.source!==parent||e.origin!==location.origin||e.data?.kind!=='afghantours:focus-province')return;
+ const match=provinces.find(p=>p.slug===e.data.slug);if(match)changeHub(match.id);
+});
+query.addEventListener('input',showCards);category.addEventListener('change',showCards);
+Q('clear-explorer-filters').addEventListener('click',()=>{query.value='';category.value='';showCards();query.focus({preventScroll:true});});
+Q('prev').onclick=()=>step(-1);Q('next').onclick=()=>step(1);
+Q('zoom-in').onclick=()=>ready&&map.zoomIn();Q('zoom-out').onclick=()=>ready&&map.zoomOut();Q('reset').onclick=()=>{if(type()==='country'){query.value='';showCards();frame();}else changeHub('country');};
+cards.addEventListener('scroll',()=>{
+ if(!small.matches||performance.now()<skipUntil)return;
+ clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{
+  if(performance.now()<skipUntil)return;
+  const center=cards.getBoundingClientRect().left+cards.clientWidth/2;
+  let nearest=null, best=Infinity;
+  for(const [id,r] of rows){const b=r.getBoundingClientRect(), dist=Math.abs((b.left+b.right)/2-center);if(dist<best){best=dist;nearest=id;}}
+  if(nearest)selectPlace(nearest,false,'focus');
+ },120);
+},{passive:true});
+function controls(enabled){['zoom-in','zoom-out','reset'].forEach(id=>Q(id).disabled=!enabled);}
+function appFallback(){statusBox.hidden=false;statusBox.textContent='Map unavailable. You can still browse the places and photos.';controls(false);}
+controls(false);setCategories();showCards();
+try{
+ const outside=[[-179.99,-84.9],[179.99,-84.9],[179.99,84.9],[-179.99,84.9],[-179.99,-84.9]];
+ let outline=D.boundary.coordinates[0].slice();
+ const area=outline.reduce((s,p,i)=>i?s+outline[i-1][0]*p[1]-p[0]*outline[i-1][1]:s,0);
+ if(area>0)outline.reverse();
+ map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:D.hubs.BMYC.place.coords,zoom:6.5,minZoom:3.2,maxZoom:12.5,maxBounds:countryViewport,pitch:0,maxPitch:0,bearing:0,dragRotate:false,touchPitch:false,scrollZoom:false,attributionControl:false,keyboard:false,renderWorldCopies:false,cooperativeGestures:true});
+ map.touchZoomRotate.disableRotation();
+ const timer=setTimeout(()=>{if(!ready)appFallback()},9000);
+ Promise.all(['afghantours-provinces.geojson','afghantours-regions.geojson'].map(n=>fetch('./shapes/'+n).then(r=>{if(!r.ok)throw new Error(n);return r.json();}))).then(([p,r])=>{
+  provinceShapes=p;regionShapes=r;if(ready){addBoundaries();frame();}
+ }).catch(()=>{statusBox.hidden=false;statusBox.textContent='Province outlines are unavailable. Photos and location pins still work.';});
+ function addBoundaries(){
+  if(!provinceShapes||map.getSource('provinces'))return;
+  map.addSource('provinces',{type:'geojson',data:provinceShapes});
+  map.addLayer({id:'outside-scope',type:'fill',source:'provinces',filter:['==',['get','province_code'],'__none__'],paint:{'fill-color':'#9faaa5','fill-opacity':.72}});
+  map.addLayer({id:'province-outline',type:'line',source:'provinces',paint:{'line-color':'#748578','line-width':1,'line-opacity':.58}});
+  map.addLayer({id:'province-click-area',type:'fill',source:'provinces',paint:{'fill-color':'#1c3b2e','fill-opacity':0}});
+  if(regionShapes){
+   map.addSource('regions',{type:'geojson',data:regionShapes});
+   map.addLayer({id:'region-outline',type:'line',source:'regions',paint:{'line-color':'#537162','line-width':1.35,'line-opacity':.62}});
+  }
+  const {outline,seams}=nationalGeometry(provinceShapes);nationalRing=outline.coordinates[0];
+  const feature=geometry=>({type:'Feature',properties:{},geometry});
+  map.addSource('national-footprint',{type:'geojson',data:feature(outline),tolerance:0});
+  map.addSource('national-province-seams',{type:'geojson',data:feature(seams),tolerance:0});
+  map.addLayer({id:'national-land',type:'fill',source:'national-footprint',paint:{'fill-color':'#f2e9d8','fill-opacity':1}});
+  map.addLayer({id:'national-seams',type:'line',source:'national-province-seams',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#687c6c','line-width':['interpolate',['linear'],['zoom'],3.2,.8,8,1.55],'line-opacity':1}});
+  map.addLayer({id:'national-border',type:'line',source:'national-footprint',layout:{'line-join':'round'},paint:{'line-color':'#a0ad97','line-width':1.45,'line-opacity':1}});
+  const labels=node('div','national-labels');labels.setAttribute('aria-hidden','true');map.getCanvas().after(labels);
+  nationalLabels=provinceShapes.features.slice().sort((a,b)=>{
+   const size=f=>Math.abs(f.geometry.coordinates[0].reduce((sum,p,i,ring)=>i?sum+ring[i-1][0]*p[1]-p[0]*ring[i-1][1]:sum,0));
+   return size(b)-size(a);
+  }).flatMap(f=>{
+   const p=D.provinces[f.properties.province_code];
+   if(!p?.coords?.every(Number.isFinite))return [];
+   const el=node('span','national-label',p.name);el.hidden=true;labels.append(el);return [{el,coords:p.coords,ring:f.geometry.coordinates[0]}];
+  });
+  map.on('move',layoutNationalLabels);
+  map.on('click','province-click-area' ,e=>{if(['country','region'].includes(type())&&e.features?.[0]&&(!allowed()||allowed().includes(e.features[0].properties.province_code)))changeHub('province-'+e.features[0].properties.province_code);});
+  map.on('mousemove','province-click-area',()=>{map.getCanvas().style.cursor=['country','region'].includes(type())?'pointer':'';});
+  map.on('mouseleave','province-click-area',()=>{map.getCanvas().style.cursor='';});
+ }
+ map.once('load',()=>{
+  clearTimeout(timer);
+  map.addSource('afghan-mask',{type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[outside,outline]}}});
+  map.addLayer({id:'afghan-outside',type:'fill',source:'afghan-mask',paint:{'fill-color':'#182923','fill-opacity':1}});
+  map.addSource('afghan-outline',{type:'geojson',data:{type:'Feature',properties:{},geometry:D.boundary}});
+  map.addLayer({id:'afghan-border',type:'line',source:'afghan-outline',paint:{'line-color':'#879789','line-width':1.15}});
+  // The opaque backdrop sits above *all* basemap layers, so basemap labels,
+  // roads, and mismatched border geometry cannot leak through at any zoom.
+  map.addLayer({id:'national-backdrop',type:'background',layout:{visibility:type()==='country'?'visible':'none'},paint:{'background-color':'#182923','background-opacity':1}});
+  ready=true;statusBox.hidden=true;controls(true);addBoundaries();refreshMarkers();paint();frame();
+ });
+}catch(e){appFallback();}

@@ -6,6 +6,7 @@ section: food_content
 save_to: src/content/food/dishes/bolani.md
 hero_image: "/assets/images/food/dishes/bolani/hero.webp"
 image: "/assets/images/food/dishes/bolani/hero.webp"
+gallery_images: ["/assets/images/food/dishes/bolani/bolani-dough-preparation.webp", "/assets/images/food/dishes/bolani/gallery/gallery-01.webp", "/assets/images/food/dishes/bolani/gallery/gallery-02.webp", "/assets/images/food/dishes/bolani/gallery/gallery-03.webp", "/assets/images/food/dishes/bolani/gallery/gallery-04.webp", "/assets/images/food/dishes/bolani/gallery/gallery-05.webp", "/assets/images/food/dishes/bolani/gallery/gallery-06.webp", "/assets/images/food/dishes/bolani/gallery/gallery-07.webp", "/assets/images/food/dishes/bolani/gallery/gallery-08.webp"]
 ---
 
 ### Overview

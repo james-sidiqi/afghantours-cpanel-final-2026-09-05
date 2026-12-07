@@ -174,7 +174,8 @@ const HERO_FOCUS = { '/assets/images/food/produce/kandahar-grapes/hero.webp': '5
 // The watermelon source photo was rejected by the owner as non-Afghan.
 // Bypass dedicated folders and frontmatter image paths to avoid reintroducing it.
 const heroImage =
-  [dedicatedHero, data.hero_image, data.image, '/assets/images/heroes/food-and-culture/hero.webp']
+  // Pistachios has a curated, owner-approved hero newer than the legacy folder image.
+  [sourceFoodPath === 'dried-fruits/samangan-pistachios' && publicAssetExists(data.hero_image) ? data.hero_image : '', dedicatedHero, data.hero_image, data.image, '/assets/images/heroes/food-and-culture/hero.webp']
     .find((src) => src && !isRejectedImage(src));
 
 const categoryLabels: Record<string, string> = {
@@ -641,12 +642,12 @@ const contactHref = buildInquiryHref({
                 index === 0 && galleryImages.length >= 3 && 'food-gallery-featured',
               ]}
               data-food-image={src}
-              data-food-alt={`${title} — image ${index + 1}`}
+              data-food-alt={altFor(src, `${title} — image ${index + 1}`)}
               aria-label={`Open image ${index + 1}`}
             >
               <img
                 src={src}
-                alt={`${title} — image ${index + 1}`}
+                alt={altFor(src, `${title} — image ${index + 1}`)}
                 loading={index < 2 ? 'eager' : 'lazy'}
               />
             </button>

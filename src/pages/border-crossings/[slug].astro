@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { borderCrossings } from '../../lib/borderCrossings';
+
+export function getStaticPaths() {
+  return borderCrossings.map(crossing => ({ params: { slug: crossing.slug }, props: { crossing } }));
+}
+
+const { crossing } = Astro.props;
+const map = `https://www.openstreetmap.org/?mlat=${crossing.latitude}&mlon=${crossing.longitude}#map=14/${crossing.latitude}/${crossing.longitude}`;
+---
+<BaseLayout title={`${crossing.name} Border Crossing | AfghanTours`} description={`Map reference for ${crossing.name}, on Afghanistan’s border with ${crossing.country}.`}>
+  <main class="bg-stone-50 py-16 text-stone-950">
+    <article class="mx-auto max-w-5xl px-6">
+      <nav aria-label="Breadcrumb"><a class="text-sm font-bold text-emerald-800 underline" href="/border-crossings/">All land border crossings</a></nav>
+      <p class="mt-8 text-xs font-bold uppercase tracking-widest text-emerald-800">{crossing.province} · {crossing.country} border</p>
+      <h1 class="editorial-title mt-3 text-4xl font-black md:text-6xl">{crossing.name} Border Crossing</h1>
+      {crossing.image && <figure class="mt-8 overflow-hidden rounded-2xl bg-stone-200">
+        <img class="h-auto w-full" src={crossing.image} alt={crossing.alt} width={crossing.width} height={crossing.height} fetchpriority="high" decoding="async" />
+      </figure>}
+      <section class="mt-8 rounded-2xl border border-stone-200 bg-white p-6">
+        <h2 class="text-2xl font-black">Location</h2>
+        <p class="mt-3 text-stone-700">{crossing.province}, Afghanistan · Opposite {crossing.counterpart}, {crossing.country}</p>
+        <p class="mt-2 text-stone-700">Reference coordinates: {crossing.latitude.toFixed(6)}, {crossing.longitude.toFixed(6)}</p>
+        <p class="mt-4"><a class="font-bold text-emerald-800 underline" href={map}>View location on OpenStreetMap</a></p>
+      </section>
+      <p class="mt-6 max-w-3xl leading-7 text-stone-700">This is a reference location, not confirmation of opening hours, visa acceptance, or access for foreign travelers. Confirm current rules on both sides of the border before planning an overland crossing.</p>
+      <p class="mt-5"><a class="font-bold text-emerald-800 underline" href="/contact/">Ask AfghanTours about your route</a></p>
+    </article>
+  </main>
+</BaseLayout>

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import EditorialPhotoStrip from '../../components/EditorialPhotoStrip.astro';
+import editorialPhotoStrips from '../../data/editorial-photo-strips.json';
 import { getCollection } from 'astro:content';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,10 +28,10 @@ for (const item of allFoodItems) {
 // Faizabad landscape) render as intentional image-free cards.
 const NO_CARD_IMAGE = new Set();
 // Use visually reviewed, correctly matched existing card images.
-const CARD_IMAGE_OVERRIDE = { "produce/jalalabad-sugarcane": "/assets/images/food/produce/jalalabad-sugarcane/card.webp", "drinks/shor-chai-of-badakhshan": "/assets/images/food/drinks/shor-chai-of-badakhshan/thumb.webp", "drinks/sheer-chai": "/assets/images/food/drinks/sheer-chai/thumb.webp", "dried-fruits/samangan-pistachios": "/assets/images/food/dried-fruits/samangan-pistachios/thumb.webp", "dishes/bolani": "/assets/images/food/dishes/bolani/thumb.webp", "desserts/jalebi": "/assets/images/food/sweets/jelabi/thumb.webp",  'dishes/kabul-kabob': '/assets/images/food/dishes/kabul-kabob/thumb.webp', 'dishes/kandahari-rosh': '/assets/images/food/dishes/kandahari-rosh/thumb.webp' };
+const CARD_IMAGE_OVERRIDE = { "produce/jalalabad-sugarcane": "/assets/images/food/produce/jalalabad-sugarcane/card.webp", "drinks/shor-chai-of-badakhshan": "/assets/images/food/drinks/shor-chai-of-badakhshan/thumb.webp", "drinks/sheer-chai": "/assets/images/food/drinks/sheer-chai/thumb.webp", "dishes/bolani": "/assets/images/food/dishes/bolani/thumb.webp", "desserts/jalebi": "/assets/images/food/sweets/jelabi/thumb.webp",  'dishes/kabul-kabob': '/assets/images/food/dishes/kabul-kabob/thumb.webp', 'dishes/kandahari-rosh': '/assets/images/food/dishes/kandahari-rosh/thumb.webp' };
 // Per-card focal point so the subject stays in frame in the fixed card crop.
 const CONTAIN_CARD = new Set(['produce/jalalabad-sugarcane']);
-const CARD_FOCUS = { 'dried-fruits/paktia-pine-nuts': '50% 12%', 'produce/farah-watermelon': '25% 70%', 'produce/kandahar-grapes': '58% 50%' };
+const CARD_FOCUS = { 'dried-fruits/paktia-pine-nuts': '50% 12%', 'produce/farah-watermelon': '50% 24%', 'produce/kandahar-grapes': '58% 50%' };
 const publicFile = (src) => !!src && !/\/placeholders\//.test(src) &&
   fs.existsSync(path.join(process.cwd(), 'public', String(src).replace(/^\/+/, '')));
 const imageForId = (id) => {
@@ -519,9 +521,13 @@ const categories = [
         <a href="#experiences">Food Stops by Hub</a><a href="#dishes">The Afghan Table</a><a href="#desserts">Sweets &amp; Desserts</a><a href="#drinks">Tea &amp; Bakeries</a><a href="#produce">Markets &amp; Produce</a><a href="#dried-fruits">Dried Fruits &amp; Nuts</a>
       </div>
     </section>
-    <section class="food-journey-band">
+    <section id="share-a-meal" class="food-journey-band">
       <div><p class="kicker">Food on the journey</p><h2>Share a Meal. Discover a Place.</h2><p>From a bowl of mountain tea to a freshly grilled kabob, discover Afghanistan through its kitchens, markets and hospitality. We arrange food stops to suit your route and preferences.</p><a href="/custom-requests/">Plan Your Own Journey →</a></div>
-      <img src="/assets/images/heroes/food-and-culture/hero.webp" alt="Afghan food and hospitality" loading="lazy" />
+      <img class="food-journey-photo"
+        src="/assets/images/experiences/food-culture-shared-meal.webp"
+        srcset="/assets/images/experiences/food-culture-shared-meal-640w.webp 640w, /assets/images/experiences/food-culture-shared-meal.webp 1132w"
+        sizes="(min-width: 1152px) 1120px, calc(100vw - 2rem)"
+        width="1132" height="597" alt="A group gathered outdoors around a spread of flatbread, fruit and shared dishes." loading="lazy" decoding="async" />
     </section>
     <section id="experiences" class="content-section experiences" aria-labelledby="experiences-title">
       <div class="section-head compact">
@@ -587,6 +593,8 @@ const categories = [
         ))}
       </div>
     </section>
+
+    <EditorialPhotoStrip id="table-and-harvest" title="At the table and in season" photos={editorialPhotoStrips.afghanTable} />
 
     <section id="desserts" class="content-section" aria-labelledby="desserts-title">
       <div class="section-head compact">
@@ -660,7 +668,7 @@ const categories = [
 
       <div class="premium-grid">
         {produce.map((item) => (
-          <article class="food-card">
+          <article id={item.id === 'produce/farah-watermelon' ? 'watermelons' : undefined} class="food-card">
             <div class="food-card__image">
               {imageForId(item.id)
                 ? <img src={imageForId(item.id)} alt={item.title} loading="lazy" style={[CARD_FOCUS[item.id] ? `object-position:${CARD_FOCUS[item.id]}` : "", CONTAIN_CARD.has(item.id) ? "object-fit:contain;background:#fbf6ed" : ""].filter(Boolean).join(";") || undefined} />
@@ -948,6 +956,7 @@ const categories = [
     border-radius: 1rem 1rem 0 0;
     background: #e7dfd3;
   }
+  #watermelons{scroll-margin-top:7rem}
   .food-card__image img {
     width: 100%;
     height: 100%;
@@ -1280,7 +1289,22 @@ const categories = [
     .premium-grid .food-card > a { padding-bottom: .55rem; }
     .category-grid { grid-template-columns: 1fr !important; }
   }
-.food-experience-nav{max-width:1120px;margin:0 auto;padding:3rem 1.25rem 1.5rem}.back-experiences{color:#9c620d;font-weight:700}.food-experience-nav h2{font-family:Georgia,serif;font-size:clamp(2rem,4vw,3rem);margin:1rem 0}.food-quicklinks{display:flex;flex-wrap:wrap;gap:.65rem}.food-quicklinks a{background:#17382d;color:#fff;padding:.85rem 1rem;border-radius:8px;font-weight:700;text-decoration:none}.food-journey-band{max-width:1120px;margin:1rem auto 2rem;display:grid;grid-template-columns:1fr 1fr;background:#15362d;color:#fff;border-radius:16px;overflow:hidden}.food-journey-band>div{padding:2.2rem}.food-journey-band h2{font:700 clamp(2rem,4vw,3.3rem)/1.08 Georgia,serif;margin:.5rem 0 1rem}.food-journey-band p{line-height:1.7}.food-journey-band a{color:#ffc45b;font-weight:700}.food-journey-band img{height:100%;width:100%;object-fit:cover;min-height:260px}@media(max-width:700px){.food-journey-band{grid-template-columns:1fr;margin:1rem}.food-journey-band img{height:230px;min-height:0}} 
+.food-experience-nav{max-width:1120px;margin:0 auto;padding:3rem 1.25rem 1.5rem}.back-experiences{color:#9c620d;font-weight:700}.food-experience-nav h2{font-family:Georgia,serif;font-size:clamp(2rem,4vw,3rem);margin:1rem 0}.food-quicklinks{display:flex;flex-wrap:wrap;gap:.65rem}.food-quicklinks a{background:#17382d;color:#fff;padding:.85rem 1rem;border-radius:8px;font-weight:700;text-decoration:none}
+  .food-journey-band{position:relative;isolation:isolate;display:grid;align-items:center;width:min(1120px,calc(100% - 2rem));min-height:clamp(19rem,33vw,26rem);margin:1rem auto 2rem;background:#06110d;color:#fff8ee;border-radius:16px;overflow:hidden;scroll-margin-top:7rem}
+  .food-journey-band .food-journey-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;z-index:-2}
+  .food-journey-band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,14,11,.96) 0%,rgba(8,25,18,.92) 38%,rgba(9,37,26,.64) 70%,rgba(9,37,26,.46) 100%)}
+  .food-journey-band>div{width:min(100%,40rem);padding:clamp(1.4rem,4vw,3.25rem)}
+  .food-journey-band h2{font:700 clamp(2rem,4vw,3.3rem)/1.08 Georgia,serif;margin:.5rem 0 1rem;color:#fff8ee}
+  .food-journey-band p{line-height:1.7}
+  .food-journey-band .kicker,.food-journey-band a{color:#f2c46b;font-weight:700}
+  .food-journey-band a{text-underline-offset:.23em}
+  .food-journey-band a:focus-visible{outline:2px solid #f2c46b;outline-offset:4px}
+  @media(max-width:700px){
+    .food-journey-band{min-height:23rem;align-items:end}
+    .food-journey-band>div{padding:7rem 1.35rem 1.55rem}
+    .food-journey-band .food-journey-photo{object-position:54% center}
+    .food-journey-band::before{background:linear-gradient(180deg,rgba(9,37,26,.35) 0%,rgba(7,26,18,.66) 39%,rgba(5,14,11,.96) 69%,#06110d 100%)}
+  }
   .experience-hub { margin: 1.5rem 0 2rem; }
   .experience-hub-title {
     margin: 0 0 .85rem;

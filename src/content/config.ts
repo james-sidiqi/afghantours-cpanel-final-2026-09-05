@@ -157,6 +157,7 @@ const culturalExperiencesCollection = defineCollection({
     hero_image: z.string().optional(),
     image: z.string().optional(),
     gallery_images: z.array(z.string()).default([]),
+    gallery_limit: z.number().int().min(1).max(18).default(9),
     // Images James removed from this page's gallery only (files may still be used elsewhere).
     gallery_exclude: z.array(z.string()).default([]),
 

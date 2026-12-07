@@ -1,7 +1,7 @@
 ---
 import { hubDisplayName } from '../../lib/hubNames';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import AttractionMap from '../../components/maps/AttractionMap.astro';
+import MapLibreExplorer from '../../components/maps/MapLibreExplorer.astro';
 import { getProvinces, getHubs } from '../../lib/buildRelations';
 
 const titleOf = (item) => item?.title || item?.name || item?.province_name || item?.display_name || item?.slug || 'Destination';
@@ -80,6 +80,7 @@ const provinceCards = provinces.map((province) => {
   const description = province.short_blurb || province.excerpt || province.description || province.full_blurb || 'Destination profile, attractions, tours, food, hotels, and planning context.';
   return {
     slug: province.slug,
+    code: province.province_code || province.code,
     title: name,
     region: cleanRegion(province.region),
     description,
@@ -95,25 +96,20 @@ const provinceCards = provinces.map((province) => {
   description="Explore Afghanistan by regions, provinces, operational travel hubs, and food and culture context."
   image="/assets/images/heroes/destinations/hero.webp"
 >
-  <section class="dest-hero">
-    <img src="/assets/images/heroes/destinations/hero.webp" alt="Afghanistan destinations" />
-    <div class="dest-hero-shade"></div>
-    <div class="dest-hero-content">
-      <p>Destination Guide</p>
-      <h1>Explore Afghanistan by region, province, and travel hub.</h1>
-      <span>
-        Browse Afghanistan through the way travel actually works: broad regions, individual
-        provinces, operational cities and hubs, and the food and culture that gives each journey context.
-      </span>
-    </div>
-  </section>
-
   <main class="dest-page">
+    <section class="dest-intro" aria-labelledby="destinations-title">
+      <p>Destination Guide</p>
+      <h1 id="destinations-title">Explore Afghanistan</h1>
+      <span>Choose a region or province, then find the places, stays, and experiences marked there.</span>
+    </section>
+    <section id="map" class="dest-map-first" aria-label="Explore destinations on the map">
+      <MapLibreExplorer initialScope="country" title="Explore Afghanistan by region and province" />
+    </section>
     <nav class="dest-tabs" aria-label="Destination sections">
+      <a href="#map">Map</a>
       <a href="#regions">Regions</a>
       <a href="#provinces">Provinces</a>
       <a href="#hubs">Cities & Hubs</a>
-      <a href="#map">Map</a>
       <a href="/food-culture/">Culinary Experiences</a>
     </nav>
 
@@ -195,15 +191,6 @@ const provinceCards = provinces.map((province) => {
           </a>
         ))}
       </div>
-    </section>
-
-    <section id="map" class="dest-section">
-      <div class="section-heading">
-        <p>Map</p>
-        <h2>See how regions, provinces and hubs fit together.</h2>
-        <span>Switch layers on and off, then select a province, city, attraction or airport for its photograph, a short description and a link to its page.</span>
-      </div>
-      <AttractionMap />
     </section>
 
     <section class="food-culture-band">
@@ -295,7 +282,7 @@ const provinceCards = provinces.map((province) => {
     modalDescription.textContent = province.fullDescription || province.description || '';
     modalLink.href = province.href || '/destinations/';
     modalContact.href = `/contact/?type=destination&province=${encodeURIComponent(province.title || '')}`;
-    modalMapAction.hidden = !document.querySelector('[data-national-map]');
+    modalMapAction.hidden = !document.querySelector('[data-afghantours-map-frame]');
     if (modalContent) modalContent.scrollTop = 0;
     if (panel) panel.scrollTop = 0;
     if (!wasOpen) {
@@ -316,7 +303,12 @@ const provinceCards = provinces.map((province) => {
   modalMapAction?.addEventListener('click', () => {
     const slug = currentSlug;
     closeProvince({ returnFocus: false });
-    window.dispatchEvent(new CustomEvent('afghantours:focus-province', { detail: { slug } }));
+    const frame = document.querySelector('[data-afghantours-map-frame]');
+    const selected = provinces.find((p) => p.slug === slug);
+    if (frame && selected?.code) {
+      frame.src = '/maplibre-explorer/index.html?scope=' + encodeURIComponent('province-' + selected.code);
+    }
+    document.getElementById('map')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   });
 
   document.querySelectorAll('[data-province-index]').forEach((button) => {
@@ -860,4 +852,30 @@ const provinceCards = provinces.map((province) => {
 
   /* PROVINCE-IMAGE-GAP-FIX-END */
 
+</style>
+
+<style is:global>
+/* Keep the Destinations map below the sticky tabs and credits on its lower edge. */
+.dest-page #map { scroll-margin-top: 9.75rem; }
+#map [data-national-map] .leaflet-bottom.leaflet-right {
+  margin-bottom: .3rem;
+  margin-right: .35rem;
+  max-width: calc(100% - .7rem);
+}
+#map [data-national-map] .leaflet-control-attribution { white-space: normal; }
+@media (max-width: 720px) {
+  #map [data-national-map] .leaflet-bottom.leaflet-right {
+    margin-right: calc(3.6rem + env(safe-area-inset-right, 0px));
+    max-width: calc(100% - 4rem);
+  }
+}
+</style>
+
+<style>
+.dest-intro { width:min(1280px,calc(100% - 2rem)); margin:auto; padding:clamp(1.45rem,3vw,3rem) 0 .85rem; }
+.dest-intro p { color:#6e4c1a; font-weight:850; margin:0 0 .25rem; font-size:.74rem; letter-spacing:.13em; text-transform:uppercase; }
+.dest-intro h1 { margin:0 0 .35rem; color:#183128; font-size:clamp(2.1rem,4.1vw,4rem); line-height:1.06; }
+.dest-intro span { color:#475950; font-size:clamp(.96rem,1.3vw,1.08rem); }
+.dest-map-first { width:min(1280px,calc(100% - 2rem)); margin:auto auto 1rem; scroll-margin-top:90px; }
+@media(max-width:720px){.dest-map-first{width:calc(100% - .8rem)}.dest-intro{padding-top:1.5rem}}
 </style>
