@@ -42,9 +42,7 @@ Ask before photographing government sites, checkpoints, military positions, infr
 
 ### Insurance & Medical Planning
 
-Travelers should read their own government's travel advisory and carry travel insurance that explicitly covers Afghanistan.
-
-Emergency evacuation coverage is strongly recommended. Medical capability and response options vary considerably between Kabul, provincial cities, and remote areas.
+Comprehensive travel insurance that explicitly covers Afghanistan, including medical care and emergency evacuation, is strongly recommended, not mandatory. Check your government’s travel advisory and confirm coverage with your insurer. Medical care and response options vary by location.
 
 ### Traveler Responsibility
 

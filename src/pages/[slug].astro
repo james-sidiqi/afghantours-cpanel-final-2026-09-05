@@ -177,7 +177,7 @@ const policyItems = {
     ],
     [
       'Insurance & medical planning',
-      'Travelers should read their own government travel advisory and carry insurance that explicitly covers Afghanistan. Emergency evacuation coverage is strongly recommended. Medical capability and response options vary significantly by location.'
+      'Comprehensive travel insurance that explicitly covers Afghanistan, including medical care and emergency evacuation, is strongly recommended, not mandatory. Check your government’s travel advisory and confirm coverage with your insurer. Medical care and response options vary by location.'
     ],
     [
       'Traveler responsibility',
@@ -219,6 +219,7 @@ const safetyImages = {
   'Vehicles, guides & road movement': editorial['four-wheel-drive-on-mountain-track'],
   // t506u: AI illustration held unpublished pending replacement or explicit approval.
   'Checkpoints & photography': {src:'/assets/images/page-assets/about/travelers/field-photography.webp',alt:'Photography equipment during a field visit'},
+  'Insurance & medical planning': {src:'/assets/images/page-assets/safety/insurance-medical-planning.webp',alt:'Illustration of a first-aid kit, passport, and travel insurance checklist',caption:'Illustrative only. Confirm what your own policy covers with your insurer.'},
   'Traveler responsibility': editorial['traditional-meal-setting'],
 };
 
@@ -400,7 +401,7 @@ const trustItems = [
           ) : (
             <section class="policy-grid" data-legal-interim={legalDocSlug || ''}>
               {(policyItems[Astro.params.slug] || []).map(([heading, text]) => (
-                <article class:list={[Astro.params.slug === 'safety' && safetyImages[heading] && 'policy-card--visual']}>
+                <article class:list={[Astro.params.slug === 'safety' && safetyImages[heading] && 'policy-card--visual']} id={Astro.params.slug === "safety" && heading === "Insurance & medical planning" ? "insurance-medical-planning" : undefined}>
                   {Astro.params.slug === 'safety' && safetyImages[heading] && <img class="policy-card__image" src={safetyImages[heading].src} alt={safetyImages[heading].alt} loading="lazy" decoding="async" />}
                   <div class:list={[Astro.params.slug === 'safety' && safetyImages[heading] && 'policy-card__body']}>
                     <h2>{heading}</h2>
