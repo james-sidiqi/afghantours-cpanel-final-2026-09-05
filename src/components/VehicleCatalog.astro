@@ -4,12 +4,12 @@ import transportRaw from '../../data/ground_transport.csv?raw';
 
 const classes: Record<string, { group: string; name: string; usage: string }> = {
   taxi: { group: 'city', name: 'Local taxi', usage: 'Short city journeys' },
-  sedan: { group: 'city', name: 'Private sedan', usage: 'Airport transfers and city travel' },
+  sedan: { group: 'city', name: 'Standard Sedan', usage: 'Airport transfers and city travel' },
   van: { group: 'van', name: 'Passenger van', usage: 'Small groups and airport transfers' },
-  van_new: { group: 'van', name: 'Newer passenger van', usage: 'Small groups and airport transfers' },
+  van_new: { group: 'van', name: 'Premium Van', usage: 'Small groups and airport transfers' },
   hiace: { group: 'van', name: 'Toyota Hiace', usage: 'Small groups on multi-day routes' },
   hiace_premium: { group: 'van', name: 'Toyota Hiace', usage: 'Small groups on multi-day routes' },
-  suv: { group: 'suv', name: 'SUV', usage: 'Private road travel' },
+  suv: { group: 'suv', name: 'Standard SUV', usage: 'Private road travel' },
   suv_4x4: { group: 'suv', name: '4×4 SUV', usage: 'Overland and mountain routes' },
   land_cruiser: { group: 'suv', name: 'Toyota Land Cruiser 200', usage: 'Overland and mountain routes' },
   bus: { group: 'bus', name: 'Group bus', usage: 'Larger groups on suitable roads' },
@@ -18,16 +18,28 @@ const classes: Record<string, { group: string; name: string; usage: string }> = 
 const filters = [
   ['city','City & transfers'],['suv','SUVs & 4×4s'],['van','Vans'],['bus','Buses'],['specialist','Specialist'],
 ];
-const featured = ['GT-SED-STD','GT-SUV-NEW-PRM','GT-HIACE-STD','GT-LC200-PRM','GT-BUS-BUD','GT-ARMORED'];
-const cards = parseCSV(transportRaw).filter((row) => row.is_active === '1' && classes[row.vehicle_type]).map((row) => {
+const featured = ['GT-SED-STD','GT-VAN-OLD-BUD','GT-VAN-NEW-PRM','GT-SUV-NEW-PRM','GT-HIACE-STD','GT-LC200-PRM','GT-BUS-BUD','GT-ARMORED'];
+type Card = { id: string; group: string; name: string; tier: string; usage: string; min?: number; max?: number; topic: string; image?: string; imageAlt?: string; imageHeight?: number; imageWidth?: number };
+const vehiclePhotos: Record<string, Pick<Card, 'image' | 'imageAlt' | 'imageHeight' | 'imageWidth'>> = {
+  'owner-coaster': { image: '/assets/images/transport/standard/bus/thumb.webp', imageAlt: 'Two white Toyota Coaster minibuses parked side by side', imageWidth: 640, imageHeight: 262 },
+  'GT-SUV-OLD-STD': { image: '/assets/images/transport/standard/suv/thumb.webp', imageAlt: 'Maroon Standard SUV on a tree-lined road', imageWidth: 640, imageHeight: 427 },
+  'GT-SED-STD': { image: '/assets/images/transport/standard/sedan/thumb.webp', imageAlt: 'White Standard Sedan parked in a courtyard', imageWidth: 640, imageHeight: 480 },
+  'GT-VAN-OLD-BUD': { image: '/assets/images/transport/budget/van-old/thumb.webp', imageAlt: 'Silver Budget Van with a roof rack', imageHeight: 480 },
+  'GT-VAN-NEW-PRM': { image: '/assets/images/transport/premium/van/thumb.webp', imageAlt: 'White Premium Van with its sliding door open', imageHeight: 580 },
+  'GT-ARMORED': { image: '/assets/images/transport/luxury/armored-suv/thumb.webp', imageAlt: 'Front view of the black Armored SUV', imageHeight: 583 },
+};
+const cards: Card[] = parseCSV(transportRaw).filter((row) => row.is_active === '1' && classes[row.vehicle_type]).map((row) => {
   const vehicle = classes[row.vehicle_type];
   const tier = row.tier.charAt(0).toUpperCase() + row.tier.slice(1);
-  const name = row.transport_id === 'GT-VAN-OLD-BUD' ? 'Older passenger van' : vehicle.name;
-  return { id: row.transport_id, group: vehicle.group, name, tier, usage: vehicle.usage, min: Number(row.min_pax), max: Number(row.max_pax_per_vehicle), topic: row.transport_name };
+  const name = row.transport_id === 'GT-VAN-OLD-BUD' ? 'Budget Van' : vehicle.name;
+  return { id: row.transport_id, group: vehicle.group, name, tier, usage: vehicle.usage, min: Number(row.min_pax), max: Number(row.max_pax_per_vehicle), topic: row.transport_name, ...vehiclePhotos[row.transport_id] };
 }).sort((a,b) => {
   const rank = (id: string) => featured.includes(id) ? featured.indexOf(id) : featured.length;
   return rank(a.id) - rank(b.id);
 });
+// Owner-provided Budget SUV; capacity remains unlisted until confirmed.
+cards.splice(4, 0, { id: 'owner-coaster', group: 'bus', name: 'Toyota Coaster Minibus', tier: 'Standard', usage: 'Group travel on suitable roads', topic: 'Standard Toyota Coaster Minibus', ...vehiclePhotos['owner-coaster'] });
+cards.splice(1, 0, { id: 'owner-budget-suv', group: 'suv', name: 'Budget SUV', tier: 'Budget', usage: 'Private road travel', topic: 'Budget SUV', image: '/assets/images/transport/budget/suv/thumb.webp', imageAlt: 'Side view of the silver Budget SUV', imageHeight: 427 });
 ---
 <section class="fleet" id="vehicle-options" aria-labelledby="vehicle-title">
   <div class="fleet__inner" data-fleet>
@@ -57,12 +69,13 @@ const cards = parseCSV(transportRaw).filter((row) => row.is_active === '1' && cl
       <div>
         <p class="fleet__count" role="status" data-vehicle-count>{cards.length} vehicle options</p>
         <div class="fleet__grid">
-          {cards.map(({ name, tier, group, min, max, topic, usage }) => (
+          {cards.map(({ name, tier, group, min, max, topic, usage, image, imageAlt, imageHeight, imageWidth }) => (
             <article class="fleet-card" data-option={group} data-min={min} data-max={max}>
+              {image && <img class="fleet-card__photo" src={image} alt={imageAlt} width={imageWidth ?? 640} height={imageHeight} loading="lazy" decoding="async" />}
               <p class="fleet-card__tier">{tier}</p>
               <h3>{name}</h3>
               <div class="fleet-card__specs">
-                <p><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M5 11a3 3 0 0 0 0-6M19 11a3 3 0 0 0 0-6"/></svg>{min === max ? min : `${min}–${max}`} travelers</p>
+                <p><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M5 11a3 3 0 0 0 0-6M19 11a3 3 0 0 0 0-6"/></svg>{min && max ? `${min === max ? min : min + "–" + max} travelers` : "Capacity to confirm"}</p>
                 <p><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 19 7-13 4 7 3-5 4 11H3Zm5-9 2 2 2-2"/></svg>{usage}</p>
               </div>
               <a href={`/contact/?type=transportation&topic=${encodeURIComponent(topic)}`} aria-label={`Ask about ${name}, ${tier}`}>Ask about this vehicle <span aria-hidden="true">→</span></a>
@@ -121,6 +134,7 @@ const cards = parseCSV(transportRaw).filter((row) => row.is_active === '1' && cl
   .fleet__count{font-size:.86rem;font-weight:750;color:#394b41;margin:0 0 .65rem;min-height:1.25rem}
   .fleet__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
   .fleet-card{min-width:0;display:flex;flex-direction:column;padding:1rem}
+  .fleet-card__photo{display:block;width:100%;height:auto;aspect-ratio:640/427;object-fit:contain;background:#f4eee3;border-radius:5px;margin:0 0 .65rem}
   .fleet-card h3{margin:0;color:#183c2e;font:600 1.2rem/1.18 var(--font-display)}
   .fleet-card__specs{border-top:1px solid #e3ddd0;border-bottom:1px solid #e3ddd0;margin:.75rem 0 .4rem;padding:.5rem 0}
   .fleet-card__specs p{display:flex;align-items:center;gap:.45rem;margin:.26rem 0;color:#394b41;font-size:.79rem;line-height:1.28}
