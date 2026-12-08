@@ -28,30 +28,31 @@ const socialLinks = [
       </section>
 
       <div class="footer-contact-panel" aria-label="AfghanTours contact details">
-        <div class="footer-contact-links" aria-label="Call or email us">
-          <a href="tel:+93780123456"><span class="footer-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7.2 3.7 9.8 8l-2 1.7a13.1 13.1 0 0 0 6.5 6.5l1.7-2 4.3 2.6v2.5c0 1.1-.9 2-2 2A16.3 16.3 0 0 1 2.7 5.7c0-1.1.9-2 2-2z"/></svg></span><span>+93 780 123 456</span></a>
-          <a href="mailto:info@afghantours.com"><span class="footer-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span>info@afghantours.com</span></a>
-        </div>
-        <section class="footer-col footer-visit" aria-label="Visit us">
-          <div>
-            <h3>{toTitleCase('Visit Us')}</h3>
+        <section class="footer-col footer-visit" aria-labelledby="footer-visit-title">
+          <h3 id="footer-visit-title">{toTitleCase('Visit Us')}</h3>
           <a class="footer-address" href={officeMapsUrl} title="Open the AfghanTours office in Google Maps">
             <span class="footer-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg></span>
             <span>2nd Floor, Majid Mall<br />
             Shahr-e-Naw, District 10<br />
             Kabul, Afghanistan</span>
           </a>
-          </div>
-          <div class="footer-social" aria-label="Social media links">
-            {socialLinks.map((link) => (
-              <a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.label} title={link.label}>
-                {link.icon === 'instagram'
-                  ? <svg class="footer-social__svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" /><circle cx="12" cy="12" r="4.25" /><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" /></svg>
-                  : <span>{link.text}</span>}
-              </a>
-            ))}
+        </section>
+        <section class="footer-col footer-contact-group" aria-labelledby="footer-contact-title">
+          <h3 id="footer-contact-title">{toTitleCase('Contact Us')}</h3>
+          <div class="footer-contact-links" aria-label="Call or email us">
+            <a href="tel:+93780123456"><span class="footer-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7.2 3.7 9.8 8l-2 1.7a13.1 13.1 0 0 0 6.5 6.5l1.7-2 4.3 2.6v2.5c0 1.1-.9 2-2 2A16.3 16.3 0 0 1 2.7 5.7c0-1.1.9-2 2-2z"/></svg></span><span>+93 780 123 456</span></a>
+            <a href="mailto:info@afghantours.com"><span class="footer-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span>info@afghantours.com</span></a>
           </div>
         </section>
+        <div class="footer-social" aria-label="Social media links">
+          {socialLinks.map((link) => (
+            <a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.label} title={link.label}>
+              {link.icon === 'instagram'
+                ? <svg class="footer-social__svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" /><circle cx="12" cy="12" r="4.25" /><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" /></svg>
+                : <span>{link.text}</span>}
+            </a>
+          ))}
+        </div>
       </div>
     </div>
 
@@ -285,15 +286,9 @@ const socialLinks = [
     max-width: 100%;
   }
 
-  .footer-visit {
-    display: flex;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: .75rem 1.25rem;
-  }
+  .footer-contact-panel .footer-col h3 { margin-bottom: .45rem; }
+  .footer-contact-panel .footer-social { margin-top: 0; }
 
-  .footer-visit h3 { margin-bottom: .45rem; }
-  .footer-visit .footer-social { margin-top: 0; }
   .footer-visit .footer-address:hover { color: #fff; }
 
   .footer-col > a:hover {
@@ -321,14 +316,7 @@ const socialLinks = [
       align-items: center;
     }
 
-    .footer-contact-panel {
-      justify-items: center;
-      width: 100%;
-    }
-
-    .footer-contact-links { justify-content: center; }
-    .footer-visit { justify-content: center; }
-    .footer-visit h3 { text-align: center; }
+    .footer-contact-panel { width: min(100%, 390px); }
 
     .footer-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
