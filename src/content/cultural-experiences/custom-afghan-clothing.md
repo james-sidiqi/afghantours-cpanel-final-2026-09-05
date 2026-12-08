@@ -5,6 +5,15 @@ subtitle: "Choose your fabric and get measured by a local tailor in Kabul."
 card_description: "Visit a Kabul tailor to choose fabric, discuss the cut and get measured for a custom Afghan outfit."
 category: "Cultural Experiences"
 experience_type: "Crafts & Everyday Traditions"
+hero_image: "/assets/images/experiences/cultural/custom-afghan-clothing/hero.webp"
+image: "/assets/images/experiences/cultural/custom-afghan-clothing/hero.webp"
+gallery_images:
+  - "/assets/images/experiences/cultural/custom-afghan-clothing/gallery/fabric-shelves.webp"
+  - "/assets/images/experiences/cultural/custom-afghan-clothing/gallery/blue-fabric.webp"
+  - "/assets/images/experiences/cultural/custom-afghan-clothing/gallery/white-fabric-selection.webp"
+  - "/assets/images/experiences/cultural/custom-afghan-clothing/gallery/embroidered-neckline.webp"
+  - "/assets/images/experiences/cultural/custom-afghan-clothing/gallery/embroidery-samples.webp"
+gallery_limit: 5
 provinces: ["Kabul"]
 duration: "Short fitting appointment"
 ---
