@@ -1,6 +1,7 @@
 // Alt text for images whose photo credit is still pending (no visible credit line yet).
 // Credits are tracked in docs/image-register-*.csv; move an entry to photoCredits.ts once confirmed.
 export const IMAGE_ALTS: Record<string, string> = {
+  "/assets/images/experiences/cultural/sarasiab-village/gallery/calf-and-dog-upright.webp": "A brown calf nuzzles a dog in a sunny courtyard in Sarasiab Village",
   "/assets/images/hubs/mazar-e-sharif/hero.webp": "The blue-tiled Shrine of Hazrat Ali and its courtyard in Mazar-e-Sharif",
   "/assets/images/hubs/mazar-e-sharif/thumb.webp": "The Blue Mosque in Mazar-e-Sharif",
   "/maplibre-explorer/photos/MAZC.webp": "The Blue Mosque and courtyard in Mazar-e-Sharif",

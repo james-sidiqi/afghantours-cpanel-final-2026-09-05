@@ -20,9 +20,17 @@ const items =
     );
 
 
+const verifiedCardImages = {
+  "sarasiab-village": "/assets/images/experiences/cultural/sarasiab-village/card-640.webp",
+  "kuchi-nomads": "/assets/images/experiences/cultural/kuchi-nomads/card-640.webp",
+  "kaftar-bazi": "/assets/images/experiences/cultural/kaftar-bazi/card-640.webp",
+  "gudiparan-bazi": "/assets/images/experiences/cultural/gudiparan-bazi/card-640.webp",
+
+};
+
 const imageFor =
   (item) =>
-    [item.data.hero_image, item.data.image].find(
+    [verifiedCardImages[item.id.replace(/\.md$/, "")], item.data.hero_image, item.data.image].find(
       (src) => src && !/\/placeholders\//.test(String(src))
     ) || null;
 

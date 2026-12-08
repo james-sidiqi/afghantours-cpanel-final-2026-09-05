@@ -15,7 +15,7 @@ gallery_images:
   - "/assets/images/experiences/cultural/sarasiab-village/gallery/cloudy-hillside.webp"
   - "/assets/images/experiences/cultural/sarasiab-village/gallery/snowy-road-and-mountains.webp"
   - "/assets/images/experiences/cultural/sarasiab-village/gallery/village-yard.webp"
-  - "/assets/images/experiences/cultural/sarasiab-village/gallery/calf-and-dog.webp"
+  - "/assets/images/experiences/cultural/sarasiab-village/gallery/calf-and-dog-upright.webp"
   - "/assets/images/experiences/cultural/sarasiab-village/gallery/brown-calf.webp"
   - "/assets/images/experiences/cultural/sarasiab-village/gallery/cow-in-courtyard.webp"
   - "/assets/images/experiences/cultural/sarasiab-village/gallery/sheep-by-wall.webp"
