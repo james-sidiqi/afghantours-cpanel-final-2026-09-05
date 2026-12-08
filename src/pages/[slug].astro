@@ -414,7 +414,19 @@ const trustItems = [
 
           {Astro.params.slug === 'terms' && legalDocLive && (
             /* Old anchors kept so earlier links to /terms/#… still land on the document. */
-            <span id="scheduled-departures-minimum-group-size"></span>
+            <>
+              <span id="scheduled-departures-minimum-group-size"></span>
+              <script is:inline>
+                const oldTermFragments = ['privacy', 'force-majeure', 'travel-insurance'];
+                function restoreTermFragment() {
+                  const id = location.hash.slice(1);
+                  if (!oldTermFragments.includes(id)) return;
+                  document.getElementById('terms-' + id)?.scrollIntoView();
+                }
+                restoreTermFragment();
+                addEventListener('hashchange', restoreTermFragment);
+              </script>
+            </>
           )}
           {Astro.params.slug === 'terms' && cancellationPolicyLive && !legalDocLive && (
             <section class="policy-clause" id="cancellation-refund-rescheduling" data-policy-pointer>

@@ -1,0 +1,79 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const privacy = await getEntry('legal', 'privacy-policy');
+const terms = await getEntry('legal', 'terms-and-conditions');
+const cancellation = await getEntry('legal', 'cancellation-refund-rescheduling');
+
+if (!privacy?.data.full_text_received || !terms?.data.full_text_received || !cancellation?.data.policy_full_text_received) {
+  throw new Error('The Policies page requires all three complete, owner-supplied documents.');
+}
+
+const { Content: Privacy } = await privacy.render();
+const { Content: Terms } = await terms.render();
+const { Content: Cancellation } = await cancellation.render();
+const policies = [
+  { id: 'privacy', title: privacy.data.title, Doc: Privacy },
+  { id: 'terms', title: terms.data.title, Doc: Terms },
+  { id: 'cancellation-refund-rescheduling', title: cancellation.data.title, Doc: Cancellation },
+];
+---
+
+<BaseLayout title="Policies | AfghanTours" description="Read the AfghanTours Privacy Policy, Terms & Conditions, and Cancellation, Refund & Rescheduling Policy in one place.">
+  <main class="legal-doc">
+    <header class="policies-heading">
+      <h1>Policies</h1>
+      <nav aria-label="Jump to a policy">
+        <ul>
+          {policies.map(({ id, title }) => <li><a href={`#${id}`}>{title}</a></li>)}
+        </ul>
+      </nav>
+    </header>
+
+    {policies.map(({ id, title, Doc }) => (
+      <article class="content-card policy-document" id={id} aria-labelledby={`${id}-title`} data-policy-document data-hide-whatsapp>
+        <h2 class="policy-document__title" id={`${id}-title`}>{title}</h2>
+        <Doc />
+      </article>
+    ))}
+    <p class="legal-doc__related"><a href="/contact/">Contact AfghanTours about these policies</a></p>
+  </main>
+</BaseLayout>
+
+<style>
+  .policies-heading {
+    padding: 0 0 1.5rem;
+  }
+
+  .policies-heading ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .policies-heading a {
+    display: inline-block;
+    padding-block: .3rem;
+  }
+
+  .policy-document {
+    scroll-margin-top: 6rem;
+  }
+
+  .policy-document + .policy-document {
+    margin-top: 1.5rem;
+  }
+
+  .policy-document > .policy-document__title {
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    margin: 0 0 1rem;
+  }
+
+  @media (max-width: 600px) {
+    .policies-heading ul { display: grid; gap: .3rem; }
+  }
+</style>

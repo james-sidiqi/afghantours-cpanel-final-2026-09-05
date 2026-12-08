@@ -26,7 +26,7 @@ Email: [info@afghantours.com](mailto:info@afghantours.com)
 
 References to “AfghanTours,” “Afghan Tours,” “we,” “us,” or “our” mean James Tourist & Travel Agency.
 
-By making a booking with us, making a payment for a booking, or accepting a written proposal or booking confirmation, you agree to these Terms & Conditions together with the applicable [Cancellation, Refund & Rescheduling Policy](/cancellation-refund-rescheduling/) and any specific terms stated in your booking confirmation or written proposal.
+By making a booking with us, making a payment for a booking, or accepting a written proposal or booking confirmation, you agree to these Terms & Conditions together with the applicable [Cancellation, Refund & Rescheduling Policy](/policies/#cancellation-refund-rescheduling) and any specific terms stated in your booking confirmation or written proposal.
 
 Submitting a general inquiry does not, by itself, constitute acceptance of these Terms or create a confirmed booking.
 
@@ -44,7 +44,7 @@ An inquiry, provisional request, or discussion with AfghanTours is not a confirm
 
 A booking becomes confirmed when:
 
-<ul class="legal-numbered"><li>1. AfghanTours accepts the booking in writing;</li><li>2. the traveler accepts the applicable Terms &amp; Conditions and <a href="/cancellation-refund-rescheduling/">Cancellation, Refund &amp; Rescheduling Policy</a>; and</li><li>3. the required payment has been received.</li></ul>
+<ul class="legal-numbered"><li>1. AfghanTours accepts the booking in writing;</li><li>2. the traveler accepts the applicable Terms &amp; Conditions and <a href="/policies/#cancellation-refund-rescheduling">Cancellation, Refund &amp; Rescheduling Policy</a>; and</li><li>3. the required payment has been received.</li></ul>
 
 For standard scheduled and private tours, the normal deposit is 25% of the confirmed tour price.
 
@@ -164,7 +164,7 @@ AfghanTours will never require a traveler to provide a payment-wallet PIN, compl
 
 <h2 id="refunds">12. Refunds</h2>
 
-Refunds are governed by the separate [Cancellation, Refund & Rescheduling Policy](/cancellation-refund-rescheduling/), which forms part of these Terms.
+Refunds are governed by the separate [Cancellation, Refund & Rescheduling Policy](/policies/#cancellation-refund-rescheduling), which forms part of these Terms.
 
 <h2 id="ramadan">13. Ramadan</h2>
 
@@ -224,7 +224,7 @@ Travelers must comply with applicable law and reasonable instructions provided b
 
 Travelers are expected to respect Afghan culture, local customs, photography restrictions, access restrictions and other lawful requirements.
 
-<h2 id="travel-insurance">20. Travel Insurance</h2>
+<h2 id="terms-travel-insurance">20. Travel Insurance</h2>
 
 Comprehensive travel insurance appropriate for Afghanistan and the planned activities is strongly recommended.
 
@@ -238,11 +238,11 @@ We will exercise reasonable care in arranging these services.
 
 Nothing in these Terms excludes liability that cannot lawfully be excluded.
 
-<h2 id="force-majeure">22. Force Majeure</h2>
+<h2 id="terms-force-majeure">22. Force Majeure</h2>
 
 Events outside AfghanTours’ reasonable control may affect a trip, including severe weather, natural disasters, armed conflict, civil disturbance, government action, border closure, public-health emergencies and transportation disruption.
 
-Refund and rescheduling treatment is governed by the [Cancellation, Refund & Rescheduling Policy](/cancellation-refund-rescheduling/).
+Refund and rescheduling treatment is governed by the [Cancellation, Refund & Rescheduling Policy](/policies/#cancellation-refund-rescheduling).
 
 <h2 id="website-information">23. Website Information</h2>
 
@@ -258,9 +258,9 @@ Contact:
 
 Include the booking reference where available.
 
-<h2 id="privacy">25. Privacy</h2>
+<h2 id="terms-privacy">25. Privacy</h2>
 
-Personal information is handled according to the [AfghanTours.com Privacy Policy](/privacy/).
+Personal information is handled according to the [AfghanTours.com Privacy Policy](/policies/#privacy).
 
 <h2 id="changes-to-these-terms">26. Changes to These Terms</h2>
 
