@@ -39,6 +39,7 @@ const cards: Card[] = parseCSV(transportRaw).filter((row) => row.is_active === '
 });
 // Owner-provided Budget SUV; capacity remains unlisted until confirmed.
 cards.splice(4, 0, { id: 'owner-coaster', group: 'bus', name: 'Toyota Coaster Minibus', tier: 'Standard', usage: 'Group travel on suitable roads', topic: 'Standard Toyota Coaster Minibus', ...vehiclePhotos['owner-coaster'] });
+cards.splice(1, 0, { id: 'owner-premium-sedan', group: 'city', name: 'Premium Sedan', tier: 'Premium', usage: 'Airport transfers and city travel', topic: 'Premium Sedan', image: '/assets/images/transport/premium/sedan/thumb.webp', imageAlt: 'White premium sedan beside a silver vehicle', imageWidth: 320, imageHeight: 175 });
 cards.splice(1, 0, { id: 'owner-budget-suv', group: 'suv', name: 'Budget SUV', tier: 'Budget', usage: 'Private road travel', topic: 'Budget SUV', image: '/assets/images/transport/budget/suv/thumb.webp', imageAlt: 'Side view of the silver Budget SUV', imageHeight: 427 });
 ---
 <section class="fleet" id="vehicle-options" aria-labelledby="vehicle-title">
