@@ -9,6 +9,7 @@ const filters = [
 type Offering = { name: string; tier: typeof tiers[number]; group: string; usage: string; capacityId?: string; photoId?: string; shared?: boolean };
 type Photo = { image: string; imageAlt: string; imageHeight: number; imageWidth?: number };
 const vehiclePhotos: Record<string, Photo> = {
+  'owner-luxury-sedan': { image: '/assets/images/transport/luxury/sedan/approved-card.webp', imageAlt: 'White Luxury Sedan parked beside a tree-lined wall', imageWidth: 760, imageHeight: 570 },
   'owner-luxury-suv': { image: '/assets/images/transport/luxury/suv/approved-card.webp', imageAlt: 'Front three-quarter view of a white Luxury SUV on a city street', imageWidth: 760, imageHeight: 497 },
   'owner-budget-sedan': { image: '/assets/images/transport/budget/sedan/approved-card.webp', imageAlt: 'Green Budget Sedan on a city street', imageWidth: 760, imageHeight: 570 },
   'owner-coaster': { image: '/assets/images/transport/standard/bus/thumb.webp', imageAlt: 'Two white Toyota Coaster minibuses parked side by side', imageWidth: 640, imageHeight: 262 },
@@ -45,7 +46,7 @@ const offerings: Offering[] = [
   { name: 'Premium SUV', tier: 'Premium', group: 'suv', usage: 'Overland and mountain routes', capacityId: 'GT-SUV-NEW-PRM' },
   { name: 'Premium Van', tier: 'Premium', group: 'van', usage: van, capacityId: 'GT-VAN-NEW-PRM', photoId: 'GT-VAN-NEW-PRM' },
   { name: 'Private Premium Passenger Bus', tier: 'Premium', group: 'bus', usage: charter },
-  { name: 'Luxury Sedan', tier: 'Luxury', group: 'city', usage: city },
+  { name: 'Luxury Sedan', tier: 'Luxury', group: 'city', usage: city, photoId: 'owner-luxury-sedan' },
   { name: 'Luxury SUV', tier: 'Luxury', group: 'suv', usage: road, photoId: 'owner-luxury-suv' },
   { name: 'Luxury Van', tier: 'Luxury', group: 'van', usage: van },
   { name: 'Standard Armored SUV', tier: 'Armored', group: 'specialist', usage: armored },
@@ -96,7 +97,7 @@ const cards = offerings.map((option) => {
             <div class="fleet__grid">
           {cards.filter((card) => card.tier === sectionTier).map(({ name, tier, group, min, max, shared, usage, image, imageAlt, imageHeight, imageWidth }) => (
             <article class="fleet-card" data-option={group} data-card-tier={tier} data-min={min} data-max={max} data-service={shared ? 'shared' : 'private'}>
-              {image && <img class="fleet-card__photo" src={image} alt={imageAlt} width={imageWidth ?? 640} height={imageHeight} loading="lazy" decoding="async" />}
+              {image && <img class:list={['fleet-card__photo', name === 'Luxury Sedan' && 'fleet-card__photo--luxury-sedan']} src={image} alt={imageAlt} width={imageWidth ?? 640} height={imageHeight} loading="lazy" decoding="async" />}
               <p class="fleet-card__tier">{tier}</p>
               <h4>{name}</h4>
               <div class="fleet-card__specs">
@@ -167,6 +168,7 @@ const cards = offerings.map((option) => {
   .fleet__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
   .fleet-card{min-width:0;display:flex;flex-direction:column;padding:1rem}
   .fleet-card__photo{display:block;width:100%;height:auto;aspect-ratio:640/427;object-fit:contain;background:#f4eee3;border-radius:5px;margin:0 0 .65rem}
+  .fleet-card__photo--luxury-sedan{object-fit:cover;object-position:center 96%}
   .fleet-card h4{margin:0;color:#183c2e;font:600 1.2rem/1.18 var(--font-display)}
   .fleet-card__specs{border-top:1px solid #e3ddd0;border-bottom:1px solid #e3ddd0;margin:.75rem 0 .4rem;padding:.5rem 0}
   .fleet-card__specs p{display:flex;align-items:center;gap:.45rem;margin:.26rem 0;color:#394b41;font-size:.79rem;line-height:1.28}
