@@ -2,26 +2,13 @@
 import { parseCSV } from '../lib/csv';
 import transportRaw from '../../data/ground_transport.csv?raw';
 
-const classes: Record<string, { group: string; name: string; usage: string }> = {
-  taxi: { group: 'city', name: 'Budget Taxi', usage: 'Short city journeys' },
-  sedan: { group: 'city', name: 'Standard Sedan', usage: 'Airport transfers and city travel' },
-  van: { group: 'van', name: 'Passenger van', usage: 'Small groups and airport transfers' },
-  van_new: { group: 'van', name: 'Premium Van', usage: 'Small groups and airport transfers' },
-  hiace: { group: 'van', name: 'Toyota Hiace', usage: 'Small groups on multi-day routes' },
-  hiace_premium: { group: 'van', name: 'Toyota Hiace', usage: 'Small groups on multi-day routes' },
-  suv: { group: 'suv', name: 'Standard SUV', usage: 'Private road travel' },
-  suv_4x4: { group: 'suv', name: '4×4 SUV', usage: 'Overland and mountain routes' },
-  land_cruiser: { group: 'suv', name: 'Toyota Land Cruiser 200', usage: 'Overland and mountain routes' },
-  bus: { group: 'bus', name: 'Passenger Bus', usage: 'Larger groups on suitable roads' },
-  armored_suv: { group: 'specialist', name: 'Armored SUV', usage: 'Specialist transport by arrangement' },
-};
 const tiers = ['Budget', 'Standard', 'Premium', 'Luxury', 'Armored'] as const;
 const filters = [
   ['city','City & transfers'],['suv','SUVs & 4×4s'],['van','Vans'],['bus','Buses'],['specialist','Specialist'],
 ];
-const featured = ['GT-SED-STD','GT-VAN-OLD-BUD','GT-VAN-NEW-PRM','GT-SUV-NEW-PRM','GT-HIACE-STD','GT-LC200-PRM','GT-BUS-BUD','GT-ARMORED'];
-type Card = { id: string; group: string; name: string; tier: string; usage: string; min?: number; max?: number; topic: string; image?: string; imageAlt?: string; imageHeight?: number; imageWidth?: number };
-const vehiclePhotos: Record<string, Pick<Card, 'image' | 'imageAlt' | 'imageHeight' | 'imageWidth'>> = {
+type Offering = { name: string; tier: typeof tiers[number]; group: string; usage: string; capacityId?: string; photoId?: string; shared?: boolean };
+type Photo = { image: string; imageAlt: string; imageHeight: number; imageWidth?: number };
+const vehiclePhotos: Record<string, Photo> = {
   'owner-coaster': { image: '/assets/images/transport/standard/bus/thumb.webp', imageAlt: 'Two white Toyota Coaster minibuses parked side by side', imageWidth: 640, imageHeight: 262 },
   'GT-SUV-OLD-STD': { image: '/assets/images/transport/standard/suv/thumb.webp', imageAlt: 'Maroon Standard SUV on a tree-lined road', imageWidth: 640, imageHeight: 427 },
   'GT-BUS-BUD': { image: '/assets/images/transport/budget/bus/thumb.webp', imageAlt: 'Full-size passenger buses parked in a row', imageWidth: 640, imageHeight: 427 },
@@ -30,22 +17,46 @@ const vehiclePhotos: Record<string, Pick<Card, 'image' | 'imageAlt' | 'imageHeig
   'GT-VAN-OLD-BUD': { image: '/assets/images/transport/budget/van-old/thumb.webp', imageAlt: 'Silver Budget Van with a roof rack', imageHeight: 480 },
   'GT-VAN-NEW-PRM': { image: '/assets/images/transport/premium/van/thumb.webp', imageAlt: 'White Premium Van with its sliding door open', imageHeight: 580 },
   'GT-ARMORED': { image: '/assets/images/transport/luxury/armored-suv/snow-road-card.webp', imageAlt: 'Armored SUV on a snowy mountain road', imageWidth: 640, imageHeight: 412 },
+  'owner-standard-taxi': { image: '/assets/images/transport/standard/taxi/thumb.webp', imageAlt: 'Turquoise Standard Taxi on a tree-lined street', imageWidth: 640, imageHeight: 409 },
+  'owner-premium-sedan': { image: '/assets/images/transport/premium/sedan/thumb.webp', imageAlt: 'White premium sedan beside a silver vehicle', imageWidth: 320, imageHeight: 175 },
+  'owner-budget-suv': { image: '/assets/images/transport/budget/suv/thumb.webp', imageAlt: 'Side view of the silver Budget SUV', imageHeight: 427 },
+  'catalog-luxury-suv': { image: '/assets/images/transport/luxury/suv/thumb.webp', imageAlt: 'Side view of a white Luxury SUV', imageWidth: 640, imageHeight: 336 },
 };
-const cards: Card[] = parseCSV(transportRaw).filter((row) => row.is_active === '1' && classes[row.vehicle_type]).map((row) => {
-  const vehicle = classes[row.vehicle_type];
-  const tier = row.vehicle_type === 'armored_suv' ? 'Armored' : row.tier.charAt(0).toUpperCase() + row.tier.slice(1);
-  const name = row.transport_id === 'GT-VAN-OLD-BUD' ? 'Budget Van' : vehicle.name;
-  return { id: row.transport_id, group: vehicle.group, name, tier, usage: vehicle.usage, min: Number(row.min_pax), max: Number(row.max_pax_per_vehicle), topic: row.transport_name, ...vehiclePhotos[row.transport_id] };
-}).sort((a,b) => {
-  const rank = (id: string) => featured.includes(id) ? featured.indexOf(id) : featured.length;
-  return rank(a.id) - rank(b.id);
+// Public offerings are an explicit allowlist; costing and routing keep their own catalog.
+const city = 'Airport transfers and city travel';
+const taxi = 'Short city journeys';
+const road = 'Private road travel';
+const van = 'Small groups and airport transfers';
+const charter = 'Private charter by arrangement';
+const armored = 'Specialist transport by arrangement';
+const offerings: Offering[] = [
+  { name: 'Budget Taxi', tier: 'Budget', group: 'city', usage: taxi, capacityId: 'GT-TAXI-BUD', photoId: 'GT-TAXI-BUD' },
+  { name: 'Budget Sedan', tier: 'Budget', group: 'city', usage: city },
+  { name: 'Budget SUV', tier: 'Budget', group: 'suv', usage: road, photoId: 'owner-budget-suv' },
+  { name: 'Budget Van', tier: 'Budget', group: 'van', usage: van, capacityId: 'GT-VAN-OLD-BUD', photoId: 'GT-VAN-OLD-BUD' },
+  { name: 'Budget Passenger Bus', tier: 'Budget', group: 'bus', usage: 'Shared transfers between major cities', photoId: 'GT-BUS-BUD', shared: true },
+  { name: 'Standard Taxi', tier: 'Standard', group: 'city', usage: taxi, photoId: 'owner-standard-taxi' },
+  { name: 'Standard Sedan', tier: 'Standard', group: 'city', usage: city, capacityId: 'GT-SED-STD', photoId: 'GT-SED-STD' },
+  { name: 'Standard SUV', tier: 'Standard', group: 'suv', usage: road, capacityId: 'GT-SUV-OLD-STD', photoId: 'GT-SUV-OLD-STD' },
+  { name: 'Standard Van', tier: 'Standard', group: 'van', usage: van, capacityId: 'GT-VAN-STD' },
+  { name: 'Private Standard Passenger Bus', tier: 'Standard', group: 'bus', usage: charter, photoId: 'owner-coaster' },
+  { name: 'Premium Sedan', tier: 'Premium', group: 'city', usage: city, photoId: 'owner-premium-sedan' },
+  { name: 'Premium SUV', tier: 'Premium', group: 'suv', usage: 'Overland and mountain routes', capacityId: 'GT-SUV-NEW-PRM' },
+  { name: 'Premium Van', tier: 'Premium', group: 'van', usage: van, capacityId: 'GT-VAN-NEW-PRM', photoId: 'GT-VAN-NEW-PRM' },
+  { name: 'Private Premium Passenger Bus', tier: 'Premium', group: 'bus', usage: charter },
+  { name: 'Luxury Sedan', tier: 'Luxury', group: 'city', usage: city },
+  { name: 'Luxury SUV', tier: 'Luxury', group: 'suv', usage: road, photoId: 'catalog-luxury-suv' },
+  { name: 'Luxury Van', tier: 'Luxury', group: 'van', usage: van },
+  { name: 'Standard Armored SUV', tier: 'Armored', group: 'specialist', usage: armored },
+  { name: 'Premium Armored SUV', tier: 'Armored', group: 'specialist', usage: armored },
+  { name: 'Luxury Armored SUV', tier: 'Armored', group: 'specialist', usage: armored, capacityId: 'GT-ARMORED', photoId: 'GT-ARMORED' },
+];
+const transport = new Map(parseCSV(transportRaw).filter((row) => row.is_active === '1').map((row) => [row.transport_id, row]));
+const cards = offerings.map((option) => {
+  const row = option.capacityId ? transport.get(option.capacityId) : undefined;
+  const photo = option.photoId ? vehiclePhotos[option.photoId] : undefined;
+  return { ...option, min: row ? Number(row.min_pax) : undefined, max: row ? Number(row.max_pax_per_vehicle) : undefined, ...(photo ?? {}) };
 });
-// Owner-provided Budget SUV; capacity remains unlisted until confirmed.
-cards.splice(4, 0, { id: 'owner-coaster', group: 'bus', name: 'Toyota Coaster Minibus', tier: 'Standard', usage: 'Group travel on suitable roads', topic: 'Standard Toyota Coaster Minibus', ...vehiclePhotos['owner-coaster'] });
-cards.splice(1, 0, { id: 'owner-standard-taxi', group: 'city', name: 'Standard Taxi', tier: 'Standard', usage: 'Short city journeys', topic: 'Standard Taxi', image: '/assets/images/transport/standard/taxi/thumb.webp', imageAlt: 'Turquoise Standard Taxi on a tree-lined street', imageWidth: 640, imageHeight: 409 });
-cards.splice(1, 0, { id: 'owner-premium-sedan', group: 'city', name: 'Premium Sedan', tier: 'Premium', usage: 'Airport transfers and city travel', topic: 'Premium Sedan', image: '/assets/images/transport/premium/sedan/thumb.webp', imageAlt: 'White premium sedan beside a silver vehicle', imageWidth: 320, imageHeight: 175 });
-cards.splice(1, 0, { id: 'owner-budget-suv', group: 'suv', name: 'Budget SUV', tier: 'Budget', usage: 'Private road travel', topic: 'Budget SUV', image: '/assets/images/transport/budget/suv/thumb.webp', imageAlt: 'Side view of the silver Budget SUV', imageHeight: 427 });
-cards.push({ id: 'catalog-luxury-suv', group: 'suv', name: 'Luxury SUV', tier: 'Luxury', usage: 'Private transport by arrangement', topic: 'Luxury SUV', image: '/assets/images/transport/luxury/suv/thumb.webp', imageAlt: 'Side view of a white Luxury SUV', imageWidth: 640, imageHeight: 336 });
 ---
 <section class="fleet" id="vehicle-options" aria-labelledby="vehicle-title">
   <div class="fleet__inner" data-fleet>
@@ -67,6 +78,7 @@ cards.push({ id: 'catalog-luxury-suv', group: 'suv', name: 'Luxury SUV', tier: '
           <label>Travelers in one vehicle
             <input type="number" name="size" min="1" max="50" inputmode="numeric" placeholder="Any group size" />
           </label>
+          <p class="fleet__hint">Size filters private vehicles with listed capacity. Shared bus seats depend on the departure.</p>
           <div class="fleet__actions"><button type="submit">Show vehicles</button><button type="reset">Reset</button></div>
         </form>
         <div class="fleet__help">
@@ -81,16 +93,17 @@ cards.push({ id: 'catalog-luxury-suv', group: 'suv', name: 'Luxury SUV', tier: '
           <section class="fleet-tier" data-tier-section={sectionTier} aria-label={`${sectionTier} vehicles`}>
             <h3 class="fleet-tier__heading">{sectionTier}</h3>
             <div class="fleet__grid">
-          {cards.filter((card) => card.tier === sectionTier).map(({ name, tier, group, min, max, topic, usage, image, imageAlt, imageHeight, imageWidth }) => (
-            <article class="fleet-card" data-option={group} data-card-tier={tier} data-min={min} data-max={max}>
+          {cards.filter((card) => card.tier === sectionTier).map(({ name, tier, group, min, max, shared, usage, image, imageAlt, imageHeight, imageWidth }) => (
+            <article class="fleet-card" data-option={group} data-card-tier={tier} data-min={min} data-max={max} data-service={shared ? 'shared' : 'private'}>
               {image && <img class="fleet-card__photo" src={image} alt={imageAlt} width={imageWidth ?? 640} height={imageHeight} loading="lazy" decoding="async" />}
               <p class="fleet-card__tier">{tier}</p>
               <h4>{name}</h4>
               <div class="fleet-card__specs">
-                <p><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M5 11a3 3 0 0 0 0-6M19 11a3 3 0 0 0 0-6"/></svg>{min && max ? `${min === max ? min : min + "–" + max} travelers` : "Capacity to confirm"}</p>
+                <p><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M5 11a3 3 0 0 0 0-6M19 11a3 3 0 0 0 0-6"/></svg>{shared ? "Shared service" : min && max ? `${min === max ? min : min + "–" + max} travelers` : "Capacity to confirm"}</p>
                 <p><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 19 7-13 4 7 3-5 4 11H3Zm5-9 2 2 2-2"/></svg>{usage}</p>
               </div>
-              <a href={`/contact/?type=transportation&topic=${encodeURIComponent(topic)}`} aria-label={`Ask about ${name}, ${tier}`}>Ask about this vehicle <span aria-hidden="true">→</span></a>
+              {shared && <p class="fleet-card__tickets"><strong>Ticket options:</strong> Standard and VIP</p>}
+              <a href={`/contact/?type=transportation&topic=${encodeURIComponent(name)}`} aria-label={`Ask about ${name}`}>{shared ? 'Ask about bus tickets' : 'Ask about this vehicle'} <span aria-hidden="true">→</span></a>
             </article>
           ))}
             </div>
@@ -114,7 +127,7 @@ cards.push({ id: 'catalog-luxury-suv', group: 'suv', name: 'Luxury SUV', tier: '
       let total = 0;
       for (const card of cards) {
         const match = (!tier || card.dataset.cardTier === tier) && (!group || card.dataset.option === group) &&
-          (!size || (size >= Number(card.dataset.min) && size <= Number(card.dataset.max)));
+          (!size || card.dataset.service === 'shared' || (size >= Number(card.dataset.min) && size <= Number(card.dataset.max)));
         card.hidden = !match;
         if (match) total++;
       }
@@ -143,6 +156,7 @@ cards.push({ id: 'catalog-luxury-suv', group: 'suv', name: 'Luxury SUV', tier: '
   .fleet__side{padding:1rem}.fleet__side h3{font-size:1rem;margin:0 0 .8rem}
   .fleet__side label{display:grid;gap:.28rem;font-size:.82rem;font-weight:700;margin:.55rem 0}
   .fleet select,.fleet input{font:inherit;width:100%;min-height:44px;padding:.45rem .55rem;border:1px solid #a7aea5;background:white;color:#203329;border-radius:6px}
+  .fleet__hint{margin:.45rem 0;color:#4a534c;font-size:.76rem;line-height:1.4}.fleet-card__tickets{margin:.3rem 0;color:#394b41;font-size:.79rem}
   .fleet__actions{display:flex;gap:.25rem;align-items:center;margin-top:.85rem;flex-wrap:wrap}
   .fleet button{font:700 .8rem var(--font-body);cursor:pointer;min-height:44px;padding:.5rem .65rem;border:0;border-radius:6px;background:#173c2d;color:white}
   .fleet button[type="reset"]{background:transparent;color:#173c2d;text-decoration:underline}
@@ -161,6 +175,6 @@ cards.push({ id: 'catalog-luxury-suv', group: 'suv', name: 'Luxury SUV', tier: '
   .fleet__empty{margin:0;padding:1rem}
   [hidden]{display:none!important}
   @media(max-width:1000px){.fleet__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:700px){.fleet__layout{grid-template-columns:minmax(0,1fr)}.fleet__side form:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:.35rem .65rem}.fleet__side h3,.fleet__actions{grid-column:1/-1}.fleet__help{font-size:.79rem}}
+  @media(max-width:700px){.fleet__layout{grid-template-columns:minmax(0,1fr)}.fleet__side form:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:.35rem .65rem}.fleet__side h3,.fleet__actions,.fleet__hint{grid-column:1/-1}.fleet__help{font-size:.79rem}}
   @media(max-width:440px){.fleet__grid{grid-template-columns:minmax(0,1fr)}}
 </style>
