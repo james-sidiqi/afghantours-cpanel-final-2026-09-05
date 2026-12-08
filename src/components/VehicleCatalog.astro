@@ -40,21 +40,15 @@ const offerings: Offering[] = [
   { name: 'Standard Taxi', tier: 'Standard', group: 'city', usage: taxi, photoId: 'owner-standard-taxi' },
   { name: 'Standard Sedan', tier: 'Standard', group: 'city', usage: city, capacityId: 'GT-SED-STD', photoId: 'GT-SED-STD' },
   { name: 'Standard SUV', tier: 'Standard', group: 'suv', usage: road, capacityId: 'GT-SUV-OLD-STD', photoId: 'GT-SUV-OLD-STD' },
-  { name: 'Standard Van', tier: 'Standard', group: 'van', usage: van, capacityId: 'GT-VAN-STD' },
   { name: 'Private Standard Passenger Bus', tier: 'Standard', group: 'bus', usage: charter, photoId: 'owner-coaster' },
   { name: 'Premium Sedan', tier: 'Premium', group: 'city', usage: city, photoId: 'owner-premium-sedan' },
-  { name: 'Premium SUV', tier: 'Premium', group: 'suv', usage: 'Overland and mountain routes', capacityId: 'GT-SUV-NEW-PRM' },
   { name: 'Premium Van', tier: 'Premium', group: 'van', usage: van, capacityId: 'GT-VAN-NEW-PRM', photoId: 'GT-VAN-NEW-PRM' },
-  { name: 'Private Premium Passenger Bus', tier: 'Premium', group: 'bus', usage: charter },
   { name: 'Luxury Sedan', tier: 'Luxury', group: 'city', usage: city, photoId: 'owner-luxury-sedan' },
   { name: 'Luxury SUV', tier: 'Luxury', group: 'suv', usage: road, photoId: 'owner-luxury-suv' },
-  { name: 'Luxury Van', tier: 'Luxury', group: 'van', usage: van },
-  { name: 'Standard Armored SUV', tier: 'Armored', group: 'specialist', usage: armored },
-  { name: 'Premium Armored SUV', tier: 'Armored', group: 'specialist', usage: armored },
-  { name: 'Luxury Armored SUV', tier: 'Armored', group: 'specialist', usage: armored, capacityId: 'GT-ARMORED', photoId: 'GT-ARMORED' },
+  { name: 'Armored SUV', tier: 'Armored', group: 'specialist', usage: armored, capacityId: 'GT-ARMORED', photoId: 'GT-ARMORED' },
 ];
 const transport = new Map(parseCSV(transportRaw).filter((row) => row.is_active === '1').map((row) => [row.transport_id, row]));
-const cards = offerings.map((option) => {
+const cards = offerings.filter((option) => option.photoId && vehiclePhotos[option.photoId]).map((option) => {
   const row = option.capacityId ? transport.get(option.capacityId) : undefined;
   const photo = option.photoId ? vehiclePhotos[option.photoId] : undefined;
   return { ...option, min: row ? Number(row.min_pax) : undefined, max: row ? Number(row.max_pax_per_vehicle) : undefined, ...(photo ?? {}) };
