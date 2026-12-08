@@ -11,7 +11,8 @@ best_season: "Winter and early spring"
 duration: "Half day to full day"
 related_tours: ["buzkashi-expedition", "afghanistan-discovery-tour-fall", "winter-circuit", "custom-tours"]
 nearby: ["Mazar-e-Sharif", "Balkh", "Blue Mosque"]
-gallery_images: ["/assets/images/experiences/cultural/buzkashi/gallery-10.webp", "/assets/images/experiences/cultural/buzkashi/gallery-09.webp", "/assets/images/experiences/cultural/buzkashi/gallery-08.webp", "/assets/images/featured-tours/buzkashi-expedition/gallery-01.webp", "/assets/images/featured-tours/buzkashi-expedition/gallery-02.webp", "/assets/images/featured-tours/buzkashi-expedition/gallery-03.webp", "/assets/images/featured-tours/buzkashi-expedition/gallery-04.webp", "/assets/images/experiences/cultural/buzkashi/gallery/06.webp", "/assets/images/experiences/cultural/buzkashi/gallery/09.webp", "/assets/images/experiences/cultural/buzkashi/gallery/10.webp"]
+gallery_limit: 12
+gallery_images: ["/assets/images/experiences/cultural/buzkashi/gallery/rider-on-dark-horse.webp", "/assets/images/experiences/cultural/buzkashi/gallery-10.webp", "/assets/images/experiences/cultural/buzkashi/gallery-09.webp", "/assets/images/experiences/cultural/buzkashi/gallery-08.webp", "/assets/images/featured-tours/buzkashi-expedition/gallery-01.webp", "/assets/images/featured-tours/buzkashi-expedition/gallery-02.webp", "/assets/images/featured-tours/buzkashi-expedition/gallery-03.webp", "/assets/images/featured-tours/buzkashi-expedition/gallery-04.webp", "/assets/images/experiences/cultural/buzkashi/gallery/06.webp", "/assets/images/experiences/cultural/buzkashi/gallery/09.webp", "/assets/images/experiences/cultural/buzkashi/gallery/10.webp"]
 gallery_exclude:
   - "/assets/images/featured-tours/buzkashi-expedition/hero.webp"
   - "/assets/images/experiences/cultural/buzkashi/gallery/04.webp"

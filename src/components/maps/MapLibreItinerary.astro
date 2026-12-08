@@ -29,7 +29,7 @@ const points=[
 const payload=JSON.stringify({days:tourDays,points}).replace(/</g,"\\u003c");
 ---
 <link rel="stylesheet" href="/maplibre-explorer/maplibre-gl.css">
-<link rel="stylesheet" href="/maplibre-tour/itinerary.css">
+<link rel="stylesheet" href="/maplibre-tour/itinerary.css?v=tour-context-dec08">
 <section class="tour-maplibre" data-maplibre-itinerary aria-label="Interactive tour itinerary map" style={"--td-map-height:"+height}>
   <script is:inline type="application/json" data-itinerary-map-data set:html={payload}></script>
   <nav class="td-map-days" aria-label="Itinerary map days">
@@ -48,4 +48,4 @@ const payload=JSON.stringify({days:tourDays,points}).replace(/</g,"\\u003c");
   <noscript><p>Enable JavaScript for the map. The full itinerary remains available below.</p></noscript>
 </section>
 <script is:inline defer src="/maplibre-explorer/maplibre-gl.js"></script>
-<script is:inline defer src="/maplibre-tour/itinerary.js"></script>
+<script is:inline defer src="/maplibre-tour/itinerary.js?v=tour-context-dec08"></script>

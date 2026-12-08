@@ -8,12 +8,11 @@ experience_type: "Crafts & Everyday Traditions"
 hero_image: "/assets/images/experiences/cultural/custom-afghan-clothing/hero.webp"
 image: "/assets/images/experiences/cultural/custom-afghan-clothing/hero.webp"
 gallery_images:
-  - "/assets/images/experiences/cultural/custom-afghan-clothing/gallery/fabric-shelves.webp"
   - "/assets/images/experiences/cultural/custom-afghan-clothing/gallery/blue-fabric.webp"
   - "/assets/images/experiences/cultural/custom-afghan-clothing/gallery/white-fabric-selection.webp"
   - "/assets/images/experiences/cultural/custom-afghan-clothing/gallery/embroidered-neckline.webp"
   - "/assets/images/experiences/cultural/custom-afghan-clothing/gallery/embroidery-samples.webp"
-gallery_limit: 5
+gallery_limit: 4
 provinces: ["Kabul"]
 duration: "Short fitting appointment"
 ---

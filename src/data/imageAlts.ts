@@ -1,8 +1,8 @@
 // Alt text for images whose photo credit is still pending (no visible credit line yet).
 // Credits are tracked in docs/image-register-*.csv; move an entry to photoCredits.ts once confirmed.
 export const IMAGE_ALTS: Record<string, string> = {
+  "/assets/images/experiences/cultural/buzkashi/gallery/rider-on-dark-horse.webp": "A buzkashi rider on a dark horse in an open field",
   "/assets/images/experiences/cultural/custom-afghan-clothing/hero.webp": "Folded blue, green and mauve fabrics laid out for Afghan clothing",
-  "/assets/images/experiences/cultural/custom-afghan-clothing/gallery/fabric-shelves.webp": "Shelves lined with bolts of cloth in different colours",
   "/assets/images/experiences/cultural/custom-afghan-clothing/gallery/blue-fabric.webp": "Light blue cloth draped over a fabric counter",
   "/assets/images/experiences/cultural/custom-afghan-clothing/gallery/white-fabric-selection.webp": "A shopper handling white fabric at the counter",
   "/assets/images/experiences/cultural/custom-afghan-clothing/gallery/embroidered-neckline.webp": "Gold embroidery around the neckline of a light-coloured garment",

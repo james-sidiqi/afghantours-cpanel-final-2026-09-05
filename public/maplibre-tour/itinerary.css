@@ -23,3 +23,5 @@
 .td-map-pin--custom img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px #0007)}
 .td-map-pin--custom.td-map-pin--active img{filter:drop-shadow(0 0 4px #ffcc65) drop-shadow(0 2px 2px #0007)}
 .td-map-pin--custom .td-pin-number{position:absolute;right:-4px;top:-4px;background:#fff2ce;color:#273d33;box-shadow:0 1px 3px #0006;border-radius:50%;font:700 .64rem/16px system-ui;width:16px;height:16px}
+
+.td-context-label{pointer-events:none;color:#293b33;background:#fffaf0e8;border:1px solid #a894745e;border-radius:4px;padding:1px .27rem;font:650 11px/1.3 system-ui,sans-serif;white-space:nowrap}
