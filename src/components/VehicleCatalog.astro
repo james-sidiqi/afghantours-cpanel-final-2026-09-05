@@ -27,7 +27,7 @@ const vehiclePhotos: Record<string, Pick<Card, 'image' | 'imageAlt' | 'imageHeig
   'GT-SED-STD': { image: '/assets/images/transport/standard/sedan/thumb.webp', imageAlt: 'White Standard Sedan parked in a courtyard', imageWidth: 640, imageHeight: 480 },
   'GT-VAN-OLD-BUD': { image: '/assets/images/transport/budget/van-old/thumb.webp', imageAlt: 'Silver Budget Van with a roof rack', imageHeight: 480 },
   'GT-VAN-NEW-PRM': { image: '/assets/images/transport/premium/van/thumb.webp', imageAlt: 'White Premium Van with its sliding door open', imageHeight: 580 },
-  'GT-ARMORED': { image: '/assets/images/transport/luxury/armored-suv/thumb.webp', imageAlt: 'Front view of the black Armored SUV', imageHeight: 583 },
+  'GT-ARMORED': { image: '/assets/images/transport/luxury/armored-suv/snow-road-card.webp', imageAlt: 'Armored SUV on a snowy mountain road', imageWidth: 640, imageHeight: 412 },
 };
 const cards: Card[] = parseCSV(transportRaw).filter((row) => row.is_active === '1' && classes[row.vehicle_type]).map((row) => {
   const vehicle = classes[row.vehicle_type];
