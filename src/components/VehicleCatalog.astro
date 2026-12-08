@@ -9,6 +9,8 @@ const filters = [
 type Offering = { name: string; tier: typeof tiers[number]; group: string; usage: string; capacityId?: string; photoId?: string; shared?: boolean };
 type Photo = { image: string; imageAlt: string; imageHeight: number; imageWidth?: number };
 const vehiclePhotos: Record<string, Photo> = {
+  'owner-luxury-suv': { image: '/assets/images/transport/luxury/suv/approved-card.webp', imageAlt: 'Front three-quarter view of a white Luxury SUV on a city street', imageWidth: 760, imageHeight: 497 },
+  'owner-budget-sedan': { image: '/assets/images/transport/budget/sedan/approved-card.webp', imageAlt: 'Green Budget Sedan on a city street', imageWidth: 760, imageHeight: 570 },
   'owner-coaster': { image: '/assets/images/transport/standard/bus/thumb.webp', imageAlt: 'Two white Toyota Coaster minibuses parked side by side', imageWidth: 640, imageHeight: 262 },
   'GT-SUV-OLD-STD': { image: '/assets/images/transport/standard/suv/thumb.webp', imageAlt: 'Maroon Standard SUV on a tree-lined road', imageWidth: 640, imageHeight: 427 },
   'GT-BUS-BUD': { image: '/assets/images/transport/budget/bus/thumb.webp', imageAlt: 'Full-size passenger buses parked in a row', imageWidth: 640, imageHeight: 427 },
@@ -20,7 +22,6 @@ const vehiclePhotos: Record<string, Photo> = {
   'owner-standard-taxi': { image: '/assets/images/transport/standard/taxi/thumb.webp', imageAlt: 'Turquoise Standard Taxi on a tree-lined street', imageWidth: 640, imageHeight: 409 },
   'owner-premium-sedan': { image: '/assets/images/transport/premium/sedan/thumb.webp', imageAlt: 'White premium sedan beside a silver vehicle', imageWidth: 320, imageHeight: 175 },
   'owner-budget-suv': { image: '/assets/images/transport/budget/suv/thumb.webp', imageAlt: 'Side view of the silver Budget SUV', imageHeight: 427 },
-  'catalog-luxury-suv': { image: '/assets/images/transport/luxury/suv/thumb.webp', imageAlt: 'Side view of a white Luxury SUV', imageWidth: 640, imageHeight: 336 },
 };
 // Public offerings are an explicit allowlist; costing and routing keep their own catalog.
 const city = 'Airport transfers and city travel';
@@ -31,7 +32,7 @@ const charter = 'Private charter by arrangement';
 const armored = 'Specialist transport by arrangement';
 const offerings: Offering[] = [
   { name: 'Budget Taxi', tier: 'Budget', group: 'city', usage: taxi, capacityId: 'GT-TAXI-BUD', photoId: 'GT-TAXI-BUD' },
-  { name: 'Budget Sedan', tier: 'Budget', group: 'city', usage: city },
+  { name: 'Budget Sedan', tier: 'Budget', group: 'city', usage: city, photoId: 'owner-budget-sedan' },
   { name: 'Budget SUV', tier: 'Budget', group: 'suv', usage: road, photoId: 'owner-budget-suv' },
   { name: 'Budget Van', tier: 'Budget', group: 'van', usage: van, capacityId: 'GT-VAN-OLD-BUD', photoId: 'GT-VAN-OLD-BUD' },
   { name: 'Budget Passenger Bus', tier: 'Budget', group: 'bus', usage: 'Shared transfers between major cities', photoId: 'GT-BUS-BUD', shared: true },
@@ -45,7 +46,7 @@ const offerings: Offering[] = [
   { name: 'Premium Van', tier: 'Premium', group: 'van', usage: van, capacityId: 'GT-VAN-NEW-PRM', photoId: 'GT-VAN-NEW-PRM' },
   { name: 'Private Premium Passenger Bus', tier: 'Premium', group: 'bus', usage: charter },
   { name: 'Luxury Sedan', tier: 'Luxury', group: 'city', usage: city },
-  { name: 'Luxury SUV', tier: 'Luxury', group: 'suv', usage: road, photoId: 'catalog-luxury-suv' },
+  { name: 'Luxury SUV', tier: 'Luxury', group: 'suv', usage: road, photoId: 'owner-luxury-suv' },
   { name: 'Luxury Van', tier: 'Luxury', group: 'van', usage: van },
   { name: 'Standard Armored SUV', tier: 'Armored', group: 'specialist', usage: armored },
   { name: 'Premium Armored SUV', tier: 'Armored', group: 'specialist', usage: armored },
