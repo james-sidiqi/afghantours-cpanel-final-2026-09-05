@@ -6,6 +6,7 @@ node scripts/check-owner-venues.mjs
 node --test scripts/booking-test/core.test.mjs
 python3 -m unittest discover -s scripts/release -p 'test_*.py'
 npm run build
+python3 scripts/release/check-arrival-tailoring.py
 php -l public/tour-inquiry.php
 php scripts/booking-test/test-inquiry-guards.php
 node scripts/booking-test/parity.mjs

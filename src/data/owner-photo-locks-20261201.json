@@ -41,12 +41,6 @@
       "status": "omit",
       "note": ""
     },
-    "public/assets/images/attractions/herat-minarets-musalla-complex/owner-20261122-gawhar-shad-mausoleum-card.webp": {
-      "status": "approved",
-      "sha256": "0a6793bdc5bb5f80c16f60dd66e468d498903c4345553e191cf1c78b0d811f79",
-      "git_blob": "d7742b75334da64f0b446b0c7bfbc8ea4f835a6d",
-      "note": ""
-    },
     "public/assets/images/attractions/nuristan-national-park/card.webp": {
       "status": "omit",
       "sha256": "4391209e70d1b05f285a804b9520155d0e692c051176e19db27ddad02f063cea",

@@ -10,6 +10,7 @@ import transportRaw from "../../../data/ground_transport.csv?raw";
 import inclusionsRaw from "../../../data/tour_inclusions.csv?raw";
 import { buildTourInquiryHref, buildCustomInquiryHref } from "../../lib/inquiry";
 import TourDepartures from "../../components/booking/TourDepartures.astro";
+import { arrivalTailoring } from "../../lib/arrivalTailoring";
 import MapLibreItinerary from "../../components/maps/MapLibreItinerary.astro";
 import mapReview from "../../../data/geo/review/daily-itinerary-review.json";
 import { getCatalogTour, getCategory, tourPriceLabel, bookingSettings, bookingCatalog } from "../../lib/booking/site";
@@ -322,6 +323,8 @@ const foodBySlug = new Map(
  * Hubs are now visual markers within the day-by-day flow,
  * rather than containers that interrupt the sequence.
  */
+const hasArrivalDay = itinerary.some((day) => Number(day.day_number) === 1);
+
 const sortedItinerary = [...itinerary].sort((a, b) => {
   const aDay = Number(a.day_number || 9999);
   const bDay = Number(b.day_number || 9999);
@@ -748,12 +751,20 @@ const contactHref = buildTourInquiryHref(tour);
           <h2>{itinerary.length ? `${itinerary.length}-day journey` : "A route shaped around your trip"}</h2>
           <p class="tour-section-intro">The itinerary is grouped by the places you stay, so you can see how the journey moves through Afghanistan. Daily plans may shift with road conditions, weather, local access, and the final interests of your group.</p>
 
+          {!hasArrivalDay && (
+            <article class="tour-day-highlights" data-arrival-tailoring>
+              <h3>Day 1: Arrival in Kabul</h3>
+              <a class="tour-highlight-link" href={arrivalTailoring.href}>{arrivalTailoring.label}</a>
+              <p>{arrivalTailoring.note}</p>
+            </article>
+          )}
+
           {itinerary.length > 0 ? (
             <>
               <MapLibreItinerary height="520px" tourDays={itineraryFlow.map(entry => {
                 const row = mapReview.days.find(d => d.tour_code === String(tour.tour_code || tour.code || "") && d.day === entry.dayNumber);
                 const ids = [...new Set([row?.start_id, row?.reference_start_id, ...list(entry.day.attraction_codes), row?.reference_end_id, row?.end_id].filter(Boolean))] as string[];
-                return {day:entry.dayNumber,title:cleanText(entry.day.title || entry.day.location || "Touring Day"),summary:cleanText(entry.day.description),overnight:entry.isLastDay?"No Overnight":entry.hubLabel,ids,provinces:list(entry.day.provinces_traversed || entry.day.province),from:row?.reference_start_id || undefined,to:row?.reference_end_id || undefined,mode:row?.mode};
+                return {day:entry.dayNumber,title:cleanText(entry.day.title || entry.day.location || "Touring Day"),summary:[entry.dayNumber === 1 ? `${arrivalTailoring.label}. ${arrivalTailoring.note}` : "", cleanText(entry.day.description)].filter(Boolean).join(" "),overnight:entry.isLastDay?"No Overnight":entry.hubLabel,ids,provinces:list(entry.day.provinces_traversed || entry.day.province),from:row?.reference_start_id || undefined,to:row?.reference_end_id || undefined,mode:row?.mode};
               })} />
               <div class="tour-itinerary-timeline tour-itinerary-flow" data-tour-itinerary>
                 {itineraryFlow.map((entry) => {
@@ -823,7 +834,7 @@ const contactHref = buildTourInquiryHref(tour);
                             </div>
                           )}
 
-                          {highlightsForDay.length > 0 && (
+                          {(entry.dayNumber === 1 || highlightsForDay.length > 0) && (
                             <aside class="tour-day-highlights">
 
                               <strong>
@@ -831,6 +842,15 @@ const contactHref = buildTourInquiryHref(tour);
                               </strong>
 
                               <ul>
+                                {entry.dayNumber === 1 && (
+                                  <li data-arrival-tailoring>
+                                    <a class="tour-highlight-link" href={arrivalTailoring.href}>
+                                      <span>{arrivalTailoring.label}</span>
+                                      <span class="tour-highlight-link__icon" aria-hidden="true">↗</span>
+                                    </a>
+                                    <p class="tour-arrival-note">{arrivalTailoring.note}</p>
+                                  </li>
+                                )}
                                 {highlightsForDay.map((attraction) => {
                                   const code =
                                     attractionCodeFor(attraction);
@@ -2023,6 +2043,8 @@ const contactHref = buildTourInquiryHref(tour);
         1px solid
         rgba(40, 42, 38, .09);
     }
+
+    .tour-arrival-note { margin: 0 .15rem .48rem; }
 
     .tour-day-highlights li:first-child {
       border-top: 0;

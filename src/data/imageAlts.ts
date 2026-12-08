@@ -1,6 +1,13 @@
 // Alt text for images whose photo credit is still pending (no visible credit line yet).
 // Credits are tracked in docs/image-register-*.csv; move an entry to photoCredits.ts once confirmed.
 export const IMAGE_ALTS: Record<string, string> = {
+  "/assets/images/attractions/dragon-valley-dara-e-ajdahar/gallery/dragon-ridge-trail.webp": "Rocky ridgeline trail in Dragon Valley beneath a clouded sky",
+  "/assets/images/attractions/herat-jihad-museum/hero.webp": "The Mujahideen Museum and landscaped grounds in Herat, seen from above",
+  "/assets/images/attractions/herat-jihad-museum/thumb.webp": "The Mujahideen Museum and landscaped grounds in Herat",
+  "/assets/images/attractions/green-mosque-khwaja-abu-nasr-parsa/hero.webp": "Blue tilework around the entrance of the Khwaja Parsa shrine in Balkh",
+  "/assets/images/attractions/green-mosque-khwaja-abu-nasr-parsa/gallery/gallery-01.webp": "The Khwaja Parsa shrine and its turquoise dome beyond bare trees",
+  "/assets/images/attractions/green-mosque-khwaja-abu-nasr-parsa/gallery/gallery-02.webp": "Side view of the Khwaja Parsa shrine and its arched facade",
+
   "/assets/images/attractions/timur-shah-durrani-mausoleum/hero.webp": "The domed Timur Shah Durrani Mausoleum lit at dusk",
   "/assets/images/attractions/timur-shah-durrani-mausoleum/thumb.webp": "The domed Timur Shah Durrani Mausoleum lit at dusk",
   "/assets/images/attractions/eid-gah-mosque/hero.webp": "Facade of Kabul’s Eid Gah Mosque in 2004",
@@ -15,7 +22,7 @@ export const IMAGE_ALTS: Record<string, string> = {
   "/assets/images/food/dishes/bolani/bolani-dough-preparation.webp": "Portions of bolani dough on a floured tray",
   "/assets/images/provinces/kabul/gallery/gallery-03.webp": "A snowy street beneath trees in Kabul",
   "/assets/images/food/dishes/mantu/mantu-at-the-table.webp": "A platter of mantu dumplings on a dining table",
-  "/assets/images/attractions/herat-minarets-musalla-complex/gallery/musalla-minarets-and-mausoleum.webp": "Musalla minarets and a domed mausoleum seen from ground level",
+  "/assets/images/attractions/herat-minarets-musalla-complex/gallery/gallery-07.webp": "Musalla minarets and a domed mausoleum seen from ground level",
   "/assets/images/attractions/kabul-national-museum/gallery/national-museum-exterior.webp": "Exterior and grounds of the National Museum in Kabul",
   "/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/pine-nuts-in-shell.webp": "Hands holding unshelled pine nuts",
   "/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/shelled-pine-nuts.webp": "Close-up of shelled pine nuts",

@@ -1,4 +1,5 @@
 ---
+import "../../styles/journey-photo-card.css";
 import editorial from "../../data/editorialImages.json";
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
@@ -234,8 +235,9 @@ const planningFactors = [
     </div>
   </section>
 
-  <section class="route-cta" id="route-recommendations">
-    <div class="route-cta__inner" data-route-planner>
+  <section class="route-cta journey-photo-card journey-photo-card--route" id="route-recommendations">
+    <img class="journey-photo-card__image" src="/assets/images/page-assets/planning-cards/route-valley.webp" alt="A four-wheel-drive vehicle crossing a wide mountain valley" loading="lazy" decoding="async" width="1360" height="612" />
+    <div class="route-cta__inner journey-photo-card__body" data-route-planner>
       <div class="route-cta__copy">
         <p class="eyebrow">Start With The Route</p>
         <h2>Tell us where you want to go. We will recommend how to get there.</h2>

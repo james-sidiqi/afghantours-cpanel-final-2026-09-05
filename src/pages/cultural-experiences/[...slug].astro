@@ -1,4 +1,5 @@
 ---
+import '../../styles/journey-photo-card.css';
 import PhotoCredits from '../../components/PhotoCredits.astro';
 import { isRejectedImage, isRejectedFor, imageSha256 } from '../../data/rejectedImages';
 import { altFor } from '../../data/photoCredits';
@@ -1152,9 +1153,10 @@ const uniqueGalleryImages = (items = []) =>
        CTA
        ===================================================== -->
 
-  <section class="culture-final-cta">
+  <section class="culture-final-cta journey-photo-card journey-photo-card--culture" id="custom-journey">
+    <img class="journey-photo-card__image" src="/assets/images/page-assets/planning-cards/culture-citadel.webp" alt="Visitors walking through the courtyard of Herat Citadel" loading="lazy" decoding="async" width="1200" height="900" />
 
-    <div class="culture-final-inner">
+    <div class="culture-final-inner journey-photo-card__body">
 
       <div>
 
@@ -1174,15 +1176,9 @@ const uniqueGalleryImages = (items = []) =>
           disconnected stops.
         </p>
 
+        <a class="culture-photo-cta" href={contactHref}>Start planning</a>
       </div>
-
-
-      <a href={contactHref}>
-        Start planning
-      </a>
-
     </div>
-
   </section>
 
 
@@ -2350,7 +2346,7 @@ const uniqueGalleryImages = (items = []) =>
   }
 
 
-  .culture-final-inner > a {
+  .culture-final-inner .culture-photo-cta {
     flex: 0 0 auto;
 
     border-radius: 999px;
@@ -2533,7 +2529,7 @@ const uniqueGalleryImages = (items = []) =>
     }
 
 
-    .culture-final-inner > a {
+    .culture-final-inner .culture-photo-cta {
       width: 100%;
       text-align: center;
     }
