@@ -131,6 +131,13 @@ const socialLinks = [
     border-bottom: 1px solid rgba(255, 255, 255, .11);
   }
 
+  .footer-brand {
+    flex: 0 0 auto;
+    width: min(100%, 325px);
+    margin: 0;
+    padding: 0;
+  }
+
   .footer-contact-links {
     display: flex;
     flex-wrap: wrap;
@@ -238,7 +245,7 @@ const socialLinks = [
     font-weight: 900;
   }
 
-  .footer-col a {
+  .footer-col > a {
     display: block;
     color: rgba(239, 231, 216, .8);
     text-decoration: none;
@@ -248,7 +255,7 @@ const socialLinks = [
     transition: color .2s ease, transform .2s ease;
   }
 
-  .footer-col a:hover {
+  .footer-col > a:hover {
     color: #fff;
     transform: translateX(3px);
   }
