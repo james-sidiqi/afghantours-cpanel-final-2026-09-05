@@ -242,6 +242,19 @@ const clientTours = safeTours.map((tour: any) => ({
 
     {safeTours.length > 0 && (
       <div class="featured-showcase" data-featured-carousel role="region" aria-roledescription="carousel" aria-label="Featured tours">
+        {safeTours.length > 1 && (
+          <div class="featured-nav featured-nav--mobile" data-hide-whatsapp>
+            <button type="button" class="featured-nav__btn" data-featured-step="-1" aria-label="Previous featured tour"><span aria-hidden="true">←</span></button>
+            <label class="featured-nav__picker">
+              <span>Choose a featured tour</span>
+              <select data-featured-select>
+                {safeTours.map((tour, index) => <option value={index}>{titleOf(tour)}</option>)}
+              </select>
+            </label>
+            <button type="button" class="featured-nav__btn" data-featured-step="1" aria-label="Next featured tour"><span aria-hidden="true">→</span></button>
+          </div>
+        )}
+
         <div class="featured-stage">
         <div class="featured-active" data-featured-track tabindex="0" aria-label="Featured tours: swipe or use the arrow keys">
           {safeTours.map((tour, index) => (
@@ -275,7 +288,7 @@ const clientTours = safeTours.map((tour: any) => ({
         </div>
 
         {safeTours.length > 1 && (
-          <div class="featured-nav" data-hide-whatsapp>
+          <div class="featured-nav featured-nav--desktop" data-hide-whatsapp>
             <button type="button" class="featured-nav__btn" data-featured-step="-1" aria-label="Previous featured tour"><span aria-hidden="true">←</span></button>
             <span class="featured-nav__count" data-featured-count aria-live="polite" aria-atomic="true">1 / {safeTours.length}</span>
             <button type="button" class="featured-nav__btn" data-featured-step="1" aria-label="Next featured tour"><span aria-hidden="true">→</span></button>
@@ -316,6 +329,8 @@ const clientTours = safeTours.map((tour: any) => ({
 <script define:vars={{ safeTours: clientTours }}>
   const panels = [...document.querySelectorAll('[data-featured-panel]')];
   const track = document.querySelector('[data-featured-track]');
+  const selector = document.querySelector('[data-featured-select]');
+  const narrowScreen = window.matchMedia('(max-width: 680px)');
   const count = document.querySelector('[data-featured-count]');
   const stepButtons = [...document.querySelectorAll('[data-featured-step]')];
   const modal = document.querySelector('[data-featured-modal]');
@@ -411,6 +426,7 @@ const clientTours = safeTours.map((tour: any) => ({
       panel.classList.toggle('is-active', i === activeIndex);
       panel.toggleAttribute('inert', i !== activeIndex);
     });
+    if (selector) selector.value = String(activeIndex);
     if (count) count.textContent = `${activeIndex + 1} / ${panels.length}`;
     stepButtons.forEach((button) => {
       const step = Number(button.dataset.featuredStep);
@@ -421,7 +437,7 @@ const clientTours = safeTours.map((tour: any) => ({
   function goTo(index) {
     if (!track || !panels.length) return;
     const n = Math.max(0, Math.min(panels.length - 1, index));
-    track.scrollTo({ left: panels[n].offsetLeft - panels[0].offsetLeft, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    track.scrollTo({ left: panels[n].offsetLeft - panels[0].offsetLeft, behavior: reduceMotion.matches || narrowScreen.matches ? 'instant' : 'smooth' });
     setActive(n);
   }
 
@@ -443,6 +459,8 @@ const clientTours = safeTours.map((tour: any) => ({
       track.scrollTo({ left: panels[activeIndex].offsetLeft - panels[0].offsetLeft, behavior: 'auto' });
     });
   }
+
+  selector?.addEventListener('change', () => goTo(Number(selector.value)));
 
   stepButtons.forEach((button) => {
     button.addEventListener('click', () => goTo(activeIndex + Number(button.dataset.featuredStep)));
@@ -609,6 +627,10 @@ const clientTours = safeTours.map((tour: any) => ({
     justify-content: center;
     gap: 1rem;
     margin-top: 1.75rem;
+  }
+
+  .featured-nav--mobile {
+    display: none;
   }
 
   .featured-nav__btn {
@@ -909,6 +931,72 @@ const clientTours = safeTours.map((tour: any) => ({
     .featured-modal__gallery,
     .featured-modal__gallery img {
       min-height: 320px;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .featured-nav--mobile {
+      display: flex;
+      align-items: end;
+      gap: .5rem;
+      margin: 0 0 .75rem;
+    }
+
+    .featured-nav--desktop {
+      display: none;
+    }
+
+    .featured-nav__picker {
+      display: grid;
+      flex: 1 1 0;
+      gap: .25rem;
+      min-width: 0;
+      color: #25303b;
+      font-size: .83rem;
+      font-weight: 800;
+    }
+
+    .featured-nav__picker select {
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 0 .55rem;
+      border: 1px solid rgba(16,24,32,.3);
+      border-radius: .75rem;
+      background: #fff;
+      color: #101820;
+      font: inherit;
+      font-size: 1rem;
+      text-overflow: ellipsis;
+    }
+
+    .featured-nav__picker select:focus-visible {
+      outline: 2px solid #d6a23a;
+      outline-offset: 2px;
+    }
+
+    .featured-nav__btn {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+    }
+
+    .featured-active {
+      scroll-behavior: auto;
+    }
+
+    .featured-active-image {
+      height: clamp(8rem, 38vw, 13rem);
+      min-height: 0;
+    }
+
+    .featured-active-image img {
+      min-height: 0;
+    }
+
+    .featured-active-copy {
+      justify-content: flex-start;
+      padding: 1rem;
     }
   }
 
