@@ -12,7 +12,10 @@ gallery_images:
   - "/assets/images/experiences/cultural/custom-afghan-clothing/gallery/white-fabric-selection.webp"
   - "/assets/images/experiences/cultural/custom-afghan-clothing/gallery/embroidered-neckline.webp"
   - "/assets/images/experiences/cultural/custom-afghan-clothing/gallery/embroidery-samples.webp"
-gallery_limit: 4
+  - "/assets/images/experiences/cultural/custom-afghan-clothing/gallery/cream-gold-embroidered-dress.webp"
+  - "/assets/images/experiences/cultural/custom-afghan-clothing/gallery/magenta-gold-embroidered-dress.webp"
+  - "/assets/images/experiences/cultural/custom-afghan-clothing/gallery/multicolour-velvet-embroidered-dress.webp"
+gallery_limit: 7
 provinces: ["Kabul"]
 duration: "Short fitting appointment"
 ---
