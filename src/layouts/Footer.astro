@@ -1,6 +1,7 @@
 ---
 import { toTitleCase } from '../lib/titleCase';
 const year = new Date().getFullYear();
+const officeMapsUrl = 'https://www.google.com/maps/search/?api=1&query=AfghanTours.com%2C%20Majid%20Mall%2C%20Shahr-e-Naw%2C%20Kabul%2C%20Afghanistan';
 
 const socialLinks = [
   { label: 'X', href: 'https://x.com/afghanT0urs', text: '𝕏' },
@@ -71,7 +72,7 @@ const socialLinks = [
       <section class="footer-col footer-visit" aria-label="Visit us">
         <div>
           <h3>{toTitleCase('Visit Us')}</h3>
-        <a class="footer-address" href="/contact/#kabul-office">
+        <a class="footer-address" href={officeMapsUrl} title="Open the AfghanTours office in Google Maps">
           <span class="footer-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg></span>
           <span>2nd Floor, Majid Mall<br />
           Shahr-e-Naw, District 10<br />
