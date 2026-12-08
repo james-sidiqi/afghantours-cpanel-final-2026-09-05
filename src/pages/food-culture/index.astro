@@ -473,6 +473,18 @@ const categories = [
     count: experienceCount,
   },
 ];
+const hubCardImages: Record<string, string> = {
+  "/assets/images/experiences/culinary/chashma-e-dogh/hero.webp": "/assets/images/experiences/culinary/chashma-e-dogh/hub-card-640.webp",
+  "/assets/images/experiences/culinary/aziz-bakery/hero.webp": "/assets/images/experiences/culinary/aziz-bakery/hub-card-640.webp",
+  "/assets/images/experiences/culinary/adam-khan-chapli-kabob/hero.webp": "/assets/images/experiences/culinary/adam-khan-chapli-kabob/hub-card-640.webp",
+  "/assets/images/food/drinks/saffron-tea/hero.webp": "/assets/images/food/drinks/saffron-tea/hub-card-640.webp",
+  "/assets/images/food/sweets/saffron-ice-cream/thumb.webp": "/assets/images/food/sweets/saffron-ice-cream/hub-card-640.webp",
+  "/assets/images/food/produce/kandahar-pomegranate/hero.webp": "/assets/images/food/produce/kandahar-pomegranate/hub-card-640.webp",
+  "/assets/images/experiences/culinary/kandahari-rosh/hero.webp": "/assets/images/experiences/culinary/kandahari-rosh/hub-card-640.webp",
+  "/assets/images/food/drinks/shor-chai-of-badakhshan/thumb.webp": "/assets/images/food/drinks/shor-chai-of-badakhshan/hub-card-640.webp",
+  "/assets/images/food/produce/qurut-markets-of-bamyan/hero.webp": "/assets/images/food/produce/qurut-markets-of-bamyan/hub-card-640.webp"
+};
+
 ---
 
 <BaseLayout
@@ -547,7 +559,7 @@ const categories = [
             {group.items.map((item) => (
               <a href={item.href} class="experience-stop">
                 {item.image ? (
-                  <img src={item.image} alt="" loading="lazy" />
+                  <img src={hubCardImages[item.image] || item.image} alt="" loading="lazy" decoding="async" />
                 ) : null}
                 <strong>{item.title}</strong>
                 <span>{item.description}</span>
