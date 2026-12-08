@@ -141,8 +141,9 @@ const socialLinks = [
 
   .footer-contact-links {
     display: flex;
-    flex-wrap: wrap;
-    gap: .55rem .75rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .4rem;
   }
 
   .footer-contact-links a,
@@ -283,7 +284,7 @@ const socialLinks = [
   .footer-contact-panel {
     display: grid;
     gap: .9rem;
-    max-width: 100%;
+    width: min(100%, 380px);
   }
 
   .footer-contact-panel .footer-col h3 { margin-bottom: .45rem; }
