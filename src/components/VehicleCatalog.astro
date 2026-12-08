@@ -12,7 +12,7 @@ const classes: Record<string, { group: string; name: string; usage: string }> = 
   suv: { group: 'suv', name: 'Standard SUV', usage: 'Private road travel' },
   suv_4x4: { group: 'suv', name: '4×4 SUV', usage: 'Overland and mountain routes' },
   land_cruiser: { group: 'suv', name: 'Toyota Land Cruiser 200', usage: 'Overland and mountain routes' },
-  bus: { group: 'bus', name: 'Group bus', usage: 'Larger groups on suitable roads' },
+  bus: { group: 'bus', name: 'Passenger Bus', usage: 'Larger groups on suitable roads' },
   armored_suv: { group: 'specialist', name: 'Armored SUV', usage: 'Specialist transport by arrangement' },
 };
 const filters = [
@@ -23,6 +23,7 @@ type Card = { id: string; group: string; name: string; tier: string; usage: stri
 const vehiclePhotos: Record<string, Pick<Card, 'image' | 'imageAlt' | 'imageHeight' | 'imageWidth'>> = {
   'owner-coaster': { image: '/assets/images/transport/standard/bus/thumb.webp', imageAlt: 'Two white Toyota Coaster minibuses parked side by side', imageWidth: 640, imageHeight: 262 },
   'GT-SUV-OLD-STD': { image: '/assets/images/transport/standard/suv/thumb.webp', imageAlt: 'Maroon Standard SUV on a tree-lined road', imageWidth: 640, imageHeight: 427 },
+  'GT-BUS-BUD': { image: '/assets/images/transport/budget/bus/thumb.webp', imageAlt: 'Full-size passenger buses parked in a row', imageWidth: 640, imageHeight: 427 },
   'GT-TAXI-BUD': { image: '/assets/images/transport/budget/taxi/thumb.webp', imageAlt: 'Turquoise and white Budget Taxi parked on a Kabul street', imageWidth: 640, imageHeight: 376 },
   'GT-SED-STD': { image: '/assets/images/transport/standard/sedan/thumb.webp', imageAlt: 'White Standard Sedan parked in a courtyard', imageWidth: 640, imageHeight: 480 },
   'GT-VAN-OLD-BUD': { image: '/assets/images/transport/budget/van-old/thumb.webp', imageAlt: 'Silver Budget Van with a roof rack', imageHeight: 480 },
