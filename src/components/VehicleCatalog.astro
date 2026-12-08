@@ -3,7 +3,7 @@ import { parseCSV } from '../lib/csv';
 import transportRaw from '../../data/ground_transport.csv?raw';
 
 const classes: Record<string, { group: string; name: string; usage: string }> = {
-  taxi: { group: 'city', name: 'Local taxi', usage: 'Short city journeys' },
+  taxi: { group: 'city', name: 'Budget Taxi', usage: 'Short city journeys' },
   sedan: { group: 'city', name: 'Standard Sedan', usage: 'Airport transfers and city travel' },
   van: { group: 'van', name: 'Passenger van', usage: 'Small groups and airport transfers' },
   van_new: { group: 'van', name: 'Premium Van', usage: 'Small groups and airport transfers' },
@@ -39,6 +39,7 @@ const cards: Card[] = parseCSV(transportRaw).filter((row) => row.is_active === '
 });
 // Owner-provided Budget SUV; capacity remains unlisted until confirmed.
 cards.splice(4, 0, { id: 'owner-coaster', group: 'bus', name: 'Toyota Coaster Minibus', tier: 'Standard', usage: 'Group travel on suitable roads', topic: 'Standard Toyota Coaster Minibus', ...vehiclePhotos['owner-coaster'] });
+cards.splice(1, 0, { id: 'owner-standard-taxi', group: 'city', name: 'Standard Taxi', tier: 'Standard', usage: 'Short city journeys', topic: 'Standard Taxi', image: '/assets/images/transport/standard/taxi/thumb.webp', imageAlt: 'Turquoise Standard Taxi on a tree-lined street', imageWidth: 640, imageHeight: 409 });
 cards.splice(1, 0, { id: 'owner-premium-sedan', group: 'city', name: 'Premium Sedan', tier: 'Premium', usage: 'Airport transfers and city travel', topic: 'Premium Sedan', image: '/assets/images/transport/premium/sedan/thumb.webp', imageAlt: 'White premium sedan beside a silver vehicle', imageWidth: 320, imageHeight: 175 });
 cards.splice(1, 0, { id: 'owner-budget-suv', group: 'suv', name: 'Budget SUV', tier: 'Budget', usage: 'Private road travel', topic: 'Budget SUV', image: '/assets/images/transport/budget/suv/thumb.webp', imageAlt: 'Side view of the silver Budget SUV', imageHeight: 427 });
 ---
