@@ -15,6 +15,7 @@ const classes: Record<string, { group: string; name: string; usage: string }> = 
   bus: { group: 'bus', name: 'Passenger Bus', usage: 'Larger groups on suitable roads' },
   armored_suv: { group: 'specialist', name: 'Armored SUV', usage: 'Specialist transport by arrangement' },
 };
+const tiers = ['Budget', 'Standard', 'Premium', 'Luxury', 'Armored'] as const;
 const filters = [
   ['city','City & transfers'],['suv','SUVs & 4×4s'],['van','Vans'],['bus','Buses'],['specialist','Specialist'],
 ];
@@ -32,7 +33,7 @@ const vehiclePhotos: Record<string, Pick<Card, 'image' | 'imageAlt' | 'imageHeig
 };
 const cards: Card[] = parseCSV(transportRaw).filter((row) => row.is_active === '1' && classes[row.vehicle_type]).map((row) => {
   const vehicle = classes[row.vehicle_type];
-  const tier = row.tier.charAt(0).toUpperCase() + row.tier.slice(1);
+  const tier = row.vehicle_type === 'armored_suv' ? 'Armored' : row.tier.charAt(0).toUpperCase() + row.tier.slice(1);
   const name = row.transport_id === 'GT-VAN-OLD-BUD' ? 'Budget Van' : vehicle.name;
   return { id: row.transport_id, group: vehicle.group, name, tier, usage: vehicle.usage, min: Number(row.min_pax), max: Number(row.max_pax_per_vehicle), topic: row.transport_name, ...vehiclePhotos[row.transport_id] };
 }).sort((a,b) => {
@@ -44,6 +45,7 @@ cards.splice(4, 0, { id: 'owner-coaster', group: 'bus', name: 'Toyota Coaster Mi
 cards.splice(1, 0, { id: 'owner-standard-taxi', group: 'city', name: 'Standard Taxi', tier: 'Standard', usage: 'Short city journeys', topic: 'Standard Taxi', image: '/assets/images/transport/standard/taxi/thumb.webp', imageAlt: 'Turquoise Standard Taxi on a tree-lined street', imageWidth: 640, imageHeight: 409 });
 cards.splice(1, 0, { id: 'owner-premium-sedan', group: 'city', name: 'Premium Sedan', tier: 'Premium', usage: 'Airport transfers and city travel', topic: 'Premium Sedan', image: '/assets/images/transport/premium/sedan/thumb.webp', imageAlt: 'White premium sedan beside a silver vehicle', imageWidth: 320, imageHeight: 175 });
 cards.splice(1, 0, { id: 'owner-budget-suv', group: 'suv', name: 'Budget SUV', tier: 'Budget', usage: 'Private road travel', topic: 'Budget SUV', image: '/assets/images/transport/budget/suv/thumb.webp', imageAlt: 'Side view of the silver Budget SUV', imageHeight: 427 });
+cards.push({ id: 'catalog-luxury-suv', group: 'suv', name: 'Luxury SUV', tier: 'Luxury', usage: 'Private transport by arrangement', topic: 'Luxury SUV', image: '/assets/images/transport/luxury/suv/thumb.webp', imageAlt: 'Side view of a white Luxury SUV', imageWidth: 640, imageHeight: 336 });
 ---
 <section class="fleet" id="vehicle-options" aria-labelledby="vehicle-title">
   <div class="fleet__inner" data-fleet>
@@ -56,8 +58,11 @@ cards.splice(1, 0, { id: 'owner-budget-suv', group: 'suv', name: 'Budget SUV', t
       <aside class="fleet__side">
         <form data-vehicle-filter hidden aria-label="Filter vehicles">
           <h3>Find a vehicle</h3>
+          <label>Vehicle tier
+            <select name="tier"><option value="">All tiers</option>{tiers.map((tier) => <option value={tier}>{tier}</option>)}</select>
+          </label>
           <label>Vehicle type
-            <select name="group"><option value="">All vehicles</option>{filters.map(([value,label]) => <option value={value}>{label}</option>)}</select>
+            <select name="group"><option value="">All types</option>{filters.map(([value,label]) => <option value={value}>{label}</option>)}</select>
           </label>
           <label>Travelers in one vehicle
             <input type="number" name="size" min="1" max="50" inputmode="numeric" placeholder="Any group size" />
@@ -72,12 +77,15 @@ cards.splice(1, 0, { id: 'owner-budget-suv', group: 'suv', name: 'Budget SUV', t
       </aside>
       <div>
         <p class="fleet__count" role="status" data-vehicle-count>{cards.length} vehicle options</p>
-        <div class="fleet__grid">
-          {cards.map(({ name, tier, group, min, max, topic, usage, image, imageAlt, imageHeight, imageWidth }) => (
-            <article class="fleet-card" data-option={group} data-min={min} data-max={max}>
+        {tiers.map((sectionTier) => (
+          <section class="fleet-tier" data-tier-section={sectionTier} aria-label={`${sectionTier} vehicles`}>
+            <h3 class="fleet-tier__heading">{sectionTier}</h3>
+            <div class="fleet__grid">
+          {cards.filter((card) => card.tier === sectionTier).map(({ name, tier, group, min, max, topic, usage, image, imageAlt, imageHeight, imageWidth }) => (
+            <article class="fleet-card" data-option={group} data-card-tier={tier} data-min={min} data-max={max}>
               {image && <img class="fleet-card__photo" src={image} alt={imageAlt} width={imageWidth ?? 640} height={imageHeight} loading="lazy" decoding="async" />}
               <p class="fleet-card__tier">{tier}</p>
-              <h3>{name}</h3>
+              <h4>{name}</h4>
               <div class="fleet-card__specs">
                 <p><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M5 11a3 3 0 0 0 0-6M19 11a3 3 0 0 0 0-6"/></svg>{min && max ? `${min === max ? min : min + "–" + max} travelers` : "Capacity to confirm"}</p>
                 <p><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 19 7-13 4 7 3-5 4 11H3Zm5-9 2 2 2-2"/></svg>{usage}</p>
@@ -85,7 +93,9 @@ cards.splice(1, 0, { id: 'owner-budget-suv', group: 'suv', name: 'Budget SUV', t
               <a href={`/contact/?type=transportation&topic=${encodeURIComponent(topic)}`} aria-label={`Ask about ${name}, ${tier}`}>Ask about this vehicle <span aria-hidden="true">→</span></a>
             </article>
           ))}
-        </div>
+            </div>
+          </section>
+        ))}
         <p class="fleet__empty" data-vehicle-empty hidden>No single vehicle matches those filters. Try a different group size, or <a href="/contact/?type=transportation">ask us about using more than one vehicle</a>.</p>
       </div>
     </div>
@@ -98,24 +108,26 @@ cards.splice(1, 0, { id: 'owner-budget-suv', group: 'suv', name: 'Budget SUV', t
     const count = section.querySelector<HTMLElement>('[data-vehicle-count]');
     const empty = section.querySelector<HTMLElement>('[data-vehicle-empty]');
     const cards = Array.from(section.querySelectorAll<HTMLElement>('[data-option]'));
+    const tiers = Array.from(section.querySelectorAll<HTMLElement>('[data-tier-section]'));
     if (!form || !count || !empty) return;
-    function show(group: string, size: number) {
+    function show(tier: string, group: string, size: number) {
       let total = 0;
       for (const card of cards) {
-        const match = (!group || card.dataset.option === group) &&
+        const match = (!tier || card.dataset.cardTier === tier) && (!group || card.dataset.option === group) &&
           (!size || (size >= Number(card.dataset.min) && size <= Number(card.dataset.max)));
         card.hidden = !match;
         if (match) total++;
       }
+      for (const heading of tiers) heading.hidden = !heading.querySelector('article:not([hidden])');
       count!.textContent = `${total} vehicle option${total === 1 ? '' : 's'}`;
       empty!.hidden = total !== 0;
     }
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       const values = new FormData(form);
-      show(String(values.get('group') || ''), Number(values.get('size') || 0));
+      show(String(values.get('tier') || ''), String(values.get('group') || ''), Number(values.get('size') || 0));
     });
-    form.addEventListener('reset', () => show('', 0));
+    form.addEventListener('reset', () => show('', '', 0));
     form.hidden = false;
   });
 </script>
@@ -136,10 +148,11 @@ cards.splice(1, 0, { id: 'owner-budget-suv', group: 'suv', name: 'Budget SUV', t
   .fleet button[type="reset"]{background:transparent;color:#173c2d;text-decoration:underline}
   .fleet__help{margin-top:1rem;padding-top:.85rem;border-top:1px solid #ded8cb;font-size:.83rem;color:#414c43}.fleet__help p{margin:.35rem 0}
   .fleet__count{font-size:.86rem;font-weight:750;color:#394b41;margin:0 0 .65rem;min-height:1.25rem}
+  .fleet-tier{margin:0 0 1.35rem}.fleet-tier__heading{margin:0 0 .6rem;padding:0 0 .4rem;border-bottom:1px solid #d9cbb7;color:#183c2e;font:600 1.45rem/1.15 var(--font-display)}
   .fleet__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
   .fleet-card{min-width:0;display:flex;flex-direction:column;padding:1rem}
   .fleet-card__photo{display:block;width:100%;height:auto;aspect-ratio:640/427;object-fit:contain;background:#f4eee3;border-radius:5px;margin:0 0 .65rem}
-  .fleet-card h3{margin:0;color:#183c2e;font:600 1.2rem/1.18 var(--font-display)}
+  .fleet-card h4{margin:0;color:#183c2e;font:600 1.2rem/1.18 var(--font-display)}
   .fleet-card__specs{border-top:1px solid #e3ddd0;border-bottom:1px solid #e3ddd0;margin:.75rem 0 .4rem;padding:.5rem 0}
   .fleet-card__specs p{display:flex;align-items:center;gap:.45rem;margin:.26rem 0;color:#394b41;font-size:.79rem;line-height:1.28}
   .fleet-card svg{width:1.05rem;height:1.05rem;color:#856421;flex:none}
