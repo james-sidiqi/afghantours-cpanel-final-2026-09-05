@@ -2,7 +2,7 @@
 import "../../styles/journey-photo-card.css";
 import editorial from "../../data/editorialImages.json";
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
+import VehicleCatalog from '../../components/VehicleCatalog.astro';
 
 const routeSupport = [
   {
@@ -184,6 +184,8 @@ const planningFactors = [
       <a class="transport-intro__link" href="/custom-requests/">Plan Your Route with Us →</a>
     </div>
   </section>
+
+  <VehicleCatalog />
 
   <section class="support-section" id="fleet">
     <div class="support-header">

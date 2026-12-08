@@ -1,0 +1,135 @@
+---
+import { parseCSV } from '../lib/csv';
+import transportRaw from '../../data/ground_transport.csv?raw';
+
+const classes: Record<string, { group: string; name: string; usage: string }> = {
+  taxi: { group: 'city', name: 'Local taxi', usage: 'Short city journeys' },
+  sedan: { group: 'city', name: 'Private sedan', usage: 'Airport transfers and city travel' },
+  van: { group: 'van', name: 'Passenger van', usage: 'Small groups and airport transfers' },
+  van_new: { group: 'van', name: 'Newer passenger van', usage: 'Small groups and airport transfers' },
+  hiace: { group: 'van', name: 'Toyota Hiace', usage: 'Small groups on multi-day routes' },
+  hiace_premium: { group: 'van', name: 'Toyota Hiace', usage: 'Small groups on multi-day routes' },
+  suv: { group: 'suv', name: 'SUV', usage: 'Private road travel' },
+  suv_4x4: { group: 'suv', name: '4×4 SUV', usage: 'Overland and mountain routes' },
+  land_cruiser: { group: 'suv', name: 'Toyota Land Cruiser 200', usage: 'Overland and mountain routes' },
+  bus: { group: 'bus', name: 'Group bus', usage: 'Larger groups on suitable roads' },
+  armored_suv: { group: 'specialist', name: 'Armored SUV', usage: 'Specialist transport by arrangement' },
+};
+const filters = [
+  ['city','City & transfers'],['suv','SUVs & 4×4s'],['van','Vans'],['bus','Buses'],['specialist','Specialist'],
+];
+const featured = ['GT-SED-STD','GT-SUV-NEW-PRM','GT-HIACE-STD','GT-LC200-PRM','GT-BUS-BUD','GT-ARMORED'];
+const cards = parseCSV(transportRaw).filter((row) => row.is_active === '1' && classes[row.vehicle_type]).map((row) => {
+  const vehicle = classes[row.vehicle_type];
+  const tier = row.tier.charAt(0).toUpperCase() + row.tier.slice(1);
+  const name = row.transport_id === 'GT-VAN-OLD-BUD' ? 'Older passenger van' : vehicle.name;
+  return { id: row.transport_id, group: vehicle.group, name, tier, usage: vehicle.usage, min: Number(row.min_pax), max: Number(row.max_pax_per_vehicle), topic: row.transport_name };
+}).sort((a,b) => {
+  const rank = (id: string) => featured.includes(id) ? featured.indexOf(id) : featured.length;
+  return rank(a.id) - rank(b.id);
+});
+---
+<section class="fleet" id="vehicle-options" aria-labelledby="vehicle-title">
+  <div class="fleet__inner" data-fleet>
+    <header class="fleet__header">
+      <p class="fleet__eyebrow">Private transport</p>
+      <h2 id="vehicle-title">Compare vehicles</h2>
+      <p>From city transfers to overland journeys, find a vehicle that fits your group and route.</p>
+    </header>
+    <div class="fleet__layout">
+      <aside class="fleet__side">
+        <form data-vehicle-filter hidden aria-label="Filter vehicles">
+          <h3>Find a vehicle</h3>
+          <label>Vehicle type
+            <select name="group"><option value="">All vehicles</option>{filters.map(([value,label]) => <option value={value}>{label}</option>)}</select>
+          </label>
+          <label>Travelers in one vehicle
+            <input type="number" name="size" min="1" max="50" inputmode="numeric" placeholder="Any group size" />
+          </label>
+          <div class="fleet__actions"><button type="submit">Show vehicles</button><button type="reset">Reset</button></div>
+        </form>
+        <div class="fleet__help">
+          <strong>Not sure what fits?</strong>
+          <p>Tell us your route and how much luggage you’re bringing. We’ll suggest a setup and confirm the quote and availability.</p>
+          <a href="/contact/?type=transportation">Ask the Kabul team <span aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+      <div>
+        <p class="fleet__count" role="status" data-vehicle-count>{cards.length} vehicle options</p>
+        <div class="fleet__grid">
+          {cards.map(({ name, tier, group, min, max, topic, usage }) => (
+            <article class="fleet-card" data-option={group} data-min={min} data-max={max}>
+              <p class="fleet-card__tier">{tier}</p>
+              <h3>{name}</h3>
+              <div class="fleet-card__specs">
+                <p><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M5 11a3 3 0 0 0 0-6M19 11a3 3 0 0 0 0-6"/></svg>{min === max ? min : `${min}–${max}`} travelers</p>
+                <p><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 19 7-13 4 7 3-5 4 11H3Zm5-9 2 2 2-2"/></svg>{usage}</p>
+              </div>
+              <a href={`/contact/?type=transportation&topic=${encodeURIComponent(topic)}`} aria-label={`Ask about ${name}, ${tier}`}>Ask about this vehicle <span aria-hidden="true">→</span></a>
+            </article>
+          ))}
+        </div>
+        <p class="fleet__empty" data-vehicle-empty hidden>No single vehicle matches those filters. Try a different group size, or <a href="/contact/?type=transportation">ask us about using more than one vehicle</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-fleet]').forEach((section) => {
+    const form = section.querySelector<HTMLFormElement>('[data-vehicle-filter]');
+    const count = section.querySelector<HTMLElement>('[data-vehicle-count]');
+    const empty = section.querySelector<HTMLElement>('[data-vehicle-empty]');
+    const cards = Array.from(section.querySelectorAll<HTMLElement>('[data-option]'));
+    if (!form || !count || !empty) return;
+    function show(group: string, size: number) {
+      let total = 0;
+      for (const card of cards) {
+        const match = (!group || card.dataset.option === group) &&
+          (!size || (size >= Number(card.dataset.min) && size <= Number(card.dataset.max)));
+        card.hidden = !match;
+        if (match) total++;
+      }
+      count!.textContent = `${total} vehicle option${total === 1 ? '' : 's'}`;
+      empty!.hidden = total !== 0;
+    }
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const values = new FormData(form);
+      show(String(values.get('group') || ''), Number(values.get('size') || 0));
+    });
+    form.addEventListener('reset', () => show('', 0));
+    form.hidden = false;
+  });
+</script>
+
+<style>
+  .fleet{background:#f4eee3;padding:clamp(2.4rem,5vw,4.8rem) 1rem;color:var(--at-ink);scroll-margin-top:6rem}
+  .fleet__inner{max-width:1180px;margin:auto}.fleet__header{margin-bottom:1.6rem}
+  .fleet__eyebrow,.fleet-card__tier{margin:0 0 .35rem;color:#77551b;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+  .fleet h2{margin:0;font:600 clamp(2rem,5vw,3.15rem)/1.09 var(--font-display);letter-spacing:-.03em}
+  .fleet__header>p:last-child{margin:.65rem 0 0;color:#4a534c}
+  .fleet__layout{display:grid;grid-template-columns:minmax(12rem,15rem) minmax(0,1fr);gap:1.2rem;align-items:start}
+  .fleet__side,.fleet-card,.fleet__empty{border:1px solid #dbd3c4;background:#fffdf8;border-radius:10px}
+  .fleet__side{padding:1rem}.fleet__side h3{font-size:1rem;margin:0 0 .8rem}
+  .fleet__side label{display:grid;gap:.28rem;font-size:.82rem;font-weight:700;margin:.55rem 0}
+  .fleet select,.fleet input{font:inherit;width:100%;min-height:44px;padding:.45rem .55rem;border:1px solid #a7aea5;background:white;color:#203329;border-radius:6px}
+  .fleet__actions{display:flex;gap:.25rem;align-items:center;margin-top:.85rem;flex-wrap:wrap}
+  .fleet button{font:700 .8rem var(--font-body);cursor:pointer;min-height:44px;padding:.5rem .65rem;border:0;border-radius:6px;background:#173c2d;color:white}
+  .fleet button[type="reset"]{background:transparent;color:#173c2d;text-decoration:underline}
+  .fleet__help{margin-top:1rem;padding-top:.85rem;border-top:1px solid #ded8cb;font-size:.83rem;color:#414c43}.fleet__help p{margin:.35rem 0}
+  .fleet__count{font-size:.86rem;font-weight:750;color:#394b41;margin:0 0 .65rem;min-height:1.25rem}
+  .fleet__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+  .fleet-card{min-width:0;display:flex;flex-direction:column;padding:1rem}
+  .fleet-card h3{margin:0;color:#183c2e;font:600 1.2rem/1.18 var(--font-display)}
+  .fleet-card__specs{border-top:1px solid #e3ddd0;border-bottom:1px solid #e3ddd0;margin:.75rem 0 .4rem;padding:.5rem 0}
+  .fleet-card__specs p{display:flex;align-items:center;gap:.45rem;margin:.26rem 0;color:#394b41;font-size:.79rem;line-height:1.28}
+  .fleet-card svg{width:1.05rem;height:1.05rem;color:#856421;flex:none}
+  .fleet a{color:#234c37;font-weight:750;text-underline-offset:.18em}
+  .fleet-card a{margin-top:auto;display:flex;align-items:center;gap:.4rem;min-height:44px;font-size:.8rem}
+  .fleet__empty{margin:0;padding:1rem}
+  [hidden]{display:none!important}
+  @media(max-width:1000px){.fleet__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:700px){.fleet__layout{grid-template-columns:minmax(0,1fr)}.fleet__side form:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:.35rem .65rem}.fleet__side h3,.fleet__actions{grid-column:1/-1}.fleet__help{font-size:.79rem}}
+  @media(max-width:440px){.fleet__grid{grid-template-columns:minmax(0,1fr)}}
+</style>
