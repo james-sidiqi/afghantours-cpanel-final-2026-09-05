@@ -33,3 +33,9 @@
 @media(max-width:720px){.layer-options{display:none}.picker.is-filter-open .layer-options{display:block}.activity-nav{margin:.2rem 0 0}.activity-nav small{font-size:.66rem}.layer-options{padding-bottom:3px}}
 
 .scoped-fallback-label{position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);pointer-events:none;white-space:nowrap;color:#29463b;background:#fbf5e9e8;padding:1px 4px;border-radius:3px;font-size:10px;font-weight:650;line-height:1.2}
+
+/* Shared sport photo on every Buzkashi Grounds card: keep the rider above the fold. */
+.card-select img[src$="/buzkashi-sport-reference.webp"]{object-position:50% 3%}
+@media(max-width:720px){
+  .card-select img[src$="/buzkashi-sport-reference.webp"]{min-height:114px}
+}
