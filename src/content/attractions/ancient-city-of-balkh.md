@@ -1,7 +1,7 @@
 ---
 title: Ancient City of Balkh
-hero_image: "/assets/images/hubs/mazar-e-sharif/hero.webp"
-card_image: "/assets/images/hubs/mazar-e-sharif/hero.webp"
+hero_image: "/assets/images/attractions/ancient-city-of-balkh/hero.webp"
+card_image: "/assets/images/attractions/ancient-city-of-balkh/hero.webp"
 attraction_slug: ancient-city-of-balkh
 section: attraction_content
 save_to: src/content/attractions/ancient-city-of-balkh.md
