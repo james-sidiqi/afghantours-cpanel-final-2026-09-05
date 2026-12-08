@@ -1,6 +1,10 @@
 // Alt text for images whose photo credit is still pending (no visible credit line yet).
 // Credits are tracked in docs/image-register-*.csv; move an entry to photoCredits.ts once confirmed.
 export const IMAGE_ALTS: Record<string, string> = {
+  "/assets/images/attractions/tajbeg-palace/hero.webp": "The front of Tajbeg Palace on its hillside, with mountains and southwest Kabul behind it",
+  "/assets/images/attractions/tajbeg-palace/thumb.webp": "The columned white facade of Tajbeg Palace",
+  "/assets/images/attractions/tajbeg-palace/gallery/gallery-01.webp": "Aerial view of Tajbeg Palace and the winding hillside approach",
+  "/assets/images/attractions/tajbeg-palace/gallery/gallery-02.webp": "A closer look at Tajbeg Palace\u2019s columned facade and entrance",
   "/assets/images/experiences/cultural/buzkashi/gallery/rider-on-dark-horse.webp": "A buzkashi rider on a dark horse in an open field",
   "/assets/images/experiences/cultural/custom-afghan-clothing/hero.webp": "Folded blue, green and mauve fabrics laid out for Afghan clothing",
   "/assets/images/experiences/cultural/custom-afghan-clothing/gallery/blue-fabric.webp": "Light blue cloth draped over a fabric counter",

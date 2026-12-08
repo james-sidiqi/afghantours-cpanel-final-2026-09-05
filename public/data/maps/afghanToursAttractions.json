@@ -1818,5 +1818,25 @@
     "access_difficulty": "",
     "season_start": "",
     "season_end": ""
+  },
+  {
+    "code": "KBL-022",
+    "name": "Tajbeg Palace (Tapa-e-Tajbeg)",
+    "slug": "tajbeg-palace",
+    "province_code": "KBL",
+    "province_slug": "kabul",
+    "location_code": "KBLC",
+    "category": "Landmarks",
+    "primary_category": "historical",
+    "desc_short": "A hilltop royal palace overlooking southwest Kabul, separate from nearby Darul Aman Palace.",
+    "latitude": 34.4547,
+    "longitude": 69.1136,
+    "hero_image": "/assets/images/attractions/tajbeg-palace/hero.webp",
+    "card_image": "/assets/images/attractions/tajbeg-palace/thumb.webp",
+    "priority_level": "",
+    "tourism_status": "",
+    "access_difficulty": "",
+    "season_start": "",
+    "season_end": ""
   }
 ]
