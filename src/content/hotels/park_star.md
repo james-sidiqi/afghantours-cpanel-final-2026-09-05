@@ -5,7 +5,7 @@ section: hotel_content
 save_to: src/content/hotels/park_star.md
 destination_code: KBLC
 tier: standard
-star_rating: 3
+star_rating: 4
 cover_image: /assets/images/hotels/kabul/park-star/hotel-exterior-1.webp
 gallery_images:
 ---

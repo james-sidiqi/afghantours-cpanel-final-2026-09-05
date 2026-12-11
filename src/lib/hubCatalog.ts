@@ -11,9 +11,14 @@ import {
 } from './buildRelations';
 import { ACTIVE_HUB_SLUGS, getActivitiesForHub, getCulturalForHub } from './experiences';
 import { getCulinaryForHub } from './culinary';
-import { listPublicImages } from './images';
+import { getFoodImage, getTourHeroImage, isUsablePhoto, listPublicImages, normalizeImagePath } from './images';
 
 type Row = Record<string, any>;
+type Card = [name: string, image: string, href: string];
+
+function cardPhoto(...candidates: (string | null | undefined)[]): string {
+  return candidates.map((p) => normalizeImagePath(p, '')).find((p) => p.startsWith('/assets/') && isUsablePhoto(p)) || '';
+}
 export type HubCatalogItem = {
   slug: string;
   name: string;
@@ -24,12 +29,12 @@ export type HubCatalogItem = {
   summary: string;
   stats: string[];
   gallery: string[];
-  attractions: [string, string, string][];
-  hotels: [string, string, string][];
-  food: [string, string, string][];
+  attractions: Card[];
+  hotels: Card[];
+  food: Card[];
   transport: [string, string, string][];
-  tours: [string, string][];
-  activities: [string, string][];
+  tours: Card[];
+  activities: Card[];
   cultural: [string, string][];
   culinary: [string, string][];
 };
@@ -207,7 +212,7 @@ export function buildHubIndexCatalog(): HubCatalogItem[] {
       .slice(0, 6)
       .map((a): [string, string, string] => [
         String(a.title || a.name || a.slug),
-        String(a.image || a.hero_image_path || `/assets/images/attractions/${a.slug}/hero.webp`),
+        cardPhoto(a.image, a.card_image, a.hero_image),
         `/attractions/${a.slug}/`,
       ]);
 
@@ -216,10 +221,20 @@ export function buildHubIndexCatalog(): HubCatalogItem[] {
       .slice(0, 4)
       .map((h): [string, string, string] => [
         String(h.title || h.name || h.slug),
-        String(h.image || h.hero_image_path || `/assets/images/placeholders/default-hotel.webp`),
+        cardPhoto(h.image, h.hero_image, h.hero_image_path),
         h.slug ? `/hotels/${h.slug}/` : '/hotels/',
       ]);
 
+    // Published routes use a mix of legacy root slugs and category paths.
+    // Where there is no dedicated detail page, link to the real category, not an invented locality page.
+    const hubFoodHrefs: Record<string, string> = {
+      'daykundi-almonds': '/food-culture/#produce',
+      'badakhshan-mulberries': '/food-culture/#produce',
+      'qurut-markets-of-bamyan': '/food-culture/produce/qurut-markets-of-bamyan/',
+      'sheer-pira': '/food-culture/desserts/sheer-pira/',
+      'gosh-e-fil': '/food-culture/desserts/gosh-e-fil/',
+    };
+    const foodLinks = new Set<string>();
     const food = allFood
       .filter((item) => {
         const fieldValues = [
@@ -237,15 +252,20 @@ export function buildHubIndexCatalog(): HubCatalogItem[] {
           .map((x) => String(x || '').toLowerCase())
           .filter(Boolean);
         return targets.some((target) =>
-          fields.some((field) => field === target || field.includes(target) || target.includes(field))
+          fields.some((field) => field && (field === target || (field.length >= 4 && field.includes(target) && target.length >= 4)))
         );
       })
-      .slice(0, 4)
-      .map((item): [string, string, string] => [
-        String(item.title || item.name || item.slug),
-        String(item.image || `/assets/images/placeholders/default-food.webp`),
-        getFoodHref(item) || '/food-culture/',
-      ]);
+      .flatMap((item): Card[] => {
+        const href = hubFoodHrefs[item.slug] || getFoodHref(item);
+        if (!href || foodLinks.has(href)) return [];
+        foodLinks.add(href);
+        // These are curated spellings of the same dishes, not substitutes.
+        const aliases: Record<string, string> = { aushak: 'ashak', 'kabuli-pulao': 'kabuli-palaw', 'qabuli-palaw': 'kabuli-palaw' };
+        const alias = aliases[item.slug];
+        const p = cardPhoto(item.image, item.hero_image, getFoodImage(item), alias ? `/assets/images/food/dishes/${alias}/hero.webp` : null);
+        return [[String(item.title || item.name || item.slug), p, href]];
+      })
+      .slice(0, 4);
 
     const tours = allTours
       .filter((tour) => {
@@ -269,17 +289,18 @@ export function buildHubIndexCatalog(): HubCatalogItem[] {
         );
       })
       .slice(0, 4)
-      .map((tour): [string, string] => [
+      .map((tour): Card => [
         String(tour.title || tour.name || tour.slug),
+        cardPhoto(getTourHeroImage(tour)),
         `/tours/${tour.slug}/`,
       ]);
 
     const activities = getActivitiesForHub(slug)
       .slice(0, 6)
-      .map((rel): [string, string] => {
+      .map((rel): Card => {
         const aSlug = String(rel.slug || rel.activity_slug);
         const aName = String(rel.name || rel.activity_name || aSlug);
-        return [aName, `/activities/${aSlug}/`];
+        return [aName, cardPhoto(rel.image), `/activities/${aSlug}/`];
       });
 
     const cultural = getCulturalForHub(slug)

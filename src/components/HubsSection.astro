@@ -312,73 +312,33 @@ const hubs = (Array.isArray(props.hubs) && props.hubs.length && props.hubs[0]?.a
     }
 
 
-    function renderImageItems(element, items, hub, limit = 3) {
+    function renderImageItems(element, items, hub, limit = 3, kind = 'explore') {
       if (!element) return;
-
       const sliced = (items || []).slice(0, limit);
-
       if (!sliced.length) {
-        element.innerHTML = `
-          <p class="access-empty">
-            More recommendations are being added.
-          </p>
-        `;
+        element.innerHTML = '<p class="access-empty">Ask us for local recommendations.</p>';
         return;
       }
 
-      element.innerHTML = sliced
-        .map(([name, image, href]) => `
-          <a
-            class="access-card"
-            href="${href || `/hubs/${hub.slug}/`}"
-          >
-            <div class="access-card-image">
-              <img
-                src="${image || hub.cardImage || hub.image}"
-                alt="${escapeHtml(name)}"
-                loading="lazy"
-              />
-            </div>
-
-            <span>${escapeHtml(name)}</span>
-          </a>
-        `)
-        .join('');
+      const marks = { stay: '⌂', eat: '♨', explore: '◇', do: '↗' };
+      element.innerHTML = sliced.map(([name, image, href]) => `
+        <a class="access-card" href="${escapeHtml(href || `/hubs/${hub.slug}/`)}">
+          <div class="access-card-image" aria-hidden="true">
+            <span class="access-media-fallback">${marks[kind]}</span>
+            ${image ? `<img src="${escapeHtml(image)}" alt="" loading="lazy" decoding="async" />` : ''}
+          </div>
+          <span>${escapeHtml(name)}</span>
+        </a>
+      `).join('');
+      for (const img of element.querySelectorAll('img')) {
+        img.addEventListener('error', () => img.remove(), { once: true });
+        if (img.complete && !img.naturalWidth) img.remove();
+      }
     }
 
-
     function renderActivities(element, hub) {
-      if (!element) return;
-
-      const activities = (hub.activities && hub.activities.length
-        ? hub.activities
-        : (hub.tours || [])).slice(0, 4);
-
-      if (!activities.length) {
-        element.innerHTML = `
-          <p class="access-empty">
-            More activities are being added.
-          </p>
-        `;
-        return;
-      }
-
-      element.innerHTML = activities
-        .map(([name, href], index) => `
-          <a
-            class="activity-card"
-            href="${href || `/contact/?hub=${hub.slug}`}"
-          >
-            <span>0${index + 1}</span>
-
-            <strong>
-              ${escapeHtml(name)}
-            </strong>
-
-            <b>→</b>
-          </a>
-        `)
-        .join('');
+      const items = (hub.activities && hub.activities.length ? hub.activities : (hub.tours || []));
+      renderImageItems(element, items, hub, 4, 'do');
     }
 
 
@@ -491,14 +451,16 @@ const hubs = (Array.isArray(props.hubs) && props.hubs.length && props.hubs[0]?.a
         hotelsEl,
         hub.hotels,
         hub,
-        3
+        3,
+        'stay'
       );
 
       renderImageItems(
         foodEl,
         hub.food,
         hub,
-        3
+        3,
+        'eat'
       );
 
       renderImageItems(
@@ -1503,6 +1465,9 @@ const hubs = (Array.isArray(props.hubs) && props.hubs.length && props.hubs[0]?.a
 .transport-chip span {
     color: #d6a23e;
   }
+  .access-card-image { position: relative; background: #eee1c9; }
+  .access-media-fallback { position: absolute; inset: 0; display: grid; place-items: center; color: #805b25; font-size: 1.25rem; }
+  .access-card-image img { position: relative; }
   /* Consistent compact card: fixed 4:3 thumbnail, title vertically centred, no stretching. */
   .access-card { grid-template-columns: 96px minmax(0,1fr) !important; min-height: 72px; }
   .access-card-image { width: 96px !important; height: auto !important; aspect-ratio: 4 / 3; align-self: stretch; }
