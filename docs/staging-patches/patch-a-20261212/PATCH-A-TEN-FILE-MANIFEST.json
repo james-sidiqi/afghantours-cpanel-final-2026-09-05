@@ -1,0 +1,68 @@
+{
+  "scope": "staging-static-only",
+  "base_commit": "247591906b547a3fdd1b6770e5885db74ce56fd3",
+  "review_commit": "54ff3cc5d8a1fe63487e55b4810a8762e223b5e0",
+  "patch_id": "Patch-A-20261212-ten-files",
+  "base_version_sha256": "c905cc190505ff945cbb050c526070cfaf30179e0468e48766d45d5cd9c70dcf",
+  "zip_sha256": "ec99ebf15044014199d1f63ebf7a88538cd8919722d041f313aad78b8bc47133",
+  "files": {
+    "contact/index.html": {
+      "expected_before": "f740b9d19210c697fb6ef07c9133a7cf39d057927b198d61038b3e080a02cfa1",
+      "after": "97ade81d8e8355a8117d4d0dad6217f0c467fe2506e14eaaac8191c8359ff39b",
+      "bytes": 53602
+    },
+    "destinations/kabul/index.html": {
+      "expected_before": "8b75618df76c6ef2c9e625921f01c626b7b6971ce8aece6578f434b0e4150a4c",
+      "after": "3beca9a458891bb68138a77ecafb4b72c098dd157f2d3a6748c2e94642162447",
+      "bytes": 134685
+    },
+    "hotels/index.html": {
+      "expected_before": "a1105ed6577d43f6a2928eb78ede3b5b4e599d0a231a5f534023576ef9817de2",
+      "after": "5b6cc68e822b827463388f2c7584dbbc13f893dba35155eb6f426c689724fa5b",
+      "bytes": 111856
+    },
+    "hotels/park_star/index.html": {
+      "expected_before": "c359bf1c0996f5149438667e8d7c2b97eb6b84b478f1907461538eabd2e51b71",
+      "after": "28d8de974de2255383d173eead359bea7547e6ae5f5d95bd2609b91b37ce86ad",
+      "bytes": 59685
+    },
+    "hubs/index.html": {
+      "expected_before": "435f92ecc62e5bd3d70e9d0754c6b27334301bf92a244676bca94bdbd1097ce3",
+      "after": "8504e1fb052cfd2641d79a4a2fbca9b2c16fe6312b55bda4a2e48ce53eeb4963",
+      "bytes": 82916
+    },
+    "hubs/kabul-city/index.html": {
+      "expected_before": "af39de3023eaa84b895ba2651d1180267c89fb14cb3c7cc4b879b21a08e1037b",
+      "after": "29d93f1d6b2a609573cfbbec4aeb943b94bca15cc30a0669e4ee4cf27e1dd67f",
+      "bytes": 156495
+    },
+    "regions/central/index.html": {
+      "expected_before": "713483c073750a3dae91e2a399d7e33d17a15420f3c48266e3446705736e38f9",
+      "after": "3beb3d41d553fca201f7dd367fab42e9617b2c60616b2a5863e1792c47ed160b",
+      "bytes": 176277
+    },
+    "_astro/index.Dj-Ku8Qu.css": {
+      "expected_before": null,
+      "after": "196671a97c506206bf2ee50c8a65af07a93c37e90f6df08f16bd49c8597ffac1",
+      "bytes": 11129
+    },
+    "policies/index.html": {
+      "expected_before": null,
+      "expected_before_status": "expected absent before upload",
+      "after": "19cfdf495f2d19882adf6ee7435a9fe9c6225e442c4c2f8bebe215c6db426442",
+      "bytes": 84410
+    },
+    "tours/index.html": {
+      "expected_before": "11d80d4f8639f961dc29beb85e25affec814bf52852b003042e63acd7a236e4c",
+      "after": "da013bb49830dd9283c8a1084c6e865cf3a288d437a472c81169973f4d310fde",
+      "bytes": 112301
+    }
+  },
+  "removed": [],
+  "footer_policy": "Exact baseline footer HTML and global CSS preserved. No release marker overwritten.",
+  "approval": "Not deployed. Review before any staging approval. Verify current marker AND target hashes before upload; stop on mismatch.",
+  "policies_absence_evidence": "Owner explicitly confirmed website staging has no policies directory, 2026-12-12. Verify absent again before any upload.",
+  "zip_name": "AfghanTours-Patch-A-STAGING-ONLY-2475919-TEN-FILES.zip",
+  "zip_bytes": 196315,
+  "winter_circuit": "Tours listing uses same public departure feed as detail. Ineligible, started, empty or unavailable data cannot publish a date. Only tours/index.html added to the prior package."
+}
