@@ -359,7 +359,7 @@ import { getFoodHref } from '../../lib/buildRelations';
                           <p class="mt-4 text-base leading-7 text-stone-700">{textFor(food)}</p>
 
                           <div class="mt-6 flex flex-wrap gap-3">
-                            {food.slug && (
+                            {food.slug && getFoodHref(food) && (
                               <a
                                 href={getFoodHref(food)}
                                 target="_blank"

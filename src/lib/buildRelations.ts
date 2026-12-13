@@ -307,12 +307,28 @@ const FOOD_ROUTE_OVERRIDES: Record<string, string> = {
   'qorma-e-gosht': '/food-culture/dishes/qorma-e-gosht/',
   'qorma-e-sabzi': '/food-culture/dishes/qorma-e-sabzi/',
   'kandahar-grapes': '/food-culture/produce/kandahar-grapes/',
-  'badakhshan-mulberries': '/food-culture/produce/badakhshan-mulberries/',
+  // Same item, published under its category path.
+  'dogh': '/food-culture/drinks/dogh/',
+  'firni-pudding': '/food-culture/desserts/firni-pudding/',
+  'gosh-e-fil': '/food-culture/desserts/gosh-e-fil/',
+  'sheer-pira': '/food-culture/desserts/sheer-pira/',
+  'sheer-yakh': '/food-culture/desserts/sheer-yakh/',
+  'farah-watermelon': '/food-culture/produce/farah-watermelon/',
+  'kandahar-pomegranates': '/food-culture/produce/kandahar-pomegranates/',
 };
+
+// Food items that are listed on hub pages but have no published page yet.
+// They get no href, so cards render without a link instead of a dead one.
+const FOOD_WITHOUT_PAGE = new Set(['seekh-kabob', 'landi', 'daykundi-almonds', 'badakhshan-mulberries']);
+
+/** True for food items that are deliberately shown without a link because no page exists yet. */
+export function isFoodWithoutPage(item: Row): boolean {
+  return FOOD_WITHOUT_PAGE.has(String(item?.slug || item?.food_slug || item?.dish_slug || '').trim());
+}
 
 export function getFoodHref(item: Row): string | undefined {
   const slug = String(item?.slug || item?.food_slug || item?.dish_slug || '').trim();
-  if (!slug) return undefined;
+  if (!slug || FOOD_WITHOUT_PAGE.has(slug)) return undefined;
   return FOOD_ROUTE_OVERRIDES[slug] || `/food-culture/${slug}/`;
 }
 

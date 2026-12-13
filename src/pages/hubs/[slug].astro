@@ -8,7 +8,7 @@ import HeroPhotoGallery from '../../components/HeroPhotoGallery.astro';
 import AttractionPopupGrid from '../../components/cards/AttractionPopupGrid.astro';
 import HotelPopupGrid from '../../components/cards/HotelPopupGrid.astro';
 import TourCardGrid from '../../components/cards/TourCardGrid.astro';
-import { getProvinces, getHubs, getHubBySlug, getAttractions, getHotels, getTours, getFoodItems, getFoodHref } from '../../lib/buildRelations';
+import { getProvinces, getHubs, getHubBySlug, getAttractions, getHotels, getTours, getFoodItems, getFoodHref, isFoodWithoutPage } from '../../lib/buildRelations';
 import { getCulinaryForHub, routeContextLabel } from '../../lib/culinary';
 import { getCulturalForHub, getActivitiesForHub, accessTypeLabel } from '../../lib/experiences';
 import { getCollection } from 'astro:content';
@@ -162,7 +162,7 @@ const image = getHubImage(hub);
   </section>
 
   <nav class="hub-section-nav" aria-label="Explore this hub">
-    {[['hub-attractions','Attractions',attractions.length],['hub-activities','Activities',activities.length],['hub-cultural','Cultural experiences',cultural.length],['hub-culinary','Culinary experiences',culinary.length],['hub-food','Local food',food.filter(item=>getFoodHref(item)).length],['hub-hotels','Hotels',hotels.length],['hub-tours','Tours',tours.length]].filter(x=>Number(x[2])>0).map(x=><a href={'#'+x[0]}>{x[1]} <span>{x[2]}</span></a>)}
+    {[['hub-attractions','Attractions',attractions.length],['hub-activities','Activities',activities.length],['hub-cultural','Cultural experiences',cultural.length],['hub-culinary','Culinary experiences',culinary.length],['hub-food','Local food',food.filter(item=>getFoodHref(item)||isFoodWithoutPage(item)).length],['hub-hotels','Hotels',hotels.length],['hub-tours','Tours',tours.length]].filter(x=>Number(x[2])>0).map(x=><a href={'#'+x[0]}>{x[1]} <span>{x[2]}</span></a>)}
   </nav>
   <div class="hub-browse" data-hub-browse>
 
@@ -258,14 +258,18 @@ const image = getHubImage(hub);
         <p class="section-kicker">Food & Culture</p>
         <h2>Food connected to {hubName}</h2>
         <div class="simple-grid">
-          {food.filter(item => getFoodHref(item)).map((item) => (
-            <a class="simple-card" href={getFoodHref(item)}>
-              {isPlaceholder(item.image)
-                ? <span class="simple-card__noimg" aria-hidden="true">{item.title || item.name}</span>
-                : <img src={item.image} alt={item.title || item.name} loading="lazy" />}
-              <h3>{item.title || item.name}</h3>
-            </a>
-          ))}
+          {food.filter(item => getFoodHref(item) || isFoodWithoutPage(item)).map((item) => {
+            const foodHref = getFoodHref(item);
+            const Card = foodHref ? 'a' : 'div';
+            return (
+              <Card class="simple-card" href={foodHref}>
+                {isPlaceholder(item.image)
+                  ? <span class="simple-card__noimg" aria-hidden="true">{item.title || item.name}</span>
+                  : <img src={item.image} alt={item.title || item.name} loading="lazy" />}
+                <h3>{item.title || item.name}</h3>
+              </Card>
+            );
+          })}
         </div>
       </div>
     </section>
