@@ -24,6 +24,13 @@ const policies = [
   <div class="legal-doc">
     <header class="policies-heading">
       <h1>Policies</h1>
+      <nav aria-label="Individual policy pages">
+        <ul>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms &amp; Conditions</a></li>
+          <li><a href="/cancellation-refund-rescheduling/">Cancellation, Refund &amp; Rescheduling Policy</a></li>
+        </ul>
+      </nav>
       <nav aria-label="Jump to a policy">
         <ul>
           {policies.map(({ id, title }) => <li><a href={`#${id}`}>{title}</a></li>)}

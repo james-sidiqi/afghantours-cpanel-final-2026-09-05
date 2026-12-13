@@ -111,7 +111,9 @@ const priceLabel = (tour:any) => {
             </div>
             <p class="tour-price">{priceLabel(tour)}</p>
             <p class="tour-group">{groupLineFor(tour)}</p>
-            {(() => { const n = nextDeparture(tour); return n ? <p class="tour-next" data-next-start={n.start_date}>Next departure: {n.date_label} — {n.status_text}</p> : null; })()}
+            {tour.slug === 'winter-circuit'
+              ? <p class="tour-next" data-winter-circuit-next aria-live="polite">Ask about dates</p>
+              : (() => { const n = nextDeparture(tour); return n ? <p class="tour-next" data-next-start={n.start_date}>Next departure: {n.date_label} — {n.status_text}</p> : null; })()}
             <p>{[tour.style, tour.activity_level].filter(Boolean).join(' • ') || 'Private journey'}</p>
             <a href={`/tours/${tour.slug}/`}>View Tour Details →</a>
           </div>
