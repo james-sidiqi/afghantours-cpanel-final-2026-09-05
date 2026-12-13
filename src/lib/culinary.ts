@@ -35,6 +35,8 @@ const FOOD_HREF_FALLBACKS: Record<string, string> = {
   quroot: '/food-culture/produce/qurut-markets-of-bamyan/',
   'kabuli-pulao': '/food-culture/kabuli-pulao/',
   'kabuli-palaw': '/food-culture/kabuli-pulao/',
+  'herat-saffron': '/food-culture/dried-fruits/herat-saffron/',
+  'sheer-yakh': '/food-culture/desserts/sheer-yakh/',
 };
 
 export function getCulinaryExperiences(): CulinaryRow[] {

@@ -102,6 +102,35 @@ const featuredTours = itineraryTours
       </p>
     </div>
   </section>
+  <!-- Winter Circuit: show the next eligible future departure from the public feed, otherwise keep "Ask about dates". -->
+<script is:inline>
+(() => {
+  const label = document.querySelector('[data-winter-circuit-next]');
+  if (!label) return;
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kabul', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).formatToParts(new Date()).map(({type, value}) => [type, value]));
+  const today = [parts.year, parts.month, parts.day].join('-');
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+  fetch('/booking/departures.php?tour=winter-circuit', {
+    headers: { Accept: 'application/json' }, signal: controller.signal
+  }).then(response => {
+    if (!response.ok) return null;
+    return response.json();
+  }).then(payload => {
+    if (!payload || payload.ok !== true || !Array.isArray(payload.departures)) return;
+    const next = payload.departures.filter(d => d && d.tour_slug === 'winter-circuit'
+      && d.selectable === true && typeof d.start_date === 'string'
+      && /^\d{4}-\d{2}-\d{2}$/.test(d.start_date) && d.start_date > today
+      && typeof d.date_label === 'string' && d.date_label.trim())
+      .sort((a, b) => a.start_date.localeCompare(b.start_date))[0];
+    if (!next) return;
+    const status = typeof next.status_text === 'string' ? next.status_text.trim() : '';
+    label.textContent = 'Next departure: ' + next.date_label.trim() + (status ? ' — ' + status : '');
+  }).catch(() => {}).finally(() => clearTimeout(timer));
+})();
+</script>
 </BaseLayout>
 
 <style>

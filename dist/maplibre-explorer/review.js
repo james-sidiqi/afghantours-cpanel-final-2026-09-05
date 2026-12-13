@@ -9,6 +9,10 @@ const params=new URLSearchParams(location.search), requested=params.get('scope')
 const activitySelect=Q('activity-select'), activityNote=Q('activity-note'), reference=Q('show-reference');
 const activityCatalog=window.afghanToursPlanningActivities||{};
 let nationalLabels=[], nationalRing=[], simplified=false;
+const roadsControl=Q('show-roads');
+const roadsId='main-roads';
+let roadsEnabled=true, roadsLoad=null;
+roadsControl.disabled=true;
 let activeHub='country', provinceShapes=null, regionShapes=null, filtered=[], selected=null, map, ready=false, markers=new Map(), rows=new Map(), skipUntil=0, scrollTimer;
 const pageOrigin=['4333','4334'].includes(location.port)?'http://'+location.hostname+':4332':location.origin;
 for(const [label,rows] of [['Travel hubs',Object.entries(D.hubs).map(([id,h])=>[id,h.place.name])],['Regions',Object.entries(D.regions).map(([id,r])=>['region-'+id,r.name])],['Provinces',Object.entries(D.provinces).map(([id,p])=>['province-'+id,p.name]).sort((a,b)=>a[1].localeCompare(b[1]))]]){
@@ -126,6 +130,11 @@ function refreshMarkers(){
   if(p.kind==='area'||!p.icon)continue;
   const el=node('button','pin');el.type='button';el.title=p.name;el.setAttribute('aria-label',p.name);
   const im=node('img');im.src=p.icon;im.alt='';el.append(im);
+  // Local labels remain readable if the external style or its glyphs failed.
+  if(simplified&&type()!=='country'&&(p.kind==='hub'||p.kind==='city')){
+   const label=node('span','scoped-fallback-label',p.name);
+   label.setAttribute('aria-hidden','true');el.append(label);
+  }
   el.addEventListener('click',e=>{e.stopPropagation();selectPlace(p.id,true,'focus');});
   const m=new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat(p.coords).addTo(map);el.setAttribute('aria-label',p.name);markers.set(p.id,m);
  }
@@ -182,6 +191,7 @@ function nationalMode(){
  for(const name of ['afghan-outside','afghan-border','province-outline','region-outline']){
   if(map.getLayer(name))map.setLayoutProperty(name,'visibility',on?'none':'visible');
  }
+ syncMainRoads();
  layoutNationalLabels();
 }
 function layoutNationalLabels(){
@@ -273,7 +283,7 @@ activitySelect.addEventListener('change',()=>{
 });
 Q('clear-explorer-filters').addEventListener('click',()=>{query.value='';category.value='';showCards();query.focus({preventScroll:true});});
 Q('prev').onclick=()=>step(-1);Q('next').onclick=()=>step(1);
-Q('zoom-in').onclick=()=>ready&&map.zoomIn();Q('zoom-out').onclick=()=>ready&&map.zoomOut();Q('reset').onclick=()=>{activitySelect.value='';activityNote.textContent='Pins show experiences with mapped locations.';reference.checked=false;changeHub(initialScope);};
+Q('zoom-in').onclick=()=>ready&&map.zoomIn();Q('zoom-out').onclick=()=>ready&&map.zoomOut();Q('reset').onclick=()=>{activitySelect.value='';activityNote.textContent='Pins show experiences with mapped locations.';reference.checked=false;roadsEnabled=true;changeHub(initialScope);};
 cards.addEventListener('scroll',()=>{
  if(!small.matches||performance.now()<skipUntil)return;
  clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{
@@ -284,10 +294,36 @@ cards.addEventListener('scroll',()=>{
   if(nearest)selectPlace(nearest,false,'focus');
  },120);
 },{passive:true});
-const layers=[
- {check:'show-roads',id:'main-roads',url:'/data/maps/afghanToursRoadNetwork.geojson',paint:{'line-color':'#68705c','line-width':['interpolate',['linear'],['zoom'],4,.5,10,1.55],'line-opacity':.67}},
- {check:'show-tracks',id:'reference-tracks',url:'/data/maps/afghanToursAdditionalTracks.geojson',paint:{'line-color':'#946829','line-width':['interpolate',['linear'],['zoom'],4,1,10,3.1],'line-opacity':.86,'line-dasharray':[2,2]}}
-];
+// The site-owned road network stays available when external tiles are slow or
+// blocked. It belongs below the country and province masks, not above them.
+function syncMainRoads(){
+ const scoped=ready&&type()!=='country';
+ const on=scoped&&roadsEnabled;
+ roadsControl.disabled=!scoped;
+ roadsControl.checked=on;
+ const visibility=()=>type()!=='country'&&roadsEnabled?'visible':'none';
+ if(!ready)return;
+ if(map.getLayer(roadsId)){map.setLayoutProperty(roadsId,'visibility',visibility());return;}
+ if(!on||roadsLoad)return;
+ roadsLoad=fetch('/data/maps/afghanToursRoadNetwork.geojson')
+  .then(r=>{if(!r.ok)throw Error('roads unavailable');return r.json();})
+  .then(data=>{
+   if(!map.getSource(roadsId))map.addSource(roadsId,{type:'geojson',data});
+   if(!map.getLayer(roadsId))map.addLayer({id:roadsId,type:'line',source:roadsId,
+    layout:{visibility:visibility(),'line-cap':'round','line-join':'round'},
+    paint:{'line-color':['match',['get','class'],'trunk','#a87033','primary','#9b7947','#68705c'],
+     'line-width':['interpolate',['linear'],['zoom'],4,.52,7,1,10,1.85,12,2.35],
+     'line-opacity':simplified?.78:.54}},'afghan-outside');
+  })
+  .catch(()=>{
+   if(type()==='country'||!roadsEnabled)return;
+   roadsControl.checked=false;
+   if(simplified){statusBox.hidden=false;statusBox.textContent='Simplified base map. Main roads are unavailable; you can still browse the places.';}
+  })
+  .finally(()=>{roadsLoad=null;});
+}
+roadsControl.addEventListener('change',()=>{roadsEnabled=roadsControl.checked;syncMainRoads();});
+const layers=[{check:'show-tracks',id:'reference-tracks',url:'/data/maps/afghanToursAdditionalTracks.geojson',paint:{'line-color':'#946829','line-width':['interpolate',['linear'],['zoom'],4,1,10,3.1],'line-opacity':.86,'line-dasharray':[2,2]}}];
 for(const def of layers)Q(def.check).addEventListener('change',async e=>{
  if(!ready){e.target.checked=false;return;}
  const on=e.target.checked;
@@ -361,6 +397,6 @@ try{
   // The opaque backdrop sits above *all* basemap layers, so basemap labels,
   // roads, and mismatched border geometry cannot leak through at any zoom.
   map.addLayer({id:'national-backdrop',type:'background',layout:{visibility:type()==='country'?'visible':'none'},paint:{'background-color':'#182923','background-opacity':1}});
-  ready=true;statusBox.hidden=!simplified;if(simplified)statusBox.textContent='Simplified base map. AfghanTours pins and photos are still available.';controls(true);addBoundaries();refreshMarkers();paint();frame();
+  ready=true;statusBox.hidden=!simplified;if(simplified)statusBox.textContent='Simplified base map. Main roads and AfghanTours places are shown where available.';controls(true);addBoundaries();refreshMarkers();paint();frame();
  });
 }catch(e){appFallback();}
