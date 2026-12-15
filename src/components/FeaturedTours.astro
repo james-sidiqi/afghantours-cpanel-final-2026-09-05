@@ -431,7 +431,7 @@ const clientTours = safeTours.map((tour: any) => ({
     if (count) count.textContent = `${activeIndex + 1} / ${panels.length}`;
     stepButtons.forEach((button) => {
       const step = Number(button.dataset.featuredStep);
-      button.disabled = (step < 0 && activeIndex === 0) || (step > 0 && activeIndex === panels.length - 1);
+      button.disabled = !!track && (step < 0 ? track.scrollLeft <= 1 : track.scrollLeft >= track.scrollWidth - track.clientWidth - 2);
     });
   }
 
