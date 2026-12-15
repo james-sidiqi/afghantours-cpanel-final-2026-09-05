@@ -57,7 +57,7 @@ const cards = [
         {cards.map((card) => (
           <a class="custom-card" href={card.href}>
             <div class="custom-card__image">
-              <img src={card.image} alt={card.title} loading="lazy" />
+              <img src={card.image} srcset={card.title === 'Return Journeys' ? "/assets/images/return-journeys/diaspora/afghan-diaspora-heritage-640.webp 640w, /assets/images/return-journeys/diaspora/afghan-diaspora-heritage-960.webp 960w" : undefined} sizes="(max-width:640px) 104px, 300px" alt={card.title} loading="lazy" />
             </div>
             <div class="custom-card__content">
               <p class="custom-card__label">{card.label}</p>

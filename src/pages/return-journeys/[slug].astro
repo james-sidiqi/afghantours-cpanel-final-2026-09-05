@@ -65,7 +65,7 @@ const ctaLabel = rawCta && !/^\/|\/assets\/|\.(webp|jpe?g|png)$/i.test(rawCta) ?
 >
   <article class="rj">
     <header class="rj-hero">
-      <img class="rj-hero-photo" src={hero} alt={journey.name} loading="eager" fetchpriority="high" decoding="async" />
+      <img class="rj-hero-photo" src={hero} srcset={journey.slug === 'diaspora' ? "/assets/images/return-journeys/diaspora/afghan-diaspora-heritage-640.webp 640w, /assets/images/return-journeys/diaspora/afghan-diaspora-heritage-960.webp 960w, /assets/images/return-journeys/diaspora/afghan-diaspora-heritage.webp 1448w" : undefined} sizes="100vw" alt={journey.name} loading="eager" fetchpriority="high" decoding="async" />
       <div class="rj-wrap">
         <p class="kicker">Return journey · inquiry-led</p>
         <h1>{journey.name}</h1>
