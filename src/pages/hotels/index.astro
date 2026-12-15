@@ -1,4 +1,5 @@
 ---
+import PageContactCard from '../../components/PageContactCard.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import HotelPopupGrid from '../../components/cards/HotelPopupGrid.astro';
@@ -25,4 +26,5 @@ const hotels = getHotels().filter((hotel) => hotel.is_active !== false);
     title="Hotel References by Hub"
     intro="These properties are not presented as a generic booking engine. They are shown as practical accommodation references for real Afghanistan itineraries, based on location, comfort level, facilities, and route usefulness."
   />
+<PageContactCard text="Need assistance selecting accommodation?" />
 </BaseLayout>

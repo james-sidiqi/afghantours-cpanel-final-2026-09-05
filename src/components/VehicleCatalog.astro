@@ -78,11 +78,7 @@ const cards = offerings.filter((option) => option.photoId && vehiclePhotos[optio
           <p class="fleet__hint">Size filters show vehicles with confirmed guided guest capacity. Other capacities need confirmation. Shared bus tickets reserve individual seats.</p>
           <div class="fleet__actions"><button type="submit">Show vehicles</button><button type="reset">Reset</button></div>
         </form>
-        <div class="fleet__help">
-          <strong>Not sure what fits?</strong>
-          <p>Tell us your route and how much luggage you’re bringing. We’ll suggest a setup and confirm the quote and availability.</p>
-          <a href="/contact/?type=transportation">Ask the Kabul team <span aria-hidden="true">→</span></a>
-        </div>
+
       </aside>
       <div>
         <p class="fleet__count" role="status" data-vehicle-count>{cards.length} vehicle options</p>

@@ -1,4 +1,5 @@
 ---
+import PageContactCard from '../../components/PageContactCard.astro';
 import { isRejectedImage } from '../../data/rejectedImages';
 import PhotoCredits from '../../components/PhotoCredits.astro';
 import { altFor } from '../../data/photoCredits';
@@ -558,7 +559,7 @@ const contactHref = buildInquiryHref({
 
         <div class="food-hero-actions">
           <a class="food-hero-primary" href="#food-story">Discover the story</a>
-          <a class="food-hero-secondary" href={contactHref}>Experience this on a trip</a>
+          
         </div>
       </div>
     </div>
@@ -616,7 +617,7 @@ const contactHref = buildInquiryHref({
             )}
           </div>
 
-          <a class="food-planning-primary" href={contactHref}>Add this to my trip</a>
+          
           <a class="food-planning-secondary" href="/food-culture/">Explore Culinary Experiences</a>
         </div>
       </aside>
@@ -725,45 +726,8 @@ const contactHref = buildInquiryHref({
     </section>
   )}
 
-  {!NO_RELATED_JOURNEYS.has(foodPath) && (<>
-  {relatedTours.length > 0 ? (
-    <TourCardGrid
-      tours={relatedTours}
-      title={`Journeys connected to ${title}`}
-      intro={`These published AfghanTours journeys either reference this food or cultural experience directly or include it through their itinerary planning.`}
-    />
-  ) : (
-    <section class="food-custom-tour-section">
-      <div class="food-custom-tour-card">
-        <div>
-          <p class="section-kicker">Custom Planning</p>
-          <h2>Want to experience {title}?</h2>
-          <p>
-            We can build food, markets, tea stops, orchards, restaurants, and regional
-            specialties into a private itinerary when they fit naturally into your route.
-          </p>
-        </div>
-
-        <a href={contactHref}>Request a custom journey</a>
-      </div>
-    </section>
-  )}
-  </>)}
-
-  <section class="food-final-cta">
-    <div class="food-final-inner">
-      <div>
-        <p class="section-kicker">Food Is Part of the Route</p>
-        <h2>Travel through Afghanistan's hospitality.</h2>
-        <p>
-          Tell us what you want to taste, understand, photograph, or experience.
-          We can connect food culture with the places and people already on your journey.
-        </p>
-      </div>
-
-      <a href={contactHref}>Start planning</a>
-    </div>
-  </section>
+  {!NO_RELATED_JOURNEYS.has(foodPath) && relatedTours.length > 0 && <TourCardGrid tours={relatedTours} title={`Journeys connected to ${title}`} intro={`These published AfghanTours journeys reference this food or cultural experience directly or through their itinerary planning.`} />}
+  <PageContactCard text="Have questions about Afghan cuisine or dietary requirements?" />
 
   <dialog id="food-gallery-dialog" class="food-dialog">
     <button type="button" class="food-dialog-close" aria-label="Close image">×</button>
