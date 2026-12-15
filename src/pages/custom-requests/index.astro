@@ -1,92 +1,126 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { buildCustomInquiryHref } from '../../lib/inquiry';
-import { getCustomJourneys } from '../../lib/buildRelations';
-
-const journey = getCustomJourneys()[0];
-const inquiryHref = buildCustomInquiryHref(journey ? { slug: journey.slug, name: journey.name, code: journey.journey_code } : undefined);
-const hero = journey?.hero_image_path || '/assets/images/experiences/activities/horse-riding/hero.webp';
+import { parseCSV, isActive } from '../../lib/csv';
+import locationsCsv from '../../../data/locations.csv?raw';
+import attractionsCsv from '../../../data/attractions_master.csv?raw';
+import activitiesCsv from '../../../data/activities.csv?raw';
+import activityHubsCsv from '../../../data/activity_hubs.csv?raw';
+const locations = parseCSV(locationsCsv).filter(x => isActive(x.is_active));
+const provinces = locations.filter(x => x.type === 'province').sort((a,b)=>a.name.localeCompare(b.name));
+const provinceCodes = new Set(provinces.map(x=>x.location_code));
+const bySlug = new Map(locations.map(x=>[x.slug,x]));
+const byCode = new Map(locations.map(x=>[x.location_code,x]));
+function provinceFor(slug: string) {
+  let row = bySlug.get(slug);
+  const seen = new Set<string>();
+  while (row && !seen.has(row.location_code)) {
+    if (provinceCodes.has(row.location_code)) return row.location_code;
+    seen.add(row.location_code);
+    row = byCode.get(row.parent_code);
+  }
+  return '';
+}
+const links = parseCSV(activityHubsCsv).filter(x=>isActive(x.is_active));
+const places = parseCSV(attractionsCsv).filter(x=>isActive(x.is_active) && x.attraction_code && x.name && provinceCodes.has(x.province_code)).sort((a,b)=>a.name.localeCompare(b.name));
+const activities = parseCSV(activitiesCsv).filter(x=>isActive(x.is_active) && x.activity_code && x.name).sort((a,b)=>a.name.localeCompare(b.name));
+const tiers = ['Budget','Standard','Premium','Luxury'];
 ---
-<BaseLayout
-  title="Build My Journey | Custom Requests | AfghanTours"
-  description={journey?.summary || 'Private leisure journey planning — duration, route, and price set after scoping. Not a fixed 15-day package.'}
-  image={hero}
->
-  <article class="cj">
-    <header class="cj-hero" style={`--cj-hero:url('${hero}')`}>
-      <div class="cj-wrap">
-        <p class="kicker">Custom Journey · Build My Journey</p>
-        <h1>{journey?.name || 'Build My Journey'}</h1>
-        <p class="summary">{journey?.summary}</p>
-        <a class="btn-primary" href={inquiryHref}>{journey?.cta_label || 'Build My Journey'}</a>
-      </div>
+<BaseLayout title="Build My Tour | AfghanTours" description="Tell us how you want to travel. Our Kabul team will build your itinerary and confirm the price.">
+  <div class="builder">
+    <header class="heading">
+      <p class="kicker">PRIVATE TOURS</p>
+      <h1>Build My Tour</h1>
+      <p>Tell us what you have in mind. We’ll plan the route and send you a final itinerary and quote.</p>
+      <a href="/contact/">Prefer to talk it through? Contact us.</a>
     </header>
-
-    <section class="cj-wrap cj-body">
-      <div class="notice">
-        <p class="notice-label">No predetermined package</p>
-        <p>
-          This is private journey planning. Tell us where you want to go, how long you have, and what matters
-          to you — our Kabul team builds the route, pace, and price around you and sends a personal proposal.
-        </p>
-      </div>
-
-      <section class="planner-steps" data-hide-whatsapp aria-labelledby="planning-works">
-        <div class="planner-intro">
-
-          <div><h2 id="planning-works">How planning works</h2>
-          <p>Start with what you want from the trip. We’ll work through the details together.</p></div>
-        </div>
-        <ol class="planner-grid" role="list">
-          <li><strong>Share your plans</strong><span>Tell us your dates, places, group size, and pace.</span></li>
-          <li><strong>We check what fits</strong><span>Our Kabul team reviews the route, timing, and current access.</span></li>
-          <li><strong>Get a proposal</strong><span>We send a suggested itinerary and a written quote.</span></li>
-          <li><strong>Refine the details</strong><span>We adjust the plan together before you confirm.</span></li>
-        </ol>
-      </section>
-
-      <p>{journey?.description}</p>
-
-      <div class="cta-band">
-        <h2>Start Build My Journey</h2>
-        <p>Share what you want this trip to accomplish. Duration and price are outputs of planning — not catalog fields.</p>
-        <a class="btn-primary" href={inquiryHref}>Build My Journey</a>
-        <p class="cta-note">
-          Looking for specialist logistics? <a href="/specialist-services/">Specialist Services</a> ·
-          Returning with personal history? <a href="/return-journeys/">Return Journeys</a> ·
-          Prefer a published itinerary? <a href="/tours/">Tour Packages</a>
-        </p>
-      </div>
-    </section>
-  </article>
+    <noscript><p>To use the tour builder, turn on JavaScript or <a href="/contact/">send us a message</a>.</p></noscript>
+    <div class="columns" data-byot hidden>
+      <form id="byot" action="/tour-inquiry.php" method="post">
+        <section>
+          <p class="kicker">01 · TRIP BASICS</p>
+          <h2>How long are you traveling?</h2>
+          <div class="fields">
+            <label>Trip length (days)<input name="days" type="number" value="5" min="1" max="60" required inputmode="numeric" /></label>
+            <label>Travel month <small>Optional</small><input name="month" type="month" /></label>
+            <label>Adults<input name="adults" type="number" value="2" min="1" max="30" required inputmode="numeric" /></label>
+            <label>Children<input name="children" type="number" value="0" min="0" max="30" required inputmode="numeric" /></label>
+            <label>Rooms<select name="rooms"><option value="">Help me decide</option>{Array.from({length:30},(_,i)=><option value={i+1}>{i+1}</option>)}</select></label>
+          </div>
+        </section>
+        <section>
+          <p class="kicker">02 · TRAVEL STYLE</p>
+          <h2>Make it your kind of trip</h2>
+          <div class="fields">
+            <label>Transport<select name="transport" required><option value="" disabled selected>Choose a tier</option>{tiers.map(x=><option value={x.toLowerCase()}>{x}</option>)}</select></label>
+            <label>Accommodation<select name="accommodation" required><option value="" disabled selected>Choose a tier</option>{tiers.map(x=><option value={x.toLowerCase()}>{x}</option>)}</select></label>
+            <label>Open to domestic flights?<select name="flights"><option value="no">No, travel by road</option><option value="yes">Yes, where useful</option></select></label>
+            <label>Meals<select name="meals"><option value="breakfast">Breakfast included</option><option value="all-inclusive">All meals, snacks &amp; refreshments</option></select></label>
+          </div>
+        </section>
+        <section>
+          <p class="kicker">03 · TRIP WISHLIST</p>
+          <h2>What would you like to explore?</h2>
+          <p class="muted">Pick a few places or leave these blank and let us suggest a route.</p>
+          <details><summary>Provinces <span data-count="provinces"></span></summary><div class="choices">
+            {provinces.map(p=><label><input type="checkbox" name="provinces" value={p.location_code} data-label={p.name}/>{p.name}</label>)}
+          </div></details>
+          <details><summary>Attractions <span data-count="attractions"></span></summary><div class="choices">
+            {places.map(p=><label data-provinces={p.province_code}><input type="checkbox" name="attractions" value={p.attraction_code} data-label={p.name}/>{p.name}</label>)}
+            <p data-empty="attractions" hidden>No matches in these provinces.</p>
+          </div></details>
+          <details><summary>Activities <span data-count="activities"></span></summary><div class="choices">
+            {activities.map(a=><label data-provinces={[...new Set(links.filter(l=>l.activity_slug===a.slug).map(l=>provinceFor(l.hub_slug)).filter(Boolean))].join(' ')}><input type="checkbox" name="activities" value={a.activity_code} data-label={a.name}/>{a.name}</label>)}
+            <p data-empty="activities" hidden>No matches in these provinces.</p>
+          </div></details>
+          <p class="muted" data-choice-status role="status"></p>
+        </section>
+        <aside class="estimate">
+          <p class="kicker">PLANNING ESTIMATE</p>
+          <p class="amount" data-estimate role="status">We’ll confirm your estimate.</p>
+          <p class="muted" data-per-person hidden></p>
+          <p class="muted">For planning only. We’ll confirm the itinerary, availability and final price.</p>
+        </aside>
+        <section>
+          <p class="kicker">YOUR REQUEST</p>
+          <h2>Where should we reply?</h2>
+          <div class="fields">
+            <label>Name<input name="name" autocomplete="name" maxlength="120" required /></label>
+            <label>Email<input name="email" type="email" autocomplete="email" maxlength="190" required /></label>
+          </div>
+          <label class="notes">Anything else we should know? <small>Optional</small><textarea name="message" rows="3" maxlength="800" placeholder="Dates, room preferences or anything important to your trip"></textarea></label>
+          <div hidden><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <button type="submit">Request my itinerary &amp; quote</button>
+          <p data-submit-status class="muted" role="status" tabindex="-1"></p>
+          <p class="muted">Just have a question? <a href="/contact/">Use our Contact Us form.</a></p>
+        </section>
+      </form>
+    </div>
+  </div>
 </BaseLayout>
-
+<script src="../../scripts/byot.ts"></script>
 <style>
-  .cj-wrap { width: min(860px, calc(100% - 2rem)); margin: 0 auto; }
-  .cj-hero { background: linear-gradient(120deg, rgba(16,24,32,.88), rgba(16,24,32,.5)), var(--cj-hero) center/cover; color: #fff; padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
-  .kicker { margin: 0; color: #d6a548; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 900; }
-  .cj-hero h1 { font-family: var(--font-display); font-size: clamp(2.2rem, 4.5vw, 3.4rem); line-height: 1.05; margin: .55rem 0 1rem; }
-  .summary { max-width: 58ch; color: rgba(255,255,255,.88); line-height: 1.7; margin-bottom: 1.4rem; }
-  .btn-primary { display: inline-block; background: var(--at-gold-text); color: #fff; text-decoration: none; padding: .95rem 1.25rem; border-radius: .35rem; font-size: .78rem; font-weight: 900; text-transform: uppercase; }
-  .cj-body { padding: 2.8rem 0 4.5rem; }
-  .notice { background: var(--at-paper); border: 1px solid #dfd0bc; border-radius: 1rem; padding: 1.1rem 1.2rem; margin-bottom: 2rem; }
-  .notice-label { margin: 0 0 .35rem; color: var(--at-gold-text); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 900; }
-  .cj-body p, .notice p, .cj-body li { color: #374151; line-height: 1.7; }
-  .cj-body h2 { font-family: var(--font-display); font-size: 1.55rem; margin: 1.8rem 0 .55rem; }
-  .cj-body ol { padding-left: 1.2rem; display: grid; gap: .55rem; }
-  .cta-band { margin-top: 2.8rem; background: #101820; color: #fff; border-radius: 1rem; padding: 2rem 1.5rem; text-align: center; }
-  .cta-band h2 { color: #fff; margin-top: 0; }
-  .cta-band p { color: rgba(255,255,255,.82); max-width: 52ch; margin: 0 auto 1.2rem; }
-  .cta-note { font-size: .85rem !important; margin-top: 1rem !important; }
-  .cta-note a { color: #d6a548; }
-
-  .planner-steps { margin: 1.75rem 0 1.65rem; }
-  .planner-intro { margin-bottom:1rem; }
-  .cj-body .planner-intro h2 { color:#183128; margin:0; }
-  .planner-intro p { margin:.15rem 0 0; font-size:.93rem; }
-  .cj-body .planner-grid { list-style:none; margin:0; padding:0; grid-template-columns:1fr 1fr; gap:.65rem; }
-  .planner-grid li { margin:0; min-width:0; padding:.85rem 1rem; background:var(--at-paper); border:1px solid #e8dece; border-radius:.8rem; }
-  .planner-grid li strong { display:block; color:#183128; font-size:.96rem; }
-  .planner-grid li span { display:block; font-size:.89rem; line-height:1.47; }
-  @media(max-width:590px) { .cj-body .planner-grid { grid-template-columns:1fr; } }
+  .builder{max-width:1060px;margin:auto;padding:clamp(1.25rem,4vw,3.5rem) clamp(1rem,4vw,2rem) 4rem;color:#203229}
+  .heading{border-bottom:1px solid #d8cbb4;padding-bottom:1.3rem;margin-bottom:1.2rem}
+  h1,h2{font-family:var(--font-display,Georgia,serif);line-height:1.15;margin:.3rem 0 .7rem}
+  h1{font-size:clamp(2.25rem,6vw,4rem)}h2{font-size:clamp(1.25rem,3vw,1.75rem)}
+  p{margin:0 0 .65rem}.kicker{font-size:.72rem;font-weight:750;letter-spacing:.13em;color:#6f4f23}
+  a{color:#284d35;text-decoration:underline;text-underline-offset:3px}
+  form{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:1rem;align-items:start}
+  section,.estimate{background:#fcf9f1;border:1px solid #ded1ba;border-radius:12px;padding:clamp(1rem,3vw,1.4rem);grid-column:1}
+  .estimate{grid-column:2;grid-row:1 / span 3;position:sticky;top:6rem}
+  .amount{font-size:1.45rem;font-weight:750}.muted,small{color:#536052;font-size:.88rem}
+  .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+  .fields label,.notes{display:grid;gap:.25rem;font-weight:650;min-width:0}
+  input:not([type=checkbox]),select,textarea{box-sizing:border-box;min-height:44px;min-width:0;max-width:100%;width:100%;padding:.55rem;border:1px solid #b4a888;border-radius:6px;background:#fff;font:inherit;color:inherit}
+  .notes{margin:1rem 0}.choices{max-height:13rem;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem .75rem}
+  .choices label{display:flex;align-items:center;gap:.4rem;min-height:36px;font-size:.89rem}
+  .choices input{accent-color:#284d35;width:18px;height:18px;flex:none}
+  details{border-top:1px solid #e4d9c6;padding:.4rem 0}summary{padding:.5rem 0;min-height:40px;font-weight:750;cursor:pointer}
+  [data-choice-status]:empty,[data-submit-status]:empty{display:none}
+  button{min-height:48px;padding:.65rem 1rem;margin-bottom:.5rem;border-radius:7px;background:#244636;color:white;font:inherit;font-weight:750;border:0}
+  button:disabled{opacity:.6}
+  :where(a,input,select,textarea,summary,button):focus-visible{outline:3px solid #896635;outline-offset:2px}
+  [hidden]{display:none!important}
+  @media(max-width:740px){form{display:grid;grid-template-columns:minmax(0,1fr)}.estimate{position:static;grid-column:1;grid-row:auto}}
+  @media(max-width:365px){.fields,.choices{grid-template-columns:minmax(0,1fr)}button{width:100%}}
 </style>
