@@ -1,5 +1,7 @@
 ---
+import PageContactCard from '../../components/PageContactCard.astro';
 import "../../styles/journey-photo-card.css";
+import StorytellingCarousel from '../../components/StorytellingCarousel.astro';
 import editorial from "../../data/editorialImages.json";
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import VehicleCatalog from '../../components/VehicleCatalog.astro';
@@ -104,7 +106,7 @@ const planningFactors = [
     <img
       class="transport-hero-new__image"
       src="/assets/images/heroes/transportation/hero.webp"
-      alt="Mountain road transportation through Afghanistan"
+      alt="Mountain road transportation through Afghanistan" loading="eager" fetchpriority="high" decoding="async"
     />
 
     <div class="transport-hero-new__shade"></div>
@@ -143,44 +145,11 @@ const planningFactors = [
         <h2>From Arrival to Your Next Hub</h2>
         <p>We match transport to the route, group size, luggage and season. Stay in our primary travel hubs and explore nearby sights before moving on.</p>
       </div>
-      <div class="transport-journey">
-        <article class="transport-journey__row">
-          <figure class="transport-journey__media">
-            <img src="/assets/images/transport/airports/kabul-city/hero.webp" alt="The passenger forecourt at Kabul International Airport" loading="lazy" decoding="async" />
-          </figure>
-          <div class="transport-journey__copy">
-            <h3>Arrive</h3>
-            <p>Meet your driver and transfer to your hotel.</p>
-          </div>
-        </article>
-        <article class="transport-journey__row">
-          <figure class="transport-journey__media">
-            <img src="/assets/images/transport/kabul-street-taxis/hero.webp" alt="Taxis and traffic on a Kabul city street" loading="lazy" decoding="async" />
-          </figure>
-          <div class="transport-journey__copy">
-            <h3>Explore</h3>
-            <p>Visit attractions and experiences from your overnight hub. In Kabul, daily movement is planned around hotels, historic sites, markets and meals.</p>
-          </div>
-        </article>
-        <article class="transport-journey__row">
-          <figure class="transport-journey__media">
-            <img src="/assets/images/transport/roads/bamyan-wardak-kabul/hero.webp" alt="A high mountain road used to travel between hubs in winter" loading="lazy" decoding="async" />
-          </figure>
-          <div class="transport-journey__copy">
-            <h3>Connect</h3>
-            <p>Travel to the next hub by suitable road vehicle or flight.</p>
-          </div>
-        </article>
-        <article class="transport-journey__row">
-          <figure class="transport-journey__media">
-            <img src="/assets/images/transport/roads/jalalabad-parun/hero.webp" alt="A high-clearance vehicle on a remote mountain valley road" loading="lazy" decoding="async" style="object-position: center 82%" />
-          </figure>
-          <div class="transport-journey__copy">
-            <h3>Go Further</h3>
-            <p>Arrange specialist 4x4 access for more remote journeys.</p>
-          </div>
-        </article>
-      </div>
+      <StorytellingCarousel title="From Arrival to Your Next Hub" chapters={[
+        {title:'Arrive',text:'Meet your driver and transfer to your hotel.',images:[{src:'/assets/images/transport/airports/kabul-city/hero.webp',alt:'Passenger forecourt at Kabul International Airport'}]},
+        {title:'Explore',text:'Visit attractions and experiences from your overnight hub. Daily movement is planned around hotels, historic sites, markets and meals.',images:[{src:'/assets/images/transport/kabul-street-taxis/hero.webp',alt:'Taxis and traffic on a Kabul city street'}]},
+        {title:'Connect',text:'Travel to your next hub using transportation suited to the route, terrain, season and journey requirements.',images:[{src:'/assets/images/transport/roads/bamyan-wardak-kabul/hero.webp',alt:'A high mountain road between hubs in winter'}]},
+      ]} />
       <a class="transport-intro__link" href="/custom-requests/">Plan Your Route with Us →</a>
     </div>
   </section>
@@ -206,7 +175,7 @@ const planningFactors = [
             <h3>{item.title}</h3>
             <p>{item.text}</p>
             <div class="service-meta">{item.meta}</div>
-            <a href={item.href}>{item.cta}</a>
+
           </div>
         </article>
       ))}
@@ -228,7 +197,7 @@ const planningFactors = [
       </div>
       <div class="planning-list">
         {planningFactors.map((factor) => (
-          <article>
+          <article><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
             <h3>{factor.title}</h3>
             <p>{factor.text}</p>
           </article>
@@ -301,6 +270,7 @@ const planningFactors = [
       if (firstInput instanceof HTMLElement) firstInput.focus();
     });
   </script>
+<PageContactCard text="Need help choosing the right vehicle for your journey?" />
 </BaseLayout>
 
 <style>
@@ -694,4 +664,6 @@ const planningFactors = [
     .transport-journey__row:nth-child(even) .transport-journey__copy { order: unset; }
   }
 
+.planning-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.25rem}.planning-list article{display:grid;grid-template-columns:28px 1fr;column-gap:.75rem;border:0;border-bottom:1px solid #d9d1c1;border-radius:0;box-shadow:none;background:none;padding:1rem 0}.planning-list article svg{grid-row:1/3}.planning-list article h3,.planning-list article p{margin:0}.planning-list article p{margin-top:.4rem}
+@media(max-width:640px){.planning-list{grid-template-columns:1fr}.support-card.at-hcard .support-card__image{aspect-ratio:16/9;min-height:0}.support-card.at-hcard .support-card__image img{position:relative;aspect-ratio:16/9}.planning-panel{display:block}.route-field-photo{display:none}}
 </style>

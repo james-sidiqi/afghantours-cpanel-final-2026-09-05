@@ -1,0 +1,30 @@
+---
+const { entry } = Astro.props;
+const headings = [...entry.body.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(([, id, title]) => ({ id, title: title.replace(/<[^>]*>/g, '') }));
+---
+<div class="policy-reader" id="policy-top">
+  <aside class="policy-contents" aria-label="Policy contents">
+    <strong>Contents</strong>
+    <ol>{headings.map(({id,title}) => <li><a href={`#${id}`} set:html={title} /></li>)}</ol>
+  </aside>
+  <div class="policy-body">
+    <p><a href="/policies/">← All Policies</a></p>
+    <details class="policy-mobile-contents">
+      <summary>Contents</summary>
+      <nav aria-label="Policy contents"><ol>{headings.map(({id,title}) => <li><a href={`#${id}`} set:html={title} /></li>)}</ol></nav>
+    </details>
+    <slot />
+    <p><a href="#policy-top">Back to top ↑</a> · <a href="/policies/">All Policies</a></p>
+  </div>
+</div>
+<style>
+.policy-reader{display:grid;grid-template-columns:minmax(180px,240px) minmax(0,1fr);gap:2rem;align-items:start}
+.policy-contents{position:sticky;top:6rem;max-height:75vh;overflow:auto;font-size:.85rem}
+.policy-reader ol{list-style:none;padding:0;margin:.6rem 0}
+.policy-reader li{margin:.35rem 0;line-height:1.4}
+.policy-reader a{display:inline-block;padding:.25rem 0}
+.policy-mobile-contents{display:none}
+.policy-body{min-width:0}
+@media(max-width:800px){.policy-reader{display:block}.policy-contents{display:none}.policy-mobile-contents{display:block;margin-bottom:1rem;border-block:1px solid #ddd7ca;padding:.75rem 0}.policy-mobile-contents summary{cursor:pointer;font-weight:700;padding:.3rem 0}}
+@media print{.policy-reader{display:block}.policy-contents,.policy-mobile-contents,.policy-body>p{display:none}:global(header),:global(footer){display:none}:global(.legal-doc){max-width:none;padding:0}:global(.legal-doc .content-card){box-shadow:none;border:0}}
+</style>

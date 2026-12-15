@@ -1,0 +1,32 @@
+DRAFT DELIVERY — saved evidence plus narrow resume verification
+
+Build source: 1f32fa71 (full source SHA in release-manifest.json)
+Saved build: PASS, 314 pages; 306 sitemap URLs.
+Saved main browser run: 63 passed, 18 failed on corrected test assumptions/timeouts.
+Saved corrected-case rerun: all 18 passed. Combined coverage: 81 cases, not a single uninterrupted green sweep.
+Saved focused checks: PASS at 320/375/390/430/768/1024/1440; featured landscape ratios, one visible control, office label, province context and zoom 12 deep links.
+Saved landscape/Birding checks: PASS at 844x390 and 1180x820.
+Saved policy/privacy tests: 27 passed.
+Saved JavaScript booking core: 139 passed.
+Saved generic packager unit tests: 11 passed.
+Saved built image scan: 1,046 unique URLs, 0 missing.
+Saved internal links: 23,404 checked, 0 broken targets.
+
+THIS RESUME ONLY:
+PASS targeted Chromium checks at 390/768/1440: correct responsive logo derivative loads, landscape featured photos, lazy background loads on view, no overflow or JS exceptions.
+See resume-targeted-tests.json and screenshots/resume-*.
+Tablet layout verified; prior broad evidence reused.
+Current static kit: before/after/rollback hash checks all pass; exact counts/hashes in kit-verification.json.
+No full audit, full browser sweep, or performance benchmark rerun in this pass.
+
+BASELINE FAILURES — NOT FIXED OR RERUN THIS PASS:
+55 integrity errors: baseline-integrity.txt
+57 missing source references: baseline-source-references.json
+These remain failures of the existing release QA gate. No CI-green or staging-ready claim.
+
+LIMITS:
+PHP CLI/core/parity/mail/integration: NOT RUN locally; runtime/helper unavailable.
+Real iPhone/iPad/Android/Safari: NOT RUN; Chromium viewport emulation only.
+Live email, hosted staging, production, customer booking persistence: NOT TESTED.
+Performance samples predate latest header optimization; no final hosted LCP improvement claim.
+AT-004 exact PNG absent; AT-014 remains three-pin approval preview only.

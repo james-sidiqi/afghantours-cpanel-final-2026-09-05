@@ -7,7 +7,8 @@ const country=[[60.35,29.25],[75.15,38.75]];
 const countryViewport=[[57.8,12],[77.7,53]];
 const params=new URLSearchParams(location.search), requested=params.get('scope'), mode=params.get('mode')==='experiences'?'experiences':'destinations';
 const activitySelect=Q('activity-select'), activityNote=Q('activity-note'), reference=Q('show-reference');
-const activityCatalog=window.afghanToursPlanningActivities||{};
+const experienceData=window.afghanToursExperiences||{points:[],inventory:[]};
+const activityCatalog=Object.fromEntries(experienceData.inventory.map(e=>[e.slug,e]));
 let nationalLabels=[], nationalRing=[], simplified=false;
 const roadsControl=Q('show-roads');
 const roadsId='main-roads';
@@ -25,33 +26,27 @@ const title=()=>type()==='country'?'Afghanistan':type()==='hub'?D.hubs[activeHub
 function valid(id){return id==='country'||!!D.hubs[id]||id?.startsWith('province-')&&!!D.provinces[id.slice(9)]||id?.startsWith('region-')&&!!D.regions[id.slice(7)];}
 if(valid(requested))activeHub=requested;
 else if(requested){const hit=Object.entries(D.hubs).find(([id,h])=>id.toLowerCase()===requested.toLowerCase()||h.place.url?.split('/').filter(Boolean).at(-1)===requested.toLowerCase());if(hit)activeHub=hit[0];}
+// A precise place link uses its reviewed province context so the national backdrop does not obscure the local base map.
+if(params.get('place')&&activeHub==='country'){const target=[...D.points,...experienceData.points].find(p=>p.id===params.get('place'));if(target?.province&&D.provinces[target.province])activeHub='province-'+target.province;}
 const initialScope=activeHub;
-if(mode==='experiences'){Q('activity-nav').hidden=false;for(const [id,a] of Object.entries(activityCatalog))activitySelect.add(new Option(a.name,id));}
+const returnPath=params.get('from');
+if(returnPath?.startsWith('/')&&new URL(returnPath,location.origin).origin===location.origin){const back=document.createElement('a');back.href=returnPath;back.textContent='← Return to page';back.className='map-return';Q('activity-nav').before(back);}
+const eMapped=slug=>experienceData.points.some(p=>p.subject===slug);
+if(mode==='experiences'){Q('activity-nav').hidden=false;for(const [id,a] of Object.entries(activityCatalog))activitySelect.add(new Option(a.name+(eMapped(id)?'':' — location pending'),id));}
 const isReference=p=>['airport','border'].includes(p.kind);
 byHub.value=activeHub;
 const regions=Object.values(D.regions), provinces=Object.values(D.provinces).sort((a,b)=>a.name.localeCompare(b.name)), hubs=Object.values(D.hubs).map(h=>h.place);
 const current=(search=false)=>{
- const ids=allowed(), showRef=search||reference.checked;
- if(mode==='experiences'&&activitySelect.value){
-  const entry=activityCatalog[activitySelect.value];
-  if(!entry)return [];
-  const found=hubs.filter(h=>entry.hubs.includes(h.id)&&(!ids||ids.includes(h.province)));
-  const rows=found.map(h=>({...h,id:'activity-'+activitySelect.value+'-'+h.id,kind:'activity-planning',name:entry.name+' from '+h.name,category:'Activity planning hub',description:'Planning hub, not a fixed venue. Confirm exact sites and access during trip planning.',url:'/activities/'+activitySelect.value+'/'}));
-  if(activitySelect.value==='skiing'){
-   const point=D.points.find(p=>p.id==='BMY-005');
-   if(point&&(!ids||ids.includes(point.province)))rows.push({...point,kind:'activity-site',name:'Skiing in the Koh-e Baba Range',category:'Skiing area'});
-  }
-  return rows;
- }
- if(mode==='experiences')return D.points.filter(p=>(p.kind==='experience'||p.category==='Cultural experience')&&(!ids||ids.includes(p.province)));
- if(type()==='country')return showRef?[...regions,...provinces,...hubs,...D.points.filter(p=>search||isReference(p))]:[...regions,...hubs];
+ const ids=allowed(), showRef=search||reference.checked||params.has('place');
+ if(mode==='experiences')return experienceData.points.filter(p=>(!activitySelect.value||p.subject===activitySelect.value)&&(!ids||ids.includes(p.province)));
+ if(type()==='country')return showRef?[...regions,...provinces,...hubs,...D.points.filter(p=>search||params.has('place')||isReference(p))]:[...regions,...hubs];
  if(type()==='hub')return [D.hubs[activeHub].place,...D.hubs[activeHub].places.filter(p=>p.id!==activeHub&&(showRef||!isReference(p)))];
  const pts=[...hubs,...D.points].filter(p=>ids.includes(p.province)&&(showRef||!isReference(p)));
  return type()==='region'?[...provinces.filter(p=>ids.includes(p.id.slice(9))),...pts]:pts;
 };
 function setCategories(){
  category.replaceChildren(new Option('All categories',''));
- [...new Set(current(true).map(p=>p.category))].sort().forEach(s=>category.add(new Option(s,s)));
+ [...new Set(mode==='experiences'?experienceData.inventory.map(e=>e.category):current(true).map(p=>p.category))].sort().forEach(s=>category.add(new Option(s,s)));
 }
 function node(tag,cls,content){const n=document.createElement(tag);if(cls)n.className=cls;if(content)n.textContent=content;return n;}
 function showCards(){
@@ -59,6 +54,8 @@ function showCards(){
  filtered=current(Boolean(phrase||category.value)).filter(p=>(!category.value||p.category===category.value)&&(!phrase||[p.name,p.description,p.category,p.province&&D.provinces[p.province]?.name].some(t=>String(t||'').toLowerCase().includes(phrase))));
  // Promoting an exact search result makes its pin tappable even when
  // nearby places overlap at country zoom (e.g. Kunduz City and city farmlands).
+ const requestedPoint=params.get('place');
+ if(!selected&&requestedPoint&&filtered.some(p=>p.id===requestedPoint))selected=requestedPoint;
  const exact=phrase?filtered.findIndex(p=>p.name.toLowerCase()===phrase):-1;
  if(exact>=0){const [match]=filtered.splice(exact,1);filtered.unshift(match);selected=match.id;}
  else if(!filtered.some(p=>p.id===selected))selected=filtered[0]?.id??null;
@@ -75,13 +72,14 @@ function showCards(){
   if(p.url){const detail=node('a','place-link area-guide','Read guide ↗');detail.href=pageOrigin+p.url;detail.target='_blank';detail.rel='noopener';row.append(detail);}
  }else if(p.kind==='office'){
   const details=node('a','place-link outline-link','Office details ↗');details.href=pageOrigin+p.url;details.target='_blank';details.rel='noopener';row.append(details);
-  const directions=node('a','place-link area-guide','Get directions ↗');directions.href=p.directions;directions.target='_blank';directions.rel='noopener';row.append(directions);
+  const directions=node('button','place-link area-guide','View on AfghanTours Map');directions.type='button';directions.addEventListener('click',()=>selectPlace(p.id,true,'focus'));row.append(directions);
  }else if(p.url){
   const detail=node('a','place-link',(p.linkLabel||'View place')+' ↗');detail.href=pageOrigin+p.url;detail.target='_blank';detail.rel='noopener';row.append(detail);
  }
   rows.set(p.id,row);cards.append(row);
  });
  Q('empty').hidden=filtered.length>0;
+ if(mode==='experiences')Q('empty').querySelector('p').textContent=activitySelect.value&&!eMapped(activitySelect.value)?activityCatalog[activitySelect.value].reason:category.value==='Culinary Experiences'?'Exact culinary venue locations are awaiting verification. Explore the culinary catalog or choose another category.':'Try another search or clear the filters. Only reviewed sites or areas receive pins.';
  Q('scope').textContent={country:'Country',hub:'Travel hub',province:'Province',region:'Region'}[type()];
  Q('heading').textContent=(type()==='country'?'Explore ':'Discover ')+title();
  cards.scrollTop=0;cards.scrollLeft=0;refreshMarkers();paint();layoutNationalLabels();
@@ -278,10 +276,10 @@ reference.addEventListener('change',showCards);
 activitySelect.addEventListener('change',()=>{
  query.value='';selected=null;setCategories();showCards();
  const a=activityCatalog[activitySelect.value];
- activityNote.textContent=a?(a.hubs.length?'Pins show planning hubs, not exact activity sites.':'This activity has no fixed mapped site.'):'Pins show experiences with mapped locations.';
+ activityNote.textContent=a?(eMapped(activitySelect.value)?'Pins show reviewed sites or areas; confirm access during planning.':a.reason):'Pins show reviewed sites or areas. Experiences with locations pending remain in the selector and catalogs.';
  if(filtered.length===1)selectPlace(filtered[0].id,false,'focus');
 });
-Q('clear-explorer-filters').addEventListener('click',()=>{query.value='';category.value='';showCards();query.focus({preventScroll:true});});
+Q('clear-explorer-filters').addEventListener('click',()=>{query.value='';category.value='';activitySelect.value='';showCards();query.focus({preventScroll:true});});
 Q('prev').onclick=()=>step(-1);Q('next').onclick=()=>step(1);
 Q('zoom-in').onclick=()=>ready&&map.zoomIn();Q('zoom-out').onclick=()=>ready&&map.zoomOut();Q('reset').onclick=()=>{activitySelect.value='';activityNote.textContent='Pins show experiences with mapped locations.';reference.checked=false;roadsEnabled=true;changeHub(initialScope);};
 cards.addEventListener('scroll',()=>{
@@ -397,6 +395,6 @@ try{
   // The opaque backdrop sits above *all* basemap layers, so basemap labels,
   // roads, and mismatched border geometry cannot leak through at any zoom.
   map.addLayer({id:'national-backdrop',type:'background',layout:{visibility:type()==='country'?'visible':'none'},paint:{'background-color':'#182923','background-opacity':1}});
-  ready=true;statusBox.hidden=!simplified;if(simplified)statusBox.textContent='Simplified base map. Main roads and AfghanTours places are shown where available.';controls(true);addBoundaries();refreshMarkers();paint();frame();
+  ready=true;statusBox.hidden=!simplified;if(simplified)statusBox.textContent='Simplified base map. Main roads and AfghanTours places are shown where available.';controls(true);addBoundaries();refreshMarkers();paint();frame();if(params.get('place')){const target=filtered.find(p=>p.id===params.get('place'));selectPlace(params.get('place'),true,false);if(target&&target.kind!=='area')map.jumpTo({center:target.coords,zoom:Math.min(15,Math.max(6,Number(params.get('zoom'))||12))});}
  });
 }catch(e){appFallback();}

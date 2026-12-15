@@ -1,0 +1,18 @@
+{
+  "source": "public/assets/images/logo/header-logo.webp",
+  "source_sha256": "e00f010007e6ef662d2b5bfa817da35f1ccd433ec72c16e21d47000ad8c683ed",
+  "original_bytes": 473104,
+  "method": "Proportional non-generative Sharp resize, WebP q90; unchanged artwork/master",
+  "derivatives": [
+    {
+      "path": "public/assets/images/logo/header-logo-120.webp",
+      "width": 120,
+      "bytes": 3980
+    },
+    {
+      "path": "public/assets/images/logo/header-logo-240.webp",
+      "width": 240,
+      "bytes": 10930
+    }
+  ]
+}

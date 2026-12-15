@@ -1,0 +1,21 @@
+{
+  "method": "Sharp non-generative, proportional resize, WebP q88; source preserved",
+  "original_bytes": 449668,
+  "original_sha256": "ddd6ef873f5d8df95016dc3610b6a89f90eed212861a293653f13a8b21073634",
+  "derivatives": [
+    {
+      "path": "public/assets/images/return-journeys/diaspora/afghan-diaspora-heritage-640.webp",
+      "width": 640,
+      "bytes": 101524,
+      "source": "public/assets/images/return-journeys/diaspora/afghan-diaspora-heritage.webp",
+      "source_sha256": "ddd6ef873f5d8df95016dc3610b6a89f90eed212861a293653f13a8b21073634"
+    },
+    {
+      "path": "public/assets/images/return-journeys/diaspora/afghan-diaspora-heritage-960.webp",
+      "width": 960,
+      "bytes": 204678,
+      "source": "public/assets/images/return-journeys/diaspora/afghan-diaspora-heritage.webp",
+      "source_sha256": "ddd6ef873f5d8df95016dc3610b6a89f90eed212861a293653f13a8b21073634"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "method": "Headless Chromium emulation; no real device",
+  "results": [
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "path": "/activities/",
+      "result": "passed"
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "path": "/transportation/",
+      "result": "passed"
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "path": "/policies/",
+      "result": "passed"
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "path": "/terms/",
+      "result": "passed"
+    },
+    {
+      "viewport": {
+        "width": 1180,
+        "height": 820
+      },
+      "path": "/activities/",
+      "result": "passed"
+    },
+    {
+      "viewport": {
+        "width": 1180,
+        "height": 820
+      },
+      "path": "/transportation/",
+      "result": "passed"
+    },
+    {
+      "viewport": {
+        "width": 1180,
+        "height": 820
+      },
+      "path": "/policies/",
+      "result": "passed"
+    },
+    {
+      "viewport": {
+        "width": 1180,
+        "height": 820
+      },
+      "path": "/terms/",
+      "result": "passed"
+    }
+  ]
+}

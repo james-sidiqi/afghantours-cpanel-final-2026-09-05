@@ -66,11 +66,13 @@ test('/terms/ section 25 links the Privacy Policy name; all three legal routes p
   }
   assert.ok(!read('terms/index.html').includes('data-legal-interim') && !read('privacy/index.html').includes('data-legal-interim'), 'no interim summaries');
 });
-test('footer lists the policy next to the other legal pages', () => {
+test('footer retains one Policies link and the hub reaches all dedicated policies', () => {
   for (const p of ['terms/index.html', 'index.html', 'faq/index.html']) {
-    const f = (read(p).match(/<footer[\s\S]*<\/footer>/) || [''])[0];
-    assert.ok(/<a href="\/terms\/"[^>]*>Terms (&amp;|&) Conditions<\/a>\s*<a href="\/cancellation-refund-rescheduling\/"[^>]*>Cancellation, Refund (&amp;|&) Rescheduling Policy<\/a>/.test(f), p);
+    const footer = (read(p).match(/<footer[\s\S]*<\/footer>/) || [''])[0];
+    assert.equal((footer.match(/href="\/policies\/"/g) || []).length, 1, p);
   }
+  const hub = read('policies/index.html');
+  for (const path of ['/terms/', '/privacy/', '/cancellation-refund-rescheduling/']) assert.ok(hub.includes(`href="${path}"`), path);
 });
 test('FAQ does not restate policy terms', () => {
   const t = text(read('faq/index.html').replace(/<footer[\s\S]*<\/footer>/, ''));

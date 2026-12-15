@@ -1,0 +1,117 @@
+{
+  "scope": "Source candidates, not a live performance test",
+  "candidates": [
+    {
+      "file": "src/pages/tours.astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/pages/visa-entry.astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/pages/index.astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/components/CustomTours.astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/components/PageHero.astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/components/HeroPhotoGallery.astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/components/InteractiveShowcase.astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/components/WhySection.astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/components/ExploreAfghanistanCards.astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/components/HomeFoodCulture.astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/pages/return-journeys/index.astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/pages/hubs/[slug].astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/pages/food-culture/[...slug].astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/pages/food-culture/index.astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/pages/regions/[slug].astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/pages/destinations/[slug].astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/pages/destinations/index.astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/pages/tours/[slug].astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/pages/custom-requests/index.astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/pages/specialist-services/[slug].astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/pages/specialist-services/index.astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/pages/experiences/index.astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/pages/hotels/[slug].astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/pages/activities/index.astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/components/maps/AttractionMap.astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/components/cards/HotelPopupGrid.astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/components/cards/TourCardGrid.astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    },
+    {
+      "file": "src/components/cards/AttractionPopupGrid.astro",
+      "pattern": "CSS background hero may require render/discovery measurement; inspect before adding priority hints"
+    }
+  ]
+}

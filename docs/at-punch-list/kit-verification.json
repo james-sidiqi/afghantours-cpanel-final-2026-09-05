@@ -1,0 +1,21 @@
+{
+  "source_commit": "1f32fa71168d2f397464afd7735a39d9309db61e",
+  "phases": [
+    "before",
+    "after",
+    "rollback"
+  ],
+  "files": 326,
+  "rollback_support_files": 14,
+  "result": "all phases passed; ZIP CRC and each payload hash verified",
+  "archives": {
+    "candidate.zip": {
+      "sha256": "1bd58082e80f34dcefc593b82b1e0ec0fd6ab83c94165b277b08b41de84f37be",
+      "bytes": 5502952
+    },
+    "rollback.zip": {
+      "sha256": "37f8b8568235e3c397c84cc1de7fdfb8759692b0e551df3cd5c8a019b8b83b4f",
+      "bytes": 4991618
+    }
+  }
+}

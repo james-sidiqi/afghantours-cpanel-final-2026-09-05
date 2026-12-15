@@ -1,0 +1,18 @@
+---
+const { href, image, title, description = '', label = '', icon = '', heading = 'h3' } = Astro.props;
+const Heading = heading;
+---
+<a class="discovery-card" href={href}>
+  {image && !image.includes('/placeholders/') ? <img class="discovery-card__photo" src={image} alt={title} loading="lazy" decoding="async" /> : <p class="discovery-card__pending">Photograph pending</p>}
+  <div class="discovery-card__copy">
+    {label && <small>{label}</small>}
+    <Heading>{icon && <img class="discovery-card__icon" src={icon} alt="" width="24" height="31" />}{title}</Heading>
+    {description && <p>{description}</p>}
+    <slot />
+    <strong>Explore →</strong>
+  </div>
+</a>
+<style>
+.discovery-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:var(--at-surface,#fffdf8);border:1px solid #ded7ca;border-radius:12px;color:var(--at-ink,#101820);text-decoration:none;box-shadow:0 6px 18px #1020180a}.discovery-card__photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.discovery-card__copy{display:flex;flex-direction:column;gap:.5rem;padding:1rem;flex:1}.discovery-card__copy small{font-size:.75rem;color:#53675d}.discovery-card h2,.discovery-card h3{display:flex;align-items:center;gap:.4rem;font:700 1.25rem/1.2 var(--font-display);margin:0;overflow-wrap:anywhere}.discovery-card__icon{width:24px;height:31px;object-fit:contain;flex:none}.discovery-card p{font-size:.9rem;line-height:1.5;margin:0}.discovery-card strong{margin-top:auto;padding-top:.5rem;font-size:.85rem;color:#805b25}.discovery-card__pending{padding:1rem;background:#ece4d4}.discovery-card:focus-visible{outline:3px solid #9a6517;outline-offset:3px}
+@media(max-width:640px){.discovery-card__copy{padding:.8rem}.discovery-card h2,.discovery-card h3{font-size:1.1rem}}
+</style>

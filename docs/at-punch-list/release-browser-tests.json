@@ -1,0 +1,320 @@
+{
+  "method": "System Chromium headless emulation, seven viewports; not real device or Safari",
+  "checks": [
+    {
+      "width": 320,
+      "page": "home",
+      "result": "passed"
+    },
+    {
+      "width": 320,
+      "page": "destinations",
+      "result": "passed"
+    },
+    {
+      "width": 320,
+      "page": "activities",
+      "result": "passed"
+    },
+    {
+      "width": 320,
+      "page": "cultural",
+      "result": "passed"
+    },
+    {
+      "width": 320,
+      "page": "culinary",
+      "result": "passed"
+    },
+    {
+      "width": 320,
+      "page": "transport",
+      "result": "passed"
+    },
+    {
+      "width": 320,
+      "page": "border",
+      "result": "passed"
+    },
+    {
+      "width": 320,
+      "page": "diaspora",
+      "result": "passed"
+    },
+    {
+      "width": 320,
+      "page": "tour",
+      "result": "passed"
+    },
+    {
+      "width": 375,
+      "page": "home",
+      "result": "passed"
+    },
+    {
+      "width": 375,
+      "page": "destinations",
+      "result": "passed"
+    },
+    {
+      "width": 375,
+      "page": "activities",
+      "result": "passed"
+    },
+    {
+      "width": 375,
+      "page": "cultural",
+      "result": "passed"
+    },
+    {
+      "width": 375,
+      "page": "culinary",
+      "result": "passed"
+    },
+    {
+      "width": 375,
+      "page": "transport",
+      "result": "passed"
+    },
+    {
+      "width": 375,
+      "page": "border",
+      "result": "passed"
+    },
+    {
+      "width": 375,
+      "page": "diaspora",
+      "result": "passed"
+    },
+    {
+      "width": 375,
+      "page": "tour",
+      "result": "passed"
+    },
+    {
+      "width": 390,
+      "page": "home",
+      "result": "passed"
+    },
+    {
+      "width": 390,
+      "page": "destinations",
+      "result": "passed"
+    },
+    {
+      "width": 390,
+      "page": "activities",
+      "result": "passed"
+    },
+    {
+      "width": 390,
+      "page": "cultural",
+      "result": "passed"
+    },
+    {
+      "width": 390,
+      "page": "culinary",
+      "result": "passed"
+    },
+    {
+      "width": 390,
+      "page": "transport",
+      "result": "passed"
+    },
+    {
+      "width": 390,
+      "page": "border",
+      "result": "passed"
+    },
+    {
+      "width": 390,
+      "page": "diaspora",
+      "result": "passed"
+    },
+    {
+      "width": 390,
+      "page": "tour",
+      "result": "passed"
+    },
+    {
+      "width": 430,
+      "page": "home",
+      "result": "passed"
+    },
+    {
+      "width": 430,
+      "page": "destinations",
+      "result": "passed"
+    },
+    {
+      "width": 430,
+      "page": "activities",
+      "result": "passed"
+    },
+    {
+      "width": 430,
+      "page": "cultural",
+      "result": "passed"
+    },
+    {
+      "width": 430,
+      "page": "culinary",
+      "result": "passed"
+    },
+    {
+      "width": 430,
+      "page": "transport",
+      "result": "passed"
+    },
+    {
+      "width": 430,
+      "page": "border",
+      "result": "passed"
+    },
+    {
+      "width": 430,
+      "page": "diaspora",
+      "result": "passed"
+    },
+    {
+      "width": 430,
+      "page": "tour",
+      "result": "passed"
+    },
+    {
+      "width": 768,
+      "page": "home",
+      "result": "passed"
+    },
+    {
+      "width": 768,
+      "page": "destinations",
+      "result": "passed"
+    },
+    {
+      "width": 768,
+      "page": "activities",
+      "result": "passed"
+    },
+    {
+      "width": 768,
+      "page": "cultural",
+      "result": "passed"
+    },
+    {
+      "width": 768,
+      "page": "culinary",
+      "result": "passed"
+    },
+    {
+      "width": 768,
+      "page": "transport",
+      "result": "passed"
+    },
+    {
+      "width": 768,
+      "page": "border",
+      "result": "passed"
+    },
+    {
+      "width": 768,
+      "page": "diaspora",
+      "result": "passed"
+    },
+    {
+      "width": 768,
+      "page": "tour",
+      "result": "passed"
+    },
+    {
+      "width": 1024,
+      "page": "home",
+      "result": "passed"
+    },
+    {
+      "width": 1024,
+      "page": "destinations",
+      "result": "passed"
+    },
+    {
+      "width": 1024,
+      "page": "activities",
+      "result": "passed"
+    },
+    {
+      "width": 1024,
+      "page": "cultural",
+      "result": "passed"
+    },
+    {
+      "width": 1024,
+      "page": "culinary",
+      "result": "passed"
+    },
+    {
+      "width": 1024,
+      "page": "transport",
+      "result": "passed"
+    },
+    {
+      "width": 1024,
+      "page": "border",
+      "result": "passed"
+    },
+    {
+      "width": 1024,
+      "page": "diaspora",
+      "result": "passed"
+    },
+    {
+      "width": 1024,
+      "page": "tour",
+      "result": "passed"
+    },
+    {
+      "width": 1440,
+      "page": "home",
+      "result": "passed"
+    },
+    {
+      "width": 1440,
+      "page": "destinations",
+      "result": "passed"
+    },
+    {
+      "width": 1440,
+      "page": "activities",
+      "result": "passed"
+    },
+    {
+      "width": 1440,
+      "page": "cultural",
+      "result": "passed"
+    },
+    {
+      "width": 1440,
+      "page": "culinary",
+      "result": "passed"
+    },
+    {
+      "width": 1440,
+      "page": "transport",
+      "result": "passed"
+    },
+    {
+      "width": 1440,
+      "page": "border",
+      "result": "passed"
+    },
+    {
+      "width": 1440,
+      "page": "diaspora",
+      "result": "passed"
+    },
+    {
+      "width": 1440,
+      "page": "tour",
+      "result": "passed"
+    }
+  ]
+}

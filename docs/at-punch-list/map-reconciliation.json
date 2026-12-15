@@ -1,0 +1,323 @@
+{
+  "baselineCatalogPoints": 128,
+  "baselineDefaultMarkers": 3,
+  "renderedEligibleMarkers": 4,
+  "categories": [
+    {
+      "category": "Activities",
+      "published": 9,
+      "mappedSubjects": 1,
+      "mappedLocations": 1
+    },
+    {
+      "category": "Cultural Experiences",
+      "published": 12,
+      "mappedSubjects": 1,
+      "mappedLocations": 3
+    },
+    {
+      "category": "Culinary Experiences",
+      "published": 10,
+      "mappedSubjects": 0,
+      "mappedLocations": 0
+    }
+  ],
+  "inventory": [
+    {
+      "slug": "hiking",
+      "name": "Hiking",
+      "category": "Activities",
+      "url": "/activities/hiking/",
+      "locations": [],
+      "reason": "No reviewed public site coordinates; hub relationships are planning context only."
+    },
+    {
+      "slug": "fishing",
+      "name": "Fishing",
+      "category": "Activities",
+      "url": "/activities/fishing/",
+      "locations": [],
+      "reason": "No reviewed public site coordinates; hub relationships are planning context only."
+    },
+    {
+      "slug": "trekking",
+      "name": "Trekking",
+      "category": "Activities",
+      "url": "/activities/trekking/",
+      "locations": [],
+      "reason": "No reviewed public site coordinates; hub relationships are planning context only."
+    },
+    {
+      "slug": "skiing",
+      "name": "Skiing",
+      "category": "Activities",
+      "url": "/activities/skiing/",
+      "locations": [
+        "ACT-SKI-KOH"
+      ],
+      "reason": null
+    },
+    {
+      "slug": "shopping",
+      "name": "Shopping",
+      "category": "Activities",
+      "url": "/activities/shopping/",
+      "locations": [],
+      "reason": "No reviewed public site coordinates; hub relationships are planning context only."
+    },
+    {
+      "slug": "sightseeing",
+      "name": "Sightseeing",
+      "category": "Activities",
+      "url": "/activities/sightseeing/",
+      "locations": [],
+      "reason": "No reviewed public site coordinates; hub relationships are planning context only."
+    },
+    {
+      "slug": "horse-riding",
+      "name": "Horse Riding",
+      "category": "Activities",
+      "url": "/activities/horse-riding/",
+      "locations": [],
+      "reason": "No reviewed public site coordinates; hub relationships are planning context only."
+    },
+    {
+      "slug": "cycling",
+      "name": "Cycling",
+      "category": "Activities",
+      "url": "/activities/cycling/",
+      "locations": [],
+      "reason": "No reviewed public site coordinates; hub relationships are planning context only."
+    },
+    {
+      "slug": "birding",
+      "name": "Birding",
+      "category": "Activities",
+      "url": "/activities/birding/",
+      "locations": [],
+      "reason": "No reviewed public site coordinates; hub relationships are planning context only."
+    },
+    {
+      "slug": "afghan-carpets",
+      "name": "Woven Stories: The Art and Geometry of the Afghan Carpet",
+      "category": "Cultural Experiences",
+      "url": "/cultural-experiences/afghan-carpets/",
+      "locations": [],
+      "reason": "No reviewed public site coordinates; hub relationships are planning context only."
+    },
+    {
+      "slug": "afghan-weddings",
+      "name": "Afghan Weddings: Hospitality, Family, and the Wedding Feast",
+      "category": "Cultural Experiences",
+      "url": "/cultural-experiences/afghan-weddings/",
+      "locations": [],
+      "reason": "No reviewed public site coordinates; hub relationships are planning context only."
+    },
+    {
+      "slug": "buzkashi",
+      "name": "Buzkashi",
+      "category": "Cultural Experiences",
+      "url": "/cultural-experiences/buzkashi/",
+      "locations": [
+        "CUL-BUZ-FAI",
+        "CUL-BUZ-MZR",
+        "CUL-BUZ-KBL"
+      ],
+      "reason": null
+    },
+    {
+      "slug": "custom-afghan-clothing",
+      "name": "Custom Afghan Clothing in Kabul",
+      "category": "Cultural Experiences",
+      "url": "/cultural-experiences/custom-afghan-clothing/",
+      "locations": [],
+      "reason": "No reviewed public site coordinates; hub relationships are planning context only."
+    },
+    {
+      "slug": "eid-qurban-animal-markets",
+      "name": "Eid Qurban Animal Markets",
+      "category": "Cultural Experiences",
+      "url": "/cultural-experiences/eid-qurban-animal-markets/",
+      "locations": [],
+      "reason": "No reviewed public site coordinates; hub relationships are planning context only."
+    },
+    {
+      "slug": "glassblowers-of-herat",
+      "name": "The Glassblowers of Herat & Saffron Tea",
+      "category": "Cultural Experiences",
+      "url": "/cultural-experiences/glassblowers-of-herat/",
+      "locations": [],
+      "reason": "No reviewed public site coordinates; hub relationships are planning context only."
+    },
+    {
+      "slug": "gudiparan-bazi",
+      "name": "The Battle for the Skies: Gudiparan Bazi",
+      "category": "Cultural Experiences",
+      "url": "/cultural-experiences/gudiparan-bazi/",
+      "locations": [],
+      "reason": "No reviewed public site coordinates; hub relationships are planning context only."
+    },
+    {
+      "slug": "istalif-pottery",
+      "name": "The Living Clay of Istalif: Where Earth Meets Turquoise",
+      "category": "Cultural Experiences",
+      "url": "/cultural-experiences/istalif-pottery/",
+      "locations": [],
+      "reason": "No reviewed public site coordinates; hub relationships are planning context only."
+    },
+    {
+      "slug": "kaftar-bazi",
+      "name": "Symphony of the Skies: The Rooftop World of Kaftar Bazi",
+      "category": "Cultural Experiences",
+      "url": "/cultural-experiences/kaftar-bazi/",
+      "locations": [],
+      "reason": "No reviewed public site coordinates; hub relationships are planning context only."
+    },
+    {
+      "slug": "kuchi-nomads",
+      "name": "Shadows of the Wind: The Enduring World of the Kuchi Nomads",
+      "category": "Cultural Experiences",
+      "url": "/cultural-experiences/kuchi-nomads/",
+      "locations": [],
+      "reason": "No reviewed public site coordinates; hub relationships are planning context only."
+    },
+    {
+      "slug": "pahlawani",
+      "name": "The Dust and the Clamor: The Ancient Art of Pahlawani",
+      "category": "Cultural Experiences",
+      "url": "/cultural-experiences/pahlawani/",
+      "locations": [],
+      "reason": "No reviewed public site coordinates; hub relationships are planning context only."
+    },
+    {
+      "slug": "sarasiab-village",
+      "name": "Sarasiab Village",
+      "category": "Cultural Experiences",
+      "url": "/cultural-experiences/sarasiab-village/",
+      "locations": [],
+      "reason": "No reviewed public site coordinates; hub relationships are planning context only."
+    },
+    {
+      "slug": "adam-khan-chapli-kabob",
+      "name": "Adam Khan Chapli Kabob",
+      "category": "Culinary Experiences",
+      "url": "/cultural-experiences/culinary/adam-khan-chapli-kabob/",
+      "locations": [],
+      "reason": "Exact public venue coordinates are not verified in data/venue_details.csv."
+    },
+    {
+      "slug": "kunar-trout",
+      "name": "Kunar Trout",
+      "category": "Culinary Experiences",
+      "url": "/cultural-experiences/culinary/kunar-trout/",
+      "locations": [],
+      "reason": "Exact public venue coordinates are not verified in data/venue_details.csv."
+    },
+    {
+      "slug": "chashma-e-dogh",
+      "name": "Chashma-e-Dogh",
+      "category": "Culinary Experiences",
+      "url": "/cultural-experiences/culinary/chashma-e-dogh/",
+      "locations": [],
+      "reason": "Exact public venue coordinates are not verified in data/venue_details.csv."
+    },
+    {
+      "slug": "kabul-chainaki",
+      "name": "Traditional Chainaki in Kabul",
+      "category": "Culinary Experiences",
+      "url": "/cultural-experiences/culinary/kabul-chainaki/",
+      "locations": [],
+      "reason": "Exact public venue coordinates are not verified in data/venue_details.csv."
+    },
+    {
+      "slug": "aziz-bakery",
+      "name": "Aziz Bakery",
+      "category": "Culinary Experiences",
+      "url": "/cultural-experiences/culinary/aziz-bakery/",
+      "locations": [],
+      "reason": "Exact public venue coordinates are not verified in data/venue_details.csv."
+    },
+    {
+      "slug": "band-e-amir-quroot-dairy",
+      "name": "Band-e-Amir Dairy Market & Quroot",
+      "category": "Culinary Experiences",
+      "url": "/cultural-experiences/culinary/band-e-amir-quroot-dairy/",
+      "locations": [],
+      "reason": "Exact public venue coordinates are not verified in data/venue_details.csv."
+    },
+    {
+      "slug": "arg-restaurant-herat",
+      "name": "Arg Restaurant — Herat",
+      "category": "Culinary Experiences",
+      "url": "/cultural-experiences/culinary/arg-restaurant-herat/",
+      "locations": [],
+      "reason": "Exact public venue coordinates are not verified in data/venue_details.csv."
+    },
+    {
+      "slug": "mansoor-kabob",
+      "name": "Mansoor Kabob",
+      "category": "Culinary Experiences",
+      "url": "/cultural-experiences/culinary/mansoor-kabob/",
+      "locations": [],
+      "reason": "Exact public venue coordinates are not verified in data/venue_details.csv."
+    },
+    {
+      "slug": "spoghmai-restaurant-qargha",
+      "name": "Spoghmai Restaurant at Qargha Lake",
+      "category": "Culinary Experiences",
+      "url": "/cultural-experiences/culinary/spoghmai-restaurant-qargha/",
+      "locations": [],
+      "reason": "Exact public venue coordinates are not verified in data/venue_details.csv."
+    },
+    {
+      "slug": "saffron-ice-cream-of-herat",
+      "name": "Saffron Ice Cream of Herat",
+      "category": "Culinary Experiences",
+      "url": "/cultural-experiences/culinary/saffron-ice-cream-of-herat/",
+      "locations": [],
+      "reason": "Exact public venue coordinates are not verified in data/venue_details.csv."
+    }
+  ],
+  "locations": [
+    {
+      "id": "CUL-BUZ-FAI",
+      "coords": [
+        70.55916,
+        37.10798
+      ],
+      "category": "Cultural Experiences",
+      "subject": "buzkashi",
+      "evidence": "data/geo/public-experience-points.json"
+    },
+    {
+      "id": "CUL-BUZ-MZR",
+      "coords": [
+        67.11872,
+        36.67686
+      ],
+      "category": "Cultural Experiences",
+      "subject": "buzkashi",
+      "evidence": "data/geo/public-experience-points.json"
+    },
+    {
+      "id": "CUL-BUZ-KBL",
+      "coords": [
+        69.21446986728809,
+        34.53783818751064
+      ],
+      "category": "Cultural Experiences",
+      "subject": "buzkashi",
+      "evidence": "data/geo/public-experience-points.json"
+    },
+    {
+      "id": "ACT-SKI-KOH",
+      "coords": [
+        67.45,
+        34.85
+      ],
+      "category": "Activities",
+      "subject": "skiing",
+      "evidence": "Existing skiing filter and public attraction BMY-005"
+    }
+  ]
+}

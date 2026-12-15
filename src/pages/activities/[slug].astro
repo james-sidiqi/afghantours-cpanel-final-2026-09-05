@@ -1,4 +1,5 @@
 ---
+import HorizontalCollection from '../../components/HorizontalCollection.astro';
 import PhotoCredits from '../../components/PhotoCredits.astro';
 import { altFor } from '../../data/photoCredits';
 import { SHOW_PHOTO_CREDITS } from '../../config/photo-credits.mjs';
@@ -118,7 +119,7 @@ const journeyHref = buildActivityInquiryHref({
       <div class="act-detail-wrap">
         <h2>Tours featuring this activity</h2>
         <p class="related-intro">These tours include this activity in their itinerary.</p>
-        <div class="tour-grid">
+        <HorizontalCollection label="Tours featuring this activity">
           {featuredTours.map((tour) => (
             <a class="tour-card" href={tour.href}>
               <img src={tour.image} alt={tour.name} loading="lazy" />
@@ -129,7 +130,7 @@ const journeyHref = buildActivityInquiryHref({
               </div>
             </a>
           ))}
-        </div>
+        </HorizontalCollection>
       </div>
     </section>
   )}

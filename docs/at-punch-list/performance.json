@@ -1,0 +1,436 @@
+{
+  "conditions": {
+    "browser": "System Chromium, headless, emulated viewport 390x844 DPR1; not real phone",
+    "cache": "disabled",
+    "download_bytes_sec": 200000,
+    "upload_bytes_sec": 75000,
+    "latency_ms": 150,
+    "cpu_throttle": 4,
+    "sample_seconds": 8,
+    "samples_per_case": 1,
+    "server": "Local Python static HTTP, no production CDN/server latency; measurements are illustrative single runs, not a field-performance guarantee"
+  },
+  "results": [
+    {
+      "phase": "before",
+      "path": "/return-journeys/diaspora/",
+      "metrics": {
+        "lcp": 1360,
+        "cls": 0,
+        "lcpElement": "P"
+      },
+      "images": [
+        {
+          "path": "/assets/images/logo/header-logo.webp",
+          "start_ms": 281.1999999997206,
+          "duration_ms": 9094.80000000028,
+          "encoded_bytes": 473104,
+          "transferred_bytes": 473404
+        },
+        {
+          "path": "/assets/images/return-journeys/diaspora/james-family/father-son-airport/kaf-father-son-overlook.webp",
+          "start_ms": 1288.8999999999069,
+          "duration_ms": 4134.799999999814,
+          "encoded_bytes": 130968,
+          "transferred_bytes": 131268
+        },
+        {
+          "path": "/assets/images/return-journeys/diaspora/james-family/father-son-airport/kaf-terminal-model.webp",
+          "start_ms": 1295.6999999997206,
+          "duration_ms": 4652.700000000186,
+          "encoded_bytes": 149112,
+          "transferred_bytes": 149412
+        },
+        {
+          "path": "/assets/images/return-journeys/diaspora/james-family/thumbs/kaf-with-guide-4x3.webp",
+          "start_ms": 1296.8999999999069,
+          "duration_ms": 1088.8999999999069,
+          "encoded_bytes": 30768,
+          "transferred_bytes": 31068
+        },
+        {
+          "path": "/assets/images/return-journeys/diaspora/james-family/father-son-airport/airport-tour.webp",
+          "start_ms": 1297,
+          "duration_ms": 6661.5,
+          "encoded_bytes": 228312,
+          "transferred_bytes": 228612
+        },
+        {
+          "path": "/assets/images/return-journeys/diaspora/james-family/thumbs/military-pic-4x3.webp",
+          "start_ms": 1297.1000000000931,
+          "duration_ms": 5011.0999999996275,
+          "encoded_bytes": 25148,
+          "transferred_bytes": 25448
+        },
+        {
+          "path": "/assets/images/return-journeys/diaspora/james-family/father-son-airport/kaf-tower.webp",
+          "start_ms": 1297.1000000000931,
+          "duration_ms": 6504.199999999721,
+          "encoded_bytes": 183118,
+          "transferred_bytes": 183418
+        },
+        {
+          "path": "/assets/images/regions/afghanistan.webp",
+          "start_ms": 1369.3999999999069,
+          "duration_ms": 6806.600000000093,
+          "encoded_bytes": 87924,
+          "transferred_bytes": 88224
+        }
+      ],
+      "selectedHero": null,
+      "total_image_transfer_bytes": 1310854
+    },
+    {
+      "phase": "before",
+      "path": "/activities/",
+      "metrics": {
+        "lcp": 1900,
+        "cls": 0.0031688872947597756,
+        "lcpElement": "IMG"
+      },
+      "images": [
+        {
+          "path": "/assets/images/experiences/activities/hero/hero.webp",
+          "start_ms": 316.5,
+          "duration_ms": 1452.3999999999069,
+          "encoded_bytes": 95156,
+          "transferred_bytes": 95456
+        },
+        {
+          "path": "/assets/images/experiences/activities/fishing/hero.webp",
+          "start_ms": 1620.7999999998137,
+          "duration_ms": 5645.899999999907,
+          "encoded_bytes": 185708,
+          "transferred_bytes": 186008
+        },
+        {
+          "path": "/assets/images/experiences/activities/trekking/hero.webp",
+          "start_ms": 1621.5,
+          "duration_ms": 2286.1999999997206,
+          "encoded_bytes": 70386,
+          "transferred_bytes": 70686
+        },
+        {
+          "path": "/assets/images/experiences/activities/shopping/gallery-01.webp",
+          "start_ms": 1623.5999999996275,
+          "duration_ms": 6033.5,
+          "encoded_bytes": 191934,
+          "transferred_bytes": 192234
+        }
+      ],
+      "selectedHero": null,
+      "total_image_transfer_bytes": 544384
+    },
+    {
+      "phase": "before",
+      "path": "/",
+      "metrics": {
+        "lcp": 4788,
+        "cls": 0,
+        "lcpElement": "IMG"
+      },
+      "images": [
+        {
+          "path": "/assets/images/logo/header-logo.webp",
+          "start_ms": 269.6999999997206,
+          "duration_ms": 9321.30000000028,
+          "encoded_bytes": 473104,
+          "transferred_bytes": 473404
+        },
+        {
+          "path": "/assets/images/heroes/home/hero.webp",
+          "start_ms": 270.10000000009313,
+          "duration_ms": 4489.799999999814,
+          "encoded_bytes": 174728,
+          "transferred_bytes": 175028
+        },
+        {
+          "path": "/assets/images/featured-tours/central-afghanistan-discovery/gallery-04.webp",
+          "start_ms": 270.29999999981374,
+          "duration_ms": 2045.3999999999069,
+          "encoded_bytes": 75566,
+          "transferred_bytes": 75866
+        },
+        {
+          "path": "/assets/images/featured-tours/afghanistan-discovery-tour-spring/hero.webp",
+          "start_ms": 2395.6999999997206,
+          "duration_ms": 3302.600000000093,
+          "encoded_bytes": 105018,
+          "transferred_bytes": 105318
+        },
+        {
+          "path": "/assets/images/featured-tours/afghanistan-discovery-tour-fall/hero.webp",
+          "start_ms": 2396.2999999998137,
+          "duration_ms": 3376.899999999907,
+          "encoded_bytes": 108322,
+          "transferred_bytes": 108622
+        },
+        {
+          "path": "/assets/images/hubs/kabul-city/hero.webp",
+          "start_ms": 2439.5,
+          "duration_ms": 5485.299999999814,
+          "encoded_bytes": 229954,
+          "transferred_bytes": 230254
+        },
+        {
+          "path": "/assets/images/regions/afghanistan.webp",
+          "start_ms": 2573.899999999907,
+          "duration_ms": 4392,
+          "encoded_bytes": 87924,
+          "transferred_bytes": 88224
+        }
+      ],
+      "selectedHero": null,
+      "total_image_transfer_bytes": 1256716
+    },
+    {
+      "phase": "after",
+      "path": "/return-journeys/diaspora/",
+      "metrics": {
+        "lcp": 1944,
+        "cls": 0,
+        "lcpElement": "IMG"
+      },
+      "images": [
+        {
+          "path": "/assets/images/logo/header-logo.webp",
+          "start_ms": 280.5,
+          "duration_ms": 7609.399999999907,
+          "encoded_bytes": 473104,
+          "transferred_bytes": 473404
+        },
+        {
+          "path": "/assets/images/return-journeys/diaspora/afghan-diaspora-heritage-640.webp",
+          "start_ms": 280.60000000009313,
+          "duration_ms": 1646,
+          "encoded_bytes": 101524,
+          "transferred_bytes": 101824
+        },
+        {
+          "path": "/assets/images/return-journeys/diaspora/james-family/father-son-airport/kaf-father-son-overlook.webp",
+          "start_ms": 1586.3999999999069,
+          "duration_ms": 4007.899999999907,
+          "encoded_bytes": 130968,
+          "transferred_bytes": 131268
+        },
+        {
+          "path": "/assets/images/return-journeys/diaspora/james-family/father-son-airport/kaf-terminal-model.webp",
+          "start_ms": 1586.5,
+          "duration_ms": 4465.199999999721,
+          "encoded_bytes": 149112,
+          "transferred_bytes": 149412
+        },
+        {
+          "path": "/assets/images/return-journeys/diaspora/james-family/thumbs/kaf-with-guide-4x3.webp",
+          "start_ms": 1586.6999999997206,
+          "duration_ms": 1045.5,
+          "encoded_bytes": 30768,
+          "transferred_bytes": 31068
+        },
+        {
+          "path": "/assets/images/return-journeys/diaspora/james-family/father-son-airport/airport-tour.webp",
+          "start_ms": 1588.2999999998137,
+          "duration_ms": 5544,
+          "encoded_bytes": 228312,
+          "transferred_bytes": 228612
+        },
+        {
+          "path": "/assets/images/return-journeys/diaspora/james-family/father-son-airport/kaf-tower.webp",
+          "start_ms": 1588.5,
+          "duration_ms": 5213.100000000093,
+          "encoded_bytes": 183118,
+          "transferred_bytes": 183418
+        },
+        {
+          "path": "/assets/images/return-journeys/diaspora/james-family/thumbs/military-pic-4x3.webp",
+          "start_ms": 1589.6999999997206,
+          "duration_ms": 1958,
+          "encoded_bytes": 25148,
+          "transferred_bytes": 25448
+        },
+        {
+          "path": "/assets/images/regions/afghanistan.webp",
+          "start_ms": 1629.5,
+          "duration_ms": 4572.899999999907,
+          "encoded_bytes": 87924,
+          "transferred_bytes": 88224
+        }
+      ],
+      "selectedHero": "http://127.0.0.1:3000/assets/images/return-journeys/diaspora/afghan-diaspora-heritage-640.webp",
+      "total_image_transfer_bytes": 1412678
+    },
+    {
+      "phase": "after",
+      "path": "/activities/",
+      "metrics": {
+        "lcp": 1956,
+        "cls": 0,
+        "lcpElement": "IMG"
+      },
+      "images": [
+        {
+          "path": "/assets/images/experiences/activities/hero/hero.webp",
+          "start_ms": 281.79999999981374,
+          "duration_ms": 1573.7000000001863,
+          "encoded_bytes": 95156,
+          "transferred_bytes": 95456
+        },
+        {
+          "path": "/assets/map-icons/activity-hiking.webp",
+          "start_ms": 283.29999999981374,
+          "duration_ms": 358.5,
+          "encoded_bytes": 370,
+          "transferred_bytes": 670
+        },
+        {
+          "path": "/assets/map-icons/activity-fishing.webp",
+          "start_ms": 283.5,
+          "duration_ms": 395.60000000009313,
+          "encoded_bytes": 332,
+          "transferred_bytes": 632
+        },
+        {
+          "path": "/assets/map-icons/activity-trekking.webp",
+          "start_ms": 283.60000000009313,
+          "duration_ms": 537.6000000000931,
+          "encoded_bytes": 382,
+          "transferred_bytes": 682
+        },
+        {
+          "path": "/assets/map-icons/activity-skiing.webp",
+          "start_ms": 283.70000000018626,
+          "duration_ms": 566.5999999996275,
+          "encoded_bytes": 356,
+          "transferred_bytes": 656
+        },
+        {
+          "path": "/assets/map-icons/activity-shopping.webp",
+          "start_ms": 283.79999999981374,
+          "duration_ms": 582.2000000001863,
+          "encoded_bytes": 400,
+          "transferred_bytes": 700
+        },
+        {
+          "path": "/assets/map-icons/activity-sightseeing.webp",
+          "start_ms": 283.79999999981374,
+          "duration_ms": 716.9000000003725,
+          "encoded_bytes": 360,
+          "transferred_bytes": 660
+        },
+        {
+          "path": "/assets/map-icons/activity-horse-riding.webp",
+          "start_ms": 283.89999999990687,
+          "duration_ms": 746.2000000001863,
+          "encoded_bytes": 368,
+          "transferred_bytes": 668
+        },
+        {
+          "path": "/assets/map-icons/activity-cycling.webp",
+          "start_ms": 284,
+          "duration_ms": 769.2999999998137,
+          "encoded_bytes": 376,
+          "transferred_bytes": 676
+        },
+        {
+          "path": "/assets/map-icons/activity-birding.webp",
+          "start_ms": 284,
+          "duration_ms": 896.5,
+          "encoded_bytes": 364,
+          "transferred_bytes": 664
+        },
+        {
+          "path": "/assets/images/experiences/activities/fishing/hero.webp",
+          "start_ms": 1745.2999999998137,
+          "duration_ms": 5667.700000000186,
+          "encoded_bytes": 185708,
+          "transferred_bytes": 186008
+        },
+        {
+          "path": "/assets/images/experiences/activities/trekking/hero.webp",
+          "start_ms": 1746.2999999998137,
+          "duration_ms": 2269.2000000001863,
+          "encoded_bytes": 70386,
+          "transferred_bytes": 70686
+        },
+        {
+          "path": "/assets/images/experiences/activities/shopping/gallery-01.webp",
+          "start_ms": 1747.2000000001863,
+          "duration_ms": 6003.0999999996275,
+          "encoded_bytes": 191934,
+          "transferred_bytes": 192234
+        }
+      ],
+      "selectedHero": null,
+      "total_image_transfer_bytes": 550392
+    },
+    {
+      "phase": "after",
+      "path": "/",
+      "metrics": {
+        "lcp": 5052,
+        "cls": 0,
+        "lcpElement": "IMG"
+      },
+      "images": [
+        {
+          "path": "/assets/images/logo/header-logo.webp",
+          "start_ms": 253.1999999997206,
+          "duration_ms": 9948.600000000093,
+          "encoded_bytes": 473104,
+          "transferred_bytes": 473404
+        },
+        {
+          "path": "/assets/images/heroes/home/hero.webp",
+          "start_ms": 253.39999999990687,
+          "duration_ms": 4765.799999999814,
+          "encoded_bytes": 174728,
+          "transferred_bytes": 175028
+        },
+        {
+          "path": "/assets/images/featured-tours/central-afghanistan-discovery/gallery-04.webp",
+          "start_ms": 413.59999999962747,
+          "duration_ms": 2513.4000000003725,
+          "encoded_bytes": 75566,
+          "transferred_bytes": 75866
+        },
+        {
+          "path": "/assets/images/featured-tours/afghanistan-discovery-tour-spring/hero.webp",
+          "start_ms": 2260.5,
+          "duration_ms": 3284.0999999996275,
+          "encoded_bytes": 105018,
+          "transferred_bytes": 105318
+        },
+        {
+          "path": "/assets/images/featured-tours/afghanistan-discovery-tour-fall/hero.webp",
+          "start_ms": 2260.5999999996275,
+          "duration_ms": 3358.4000000003725,
+          "encoded_bytes": 108322,
+          "transferred_bytes": 108622
+        },
+        {
+          "path": "/assets/images/featured-tours/bamyan-skiing-tour/hero.webp",
+          "start_ms": 2260.6999999997206,
+          "duration_ms": 4341.300000000279,
+          "encoded_bytes": 125518,
+          "transferred_bytes": 125818
+        },
+        {
+          "path": "/assets/images/hubs/kabul-city/hero.webp",
+          "start_ms": 2332.899999999907,
+          "duration_ms": 7171.399999999907,
+          "encoded_bytes": 229954,
+          "transferred_bytes": 230254
+        },
+        {
+          "path": "/assets/images/regions/afghanistan.webp",
+          "start_ms": 2421.2999999998137,
+          "duration_ms": 5230.600000000093,
+          "encoded_bytes": 87924,
+          "transferred_bytes": 88224
+        }
+      ],
+      "selectedHero": null,
+      "total_image_transfer_bytes": 1382534
+    }
+  ]
+}

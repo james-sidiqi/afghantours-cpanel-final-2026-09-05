@@ -3,6 +3,8 @@
  * Homepage / supporting band that points to separated product families.
  * Not a mixed TourCard grid of Winter Circuit + Scientific + Media.
  */
+import { getReturnJourneyBySlug } from '../lib/buildRelations';
+const diaspora = getReturnJourneyBySlug('diaspora');
 const cards = [
   {
     title: 'Build My Journey',
@@ -23,7 +25,7 @@ const cards = [
   {
     title: 'Return Journeys',
     label: 'Diaspora & veterans',
-    image: '/assets/images/custom-tours/veteran-return/hero.webp',
+    image: diaspora.hero_image_path || diaspora.image_path,
     text: 'Personal heritage journeys and return visits.',
     href: '/return-journeys/',
     cta: 'Explore journeys'
@@ -55,7 +57,7 @@ const cards = [
         {cards.map((card) => (
           <a class="custom-card" href={card.href}>
             <div class="custom-card__image">
-              <img src={card.image} alt={card.title} loading="lazy" />
+              <img src={card.image} srcset={card.title === 'Return Journeys' ? "/assets/images/return-journeys/diaspora/afghan-diaspora-heritage-640.webp 640w, /assets/images/return-journeys/diaspora/afghan-diaspora-heritage-960.webp 960w" : undefined} sizes="(max-width:640px) 104px, 300px" alt={card.title} loading="lazy" />
             </div>
             <div class="custom-card__content">
               <p class="custom-card__label">{card.label}</p>
@@ -190,4 +192,5 @@ const cards = [
     .custom-card__text { font-size: .86rem; line-height: 1.45; }
     .custom-card__cta { font-size: .82rem; padding-top: .15rem; }
   }
+.custom-card[href="/return-journeys/"] img{object-fit:contain;object-position:center;background:#efe8d9}
 </style>

@@ -53,15 +53,10 @@ test('tour dialog traps focus and Escape restores the opener', async ({ page }) 
 test('featured booking labels and Weekend options match the catalog', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('[data-featured-section]')).toContainText('Scheduled Departure · Private Tour');
-  // Featured carousel (owner revision 2026-11-29): full cards in one swipe track; step with the Next arrow.
+  // Multiple cards are visible; each remains accessible in the shared horizontal rail.
   const target = page.locator('[data-featured-panel]').filter({ hasText: 'Weekend in Kabul' });
   await expect(target).toHaveCount(1);
-  const total = await page.locator('[data-featured-panel]').count();
-  for (let i = 0; i < total && !(await target.evaluate(el => el.classList.contains('is-active'))); i++) {
-    await page.getByRole('button', { name: 'Next featured tour' }).click();
-    await page.waitForTimeout(450);
-  }
-  await expect(target).toHaveClass(/is-active/);
+  await target.scrollIntoViewIfNeeded();
   await target.locator('[data-featured-open]').click();
   await page.locator('[data-featured-modal-contact]').click();
   const form = page.locator('[data-tour-inquiry-form]');
@@ -100,7 +95,7 @@ test('culinary, cultural and food CTAs retain identity and reservation flow', as
   for (const item of [
     { path: '/cultural-experiences/culinary/aziz-bakery/', type: 'culinary-experience', slug: 'aziz-bakery', code: 'CUL-KBL-AZZ', selector: 'a.hero-secondary' },
     { path: '/cultural-experiences/istalif-pottery/', type: 'cultural-experience', slug: 'istalif-pottery', code: '', selector: 'a.hero-secondary' },
-    { path: '/food-culture/kabuli-pulao/', type: 'food', slug: 'kabuli-pulao', code: '', selector: 'a.food-hero-secondary' },
+    { path: '/food-culture/kabuli-pulao/', type: 'food', slug: 'kabuli-pulao', code: '', selector: '.page-contact a' },
   ]) {
     await page.goto(item.path);
     const title = await page.locator('h1').first().innerText();

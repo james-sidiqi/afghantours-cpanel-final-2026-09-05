@@ -1,4 +1,5 @@
 ---
+import HorizontalCollection from '../../components/HorizontalCollection.astro';
 import { getFoodImage, isPlaceholder, isUsablePhoto, distinctPhotos, listStandardGallery } from '../../lib/images';
 import GuestFilms from '../../components/GuestFilms.astro';
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -1210,14 +1211,14 @@ const contactHref = buildTourInquiryHref(tour);
         <div class="tour-shell">
           <p class="tour-kicker">You may also like</p>
           <h2>More journeys through Afghanistan</h2>
-          <div class="tour-card-grid tour-card-grid--three">
+          <HorizontalCollection label="More journeys through Afghanistan">
             {relatedTours.map((item) => (
               <a class="tour-image-card tour-image-card--related" href={`/tours/${item.slug}/`}>
                 <img src={imageFor(item)} alt={item.name || item.title} loading="lazy" />
                 <div><span>{item.duration_days ? `${item.duration_days} days` : "Custom tour"}</span><strong>{item.name || item.title}</strong><p>{item.summary}</p></div>
               </a>
             ))}
-          </div>
+          </HorizontalCollection>
         </div>
       </section>
     )}

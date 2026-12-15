@@ -1,0 +1,40 @@
+{
+  "browser": "System Chromium, headless emulation; no real Safari/iOS device",
+  "results": [
+    {
+      "width": 320,
+      "policies": "passed",
+      "mapCardsFilters": "passed"
+    },
+    {
+      "width": 375,
+      "policies": "passed",
+      "mapCardsFilters": "passed"
+    },
+    {
+      "width": 390,
+      "policies": "passed",
+      "mapCardsFilters": "passed"
+    },
+    {
+      "width": 430,
+      "policies": "passed",
+      "mapCardsFilters": "passed"
+    },
+    {
+      "width": 768,
+      "policies": "passed",
+      "mapCardsFilters": "passed"
+    },
+    {
+      "width": 1024,
+      "policies": "passed",
+      "mapCardsFilters": "passed"
+    },
+    {
+      "width": 1440,
+      "policies": "passed",
+      "mapCardsFilters": "passed"
+    }
+  ]
+}

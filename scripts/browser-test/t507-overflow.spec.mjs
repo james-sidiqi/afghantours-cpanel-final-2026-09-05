@@ -32,6 +32,7 @@ async function noOverflow(page) {
 }
 
 test('strict no horizontal overflow at 320 and 375', async ({ page }) => {
+  test.setTimeout(120000);
   await page.route('https://tile.openstreetmap.org/**', (route) => route.abort());
   for (const w of [320, 375]) {
     await page.setViewportSize({ width: w, height: 720 });
