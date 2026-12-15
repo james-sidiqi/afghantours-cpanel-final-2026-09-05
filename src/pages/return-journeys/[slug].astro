@@ -64,7 +64,8 @@ const ctaLabel = rawCta && !/^\/|\/assets\/|\.(webp|jpe?g|png)$/i.test(rawCta) ?
   image={hero}
 >
   <article class="rj">
-    <header class="rj-hero" style={`--rj-hero:url('${hero}')`}>
+    <header class="rj-hero">
+      <img class="rj-hero-photo" src={hero} alt={journey.name} loading="eager" fetchpriority="high" decoding="async" />
       <div class="rj-wrap">
         <p class="kicker">Return journey · inquiry-led</p>
         <h1>{journey.name}</h1>
@@ -147,7 +148,7 @@ const ctaLabel = rawCta && !/^\/|\/assets\/|\.(webp|jpe?g|png)$/i.test(rawCta) ?
 <style>
   .rj-cta-intro { margin: 1rem 0 .6rem; font-weight: 600; }
   .rj-wrap { width: min(860px, calc(100% - 2rem)); margin: 0 auto; }
-  .rj-hero { background: linear-gradient(120deg, rgba(16,24,32,.9), rgba(16,24,32,.55)), var(--rj-hero) center/cover; color: #fff; padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
+  .rj-hero { position:relative;isolation:isolate;background:#183128; color: #fff; padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
   .kicker { margin: 0; color: #d6a548; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 900; }
   .rj-hero h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.2rem, 4.5vw, 3.4rem); line-height: 1.05; margin: .55rem 0 1rem; }
   .summary { max-width: 58ch; color: rgba(255,255,255,.88); line-height: 1.7; margin-bottom: 1.4rem; }
@@ -173,4 +174,5 @@ const ctaLabel = rawCta && !/^\/|\/assets\/|\.(webp|jpe?g|png)$/i.test(rawCta) ?
   .cta-band p { color: rgba(255,255,255,.82); max-width: 52ch; margin: 0 auto 1.2rem; }
   .cta-note { font-size: .85rem !important; margin-top: 1rem !important; }
   .cta-note a { color: #d6a548; }
+.rj-hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.rj-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(16,24,32,.9),rgba(16,24,32,.55));z-index:-1}
 </style>

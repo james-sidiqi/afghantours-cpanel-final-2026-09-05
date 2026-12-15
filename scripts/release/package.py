@@ -10,7 +10,7 @@ import sys
 import zipfile
 from pathlib import Path, PurePosixPath
 
-PAGES = set('about activities attractions border-crossings cancellation-refund-rescheduling contact cultural-experiences custom-requests destinations experiences faq faqs food-culture hotels hubs privacy regions restaurants return-journeys safety specialist-services terms tours transportation visa-entry'.split())
+PAGES = set('about activities attractions border-crossings cancellation-refund-rescheduling policies contact cultural-experiences custom-requests destinations experiences faq faqs food-culture hotels hubs privacy regions restaurants return-journeys safety specialist-services terms tours transportation visa-entry'.split())
 ROOT_FILES = {'index.html', '404.html', 'robots.txt', 'sitemap.xml', 'version.json'}
 ASSET_EXTS = set('.css .js .webp .png .jpg .jpeg .gif .avif .svg .ico .woff .woff2 .ttf .mp4 .webm .webmanifest'.split())
 PROTECTED = set('booking manage payments photo-credits private afghantours-private config backup backups'.split())
@@ -18,7 +18,7 @@ SHA = re.compile(r'^[0-9a-f]{64}$')
 COMMIT = re.compile(r'^[0-9a-f]{40}$')
 RELEASE = re.compile(r'^at-[0-9]{8}-[0-9a-f]{8,40}$')
 EXPLORER_ROOT = {
-    'index.html', 'catalog.js', 'activities.js', 'maplibre-gl.js',
+    'index.html', 'catalog.js', 'activities.js', 'experiences.js', 'maplibre-gl.js',
     'maplibre-gl.css', 'maplibre-LICENSE.txt', 'review.css', 'review.js',
     'camel-waypoint.svg',
 }

@@ -1,4 +1,6 @@
 ---
+import DiscoveryCard from '../../components/DiscoveryCard.astro';
+import PageContactCard from '../../components/PageContactCard.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 import {
@@ -147,85 +149,7 @@ const types =
 
       <div class="culture-index-grid at-hcard-list">
 
-        {items.map((item) => (
-
-          <a
-            class="culture-index-card at-hcard"
-            href={`/cultural-experiences/${slugFor(item)}/`}
-          >
-
-            <div class:list={['culture-index-image', 'at-hcard__media', !imageFor(item) && 'culture-index-image--none']}>
-
-              {imageFor(item) ? (
-              <img
-                src={imageFor(item)}
-                alt={item.data.title}
-                loading="lazy"
-              />
-              ) : (
-              <span class="culture-index-monogram" aria-hidden="true">{item.data.title.split(':')[0]}</span>
-              )}
-
-            </div>
-
-
-            <div class="culture-index-copy at-hcard__body">
-
-              <p>
-                {
-                  item.data.experience_type ||
-                  'Cultural Experience'
-                }
-              </p>
-
-
-              <h3>
-                {item.data.card_title || item.data.title}
-              </h3>
-
-
-              {
-                item.data.card_description && (
-
-                  <span class="at-hcard__clamp">
-                    {item.data.card_description}
-                  </span>
-
-                )
-              }
-
-
-              <div class="culture-index-meta">
-
-                {
-                  item.data.duration && (
-                    <small>
-                      {item.data.duration}
-                    </small>
-                  )
-                }
-
-
-                {
-                  item.data.best_season && (
-                    <small>
-                      {item.data.best_season}
-                    </small>
-                  )
-                }
-
-              </div>
-
-
-              <strong>
-                Explore experience →
-              </strong>
-
-            </div>
-
-          </a>
-
-        ))}
+        {items.map((item) => <DiscoveryCard href={`/cultural-experiences/${slugFor(item)}/`} image={imageFor(item)} title={item.data.card_title || item.data.title} description={item.data.card_description} label={item.data.experience_type || 'Cultural Experience'}><small>{[item.data.duration,item.data.best_season].filter(Boolean).join(' · ')}</small></DiscoveryCard>)}
 
       </div>
 
@@ -261,6 +185,7 @@ const types =
 
   </section>
 
+<PageContactCard text="Have questions about cultural experiences?" />
 </BaseLayout>
 
 

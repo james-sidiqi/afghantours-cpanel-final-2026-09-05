@@ -1,4 +1,6 @@
 ---
+import DiscoveryCard from '../../../components/DiscoveryCard.astro';
+import PageContactCard from '../../../components/PageContactCard.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import {
@@ -61,24 +63,7 @@ const items = csvItems.map((row) => {
       </div>
 
       <div class="culin-index-grid at-hcard-list">
-        {items.map((item) => (
-          <a class="culin-index-card at-hcard" href={item.href}>
-            <div class="culin-index-image at-hcard__media">
-              <img src={item.image} alt={item.title} loading="lazy" />
-            </div>
-            <div class="culin-index-copy at-hcard__body">
-              <p>Culinary Experience</p>
-              <h3>{item.title}</h3>
-              {item.card && <span class="at-hcard__clamp">{item.card}</span>}
-              <div class="culin-index-meta">
-                <small>{item.routeLabel}</small>
-                {item.signature_food && <small>{item.signature_food}</small>}
-                {item.venueLabel && <small>{item.venueLabel}</small>}
-              </div>
-              <strong>Explore culinary experience →</strong>
-            </div>
-          </a>
-        ))}
+        {items.map((item) => <DiscoveryCard href={item.href} image={item.image} title={item.title} description={item.card} label="Culinary Experience"><small>{[item.routeLabel,item.signature_food,item.venueLabel].filter(Boolean).join(' · ')}</small></DiscoveryCard>)}
       </div>
     </div>
     <section class="culin-food-band" id="food-and-culture">
@@ -96,6 +81,7 @@ const items = csvItems.map((row) => {
         alt="A group gathered outdoors around a spread of flatbread, fruit and shared dishes." />
     </section>
   </div>
+<PageContactCard text="Have questions about Afghan cuisine or dietary requirements?" />
 </BaseLayout>
 
 <style>

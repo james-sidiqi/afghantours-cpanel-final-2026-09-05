@@ -1,4 +1,5 @@
 ---
+import HorizontalCollection from '../HorizontalCollection.astro';
 import { toTitleCase } from '../../lib/titleCase';
 import { getCatalogTour, tourPriceLabel } from '../../lib/booking/site';
 const { tours = [], title = "Related Tours", intro = "" } = Astro.props;
@@ -40,7 +41,7 @@ const priceLabel = (tour) => {
     )}
 
     {tours.length > 0 ? (
-      <div class="related-tour-grid">
+      <HorizontalCollection label={title || "Related tours"}>
         {tours.map((tour) => (
           <a class="related-tour-card" href={`/tours/${tour.slug}/`}>
             <img src={imageFor(tour)} alt={toTitleCase(tour.title || tour.name)} loading="lazy" />
@@ -58,7 +59,7 @@ const priceLabel = (tour) => {
             </div>
           </a>
         ))}
-      </div>
+      </HorizontalCollection>
     ) : (
       <div class="empty-card">No related tours have been linked yet.</div>
     )}

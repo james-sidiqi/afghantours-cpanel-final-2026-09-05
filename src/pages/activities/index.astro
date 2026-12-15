@@ -1,4 +1,6 @@
 ---
+import DiscoveryCard from '../../components/DiscoveryCard.astro';
+import PageContactCard from '../../components/PageContactCard.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { getActivities, getHubsForActivity } from '../../lib/experiences';
@@ -49,20 +51,11 @@ const items = csv.map((row) => {
   <section class="act-list">
     <div class="act-wrap">
       <div class="act-grid">
-        {items.map((item) => (
-          <a class="act-card" href={item.href}>
-            <img src={item.image} alt={item.title} loading="lazy" />
-            <div class="act-card-copy">
-              <small>{item.hubs.length ? `${item.hubs.length} location${item.hubs.length === 1 ? '' : 's'}` : 'By arrangement'}</small>
-              <h2>{item.title}</h2>
-              <p>{item.card_description || item.subtitle}</p>
-              <strong>Explore activity →</strong>
-            </div>
-          </a>
-        ))}
+        {items.map((item) => <DiscoveryCard href={item.href} image={item.image} title={item.title} heading="h2" label={item.hubs.length ? `${item.hubs.length} planning hubs` : 'By arrangement'} description={item.card_description || item.subtitle} icon={`/assets/map-icons/activity-${item.slug}.webp`} />)}
       </div>
     </div>
   </section>
+<PageContactCard text="Need help planning an activity during your trip?" />
 </BaseLayout>
 
 <style>
@@ -110,4 +103,6 @@ const items = csv.map((row) => {
     .act-card-copy p { font-size: .85rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .act-card-copy strong { font-size: .8rem; margin-top: .15rem; }
   }
+@media(max-width:640px){.act-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.act-card{display:flex;flex-direction:column;min-width:0}.act-card img{position:relative;width:100%;height:auto;aspect-ratio:4/3}.act-card-copy{padding:.8rem}.act-card-copy p{display:block;-webkit-line-clamp:unset;overflow:visible}.act-card-copy h2{font-size:1.1rem}}
+@media(max-width:374px){.act-grid{grid-template-columns:1fr}}
 </style>

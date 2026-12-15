@@ -27,15 +27,17 @@ function valid(id){return id==='country'||!!D.hubs[id]||id?.startsWith('province
 if(valid(requested))activeHub=requested;
 else if(requested){const hit=Object.entries(D.hubs).find(([id,h])=>id.toLowerCase()===requested.toLowerCase()||h.place.url?.split('/').filter(Boolean).at(-1)===requested.toLowerCase());if(hit)activeHub=hit[0];}
 const initialScope=activeHub;
+const returnPath=params.get('from');
+if(returnPath?.startsWith('/')&&new URL(returnPath,location.origin).origin===location.origin){const back=document.createElement('a');back.href=returnPath;back.textContent='← Return to page';back.className='map-return';Q('activity-nav').before(back);}
 const eMapped=slug=>experienceData.points.some(p=>p.subject===slug);
 if(mode==='experiences'){Q('activity-nav').hidden=false;for(const [id,a] of Object.entries(activityCatalog))activitySelect.add(new Option(a.name+(eMapped(id)?'':' — location pending'),id));}
 const isReference=p=>['airport','border'].includes(p.kind);
 byHub.value=activeHub;
 const regions=Object.values(D.regions), provinces=Object.values(D.provinces).sort((a,b)=>a.name.localeCompare(b.name)), hubs=Object.values(D.hubs).map(h=>h.place);
 const current=(search=false)=>{
- const ids=allowed(), showRef=search||reference.checked;
+ const ids=allowed(), showRef=search||reference.checked||params.has('place');
  if(mode==='experiences')return experienceData.points.filter(p=>(!activitySelect.value||p.subject===activitySelect.value)&&(!ids||ids.includes(p.province)));
- if(type()==='country')return showRef?[...regions,...provinces,...hubs,...D.points.filter(p=>search||isReference(p))]:[...regions,...hubs];
+ if(type()==='country')return showRef?[...regions,...provinces,...hubs,...D.points.filter(p=>search||params.has('place')||isReference(p))]:[...regions,...hubs];
  if(type()==='hub')return [D.hubs[activeHub].place,...D.hubs[activeHub].places.filter(p=>p.id!==activeHub&&(showRef||!isReference(p)))];
  const pts=[...hubs,...D.points].filter(p=>ids.includes(p.province)&&(showRef||!isReference(p)));
  return type()==='region'?[...provinces.filter(p=>ids.includes(p.id.slice(9))),...pts]:pts;
@@ -75,6 +77,7 @@ function showCards(){
   rows.set(p.id,row);cards.append(row);
  });
  Q('empty').hidden=filtered.length>0;
+ if(mode==='experiences')Q('empty').querySelector('p').textContent=activitySelect.value&&!eMapped(activitySelect.value)?activityCatalog[activitySelect.value].reason:category.value==='Culinary Experiences'?'Exact culinary venue locations are awaiting verification. Explore the culinary catalog or choose another category.':'Try another search or clear the filters. Only reviewed sites or areas receive pins.';
  Q('scope').textContent={country:'Country',hub:'Travel hub',province:'Province',region:'Region'}[type()];
  Q('heading').textContent=(type()==='country'?'Explore ':'Discover ')+title();
  cards.scrollTop=0;cards.scrollLeft=0;refreshMarkers();paint();layoutNationalLabels();
@@ -274,7 +277,7 @@ activitySelect.addEventListener('change',()=>{
  activityNote.textContent=a?(eMapped(activitySelect.value)?'Pins show reviewed sites or areas; confirm access during planning.':a.reason):'Pins show reviewed sites or areas. Experiences with locations pending remain in the selector and catalogs.';
  if(filtered.length===1)selectPlace(filtered[0].id,false,'focus');
 });
-Q('clear-explorer-filters').addEventListener('click',()=>{query.value='';category.value='';showCards();query.focus({preventScroll:true});});
+Q('clear-explorer-filters').addEventListener('click',()=>{query.value='';category.value='';activitySelect.value='';showCards();query.focus({preventScroll:true});});
 Q('prev').onclick=()=>step(-1);Q('next').onclick=()=>step(1);
 Q('zoom-in').onclick=()=>ready&&map.zoomIn();Q('zoom-out').onclick=()=>ready&&map.zoomOut();Q('reset').onclick=()=>{activitySelect.value='';activityNote.textContent='Pins show experiences with mapped locations.';reference.checked=false;roadsEnabled=true;changeHub(initialScope);};
 cards.addEventListener('scroll',()=>{
@@ -390,6 +393,6 @@ try{
   // The opaque backdrop sits above *all* basemap layers, so basemap labels,
   // roads, and mismatched border geometry cannot leak through at any zoom.
   map.addLayer({id:'national-backdrop',type:'background',layout:{visibility:type()==='country'?'visible':'none'},paint:{'background-color':'#182923','background-opacity':1}});
-  ready=true;statusBox.hidden=!simplified;if(simplified)statusBox.textContent='Simplified base map. Main roads and AfghanTours places are shown where available.';controls(true);addBoundaries();refreshMarkers();paint();frame();
+  ready=true;statusBox.hidden=!simplified;if(simplified)statusBox.textContent='Simplified base map. Main roads and AfghanTours places are shown where available.';controls(true);addBoundaries();refreshMarkers();paint();frame();if(params.get('place'))selectPlace(params.get('place'),true,'focus');
  });
 }catch(e){appFallback();}

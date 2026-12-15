@@ -1,4 +1,5 @@
 ---
+import HorizontalCollection from './HorizontalCollection.astro';
 import { getCatalogTour, tourPriceLabel, tourBookingLabel } from '../lib/booking/site';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -256,7 +257,7 @@ const clientTours = safeTours.map((tour: any) => ({
         )}
 
         <div class="featured-stage">
-        <div class="featured-active" data-featured-track tabindex="0" aria-label="Featured tours: swipe or use the arrow keys">
+        <HorizontalCollection label="Featured tours" featured={true}>
           {safeTours.map((tour, index) => (
             <article class={`featured-active-card ${index === 0 ? 'is-active' : ''}`} data-featured-panel={index} aria-roledescription="slide" aria-label={`${index + 1} of ${safeTours.length}: ${titleOf(tour)}`}>
               <div class="featured-active-image">
@@ -284,7 +285,7 @@ const clientTours = safeTours.map((tour: any) => ({
               </div>
             </article>
           ))}
-        </div>
+        </HorizontalCollection>
         </div>
 
         {safeTours.length > 1 && (
@@ -424,7 +425,7 @@ const clientTours = safeTours.map((tour: any) => ({
     activeIndex = Math.max(0, Math.min(panels.length - 1, index));
     panels.forEach((panel, i) => {
       panel.classList.toggle('is-active', i === activeIndex);
-      panel.toggleAttribute('inert', i !== activeIndex);
+      panel.removeAttribute('inert'); // Multiple cards are visible and remain keyboard accessible.
     });
     if (selector) selector.value = String(activeIndex);
     if (count) count.textContent = `${activeIndex + 1} / ${panels.length}`;

@@ -51,7 +51,8 @@ const transport = new Map(parseCSV(transportRaw).filter((row) => row.is_active =
 const cards = offerings.filter((option) => option.photoId && vehiclePhotos[option.photoId]).map((option) => {
   const row = option.capacityId ? transport.get(option.capacityId) : undefined;
   const photo = option.photoId ? vehiclePhotos[option.photoId] : undefined;
-  return { ...option, min: row ? Number(row.min_pax) : undefined, max: row ? Number(row.max_pax_per_vehicle) : undefined, ...(photo ?? {}) };
+  const ownerConfirmed = ['Budget Taxi','Budget Sedan','Budget SUV'].includes(option.name);
+  return { ...option, ownerConfirmed, min: ownerConfirmed ? 1 : undefined, max: ownerConfirmed ? 2 : undefined, catalogMax: row ? Number(row.max_pax_per_vehicle) : undefined, ...(photo ?? {}) };
 });
 ---
 <section class="fleet" id="vehicle-options" aria-labelledby="vehicle-title">
@@ -71,10 +72,10 @@ const cards = offerings.filter((option) => option.photoId && vehiclePhotos[optio
           <label>Vehicle type
             <select name="group"><option value="">All types</option>{filters.map(([value,label]) => <option value={value}>{label}</option>)}</select>
           </label>
-          <label>Travelers in one vehicle
+          <label>Guided guests in one vehicle
             <input type="number" name="size" min="1" max="50" inputmode="numeric" placeholder="Any group size" />
           </label>
-          <p class="fleet__hint">Size filters private vehicles with listed capacity. Shared bus seats depend on the departure.</p>
+          <p class="fleet__hint">Size filters show vehicles with confirmed guided guest capacity. Other capacities need confirmation. Shared bus tickets reserve individual seats.</p>
           <div class="fleet__actions"><button type="submit">Show vehicles</button><button type="reset">Reset</button></div>
         </form>
         <div class="fleet__help">
@@ -89,17 +90,18 @@ const cards = offerings.filter((option) => option.photoId && vehiclePhotos[optio
           <section class="fleet-tier" data-tier-section={sectionTier} aria-label={`${sectionTier} vehicles`}>
             <h3 class="fleet-tier__heading">{sectionTier}</h3>
             <div class="fleet__grid">
-          {cards.filter((card) => card.tier === sectionTier).map(({ name, tier, group, min, max, shared, usage, image, imageAlt, imageHeight, imageWidth }) => (
+          {cards.filter((card) => card.tier === sectionTier).map(({ name, tier, group, min, max, catalogMax, ownerConfirmed, shared, usage, image, imageAlt, imageHeight, imageWidth }) => (
             <article class="fleet-card" data-option={group} data-card-tier={tier} data-min={min} data-max={max} data-service={shared ? 'shared' : 'private'}>
               {image && <img class:list={['fleet-card__photo', name === 'Luxury Sedan' && 'fleet-card__photo--luxury-sedan']} src={image} alt={imageAlt} width={imageWidth ?? 640} height={imageHeight} loading="lazy" decoding="async" />}
               <p class="fleet-card__tier">{tier}</p>
               <h4>{name}</h4>
               <div class="fleet-card__specs">
-                <p><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M5 11a3 3 0 0 0 0-6M19 11a3 3 0 0 0 0-6"/></svg>{shared ? "Shared service" : min && max ? `${min === max ? min : min + "–" + max} travelers` : "Capacity to confirm"}</p>
+                <p><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M5 11a3 3 0 0 0 0-6M19 11a3 3 0 0 0 0-6"/></svg>{shared ? "Individual booked seats · shared service" : ownerConfirmed ? "Seating capacity: Driver + 4" : catalogMax ? `Catalog passenger limit: ${catalogMax} · guide allocation to confirm` : "Seating and guide allocation to confirm"}</p>
                 <p><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 19 7-13 4 7 3-5 4 11H3Zm5-9 2 2 2-2"/></svg>{usage}</p>
               </div>
+              {ownerConfirmed && <div class="fleet-card__tickets"><p>Recommended occupancy: 1–3 passengers</p><p>Guided tours: Up to 2 guests + 1 guide</p><p>Guide uses a passenger seat. Luggage space is confirmed for your journey.</p></div>}
               {shared && <p class="fleet-card__tickets"><strong>Ticket options:</strong> Standard and VIP</p>}
-              <a href={`/contact/?type=transportation&topic=${encodeURIComponent(name)}`} aria-label={`Ask about ${name}`}>{shared ? 'Ask about bus tickets' : 'Ask about this vehicle'} <span aria-hidden="true">→</span></a>
+
             </article>
           ))}
             </div>

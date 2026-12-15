@@ -1,4 +1,6 @@
 ---
+import InternalMapLink from '../../components/InternalMapLink.astro';
+import PageContactCard from '../../components/PageContactCard.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { borderCrossings } from '../../lib/borderCrossings';
 
@@ -7,7 +9,7 @@ export function getStaticPaths() {
 }
 
 const { crossing } = Astro.props;
-const map = `https://www.openstreetmap.org/?mlat=${crossing.latitude}&mlon=${crossing.longitude}#map=14/${crossing.latitude}/${crossing.longitude}`;
+
 ---
 <BaseLayout title={`${crossing.name} Border Crossing | AfghanTours`} description={`Map reference for ${crossing.name}, on Afghanistan’s border with ${crossing.country}.`}>
   <main class="bg-stone-50 py-16 text-stone-950">
@@ -22,10 +24,17 @@ const map = `https://www.openstreetmap.org/?mlat=${crossing.latitude}&mlon=${cro
         <h2 class="text-2xl font-black">Location</h2>
         <p class="mt-3 text-stone-700">{crossing.province}, Afghanistan · Opposite {crossing.counterpart}, {crossing.country}</p>
         <p class="mt-2 text-stone-700">Reference coordinates: {crossing.latitude.toFixed(6)}, {crossing.longitude.toFixed(6)}</p>
-        <p class="mt-4"><a class="font-bold text-emerald-800 underline" href={map}>View location on OpenStreetMap</a></p>
+        <p class="mt-4"><InternalMapLink id={crossing.code} /></p>
       </section>
       <p class="mt-6 max-w-3xl leading-7 text-stone-700">This is a reference location, not confirmation of opening hours, visa acceptance, or access for foreign travelers. Confirm current rules on both sides of the border before planning an overland crossing.</p>
-      <p class="mt-5"><a class="font-bold text-emerald-800 underline" href="/contact/">Ask AfghanTours about your route</a></p>
+      <section class="mt-8 max-w-3xl leading-7" aria-labelledby="arrival-planning">
+        <h2 id="arrival-planning" class="text-2xl font-black">Planning Your Arrival in Afghanistan</h2>
+        <p>AfghanTours typically welcomes guests upon arrival at Kabul International Airport, where our team arranges airport reception and onward transportation.</p>
+        <p>Guests planning to enter Afghanistan through a land border crossing must coordinate their arrival with AfghanTours well in advance of their trip.</p>
+        <p>Border accessibility, immigration procedures and entry requirements for foreign travelers may vary. Our team can assist with arrival planning, transportation arrangements and coordination based on the intended crossing point and prevailing conditions.</p>
+        <p>For {crossing.name}, discuss onward travel toward {({TRKB:'Jalalabad',SPBB:'Kandahar',ISQB:'Herat',SKBB:'Kunduz'})[crossing.code]}. Agree on a collection point, vehicle, luggage and timing with our team before travel. Road time, crossing procedures and permission for foreign travelers require current confirmation.</p>
+      </section>
+      <PageContactCard text="Planning to enter Afghanistan overland? Coordinate your arrival with our team." />
     </article>
   </main>
 </BaseLayout>

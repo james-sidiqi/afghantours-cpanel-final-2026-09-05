@@ -1,0 +1,6 @@
+---
+const { id, mode = '', from = Astro.url.pathname } = Astro.props;
+const query = new URLSearchParams({scope:'country',place:id,from});
+if(mode)query.set('mode',mode);
+---
+<a href={`/maplibre-explorer/index.html?${query}`}>View on AfghanTours Map</a>

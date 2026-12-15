@@ -1,0 +1,21 @@
+---
+const { label = 'Related tours', featured = false } = Astro.props;
+---
+<div class="horizontal-collection" data-horizontal-collection>
+  <div class="rail-controls" hidden={featured}><span>{label}</span><button type="button" data-rail-step="-1" aria-label={`Previous ${label}`}>←</button><button type="button" data-rail-step="1" aria-label={`Next ${label}`}>→</button></div>
+  <div class="horizontal-rail" data-featured-track={featured || undefined} tabindex="0" role="region" aria-label={label}><slot /></div>
+</div>
+<script>
+document.querySelectorAll<HTMLElement>('[data-horizontal-collection]').forEach(root=>{
+ const rail=root.querySelector<HTMLElement>('.horizontal-rail');if(!rail||rail.hasAttribute('data-featured-track'))return;
+ const move=(step:number)=>rail.scrollBy({left:step*(rail.firstElementChild?.getBoundingClientRect().width||rail.clientWidth)+step*16,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ root.querySelectorAll<HTMLButtonElement>('[data-rail-step]').forEach(b=>b.addEventListener('click',()=>move(Number(b.dataset.railStep))));
+ rail.addEventListener('keydown',event=>{if(event.target!==rail)return;if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();move(event.key==='ArrowRight'?1:-1)}});
+});
+</script>
+<style>
+.horizontal-collection{min-width:0;max-width:100%;margin-top:1rem}.rail-controls{display:flex;gap:.6rem;align-items:center;margin-bottom:.75rem}.rail-controls span{margin-right:auto;font-weight:700}.rail-controls button{border:1px solid #c9b78e;border-radius:7px;min-width:44px;min-height:44px;background:#fffdf8;color:#183128;cursor:pointer}.horizontal-rail{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;padding:.25rem .1rem 1rem;max-width:100%;scrollbar-width:thin}.horizontal-rail:focus-visible{outline:2px solid #9a6517}.horizontal-rail :global(>*){flex:0 0 calc((100% - 2rem)/3);scroll-snap-align:start;min-width:0}
+@media(max-width:1000px){.horizontal-rail :global(>*){flex-basis:calc((100% - 1rem)/2)}}@media(max-width:620px){.horizontal-rail :global(>*){flex-basis:86%}}
+.horizontal-rail :global(>.featured-active-card){flex:0 0 calc((100% - 2rem)/3);grid-template-columns:1fr;border-radius:14px}.horizontal-rail :global(.featured-active-image img){width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.horizontal-rail :global(.featured-active-copy){padding:1.1rem}.horizontal-rail :global(.featured-active-copy h3){font-size:1.5rem}
+@media(max-width:1000px){.horizontal-rail :global(>.featured-active-card){flex-basis:calc((100% - 1rem)/2)}}@media(max-width:620px){.horizontal-rail :global(>.featured-active-card){flex-basis:86%}}
+</style>

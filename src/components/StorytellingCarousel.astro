@@ -1,0 +1,25 @@
+---
+import HorizontalCollection from './HorizontalCollection.astro';
+const { title, chapters } = Astro.props;
+---
+<section class="storytelling" aria-label={title}>
+  <nav aria-label={`${title} chapters`}>{chapters.map((chapter,index)=><button type="button" data-story-chapter={index}>{index+1}. {chapter.title}</button>)}</nav>
+  <HorizontalCollection label={title}>
+    {chapters.map((chapter,index)=><article class="story-chapter">
+      <div class="story-photos">{chapter.images.map(image=><img src={image.src} alt={image.alt} width="1200" height="675" loading="lazy" decoding="async" />)}</div>
+      <div class="story-copy"><p>Chapter {index+1} of {chapters.length}</p><h3>{chapter.title}</h3><p>{chapter.text}</p></div>
+    </article>)}
+  </HorizontalCollection>
+</section>
+<script>
+document.querySelectorAll<HTMLElement>('.storytelling').forEach(story=>{
+ const rail=story.querySelector<HTMLElement>('.horizontal-rail');if(!rail)return;
+ story.querySelectorAll<HTMLButtonElement>('[data-story-chapter]').forEach(button=>button.addEventListener('click',()=>{const chapter=rail.children[Number(button.dataset.storyChapter)] as HTMLElement;rail.scrollTo({left:chapter.offsetLeft-(rail.firstElementChild as HTMLElement).offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}));
+});
+</script>
+<style>
+.storytelling nav{display:flex;gap:.5rem;flex-wrap:wrap}.storytelling nav button{min-height:44px;padding:.5rem .75rem;background:#fffdf8;border:1px solid #c9b78e;border-radius:7px;cursor:pointer;color:#183128}
+
+.storytelling :global(.horizontal-rail>*){flex-basis:100%}.story-chapter{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:center;border:1px solid #ded7ca;border-radius:12px;overflow:hidden;background:var(--at-surface,#fffdf8)}.story-photos{display:grid;gap:.5rem}.story-photos img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.story-copy{padding:1rem 1.5rem 1rem 0}.story-copy h3{font:700 1.7rem var(--font-display);margin:.5rem 0}.story-copy p{line-height:1.6}.story-copy p:first-child{font-size:.75rem;color:#805b25}
+@media(max-width:640px){.story-chapter{grid-template-columns:1fr;gap:0}.story-copy{padding:1rem}.story-photos img{aspect-ratio:16/9}}
+</style>
