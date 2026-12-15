@@ -1,0 +1,6 @@
+{
+  "baseline_missing_source_refs": 57,
+  "candidate_missing_source_refs": 57,
+  "new_missing_refs": [],
+  "note": "Historical lookup keys and CSV audit rows count as source references. Built-image audit is separate."
+}

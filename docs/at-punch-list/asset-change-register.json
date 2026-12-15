@@ -1,0 +1,98 @@
+[
+  {
+    "id": "AT-002",
+    "original_path": "/assets/images/heroes/destinations/hero.webp",
+    "replacement_path": "/assets/images/heroes/food-and-culture/hero.webp",
+    "subject": "Approved existing Afghan culinary spread",
+    "source": "Existing approved repository photo",
+    "previous_bytes": 260102,
+    "replacement_bytes": 114856,
+    "format": "WebP reused byte for byte",
+    "components": [
+      "Destinations culinary promotional band"
+    ],
+    "original_files_deleted": false,
+    "attribution_changes": "None; original credit metadata preserved. Eid Gah photo and associated attribution await exact original."
+  },
+  {
+    "id": "AT-003",
+    "original_path": "/assets/images/custom-tours/veteran-return/hero.webp",
+    "replacement_path": "/assets/images/return-journeys/diaspora/afghan-diaspora-heritage.webp",
+    "subject": "Approved owner family photograph: two men and girl",
+    "source": "Existing approved repository photo",
+    "previous_bytes": 91870,
+    "replacement_bytes": 449668,
+    "format": "WebP reused byte for byte",
+    "components": [
+      "Homepage Return Journeys card",
+      "Diaspora hero"
+    ],
+    "original_files_deleted": false,
+    "attribution_changes": "None; original credit metadata preserved. Eid Gah photo and associated attribution await exact original."
+  },
+  {
+    "id": "AT-004",
+    "original_path": "/assets/images/attractions/eid-gah-mosque/hero.webp",
+    "replacement_path": null,
+    "subject": "Exact original owner PNG pending",
+    "source": "Exact owner Library PNG not retrievable; awaiting attachment",
+    "previous_bytes": 128044,
+    "replacement_bytes": null,
+    "format": null,
+    "components": [
+      "All Eid Gah surfaces: blocked, unchanged"
+    ],
+    "original_files_deleted": false,
+    "attribution_changes": "None; original credit metadata preserved. Eid Gah photo and associated attribution await exact original."
+  },
+  {
+    "id": "AT-012",
+    "method": "Sharp non-generative, proportional resize, WebP q88; source preserved",
+    "original_bytes": 449668,
+    "original_sha256": "ddd6ef873f5d8df95016dc3610b6a89f90eed212861a293653f13a8b21073634",
+    "derivatives": [
+      {
+        "path": "public/assets/images/return-journeys/diaspora/afghan-diaspora-heritage-640.webp",
+        "width": 640,
+        "bytes": 101524,
+        "source": "public/assets/images/return-journeys/diaspora/afghan-diaspora-heritage.webp",
+        "source_sha256": "ddd6ef873f5d8df95016dc3610b6a89f90eed212861a293653f13a8b21073634"
+      },
+      {
+        "path": "public/assets/images/return-journeys/diaspora/afghan-diaspora-heritage-960.webp",
+        "width": 960,
+        "bytes": 204678,
+        "source": "public/assets/images/return-journeys/diaspora/afghan-diaspora-heritage.webp",
+        "source_sha256": "ddd6ef873f5d8df95016dc3610b6a89f90eed212861a293653f13a8b21073634"
+      }
+    ],
+    "components": [
+      "Diaspora detail hero",
+      "Homepage Return Journeys card"
+    ],
+    "attribution_changes": "None; same photograph, source preserved"
+  },
+  {
+    "id": "AT-012-header",
+    "source": "public/assets/images/logo/header-logo.webp",
+    "source_sha256": "e00f010007e6ef662d2b5bfa817da35f1ccd433ec72c16e21d47000ad8c683ed",
+    "original_bytes": 473104,
+    "method": "Proportional non-generative Sharp resize, WebP q90; unchanged artwork/master",
+    "derivatives": [
+      {
+        "path": "public/assets/images/logo/header-logo-120.webp",
+        "width": 120,
+        "bytes": 3980
+      },
+      {
+        "path": "public/assets/images/logo/header-logo-240.webp",
+        "width": 240,
+        "bytes": 10930
+      }
+    ],
+    "components": [
+      "Shared site header"
+    ],
+    "attribution_changes": "None; identical artwork, original master preserved"
+  }
+]

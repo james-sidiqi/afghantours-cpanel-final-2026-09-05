@@ -1,0 +1,357 @@
+{
+  "total_refs": 1448,
+  "missing_count": 57,
+  "missing": [
+    {
+      "ref": "/assets/images/attractions/wakhan-corridor/card.webp",
+      "from": [
+        "src/data/imageAlts.ts",
+        "data/attraction-gallery-audit.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/shahr-e-gholghola/card.webp",
+      "from": [
+        "src/data/imageAlts.ts",
+        "data/attraction-gallery-audit.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/dragon-valley-dara-e-ajdahar/gallery-01.webp",
+      "from": [
+        "src/data/imageAlts.ts",
+        "data/attraction-gallery-audit.csv",
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/herat-minarets-musalla-complex/gallery-01.webp",
+      "from": [
+        "data/attraction-gallery-audit.csv",
+        "data/attraction-gallery-migration.csv",
+        "data/tours.csv",
+        "data/tours_featured.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/sar-e-pol-meadows/gallery/gallery-02.webp",
+      "from": [
+        "data/attraction-gallery-audit.csv",
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/sar-e-pol-meadows/gallery/gallery-03.webp",
+      "from": [
+        "data/attraction-gallery-audit.csv",
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/surkh-kotal/gallery/gallery-12.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/surkh-kotal/gallery/gallery-13.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/surkh-kotal/gallery/gallery-14.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/ancient-city-of-balkh/gallery/gallery-02.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/ancient-city-of-balkh/gallery/gallery-03.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/tomb-of-rabia-balkhi/gallery/gallery-03.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/shahr-e-zohak/gallery/gallery-04.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/koh-e-baba-range/gallery/gallery-02.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/dragon-valley-dara-e-ajdahar/gallery/gallery-01.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/tomb-of-sultan-mahmud-ghaznavi/gallery/gallery-01.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/tapa-sardar-archaeological-site/gallery/gallery-01.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/palace-of-sultan-masud-iii/gallery/gallery-02.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/mausoleum-of-shah-shahid/gallery/gallery-03.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/minaret-of-jam/gallery/gallery-04.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/minaret-of-jam/gallery/gallery-05.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/minaret-of-jam/gallery/gallery-06.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/rural-ghor-highlands/gallery/gallery-01.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/qala-e-bost-arch/gallery/gallery-05.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/herat-minarets-musalla-complex/gallery/gallery-01.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/wazir-akbar-khan-hill/gallery/gallery-03.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/qargha-lake/gallery/gallery-05.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/tv-tower-hill-asmai/gallery/gallery-02.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/taq-e-zafar-paghman/gallery/gallery-02.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/omar-landmine-museum/gallery/gallery-01.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/khurd-kabul-pass-1842/gallery/gallery-01.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/tomb-of-ahmad-shah-durrani/gallery/gallery-03.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/kharqa-sharif-mosque/gallery/gallery-01.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/nijrab-valley/gallery/gallery-02.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/nijrab-valley/gallery/gallery-03.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/kunar-river-valley/gallery/gallery-02.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/kunduz-city-farmlands/gallery/gallery-06.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/nimroz-citadel/gallery/gallery-01.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/qala-muhammad/gallery/gallery-01.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/nuristan-national-park/gallery/gallery-10.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/nuristan-national-park/gallery/gallery-11.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/nuristan-national-park/gallery/gallery-12.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/ai-khanoum/gallery/gallery-01.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/shahjoy-qalat-valleys/gallery/gallery-01.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/wardak-highlands/gallery/gallery-03.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/wardak-highlands/gallery/gallery-04.webp",
+      "from": [
+        "data/attraction-gallery-migration.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/tomb-of-sultan-mahmud-ghaznavi/gallery/",
+      "from": [
+        "data/attractions_master.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/tapa-sardar-archaeological-site/gallery/",
+      "from": [
+        "data/attractions_master.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/rural-ghor-highlands/gallery/",
+      "from": [
+        "data/attractions_master.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/omar-landmine-museum/gallery/",
+      "from": [
+        "data/attractions_master.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/khurd-kabul-pass-1842/gallery/",
+      "from": [
+        "data/attractions_master.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/kharqa-sharif-mosque/gallery/",
+      "from": [
+        "data/attractions_master.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/nimroz-citadel/gallery/",
+      "from": [
+        "data/attractions_master.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/qala-muhammad/gallery/",
+      "from": [
+        "data/attractions_master.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/ai-khanoum/gallery/",
+      "from": [
+        "data/attractions_master.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/shahjoy-qalat-valleys/gallery/",
+      "from": [
+        "data/attractions_master.csv"
+      ]
+    },
+    {
+      "ref": "/assets/images/attractions/eid-gah-mosque/gallery/",
+      "from": [
+        "data/attractions_master.csv"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "width": 320,
+    "featured_ratio": 1.777930245854774,
+    "visible_next_controls": 1,
+    "deep_link_zoom": 12,
+    "province": "NGH",
+    "result": "passed"
+  },
+  {
+    "width": 375,
+    "featured_ratio": 1.7778522205206737,
+    "visible_next_controls": 1,
+    "deep_link_zoom": 12,
+    "province": "NGH",
+    "result": "passed"
+  },
+  {
+    "width": 390,
+    "featured_ratio": 1.7778592375366569,
+    "visible_next_controls": 1,
+    "deep_link_zoom": 12,
+    "province": "NGH",
+    "result": "passed"
+  },
+  {
+    "width": 430,
+    "featured_ratio": 1.7777960661673937,
+    "visible_next_controls": 1,
+    "deep_link_zoom": 12,
+    "province": "NGH",
+    "result": "passed"
+  },
+  {
+    "width": 768,
+    "featured_ratio": 1.7778643803585348,
+    "visible_next_controls": 1,
+    "deep_link_zoom": 12,
+    "province": "NGH",
+    "result": "passed"
+  },
+  {
+    "width": 1024,
+    "featured_ratio": 1.7778946445788413,
+    "visible_next_controls": 1,
+    "deep_link_zoom": 12,
+    "province": "NGH",
+    "result": "passed"
+  },
+  {
+    "width": 1440,
+    "featured_ratio": 1.7778265642151483,
+    "visible_next_controls": 1,
+    "deep_link_zoom": 12,
+    "province": "NGH",
+    "result": "passed"
+  }
+]

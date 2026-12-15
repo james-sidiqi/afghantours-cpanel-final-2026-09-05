@@ -1,0 +1,30 @@
+{
+  "scope": "Only latest header/logo/background edits and near-complete tablet layout; reused prior evidence for other changes",
+  "browser": "System Chromium, headless viewport emulation",
+  "results": [
+    {
+      "width": 390,
+      "logoSrc": "/assets/images/logo/header-logo-120.webp",
+      "featuredRatio": 1.7719298245614035,
+      "lazyBackgroundLoaded": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "width": 768,
+      "logoSrc": "/assets/images/logo/header-logo-120.webp",
+      "featuredRatio": 1.78,
+      "lazyBackgroundLoaded": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "width": 1440,
+      "logoSrc": "/assets/images/logo/header-logo-120.webp",
+      "featuredRatio": 1.7757009345794392,
+      "lazyBackgroundLoaded": true,
+      "overflow": false,
+      "jsErrors": []
+    }
+  ]
+}

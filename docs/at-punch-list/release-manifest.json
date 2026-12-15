@@ -1,0 +1,1706 @@
+{
+  "baseline": "de5158222a758ede535f9c4f29349421ec080edf",
+  "candidate_source_commit": "1f32fa71168d2f397464afd7735a39d9309db61e",
+  "scope": "Draft partial static delta. NOT approved for staging. No deletions.",
+  "excluded": "dotfiles, PHP, booking/manage/payments/private, robots.txt, version.json, credentials and databases",
+  "files": [
+    {
+      "path": "_astro/_slug_.Db6HM3ut.css",
+      "before": null,
+      "after": "8d5afd31845a5ee611a87a3fe82f36a079cdc0ed2767b3f1185a12caee77fbe4"
+    },
+    {
+      "path": "_astro/hoisted.BIIEBoLp.js",
+      "before": null,
+      "after": "f99d774b1d1ece533cec350671370d258921195c784de05ecba8796e83faf746"
+    },
+    {
+      "path": "_astro/hoisted.Bz8G05Bh.js",
+      "before": null,
+      "after": "422b57364f151650cad8e5d7ede083b911ef687e3c87b192576e32b30e9b78b5"
+    },
+    {
+      "path": "_astro/hoisted.CIujf8nt.js",
+      "before": null,
+      "after": "143f2e0a25e8d483b8da9b2584fe1676cc9104a1c359a2fc39afe0817d307754"
+    },
+    {
+      "path": "_astro/hoisted.DF-4Bvir.js",
+      "before": null,
+      "after": "26ac1bf4fe1ba3a5a5a502aa9aea3500f319c01e1bb0024c410b20e4486295dc"
+    },
+    {
+      "path": "_astro/hoisted.DRPKtUGY.js",
+      "before": null,
+      "after": "62d0c9d9953d812534266fe83e110672fd8440d9f13733cfa7b72db533b96bce"
+    },
+    {
+      "path": "_astro/hoisted.DWgeJCPf.js",
+      "before": null,
+      "after": "2e911338bb1c59870998e3d44aac931cc84941925680a43301c9e64a703d22b3"
+    },
+    {
+      "path": "_astro/hoisted.DdrFIwCM.js",
+      "before": null,
+      "after": "401ae6788de6f12b04f3c0c16068fd5b41026cb7c1650125ce17025cdcbef640"
+    },
+    {
+      "path": "_astro/hoisted.Dx_qwsGP.js",
+      "before": null,
+      "after": "85932db2281721484c1b79074edb12220fee4bf46d887ad3c365b7f54d4b9224"
+    },
+    {
+      "path": "_astro/hoisted.nKsy4IJ7.js",
+      "before": null,
+      "after": "5d40045ba225b8279a482bac6fb1d2ba128c3c803948ca22f0d570b965444de9"
+    },
+    {
+      "path": "_astro/index.B_NRvYOc.css",
+      "before": null,
+      "after": "09f5321a12c82859568aebd96342f143faddf23564876c0d34393c2577774aef"
+    },
+    {
+      "path": "_astro/index.CY_AlK-c.css",
+      "before": null,
+      "after": "c7e1ed2f622adac6792f5feb70ad047877c8d70956e5183ed4e9dd0feea585c2"
+    },
+    {
+      "path": "_astro/index.DCgmt4re.css",
+      "before": null,
+      "after": "706a0442eebaf5e969ccea498b563925485508ee76d7136a188cecc3966970d2"
+    },
+    {
+      "path": "_astro/index.DfoSrO_h.css",
+      "before": null,
+      "after": "705bd9d0c053a7e93f25a5e760194317ed16a8282467ffce6f5f6696409ab82e"
+    },
+    {
+      "path": "about/index.html",
+      "before": "e53bc24f59a73e77b9212e8010809d6109ebfaa69e2d5505ebd35ece07f3448d",
+      "after": "59167493997f6e91cfb030dc802bedb03e24a4d6af70e5da47e3d148a4807198"
+    },
+    {
+      "path": "activities/birding/index.html",
+      "before": "91c07a9390007e7ab5c4307ebd9559022e7e46e11f27ede47c9f6e5ac4811717",
+      "after": "04d31d11d4c47b579bd0c65510a49603b814846e66a6f10d5888a1ec5851261c"
+    },
+    {
+      "path": "activities/cycling/index.html",
+      "before": "f356b2534253df9afbd0d2e5deb589e51bc2ec4ca388a01fc900782a95ce42fa",
+      "after": "6e4ac466d5944c03a10010d750bfb32c0e906161bf1674477587a16d93802ed9"
+    },
+    {
+      "path": "activities/fishing/index.html",
+      "before": "4a9a2d4cdee4aa8232d7ac2d033906e28dccf55f13c9fbdc8dea9fe3f62f94ce",
+      "after": "1b7a1dbecedaeec144af9763836b1ce6223f9805ab5afab084ab1201c663a828"
+    },
+    {
+      "path": "activities/hiking/index.html",
+      "before": "1b20f30b39da3af3f67b1ab08d94d85d250c9dc474b33000f1f3879d899f03e3",
+      "after": "320ce482648dce098983ae20f8cbfb62ec6961d76e31b279f44bf5765d1ffc48"
+    },
+    {
+      "path": "activities/horse-riding/index.html",
+      "before": "92dc5793fc636fcf51e50713883028d155e76202b1cffa3ceda6e9756223b604",
+      "after": "badfca6734a91ad850e634a484c618a7d3399de920bc0c86bf29010e35b97063"
+    },
+    {
+      "path": "activities/index.html",
+      "before": "498838e4330b909fa32b94c4f4482489ebffd6e222eb3100cf7b0329878974f6",
+      "after": "eaf53b74345aed9825c20421677f8423c04201c36db30fa3caad5a46dfe57853"
+    },
+    {
+      "path": "activities/shopping/index.html",
+      "before": "88abdb12a78b78916b9ab3f022699cba65c7f96a4c81a7b8029961abd67cea55",
+      "after": "65c1f5e5fc2dc96e7710d1ee3ff978b95ca85bef5c442a9cdf2af766d58e09f6"
+    },
+    {
+      "path": "activities/sightseeing/index.html",
+      "before": "818ca5e3e500d7cd6b867e0f29ea51f0fbf850dd1b0fd9f2dea21b0e15d8563b",
+      "after": "ef6ebab474ab6735affe2506dfe765e42084a6c6095666625c31092c58e2d03a"
+    },
+    {
+      "path": "activities/skiing/index.html",
+      "before": "7a765b9b279e9a9ec03bd24eeb8a789be811a6cea565c86dad7d07e6d05de971",
+      "after": "2afabdb979b9e30c3ec58ac2256f5d72e35689c27b0963fc6a43d62f34d2d356"
+    },
+    {
+      "path": "activities/trekking/index.html",
+      "before": "d9a84af733db150382204b895c97836adee7802577d3f68a618ad38a843ac7d1",
+      "after": "f242e0e4502af864c714d84d6176ee34cf89f405ca94821c00c2f1c759ea82ca"
+    },
+    {
+      "path": "assets/images/logo/header-logo-120.webp",
+      "before": null,
+      "after": "1e400b9a03fbb4cd9a1d3f1cbdad9b3e95f689049addccb9fcaba7fcede09c4f"
+    },
+    {
+      "path": "assets/images/logo/header-logo-240.webp",
+      "before": null,
+      "after": "9934f1c62bdc61274616faabdd59c2d2410973865afeef02f3bb31b26ad6ee09"
+    },
+    {
+      "path": "assets/images/return-journeys/diaspora/afghan-diaspora-heritage-640.webp",
+      "before": null,
+      "after": "debc42c57c91ccea81e79d9f830fba29b0765636be518603de9957c77c353df2"
+    },
+    {
+      "path": "assets/images/return-journeys/diaspora/afghan-diaspora-heritage-960.webp",
+      "before": null,
+      "after": "32491bf5b924a8fe8fb3503c536dc102a581d369dc67702092c99ef44137d96e"
+    },
+    {
+      "path": "attractions/ahmad-shah-massoud-mausoleum/index.html",
+      "before": "21c2ece6863d06f95207515389a228617d1237ddcd0556530f63c89d09f9a544",
+      "after": "2a8d357e2f6c3fa8439b0c1d98289444b284236d098474b66f5ebdccc01e1c3c"
+    },
+    {
+      "path": "attractions/ai-khanoum/index.html",
+      "before": "efa2b0e01483918e182c1fea0cfa427f0bf5e29b64e799a813f82a6046d0b59c",
+      "after": "4e5d132419eb41c9e8e5d13a444725667a6a857110f1e082e53c93e1881bca6c"
+    },
+    {
+      "path": "attractions/alingar-valley/index.html",
+      "before": "811df7cbb9f0c97a3f2e8d54059024d9ce12eba9438ca15c09f83e3cd598d81e",
+      "after": "a5a175769d397437a6034aa401bde419901bcf766d93cc5c014fd5666b0270ea"
+    },
+    {
+      "path": "attractions/ancient-city-of-balkh/index.html",
+      "before": "e74811aa24eef1898af9a38416531bed85e4f355731078d29e721a892002c36f",
+      "after": "0669ce9d154815cab59513d3acec0213293442599426b3f70f977830a2f7f910"
+    },
+    {
+      "path": "attractions/ayno-mina-kandahar/index.html",
+      "before": "5932ff73aef67ef71fffadf4931143030214d95297ca348f9857272dd3b67083",
+      "after": "c97226ba6cee9b82d5fd0e20811586325e9adb08687664b7f7331a1df6cafe9d"
+    },
+    {
+      "path": "attractions/baba-wali-shrine/index.html",
+      "before": "3c769a38cfd3685adab5e280bd12128cf44e555cd8f10c66224569786e98b1b3",
+      "after": "4f361cd911584a76fc6cb68a450c2deed9b1bf3265b115a05107010020bc950a"
+    },
+    {
+      "path": "attractions/baburs-gardens/index.html",
+      "before": "e6152182132e226f2f29e6c39e064222a4ab30a1ce9399bcd2437070086e1755",
+      "after": "7d80063de5db47a282739e4c3cc52c32b6d7da5499cd1d14a5b409dbc54491c6"
+    },
+    {
+      "path": "attractions/badakhshan-mountains-and-lakes/index.html",
+      "before": "3fe7eb4c7ad97c2c67331166a5eb6cab2f06eee161e0e83348429a12b8288aec",
+      "after": "a4e821db87f5d762a64fc2526613202c2ba54f2a49c53461c43e1c3ad6bebd39"
+    },
+    {
+      "path": "attractions/badghis-hills-nomadic-pastures/index.html",
+      "before": "7be90eab642d3b68ccddf1ddefc3a3e575f66cdce68512e2c41060cd14cd7af5",
+      "after": "2ddab24fd658d2de80ed9c6a7b0ce045a9f9f9efd61c1b97b1a8505b0cd71d98"
+    },
+    {
+      "path": "attractions/bala-hisar-of-ghazni/index.html",
+      "before": "97559c2f7540f389477a7544eea500d8e658e8a6d6b417e7585363ae35d54e07",
+      "after": "55ef92a537a55321bda869fc1f7a7bf48895b9ee2b1961c6513ca8b02f5400e3"
+    },
+    {
+      "path": "attractions/bala-hissar-kabul/index.html",
+      "before": "eb33c6cbdcd4c733d461929ea97bfaa14271c47a17381085d320ed3dd0d88edd",
+      "after": "5beb66109e371a47b3de0590db2af3c9cdd9f8b35933e0b0f409f2ccca806a7c"
+    },
+    {
+      "path": "attractions/band-e-amir-national-park/index.html",
+      "before": "1f71798184f48e2c4cebefdcb6c4670509e56d2213908125cabafeb930053152",
+      "after": "97694b22952b0f0f1425c132cf3dc46125ba2e0b22286935b2d5ce32587476b7"
+    },
+    {
+      "path": "attractions/buddha-niches-of-bamyan/index.html",
+      "before": "ececf5c36db6e89ce15986aca78c100841bbc4edc4d035a1dde6b75c88daf8ba",
+      "after": "34be5984b19807fcf0a08eac5316be3cf9883d2cd1ae72c2a35d1c5f9d8e2067"
+    },
+    {
+      "path": "attractions/chehel-burj-bamyan-ruins/index.html",
+      "before": "e356340f013d5faaafb742bb2646eecfe12124fc93a69416faf6576ea4043bc6",
+      "after": "14bd57a3277938cb7a0f7ce52b5140ee0d21d4fbf97d340bfbf1e5ce56142ea3"
+    },
+    {
+      "path": "attractions/chicken-street/index.html",
+      "before": "5d60c91ee3138543a91bcb4f971aeea3a519e5fb9eba44ed75c3e549a48a5219",
+      "after": "b6077b987dc93d38f31a913f185025c973afbbeb6e78c5a98a65fe7aa7dfbfce"
+    },
+    {
+      "path": "attractions/chilzina-forty-steps/index.html",
+      "before": "70b35d9a49f1bd095905d6256238f57b86335611bccf0c14b8db2c7f32e1c8d4",
+      "after": "7a52dc3ec37f5d61b9ef18834479776f8acff5ee9905410ae649fae599a5aefb"
+    },
+    {
+      "path": "attractions/darulaman-palace/index.html",
+      "before": "12072460d798e735f5f63874c49677c799951f49dfd0cac6f0cd37ce4d13277f",
+      "after": "5ee47e794712ad369a569de0789a026c47d6ca4de117273db1a3ce61c6b0f8a1"
+    },
+    {
+      "path": "attractions/darunta-lake/index.html",
+      "before": "936dd0592213ad022272b8c83a53e1ab804317efd9b65a789946673bc71450a9",
+      "after": "4014f9b3cede8187c5edaf707f413a49d62204a4420080bc228cc16e74da462e"
+    },
+    {
+      "path": "attractions/daykundi-highlands/index.html",
+      "before": "fd37774a9a340bbe75dc2163d622ab39f50b96d391cc05dca7d4afe9185a75ea",
+      "after": "18fff9f66dd1966198c22c801048c6e98637155f706ac01e0654e79571b03dfc"
+    },
+    {
+      "path": "attractions/dragon-valley-dara-e-ajdahar/index.html",
+      "before": "4b3b22eb0270568c26ca63cd7ea953f9401a8c0fb694e377d6fbb4e5128affbc",
+      "after": "898bb2c6e3605b846548b22755b87aa1628a81b06fbc7e551785fffb074ae6d6"
+    },
+    {
+      "path": "attractions/eid-gah-mosque/index.html",
+      "before": "e7395a76f55854b72734bc4421e1bff66224a90e27f0500ec7d4708beb290996",
+      "after": "3484d4173b6fa4b0898039a1a2945900256e084ce7e0d8b08c6e6a170b76fc73"
+    },
+    {
+      "path": "attractions/farah-citadel/index.html",
+      "before": "f0629b3c089b8d83645d5c6f5c97965bd3c909ffa3e3dfa1dbfd447c8716a0ca",
+      "after": "30af551625a959c6e4acd72770afcfc08afd2c8e6960c33cbea85073c4ced237"
+    },
+    {
+      "path": "attractions/faryab-cultural-villages/index.html",
+      "before": "be8480d4c1aee41fb23584506d4a080d608af78ee6314e439726891243384f11",
+      "after": "8500b0d433a06df0981b4b73decdc38380dfb40fb0e2a04d90398a4de317981d"
+    },
+    {
+      "path": "attractions/gandamak-last-stand-site/index.html",
+      "before": "26aa5687c52988b6e3198002bfa5101ff92ea6c409320e6cce305003c36e1860",
+      "after": "21d58dc5cb4ad84df56c4797af44d2485c583a13a423c9c1de377fafafa82f4c"
+    },
+    {
+      "path": "attractions/gardez-zurmat-highlands/index.html",
+      "before": "685e0afe627ad924805204df260306fe332983000b3fbe93ff83d9aed5107cdf",
+      "after": "dba08b01e1c11e4d7fb50075edd4ddc9759dd427b4ae033e37f7caff77bd8271"
+    },
+    {
+      "path": "attractions/ghazi-olympic-stadium/index.html",
+      "before": "f8be00ac625b97ef9d16f752b20d02abf0700f23135ccce3edea0d3c2abf24a1",
+      "after": "cd841b42dcb22744a9834c934d8b1ff48e3d78eb0025a79c50009ffb16243c91"
+    },
+    {
+      "path": "attractions/ghazni-minarets/index.html",
+      "before": "c2c59d15fd51db767c7273c3b2177fb90987276140a63870250a770972b337f4",
+      "after": "3452171eb8c3cacda4329d7918f630d4927f9688c40dbe2e24d0ba933b10f898"
+    },
+    {
+      "path": "attractions/green-mosque-khwaja-abu-nasr-parsa/index.html",
+      "before": "3136248e58c21f684e557368d84eb25b0b2eeb4831a8363631c3f300a18df0d7",
+      "after": "ca15457c0feba77c43b5e6f55de06fe618ea3fb6011f0ffa94aa9d4db6087db0"
+    },
+    {
+      "path": "attractions/haji-piyada-nine-domes/index.html",
+      "before": "0469332129b796a52ec4c10e730343f6f32c89f3ae2e0ce6572ac7bd2ed047fb",
+      "after": "59a6f838b0e43de0629f9eb893ac28c53d848a81d440347b19f76fec99cc5d4b"
+    },
+    {
+      "path": "attractions/helmand-river-landscape/index.html",
+      "before": "d7df2e65915af9665fd6c86a3222166aa6f5bdea4d51db3b6adf79c5c72ad12c",
+      "after": "ff576078e2fdf711536e342fdc7c5fb87030b87bcecb54cb4ea1aed71f26dc02"
+    },
+    {
+      "path": "attractions/herat-citadel-qala-ye-ikhtiyaruddin/index.html",
+      "before": "d948f8a42078532a09061958773756e67dcd79dd99b1c4855d245ead3a2b43ad",
+      "after": "c30ca0d43b25d7af980e89c7b0e575a2f90fbffd3549f6c117eba3051c9ba9af"
+    },
+    {
+      "path": "attractions/herat-friday-mosque-masjid-e-jami/index.html",
+      "before": "9745b2515c5d240813c524fc78f36abdd9c4dcc6f4bd0cdb81d099434ca03580",
+      "after": "cb9f35d6965c77ae2a930e3ae9b4aa508ff8beb1c1e7b8d5d68dbf141b588236"
+    },
+    {
+      "path": "attractions/herat-jihad-museum/index.html",
+      "before": "d59c4da42d722722c7701b44483ad8a53d5d254b6e3945fcc8cb8dc21cb4a3ce",
+      "after": "ef88607c394a5c6b355b4c6da32b28d89d8e07111807aef2f121dd4f774c0144"
+    },
+    {
+      "path": "attractions/herat-minarets-musalla-complex/index.html",
+      "before": "84ef3f8ae540430d9a859080600594e21be24e4197f78d6243cb022b3a67a364",
+      "after": "754ba5186f3bf05917451dfbbb680573e911e9396f05a93ce4551b7e9b7c7e47"
+    },
+    {
+      "path": "attractions/herat-old-city-bazaars/index.html",
+      "before": "deb4109c774680ae7892bbdbe2c3ffa00f06f7cd251396a31c47799556a3e81f",
+      "after": "5c0dcddc1e087bfb6a31ddc570763bef0a480407915fcf59fdf1e849fb66e638"
+    },
+    {
+      "path": "attractions/index.html",
+      "before": "0d27dc91c837b2dfef71742d64fd6e631449f5979ddb3f638e3c53c9f9010f37",
+      "after": "3f5a07357d01cb611f914a818f0a09342f7752e7eac40b61d6ab25782fc4339d"
+    },
+    {
+      "path": "attractions/jabal-saraj-palace/index.html",
+      "before": "8fdf4e2164d22ae2d96ed57e8fa20cbd4fc488660e4479af20284ff8c69e9008",
+      "after": "23fbcf4d5e5cd9b566f197a951ec7833889f0c3c7260db17af2c9dea7711eede"
+    },
+    {
+      "path": "attractions/kabul-national-museum/index.html",
+      "before": "0cbb31276e8e8719ab7eaff14faa73dfd323bbafc59eb6dbfcc6c8883d255d67",
+      "after": "0cc9572fb372ec48d1d8097fd82b2c034558f835af2880eeeb5710f18e8debdd"
+    },
+    {
+      "path": "attractions/kabul-zoo/index.html",
+      "before": "d00a088f5740b15eb6e87bab73554d477444d520ab9603ebd725270929c9e7f6",
+      "after": "3d75df2c5e0c06c00b19eed10d4accd8e4f8c073d9ee301bf40b854d23080fc1"
+    },
+    {
+      "path": "attractions/kahfroshi-bird-market/index.html",
+      "before": "7e5a14fc52779fa6a5876797a9d9247f329a4bbbf2a98513109ada39ddf0eea1",
+      "after": "45e04f2076f614df86afd6f154d050b9a99d9645ac14bd1e2130a2aa86d4aa17"
+    },
+    {
+      "path": "attractions/kamal-khan-dam/index.html",
+      "before": "5e4c191f05954af5bb1b45a42c21ee5b864af569af63a3a07b8e659912a50879",
+      "after": "5e5b7ddda4b8304643137139b7cf4f914b0e43b09b8ee639f624a5361ce6e634"
+    },
+    {
+      "path": "attractions/kharqa-sharif-mosque/index.html",
+      "before": "53769f30b34edef48297d31abf4f174415a402721de3421bbfbe1f8f8577ffc3",
+      "after": "7223a10f93a6faa7e4edfef6e2dc3472f041399f6b4cbb08645146b18f436e25"
+    },
+    {
+      "path": "attractions/khost-city-scenery/index.html",
+      "before": "9b223c6f054576213b323fcf4582354bfbf7eb4f69828008c608a65ac8a45990",
+      "after": "9ad3782ecd05f55aba8dfb568e239639c87180543414d5125756ea05e686bcbd"
+    },
+    {
+      "path": "attractions/khurd-kabul-pass-1842/index.html",
+      "before": "a2300843b7eb91ca694f876de418ccd7c1bf974e79c3167c5672e4267f08c959",
+      "after": "cd30c532e379eb34f247ebc00a557e77f74fa6cb4b33e7564ee8ed21cce87e6a"
+    },
+    {
+      "path": "attractions/koh-e-baba-range/index.html",
+      "before": "41830f4814d450fa9f06dcfcf5aee51910dee081803d1a148eb9ec2c3c44af0d",
+      "after": "e547d2611863b7451bad0fd8bd44157c07f04b57c9d97dfc35c5ece44501fb0f"
+    },
+    {
+      "path": "attractions/kunar-river-valley/index.html",
+      "before": "94a43c8ffa5dddfcdc6a1fed893f5eb2a834402e89c81850bb957ac2ba5ff874",
+      "after": "06eca38f7f5541bba46a5bf5ab278afa15620a14b1f601660bd2ddb4ae750644"
+    },
+    {
+      "path": "attractions/kunduz-city-farmlands/index.html",
+      "before": "645507da7848dda3705769cd3c15dae86dc22c778ae6eed69e0952bc54f7c6bf",
+      "after": "1934163436931e34b859d2ac9df44b35e51035e175f54f93c55f5b4514e05940"
+    },
+    {
+      "path": "attractions/logar-valleys/index.html",
+      "before": "9dc9793d4c0fa904a50c9dac8d8a3362492771986e0686722972197f0d2d9b60",
+      "after": "1c75a774719be576c8aebf9b644da1ff051243e93e862511b00111d560f5787c"
+    },
+    {
+      "path": "attractions/mausoleum-of-ghazi-amanullah/index.html",
+      "before": "e1a3c8501e1f9cf4cc2c454c177c43f0c492da5ca74c72c4fe289b4860350b5b",
+      "after": "eccacf841568c36f894e3e471062c7bbd2a5750989d309e1a83cd469c4ac3c83"
+    },
+    {
+      "path": "attractions/mausoleum-of-shah-shahid/index.html",
+      "before": "4fe95c7833570c3194b718532c72648a7a02a632fd2afb98dfba90cf79c396e4",
+      "after": "1fde95fc05b1d47c55443b08b09ff4845e87331fe07456f946e05426f1c7a45b"
+    },
+    {
+      "path": "attractions/minaret-of-jam/index.html",
+      "before": "682fa36a1b8710bd204134f46dc9739eebc73b2e082aee3266fce5611f68366d",
+      "after": "683958048140800c840a2c64a0c7f25d02a11d762523e03b2c433b00e3bec6c7"
+    },
+    {
+      "path": "attractions/mount-noshaq/index.html",
+      "before": "9f3f14cfc6937cd56913243598bef7b07320031dc8504a85bc9d641a4523bdfe",
+      "after": "047f96eff67b967bdd8b91de0b645caf4f4546958037a821d0bfec2194612359"
+    },
+    {
+      "path": "attractions/murad-khane-old-city/index.html",
+      "before": "4d1f02beefc18c601957409bfbf7afd64c4c9e6c8f1c3ea6257923bacd1ba07b",
+      "after": "97017c429590a4d6e3badb7999083ff1060f2ce5542822b043ec97a56c78e183"
+    },
+    {
+      "path": "attractions/nijrab-valley/index.html",
+      "before": "76422e0b34785b1aefc56dca8933a5eeac372a0365cff9aae385b13c66fa393a",
+      "after": "698208fd4163b4710f5f849273dc479f263b62d80cd49376e83531267970e53d"
+    },
+    {
+      "path": "attractions/nimroz-citadel/index.html",
+      "before": "de4b1293ffe9184bce00d4ec663327395c3c0b023c0194e07a7293ca3b12e06e",
+      "after": "ebc6e2a8024b7366b91e1d27ef932b77df98d3f6bf00160de623b74c23e358f1"
+    },
+    {
+      "path": "attractions/nuristan-national-park/index.html",
+      "before": "804db64d86cf4b711ca0388549c3d77fd3b4bc4d5dd69df1a748967283249429",
+      "after": "2119331be0a9b032f208950fb795d5d203095c6be096a1841bbe7d123279a305"
+    },
+    {
+      "path": "attractions/nuristan-river-valleys-villages/index.html",
+      "before": "d2fcda3a46b48eb8181824575b24cd2731dce028c221a9bc2e4852d8f3a9b449",
+      "after": "2eb014df99e997994fa99ff49566e3eb5d501081fc5ba4e0ac08c2837e830826"
+    },
+    {
+      "path": "attractions/omar-landmine-museum/index.html",
+      "before": "5a9f9bf4c45e22ad448a933ad6832a7f18a80ce01c48bf5e86444bd83d38e747",
+      "after": "e4e6ade50e30320889c155842377bdf8f911321a7114beaea48f6692baa05aef"
+    },
+    {
+      "path": "attractions/paktika-highlands/index.html",
+      "before": "0465693afb1e6633f1cab29a9b527ddf6ed2c2452c328d8cc09c7787f6ce27fa",
+      "after": "79607a722bb7752f31ddffcb29c842c3a9f6c3875ce47039f21ccbaf266b02f7"
+    },
+    {
+      "path": "attractions/palace-of-sultan-masud-iii/index.html",
+      "before": "34c15f9e1ce34eb78b910f44049cc94f8b5e1625d363642129d3e4f75d7b693f",
+      "after": "b1de46cdd104e4d42e50f13cc7969f0af67b875b4018580f6d2e4d305bccb004"
+    },
+    {
+      "path": "attractions/parun-valley/index.html",
+      "before": "5d31aebd354942a7f77dfbb062658f3c855b9ff48c985a9820bd2d242c623f8c",
+      "after": "9a4215ec649ac0062a783a7703537f4faf75ca99ac0e3cbecc7ad22358700c4e"
+    },
+    {
+      "path": "attractions/paryan-valley/index.html",
+      "before": "196c9e2965f4d36805ee32bb7d7d5a9a589d1bbe7b88238f90e13b042a3bc1cb",
+      "after": "f2a926a36408d6104b0364b47249829d8e801ba3b44c90b8dac4b4e5e7f5f6a0"
+    },
+    {
+      "path": "attractions/qala-e-bost-arch/index.html",
+      "before": "18c654379125fdb9b13e945269f2f7cb111d0a741aff133ccaee03fac6857924",
+      "after": "ba39d0ca4a61da92d15d5eac76e396d7be36d598683be01ca62ee630326ac9a0"
+    },
+    {
+      "path": "attractions/qala-muhammad/index.html",
+      "before": "e7d334aa5c762942f2b30fd3527bdb686109264082470d081b7f1490f97af048",
+      "after": "91a3845ed6d7a708ca15a6b36767a4c57a1c12f86d5c433217c41abd93013b3a"
+    },
+    {
+      "path": "attractions/qalai-jangi-fortress/index.html",
+      "before": "9d64ef986993e1199ac5cdc5a1433c05fcdb739959cdd8c6cfbb68268b780b2c",
+      "after": "952d2a0a1aa4fc8d184e1b478e238991e917139d233240ce0e33433ac10dd6f7"
+    },
+    {
+      "path": "attractions/qargha-lake/index.html",
+      "before": "bee653e7cc7d19c5d9a5cc38b130cad922bdcdc7558b8396a679671545b90946",
+      "after": "28a8ccbf122ad27f1617d1524eaff4bb99ff127af9cb178c8413e25197a6dde9"
+    },
+    {
+      "path": "attractions/rumi-home-madrasa/index.html",
+      "before": "c7582cb044c02193e15d059628604091a42bb2e798692675954cd4fb3763d603",
+      "after": "64f4305c7c384a5a4247a74fa38eee9958c8c7581dbddabaa41cbf1c9549a938"
+    },
+    {
+      "path": "attractions/rural-ghor-highlands/index.html",
+      "before": "2c2a46beb3239e22335aaf634f469cc66e2caf54ea7e0e28d77a74e77b3b2288",
+      "after": "043c0f1dfb14d38c4286a077a27ffbb8c5fe32ffbc9f14d5fcfd794d54916cdd"
+    },
+    {
+      "path": "attractions/sakhi-shrine-karte-sakhi/index.html",
+      "before": "b1c48c3213e2611ebbe64efe24c01252103d9ff45deebc024d1ad95bdede1849",
+      "after": "2ebbdc1947a641187d6a1918ad569eab4d8431db462dca1d231162d0ae06adbd"
+    },
+    {
+      "path": "attractions/salang-pass/index.html",
+      "before": "6f50fd54d94d959a3aa52f6d94fa869e6e4b1d73024fdad1e3ad1a69ae859d24",
+      "after": "231e712c28318ec750c6bb10aa16866692edb6519225b38055471479febcb391"
+    },
+    {
+      "path": "attractions/sar-e-pol-meadows/index.html",
+      "before": "360abcecdc2176b85df6ba9231cfafc7f2828259aaf7ad6085df2a023775dc26",
+      "after": "0a927cf9a9bc49284b659665d7046b3410567a05c1f3b697215e25c08b5e1126"
+    },
+    {
+      "path": "attractions/shah-e-du-shamshira/index.html",
+      "before": "a120277a9da79934762104df08a85f7dbb27d4f71a3dc0aeccf75f47225b9b31",
+      "after": "66a0b41807b2483372ee6aa4ecd36d39c0442b13836ad4077bc246f4646579ba"
+    },
+    {
+      "path": "attractions/shahjoy-qalat-valleys/index.html",
+      "before": "e5d322a57d253e731bf6f52c3a3e69113b7b280cbe27a89cc167761011b4c0ae",
+      "after": "0361bc6ee721279c50877fdfc5cf6a1880389aaccc59c15c5a4fa3a8f8897715"
+    },
+    {
+      "path": "attractions/shahr-e-gholghola/index.html",
+      "before": "5281ae506db38c5aa6eff063cd714fe0dc960c26c558bc1084340b5ef6190f43",
+      "after": "7de440049c3d242e31ee06926ea3e30aaaa1b014fa6b080799aac4fecbdcc93d"
+    },
+    {
+      "path": "attractions/shahr-e-zohak/index.html",
+      "before": "ef1ee42667d8dfbd65d76d57b50412706a28077b9aba5bd429169a50b5a266c7",
+      "after": "2df071ee4611d3dbf78230db100fb627bc5c00202273a0091faafbc675f00473"
+    },
+    {
+      "path": "attractions/shrine-of-hazrat-ali-blue-mosque/index.html",
+      "before": "7fad9b77887b1f2e0f4a18ad40beb022e6a7b9008bc929e53c59aa48c068b808",
+      "after": "021374a6930f377055d58e71274cbeb1cf83ee26682d80eb94d582e6f6f729e2"
+    },
+    {
+      "path": "attractions/shrine-of-mirwais-hotak/index.html",
+      "before": "0ba0304a91a6adcda9b4cd50053c7ac4b59f10a9733e081a82b2c6beae3c14de",
+      "after": "413bacd02cb3dafd9fb630f931d04b49759ea83314ddd8025c07a90a3ee3c785"
+    },
+    {
+      "path": "attractions/surkh-kotal/index.html",
+      "before": "3678c86f178273ace12d0e1a349174537ff91971afe2fb697ec4565851098e50",
+      "after": "72130afe852b5665fb459e744860359c54ba5e5f2c85e3ac684a77dc0da4f7ff"
+    },
+    {
+      "path": "attractions/tajbeg-palace/index.html",
+      "before": "d9d08d4f00965c66d5e42922ea95b0cd605e3d7e31180170e9544b230de7f435",
+      "after": "11c026b2ea7da9e97b6e2ea0398ac3b09c3b6fc11836471c8ab4f798f6c8f862"
+    },
+    {
+      "path": "attractions/takht-e-rostam/index.html",
+      "before": "bc9e8974961d5167489e4b323f7f9dff18a2d07489e1e6ea737d6c707070c478",
+      "after": "43fad1276671616edff0d5cd1f66b1582ba68e525906214c68d15620cdbf0d57"
+    },
+    {
+      "path": "attractions/tala-tepe/index.html",
+      "before": "013df421c5bbb6ee02518eaefe1c7104ffac87b08f90766a92c4cbb945f47106",
+      "after": "409350a920bac5b1bbb899ad95fb6255808aae9d42ec5b4b47e38c2ad4f355ff"
+    },
+    {
+      "path": "attractions/tapa-sardar-archaeological-site/index.html",
+      "before": "b410432cd9c6c4759c1882689301ed1a82dfba56e011d6649d67ff7170d5333b",
+      "after": "4e87d1cbe2ee1576ce9552b2496e71254f61d9d4b72c59fb906631b7e014bd3a"
+    },
+    {
+      "path": "attractions/tape-maranjan/index.html",
+      "before": "d0f2569c169b7d0825fce316811d154f25468651f18668d5cacd8604558d8a96",
+      "after": "095848a9d24e7b2464aff0cee2195e0fe00d6b8c2e17f7ed970b3b1d25fbac2e"
+    },
+    {
+      "path": "attractions/taq-e-zafar-paghman/index.html",
+      "before": "47fbb04dfcafbb7998264b1a53cf95e4d1283e18a2ac2f0ad3c5eb4a09f1e40c",
+      "after": "9a10d3c6b25744f845fec03f146592ec07e96983f95ff8dbb95f5ecccc631397"
+    },
+    {
+      "path": "attractions/tarin-kot-surroundings/index.html",
+      "before": "afd36ff88c67c2a4ea9b8b0243e2ceb05c2d03f1315bd1aa9a84720951eec629",
+      "after": "ef3663de2d2176539d282f95b8606a87d4cc33a9ada44390b1219e3a87fc7509"
+    },
+    {
+      "path": "attractions/timur-shah-durrani-mausoleum/index.html",
+      "before": "c13f870e7e8c8ec18a1d2a17263b807d969160293a5ae61600ebb7a027f48f2a",
+      "after": "01355591573d4973a45e609a40d41954052d1dd2c7888be61124385eb017c5b4"
+    },
+    {
+      "path": "attractions/tomb-of-ahmad-shah-durrani/index.html",
+      "before": "172d9fea74f25da67ecadfb90f8710e3198a8532c7c143e064706035bde4f4e6",
+      "after": "d3bf5b4f843878850011ab6b39c69a5d7f964727d1c543df2cedf42ded15c526"
+    },
+    {
+      "path": "attractions/tomb-of-rabia-balkhi/index.html",
+      "before": "6daf5f6c08c76861f607d5202527e069fd05e68f30f46d9563437a52e023e0a1",
+      "after": "30d69d790562400d844594649efd0f8ee5a1a98a2e176be4f06d191e0c802483"
+    },
+    {
+      "path": "attractions/tomb-of-sultan-mahmud-ghaznavi/index.html",
+      "before": "0639dfc8e51f0614f9c35d655060ee51a8ca53896744865443d2b73dc605b65e",
+      "after": "ccc16b9b4936f01f3bb957851043bbf650aaf91ed35e81a151f9e40cdb247d17"
+    },
+    {
+      "path": "attractions/tv-tower-hill-asmai/index.html",
+      "before": "23ccd3f8280fbae813ba7adc5d928bd8ac95872bcbf59fe3cce20ad28bf834b6",
+      "after": "435fdc7adf5a40259c43d551e59cfca81bffd0ec14fa6c3f847a46451ff5c38d"
+    },
+    {
+      "path": "attractions/wakhan-corridor/index.html",
+      "before": "07cf98e146823667d442181bc75679bdc50fcd43ca77d50ec0120ad0207454d7",
+      "after": "ebb5b775713668f1f88d6dfe29bb8693589a09b9dc789326754eb6adb9bf1c15"
+    },
+    {
+      "path": "attractions/wardak-highlands/index.html",
+      "before": "b745fd14e70b158a4cb3bef06b2c5fc08e95e2339668329335b34aaa3b15a9c9",
+      "after": "61eb9682196d0adc799fa8ab27da7518b2c0cb5a4143f9e4ba56957a5756a8da"
+    },
+    {
+      "path": "attractions/wazir-akbar-khan-hill/index.html",
+      "before": "0d5c9186e800049fc405f056a0bb33cc162af1678d309ffa487b4f57eed16429",
+      "after": "7447f1428b189774dc9ad2dafcdb323b662a0752253d16096cfb4de49982220a"
+    },
+    {
+      "path": "border-crossings/index.html",
+      "before": "ce8bdb098df6a528f3ec69b483e2265555eee93cc2609f72d27659b93bd4ad79",
+      "after": "c910b393b3b9072f92edfffecc79d120de8a10d5dd11b7f9143df28c28c74207"
+    },
+    {
+      "path": "border-crossings/islam-qala/index.html",
+      "before": "520368f9df081e4d15f7be75d392944c28f70b7b2a4d66b91f9b6dabad1810d5",
+      "after": "af8ca07a36c0ce7c073303569770fa0968422570be551d4bfbee5d33a0422a17"
+    },
+    {
+      "path": "border-crossings/sher-khan-bandar/index.html",
+      "before": "05ba6558ef6dbb8d284e8f386e10d87279fc9ef3b60e2550caccb699b10ae12d",
+      "after": "dd0b7615323543851cb3fbde7b4125f4db89d9cbdf388bdbc74f518a3c0cd04c"
+    },
+    {
+      "path": "border-crossings/spin-boldak-wesh/index.html",
+      "before": "9ec8b88223facc50123875de26ee1a6836cb05ea2ef727fa17a461907bbe030c",
+      "after": "ba0b7c5ecea081e84f2913959bc0ddf3284a365009c53b10d0526a7c8f6bdd8e"
+    },
+    {
+      "path": "border-crossings/torkham/index.html",
+      "before": "e8505401845c3f9eac912a8962ce306f30430bf08ad22cb67bf1890bb1c7d0ef",
+      "after": "47ab287df2a7d5156308c84a35dd5f3a40e5246520e58a93ba790ffdbcc79825"
+    },
+    {
+      "path": "cancellation-refund-rescheduling/index.html",
+      "before": "291a0b77b26a55411c68f808c659f0ac8dca7c678c513e5883b1d6ebf03617d8",
+      "after": "145a21aa21e75dc1fd52929ff1548cfc34317f17bbc5ff2fdd5839cae13e7274"
+    },
+    {
+      "path": "contact/index.html",
+      "before": "97ade81d8e8355a8117d4d0dad6217f0c467fe2506e14eaaac8191c8359ff39b",
+      "after": "b4b6bb87ef72149301d75f88e4caf76bd3741b800c46f0603c33f39879afd162"
+    },
+    {
+      "path": "cultural-experiences/afghan-carpets/index.html",
+      "before": "f3b9de46ec145c1b7e54ad56a81ac73cd5f9ac64b7020b045788f04ece0fb59b",
+      "after": "fce05e777c27a01d3ccd1e1e29a080dfd6d46e6bba8c02a8ae1cce31134e713f"
+    },
+    {
+      "path": "cultural-experiences/afghan-weddings/index.html",
+      "before": "2e00d2e5ba0c079939c5824d579a01fa820c206ad190b75d63b2dc5aa93c913a",
+      "after": "d16f6b9cb6623dfec41629f906d5819a4011708a0f4c6b4c307c86df5eb1d7ca"
+    },
+    {
+      "path": "cultural-experiences/buzkashi/index.html",
+      "before": "8d8d101a62b499fc110a9906241b5fa694dde2ae85ef7c03df2a382a80ed19e2",
+      "after": "dc4b0b07fa3c761fd17a7874eb4fe558fb7740fb7ac150c7b704e5a18d150bcb"
+    },
+    {
+      "path": "cultural-experiences/culinary/adam-khan-chapli-kabob/index.html",
+      "before": "3b4119f338e4d1f5d6d9dc2d74dfd91171b6ed0dcbacb72d67c6db3c302fb78c",
+      "after": "1284dc2ffd8a66696db36827ea86fd44dc8103f0721adb3d7dd5658e149da32b"
+    },
+    {
+      "path": "cultural-experiences/culinary/arg-restaurant-herat/index.html",
+      "before": "47f9fed0756f4e62bac05156c4d320561ebe0b15d3b9f5614a19fade1f634caf",
+      "after": "a79675dd301519ce33a8414ddb0c812405639ca70c8ca057b6049692cad8a7b2"
+    },
+    {
+      "path": "cultural-experiences/culinary/aziz-bakery/index.html",
+      "before": "7d4d2674f40746cd93f848a6224489004730257736cf0e11a28a492adddc950d",
+      "after": "01116e22e6a21badae58360c3d241b0085697e87fe70965cfa9cad702a14e94e"
+    },
+    {
+      "path": "cultural-experiences/culinary/band-e-amir-quroot-dairy/index.html",
+      "before": "6b4f56b5f65b65fe8a2d726ba62ab6568ac8ffeadfbd740faf119858729e67d4",
+      "after": "386008356aca8e46984e7fbda61ff2f78ac4e03765db134f229f8109a588c2b1"
+    },
+    {
+      "path": "cultural-experiences/culinary/chashma-e-dogh/index.html",
+      "before": "99919056c913d552e8c0749704a9cc41f2aa3e4733e41b690d105c64f77e6e39",
+      "after": "ae20a951f00e06d91bf814b75944210f35eb30dc22d906949c8ea8cb6fc2bc72"
+    },
+    {
+      "path": "cultural-experiences/culinary/index.html",
+      "before": "630d538c0007f5c9edde667632672b4ed73749dbc7a8bc27ac0db5b8e3c35e43",
+      "after": "acfd259500f5ace4c35d683a540fe6c300a086027ac4f684b3a3a9d9bc8124c9"
+    },
+    {
+      "path": "cultural-experiences/culinary/kabul-chainaki/index.html",
+      "before": "511a85fc5ba2aaec570c619bc993d21cae9ea715c6801789fd5388adcd4167cc",
+      "after": "26b855f48957fe792a27c6d4035665e7c38a9aea7b71da0be3d8831bb5ac28df"
+    },
+    {
+      "path": "cultural-experiences/culinary/kunar-trout/index.html",
+      "before": "009988cd1ebebaae7b47ece311b41428622a30b1ac8f0bd02c2c7f59c2468c30",
+      "after": "79960a11e396963f173eba1a4ae77843f35f972fcdd6c8f82440fd05035036b5"
+    },
+    {
+      "path": "cultural-experiences/culinary/mansoor-kabob/index.html",
+      "before": "6a3e9e2ce6e995e306fa9ca558d35952d3ca311b6f20f0386f9d2a9e366d2244",
+      "after": "c77d80df9d30e629eefdb2b59c15585f95eecbcb084bb1834db172bf5843196b"
+    },
+    {
+      "path": "cultural-experiences/culinary/saffron-ice-cream-of-herat/index.html",
+      "before": "b4c9c8d32db2860fa0ad72e6936f77e6b5ed9c7a818da72773f41ef25f26ddfb",
+      "after": "e431efd4cebc1d2391ce251094bc25403e2d744269874d92d679e2a7efc04e87"
+    },
+    {
+      "path": "cultural-experiences/culinary/spoghmai-restaurant-qargha/index.html",
+      "before": "c80c7365959a32ae75bc809a6d0fbb13305ec0ce1c5ecf78917045a9c283a950",
+      "after": "29312e6d2056a2d432f6c155681d066c43c3ca46447cae19bdb95f643a1fb993"
+    },
+    {
+      "path": "cultural-experiences/custom-afghan-clothing/index.html",
+      "before": "249298feee19514d73bddf16e594762fc975db208474aa2aa954e7ce1ba802cb",
+      "after": "c98ffda7574f73bbb73424384f6ed74fad417441e78a23cd6e84a878cf03c70e"
+    },
+    {
+      "path": "cultural-experiences/eid-qurban-animal-markets/index.html",
+      "before": "5c8e074d6e64c6637016342093d5af3284c868d33ad27f3c71c9037bf9abded2",
+      "after": "5f40e27154331368e3032b25a1b2245ca6eaac9c8f12f8b2eb291d0322159a9b"
+    },
+    {
+      "path": "cultural-experiences/glassblowers-of-herat/index.html",
+      "before": "79a66f8f74ba1603aab3d1a8d51102f2b9b6bbaad04fd04d08b1dfd54df38fc7",
+      "after": "2e1c3f6f1b4e866e8355fb239b308cc917f2be335cec4087bbacbe1dd69f5098"
+    },
+    {
+      "path": "cultural-experiences/gudiparan-bazi/index.html",
+      "before": "8d62bf5add01d8deb044b9dd3634a7979cc8fa945ef6fe50e1e299c280b4207e",
+      "after": "c1ec21dca83ffe881a713f55491f32061e8193c32e906148371d1c707935d7fe"
+    },
+    {
+      "path": "cultural-experiences/index.html",
+      "before": "4eb82d31e8e280433c99d46015a14e954fb77df192076a6063292b70edd3764a",
+      "after": "07ac5954241e22c99fd1a41233a28116a087e0c282dc32c0fd11e9a9e51c88ab"
+    },
+    {
+      "path": "cultural-experiences/istalif-pottery/index.html",
+      "before": "84bdaaa7d93895e8b2b7030281898e519a88c4723904dec9261e7171aac3b596",
+      "after": "27e32b17a1106e8aed36817e3d64d172e0a5d7a68c90609441ef8494b7d7b2a1"
+    },
+    {
+      "path": "cultural-experiences/kaftar-bazi/index.html",
+      "before": "00dfcbc7058898e557ef3e95549286572b7f43ffd2600e9857ad026a2dbfc636",
+      "after": "00b3238fe377d52e2f4e90802a519302812aa773d55f4ba8e34cc5e25fe44343"
+    },
+    {
+      "path": "cultural-experiences/kuchi-nomads/index.html",
+      "before": "f84573a5bc07ccda014a636de9549d727c55a601b23b830d7e411205941b3c16",
+      "after": "30574b5bc3b3434a80e08ba0669788880e9b87259d1a955a505f83f865a3c5ff"
+    },
+    {
+      "path": "cultural-experiences/pahlawani/index.html",
+      "before": "0f15fac7d0d3169510063ff643b4f49ae3678c1e2be7753ff6f278712671ba08",
+      "after": "320d9de995f20d6a9dee495be409f5133e925c8e328cc4d75688b329e8b38e5e"
+    },
+    {
+      "path": "cultural-experiences/sarasiab-village/index.html",
+      "before": "c949ce4523993e68b3add68920ee160939ff4e4ab202f1bf4489180acc9aa9dd",
+      "after": "37468f298c95cc0e4f39551e9ebead61fb8ea341328cb25eea201ba2ef184e22"
+    },
+    {
+      "path": "custom-requests/index.html",
+      "before": "558c3265d4038b7a446c8c11189360fa3a26f26afa0bd87be4042bf813c9070e",
+      "after": "b5f14588a39b815484875180ee23fc0f1f9ff009b0ab4fea83b341868d33dc96"
+    },
+    {
+      "path": "destinations/badakhshan/index.html",
+      "before": "1dccfafa247e6771307475a924b0b43dfcdb8d5312c375b1eaf5c0318aea96a2",
+      "after": "0a084fc5edeb224e4578b8c36a99787b4bda36082fdd6f8e57d9e7a12c2c5242"
+    },
+    {
+      "path": "destinations/badghis/index.html",
+      "before": "d8e07f8f3ddf6c0399b129e60564cb7974c6351359e5edbb7a977465ea238c40",
+      "after": "2c21393c0e759403246dadfb0495a27da55fb99de38970bbc14f7ea3bea2fd3a"
+    },
+    {
+      "path": "destinations/baghlan/index.html",
+      "before": "c1d509a9ac973581744c25687dc3a03e4c175b03b6aa168fbc605ce052b1395b",
+      "after": "7eb3afae2451680392f22da08f0b658711b100bba226923f0cf0a1e65703fd9e"
+    },
+    {
+      "path": "destinations/balkh/index.html",
+      "before": "3d8800da1f3cd9451909802cbccf64d60a0b97fdb49dad9aec5210aad36dda94",
+      "after": "50e3c115a321705efd7fbabf68f1e16bd09ff98c40cd705f87bb318ea978085d"
+    },
+    {
+      "path": "destinations/bamyan/index.html",
+      "before": "952ada97e8cb07018b94d94ed35b8bbb8bdecc578f51bc9ddd4c2907028d2a6c",
+      "after": "31783324ae4549d1aaf5d9e5c4d531bc42914fbdf61c6f0323fcdcfcfb485014"
+    },
+    {
+      "path": "destinations/daykundi/index.html",
+      "before": "86ec6365c0b64ac6fd7e72918cf38365ca58f652031f492cbc01d5a8b22b9279",
+      "after": "e660e511254a11acbf2f742d300b5b98667560a05b4c2073fcb6602361af58b5"
+    },
+    {
+      "path": "destinations/farah/index.html",
+      "before": "2357c1cdaa4cc5ecdf9707bec04aff88eb059745d19f606b2436de14d7ccf9c3",
+      "after": "550db188198a46cf4c5321d827f298bee19b1f0c0c4131f9e6ac59c4d509b3ef"
+    },
+    {
+      "path": "destinations/faryab/index.html",
+      "before": "5154a37942e20aba2bc7e717713d0b545298fae326bc8aa908eef9b181c53d7f",
+      "after": "85d4ec5c371f9b83f9179d10e3628c2e097fd0f3efcc07c005667694c461c1b7"
+    },
+    {
+      "path": "destinations/ghazni/index.html",
+      "before": "042b531f7a2675edfc5862c03876eba357b95e17a12726a258cbe611cd723624",
+      "after": "dc91857806bfe9328f9d10b4fba137066f7f69a35fc177f623547f52b69cee0b"
+    },
+    {
+      "path": "destinations/ghor/index.html",
+      "before": "4c886eac56af3675b5111ae2ba74f2e0c17aedc1f6a85bf723f613c85aaed2f8",
+      "after": "cb3a61736b52c99cd2a36ca7e652a6056f9c50f9772f4609069dac06a1ed4909"
+    },
+    {
+      "path": "destinations/helmand/index.html",
+      "before": "ec0ab83600573149fe2e7edfa6b1fea259e61a2058e592ab37035cb0daddb527",
+      "after": "7e21f5477159fa5af454a2bec0443ede5c1eb59161c2d93261543170f97aeaeb"
+    },
+    {
+      "path": "destinations/herat/index.html",
+      "before": "588e8b2bd34bdd0cc14cde206637d8adf3ca7c66e1182603acd1bb63009077fa",
+      "after": "c7675296ff311dad602ee5a619210e4aba8f4c3df50054a4679d9856060d425b"
+    },
+    {
+      "path": "destinations/index.html",
+      "before": "5fd1e9937aff390ddc2fbd73e9fc20e246fba99cb3dbafa7affb9d59a2fb135f",
+      "after": "5df0e43becbc225a0e51fe3f55701fd377cc401bebfb5527275da2234380d75f"
+    },
+    {
+      "path": "destinations/jowzjan/index.html",
+      "before": "57eeb530e02c4de50d0a819dbeaa9ed0ee2ac6c50781136a27032f7b1c57be4a",
+      "after": "5cb50b2046498e45a95377ad794ae4d8cbb794d2af723a7e975ef48e58fe9032"
+    },
+    {
+      "path": "destinations/kabul/index.html",
+      "before": "3beca9a458891bb68138a77ecafb4b72c098dd157f2d3a6748c2e94642162447",
+      "after": "640ae79ab4f58c4c04f689ace805e50513138aebb63e695ae0c4fa2bae1e7ff1"
+    },
+    {
+      "path": "destinations/kandahar/index.html",
+      "before": "24383a6a1838905d1a4cbd9184ae64f84a15e3a1235d043c9c867366260fb984",
+      "after": "27b1d021d290c6da77490c567ff73f28ec34a880b873d745d90371a202da6ee1"
+    },
+    {
+      "path": "destinations/kapisa/index.html",
+      "before": "ac754a95a1421397e2b4c95a1b92b21030c78a222c7a42fb85a3aafe27d8a633",
+      "after": "b17171258d73b2c223ba698affc6d38f08e40b78344beaf159bfbf1e4ccdd930"
+    },
+    {
+      "path": "destinations/khost/index.html",
+      "before": "bded81912a6ef9612df4ac54e061b76e26686a28c8eeda3effefec58f36da0a4",
+      "after": "4d7305f5e93b0107921f1c8469f89adece0d66ab7b0af5f8da54a4b212921b68"
+    },
+    {
+      "path": "destinations/kunar/index.html",
+      "before": "e8933e1ba7a1165af036b0cf08c5125ea9220154e495faa50769aacbe5b26755",
+      "after": "fe7d80fa2cfa8d1a28dcc2a1febe2b67ba562c34cfb152bb1390b940f26247fe"
+    },
+    {
+      "path": "destinations/kunduz/index.html",
+      "before": "7dad8cd127a6d2537080941d58b2bd196e1910a751fcba0dbf9c38d05091c63c",
+      "after": "73130405fb3e3a16ffda5879b792f7d2c158be99ae666bf784a91e56d42f7ab3"
+    },
+    {
+      "path": "destinations/laghman/index.html",
+      "before": "77866d06333321ab4e320234add4a7a47fdfd7ed43a31f9076ad0c945224e068",
+      "after": "8c90b5c197fdaec17bc27bb42273f0b49676af35f50bb75ee4dfb1b62c32dc1b"
+    },
+    {
+      "path": "destinations/logar/index.html",
+      "before": "b2ee88b3ef22e72243d6ff03e7811bf77d71670d488ed4ba829d9bca93cc6dab",
+      "after": "488daf31cd9ec33c8592a666210e7dbea75fe43d85594c4ad58fe42a4982e6a8"
+    },
+    {
+      "path": "destinations/nangarhar/index.html",
+      "before": "b1471ab1be21732e64a0c26487d7cf2169c1e5b66152ba4fcd9331aa7507b1c4",
+      "after": "965ca09889092ea3a92419193ff8e6d6c77ad87e9c33e611c24a4780f6d5b6bf"
+    },
+    {
+      "path": "destinations/nimroz/index.html",
+      "before": "d848f6031b1fafda785bad450b94c06f5b52c5a975e97d87cb8c28cf6a706a7c",
+      "after": "1acdc1dcbe03eef8a067d4eee3d083860fcb041f6ed7aa0cda42b6d6bf9ac10a"
+    },
+    {
+      "path": "destinations/nuristan/index.html",
+      "before": "9bea5584216aa70679b234c8b64002331e5b26637c8a5207200bf7a59ac64b18",
+      "after": "dbfb2c363179ed600525b3077a5deee641962a39a94d18920e3acc98e918628a"
+    },
+    {
+      "path": "destinations/paktia/index.html",
+      "before": "762a8b8f52ab80b7bc3ef848a63e57a5c313b762adda69e0c5ca924023a8e4f1",
+      "after": "adcb0dd4e63deadb924c7201aa3c9ca82ca955fc8e2c19d883d3031a18642462"
+    },
+    {
+      "path": "destinations/paktika/index.html",
+      "before": "2d5072d6648da087c06afb7b3acdfbb36d111bfea134b61f1ca48862bb58c584",
+      "after": "eda390510ce8488f4a6f87658e28a9693871b8b9a54570e4989cd3dd175ae7d7"
+    },
+    {
+      "path": "destinations/panjshir/index.html",
+      "before": "44da8b0dc4756f14bc55b2de4947398ce7bbc3cd91f1aa2856a04ca02743e8ef",
+      "after": "fdd8856ed5a42cdb4cf0626c826b0db4cbed6c2497d69f4e612e084f77ce782d"
+    },
+    {
+      "path": "destinations/parwan/index.html",
+      "before": "6d0d557b10d43b75950a51f1b7ecd3190b85e33f9c389dd6106d25f16f494a51",
+      "after": "7bcf411ac8cdf48cde5867018b11dced1fe77e46e201bd22d10ed3c3d2437e1e"
+    },
+    {
+      "path": "destinations/samangan/index.html",
+      "before": "802cf013a6b0bc3b5d7da7c643816163d3fc9fddb366545f7d478f80c0905b7a",
+      "after": "85c3c59323bbbb788576630662c136565cfafe6f2ecc9f01cb797f81a3f0cf5e"
+    },
+    {
+      "path": "destinations/sar-e-pol/index.html",
+      "before": "fb62484c2ead25dff2c36d89f86a66655d3c951ddb15338e8f70e32b11ea9084",
+      "after": "121dc9ea67842c8f99d5d1a003b1e7131608dbdeb1a8d91c95ff2dbdcb3fe8a3"
+    },
+    {
+      "path": "destinations/takhar/index.html",
+      "before": "8bdedf44dcba292aacfbbc457a455cd093d92ff04f24b29a609d6e26307683cc",
+      "after": "29e2b2fb3012ed9ed5140463c9c073ae123cc3a7e69cfd01e6c331e8fffeb399"
+    },
+    {
+      "path": "destinations/uruzgan/index.html",
+      "before": "15c0b2f5a59b14ce0aa6436fca70d05719ed768f4c843ec9d7f624f31c8c1005",
+      "after": "950463684bfa7388fabe5222698432a077c4b583db03958da08d2090955bf45f"
+    },
+    {
+      "path": "destinations/wardak/index.html",
+      "before": "1d6bf5031df5feb1cc87eea563c46e406e065241541bab9a2740184c47a0a498",
+      "after": "c1bcabf31e5f80967210aedc37e15e1f3b567d1c75a8c28f006884700db3347e"
+    },
+    {
+      "path": "destinations/zabul/index.html",
+      "before": "b1535ff12616d223dcaf5fc3b6e5335f7b9919fcb5e6fa62e0fe19367bcc11ee",
+      "after": "392dd6560a57623b9189ddb4d2d9d1a261ee616b7425afa6d1d67c78638f58d7"
+    },
+    {
+      "path": "experiences/index.html",
+      "before": "570be643028409155d6e4b1b884de72ffbc952d93646518c0ab3632192bce7ee",
+      "after": "c7e1c08d2ad05f9a05e260f340c3f4cf97ea01c26defbf4b3f3a1d98fa1008d8"
+    },
+    {
+      "path": "faq/index.html",
+      "before": "57a05cde6ea9946a1cb6bd0987b76a53681e9f4d786544b48a6e3e2d3b4e6066",
+      "after": "0702b94a26fc0083a978e51aa7dd7eb5702280dbdcc930c2b1d9c6ddb6f400a0"
+    },
+    {
+      "path": "food-culture/desserts/firni-pudding/index.html",
+      "before": "cf9de191849a2d514fc7250528d81086d3f7a59cf3873086591e9ce959802b85",
+      "after": "5edda947fa443505aeebca69c8e1df15b0c8f63e0b7d392e5d53abea882968ca"
+    },
+    {
+      "path": "food-culture/desserts/gosh-e-fil/index.html",
+      "before": "83c1c22042ba34750233e437959d3fa15e4fd2669c8a098534df55312921646c",
+      "after": "482242672f0439db1ef0ce2609f5dd2a790c85f73a9b32e2237804246bff35c7"
+    },
+    {
+      "path": "food-culture/desserts/halwa/index.html",
+      "before": "c2d811ce357b4c102fa2e818fa6b130e69c472532bc60e412869f5d693fe3f85",
+      "after": "362b529c46014ec2d3b7106a0fa3c90b5b9714d4d5162e675b6a4e9c4d86ab33"
+    },
+    {
+      "path": "food-culture/desserts/halwa-sona/index.html",
+      "before": "8fc205adc41aeb9bfd58795aa1421e3221d8814b2055fd7ff277940fbfd01b0d",
+      "after": "62ec4ebd239cb476102a0290392003b994ddd94a2e3cea386e75d9b0779613fd"
+    },
+    {
+      "path": "food-culture/desserts/jalebi/index.html",
+      "before": "779a02596b8f05c3ee9a2cbe8fb42ac4b37d9ca3b8d6b884efd1dd5bf753e402",
+      "after": "ff26c71de7de331738c207d5e1f128e11d5c8b4a80073d4befd9dc9245fb988d"
+    },
+    {
+      "path": "food-culture/desserts/sheer-birinj/index.html",
+      "before": "55cf20c9b590e68a62585c18eefc7e0fc0f975f8087eca1081fdbc90024ac346",
+      "after": "f186cce44472eb130ea5825bad5a63641c05f57c7264e5a52c9b281ff16b99dd"
+    },
+    {
+      "path": "food-culture/desserts/sheer-khorma/index.html",
+      "before": "8062d3feb743ee653296f1627414c16c3bda059eaeeb80799b87dfc4dc44e4e8",
+      "after": "b47567fbb8485a0122c7e436d2398397e4516e009bb3a22f156b5c7281243767"
+    },
+    {
+      "path": "food-culture/desserts/sheer-pira/index.html",
+      "before": "bdddd3e069931563a02453cdbb68a3bf84b2a5f6faa60f7e6872480171fea7ba",
+      "after": "8f2db3d97f2dc0a392b76da1178f7aef4bc377e192190cae159eee28dd216a63"
+    },
+    {
+      "path": "food-culture/desserts/sheer-yakh/index.html",
+      "before": "41564372dab1febbac508b0644e4a1d07e397a35fa6a112f80f6bcded83e80ea",
+      "after": "690ccb56111c7558a5e02765f7209f87c1b046af81b0e3f7c90f912a180c438e"
+    },
+    {
+      "path": "food-culture/dishes/ash/index.html",
+      "before": "8de94dbc063190641f829af0e34641b14fe2ea4c31304bfa5c298914687a7043",
+      "after": "9c15a6e29c8c5af168a109d06a575b7b03646bd739ca3d138c9bda4a0571a46d"
+    },
+    {
+      "path": "food-culture/dishes/aushak/index.html",
+      "before": "251f355c2ad667a7519dd06361d54e6d9c088c970c78f42afe255f88a377248d",
+      "after": "853d7d53b6a6c36f06f7ba74989419d26445c367bf244517fa54b2140eb08465"
+    },
+    {
+      "path": "food-culture/dishes/banjan-sia/index.html",
+      "before": "1eb9519ce1bba68a086febc2af1c04cd7253ef2c56443b82bf37da1acfc82146",
+      "after": "af5e723929f2985401480d43fd8b94f4c79f5f47299010fe98c8a18871a5f9e4"
+    },
+    {
+      "path": "food-culture/dishes/bodana/index.html",
+      "before": "e919d2642659711e427eb59882bc6b2bb2102c27e87d905f482c5f0992c11748",
+      "after": "ce11e3ef554ac1ced6e55acb990510837bd5670fca9adb37abda5affc8902a3c"
+    },
+    {
+      "path": "food-culture/dishes/bolani/index.html",
+      "before": "412f85ef98ddfad71cd4ad18377ce4b907ef6ab6c1ca048fcbb973bb134d19a3",
+      "after": "6da8816ea1c28d19328661a547cb60982cfd2ed64a7bc7f32dde7753d66a0d9b"
+    },
+    {
+      "path": "food-culture/dishes/chapli-kabob/index.html",
+      "before": "9df63c16952705ee18ddc06161347286c56875a57c8215d9c7eb9b34e263e7bc",
+      "after": "45992f848706a5b08b49ef37f464765e2e3a8a1ffb99b9b684d7bc70b276828d"
+    },
+    {
+      "path": "food-culture/dishes/dopiaza/index.html",
+      "before": "5d71de67bc6c9597e34f899f76e985a25939af62490b6570fa84fd000dad5971",
+      "after": "e83e3208d85270156e44fb230fea665164fe01208cda6c0a7d98b3993aa783b4"
+    },
+    {
+      "path": "food-culture/dishes/kadoo/index.html",
+      "before": "3eb3d8f94989f1dc811d5f55ace614b358aafeaae03c4b0d31e0fae9b5c587f2",
+      "after": "86086f3b2f14ba60229e05e5725ab6f88afa78801266321c33e194735e47dfb9"
+    },
+    {
+      "path": "food-culture/dishes/kunar-trout/index.html",
+      "before": "ee5a94c1fbd299dbf9ffbf30e1f13e3150f0861c4d1dc98d811f3d82b2084496",
+      "after": "2cda1165a2e5a0073c69b141e4194d79b0d649704283e9cf60ae09dd5ecd8af7"
+    },
+    {
+      "path": "food-culture/dishes/mantu/index.html",
+      "before": "6576ad3ff4ba0adb9f8da670d1eef6af6cf26043ee7a573a8ed4c4c67158cc34",
+      "after": "0c5aa5d0c3b7f74a24836ae561e44a324df4d200d2f5067318eb4e69042eacbf"
+    },
+    {
+      "path": "food-culture/dishes/naan/index.html",
+      "before": "7fbe73b48471f922ba5c49c6aa463e88fd8414e24545feb0689bc6563917da46",
+      "after": "ed8206d6468a278f7b2fffc1fb43ebb9078e185b1da999467dfa8974dd00afc8"
+    },
+    {
+      "path": "food-culture/dishes/qawardagh/index.html",
+      "before": "77c11de321d96d7c6a5c6341570d2eeccc0fb42b751a54573a1f40c468bd29fe",
+      "after": "9b77dbfb46155acfa0934a5ffb72d5f77f45462683b562b456b474f8b03733ed"
+    },
+    {
+      "path": "food-culture/dishes/qorma-e-gosht/index.html",
+      "before": "51e1414f6757eb8df72893c82e1f4c5152fd2eeeeb8dddec2d0a482ec80379e9",
+      "after": "0c2b91c372db7ab4d835aa3b6f8d430399836abfea333b4f63a53911c0effef3"
+    },
+    {
+      "path": "food-culture/dishes/qorma-e-sabzi/index.html",
+      "before": "09e9cceb6a1317d11bb891400748e8734455a58bea94c244ed9f933ee93d6d02",
+      "after": "64f2517fc9bb7ad25e8a9a64c4fc351d63f903519675151c476f6dcf6518ab72"
+    },
+    {
+      "path": "food-culture/dishes/qurmay-qachaloo/index.html",
+      "before": "f8c414ed9adf59a1770cf5c92b7fdaee26b83c10b11b4b78e3f9cbb72ac497e2",
+      "after": "652164e0c66ce6ec6e140cfaad8ea86d998f6e62d473b122dfe3f733824d6513"
+    },
+    {
+      "path": "food-culture/dishes/sabzi-palak/index.html",
+      "before": "411bff6a2e7a53c7c057fa0cfc7fd19159d8f88094aa17976e8726fe2d166ad7",
+      "after": "5e7da30da1b9f6b13c1a8230c3299abbd87435ed88fa1f3e19b0d5dff6c40c2f"
+    },
+    {
+      "path": "food-culture/dishes/samosa/index.html",
+      "before": "fe005f4ad6075f0ab448111b97a44ac6e509dda82fff18f26e6410b42747d013",
+      "after": "306823b039554d7343f7ca0b0f1b72e4308d4a40174b6d6159e912c7156857f5"
+    },
+    {
+      "path": "food-culture/dishes/shola/index.html",
+      "before": "efcd959e2ce088771e0ef5acde4e1730e09f84b6d6d754a24a114c4ac9871c99",
+      "after": "d29f1c2afc03cb76802f8105fae76aeb49171f2832ea8eebf43acf5459321f83"
+    },
+    {
+      "path": "food-culture/dishes/shola-e-ghorbandi/index.html",
+      "before": "c0564711f12992fad443b6a25f82b01defd622de99a9f09cd7a7162b674a34f1",
+      "after": "8ebeac420a16528f02e3b8342b9cae7788cf81c9810aa4953d37ac68f2e3951e"
+    },
+    {
+      "path": "food-culture/dishes/shor-nakhut/index.html",
+      "before": "41f8866bf0fff4314f9e0f4ad59a6aa4154ab3362a6d48d3b26def01b4c99895",
+      "after": "790bbf791b578de3adca9a3296e87c273b7cbf3130b7f65673d11d0ba2a32181"
+    },
+    {
+      "path": "food-culture/dried-fruits/balkh-almonds/index.html",
+      "before": "9e13b5d206dd3df5644f7d2c9ea74d0ae9a696f763906b6701103ab4c10c0028",
+      "after": "5a6709e597df8071c776273095f3bb584eb8915e0617ba5b9be425078c448ba2"
+    },
+    {
+      "path": "food-culture/dried-fruits/dried-fruits/index.html",
+      "before": "5f7e296191cd87dc10dde72882ccaf92dade8905dd4251ca9d00f1229c0bffb6",
+      "after": "5fca250f9790692f2ce2ed367bc41a3d0d622092441c05fd298c38ea205e8b50"
+    },
+    {
+      "path": "food-culture/dried-fruits/farah-date-palms/index.html",
+      "before": "5fa6afa271316e7ee287e54d7255c613cc71e0d9b85fb73c359bf345a555d187",
+      "after": "e81ad21f2ad4a8696a3173ec486c387d3dc7244c29ea3818226953506c85f423"
+    },
+    {
+      "path": "food-culture/dried-fruits/herat-raisins/index.html",
+      "before": "c46b8f61fa0dbb0f29249cc55cba8d7370047ee112cacf20d94c8955282c1ce8",
+      "after": "d5f45f1df39bd44a2ba352233b6b5b6db12b255ed4f43cbac87cff18f6e0a404"
+    },
+    {
+      "path": "food-culture/dried-fruits/herat-saffron/index.html",
+      "before": "7d8f39af7e9bc715ad3f563daadba021b358e1b7c8041d1efee30c70056bb5d3",
+      "after": "9296102a350e04527b62a824a52e70158b5514aa1806b80d0d59e12ba235df48"
+    },
+    {
+      "path": "food-culture/dried-fruits/paktia-pine-nuts/index.html",
+      "before": "0e43a0f8f18317551eaba056add65974fc312a7b0ac6e3ff644c6014404a19ea",
+      "after": "2994c1e5f46796c5170342dafb993063ffe8b2c2b32fadab5e01b1fa6a592fcd"
+    },
+    {
+      "path": "food-culture/dried-fruits/panjshir-walnuts/index.html",
+      "before": "b29109b44c45feb8882b4d93dc5e1dd19cd348f3cc5b1322afc6258a4e05f898",
+      "after": "bdb247ce3effd71b09fca5650248c0f37b44fe7ed2276e68af4c3ff23eb85fc8"
+    },
+    {
+      "path": "food-culture/drinks/dogh/index.html",
+      "before": "5103056c50507d2280605b2085ddcad46c308ea3a19fe9ec1f9229647c1c6af7",
+      "after": "72d676c5a067fbcab8cc8dd2b91b7aa96d84e07a86a055faad154da9515b9710"
+    },
+    {
+      "path": "food-culture/drinks/green-tea/index.html",
+      "before": "079e7e1c783769c8a72ed2b939814b4fff1451afad31b1af4a44d46295f3ad29",
+      "after": "9a05650aa24b42f0ed3eb18be4eb8b3ea443b5594a842fe2cb1d6a77cdff3b66"
+    },
+    {
+      "path": "food-culture/drinks/saffron-tea/index.html",
+      "before": "14bbfd85c0c2d6520c8ac77fb541586c2778d4068ace30c7301aa6b6a1566e76",
+      "after": "ed471a8638abf603eb7a0f596bc7db57222557282486271f08a54a39eb7c0beb"
+    },
+    {
+      "path": "food-culture/drinks/saffron-tea-houses-of-herat/index.html",
+      "before": "4d07cff5a72c505ec89dffb8b2e37b6ba83162c4e39085acd9fcf906916561a9",
+      "after": "439ad4090697ef9204ba1a874b64cd2115e058770337255739fc12b2f0e07d81"
+    },
+    {
+      "path": "food-culture/drinks/sheer-chai/index.html",
+      "before": "33f6d4701539dce2397a84fefb075c9d55e15e3bcef2f6b269a31c94da80e158",
+      "after": "37478d8e4cd36bcbdcdab0ed16a3e49bedcc11d83d733efd525c2407e54cbdfb"
+    },
+    {
+      "path": "food-culture/drinks/shor-chai-of-badakhshan/index.html",
+      "before": "7e2622d1b4334c317a06419496e6101c1fdf9d08e0556dcd2eaabacb6e199cd5",
+      "after": "b147d454a997eeee6befed028cb82c2eacef4988e557e76ba52bc380c885791a"
+    },
+    {
+      "path": "food-culture/index.html",
+      "before": "30f2fa9793c9a156e7afa5ffd2000d6317ed002a8993264254c4a0f30cf27c51",
+      "after": "b6c1798a1c8d5815b552af171db3f787cbbf245dd1625df384d5f2e64b3ee849"
+    },
+    {
+      "path": "food-culture/kabuli-pulao/index.html",
+      "before": "5d3ab0238f5685896c59a1236ba850a388b038950929f79d7774131f85afad02",
+      "after": "5a8b325b6148a5479f52c0f49e5f714170a87c85bc4b87dbbfd0f10406d15d96"
+    },
+    {
+      "path": "food-culture/kandahar-pomegranate/index.html",
+      "before": "c966fc3abafb32bef3edc1ac386f47c44468bd94d933088e20433cbbb4f9264e",
+      "after": "3616bab09be0fa840b4470f4d7cae46b727b80d672fa0a15830c8247f567adc6"
+    },
+    {
+      "path": "food-culture/korma-e-herati/index.html",
+      "before": "d5d1a2da21e97fee708b97405401c6b5172a13031019855310f18c6f37ec1cf1",
+      "after": "82ed941e13f11a2b7a1cb6124f68dc7158320a22c5c567f20282976bcb4b7cca"
+    },
+    {
+      "path": "food-culture/kulcha-cookie/index.html",
+      "before": "349357f9107f49f1cd7cd6fd69f98a8f420e8f0178a85d19583f21038689948a",
+      "after": "080b4e2eae0126a2f6f8eaead3c155269455a31d02b8a129ad27772764198eba"
+    },
+    {
+      "path": "food-culture/produce/balkh-melon/index.html",
+      "before": "c54718d15081051155ac7e07215fcd1fa742fa2233bf54a8be3c4029d50aabbc",
+      "after": "ff821b028c51c4489057eab782e5215e954fb4291cc81ed70b6a217c646dcd5b"
+    },
+    {
+      "path": "food-culture/produce/bamyan-potatoes/index.html",
+      "before": "1c2eec87f273690fd8dcdca523336b08be37d302585a0e46b99c34b36b405c51",
+      "after": "aa1fccc07a82c08896f0b5bb50b2414a4686020f751d0e7aae9694457257feb2"
+    },
+    {
+      "path": "food-culture/produce/central-valley-mulberries/index.html",
+      "before": "68acc69eec3c261410062e4b8f17f46c13b0041b32a787091d1977ffc2751171",
+      "after": "7f2deb8824437df87d8304b1a4d5f6aa2604caebb553281e65c7969d3f1b50d5"
+    },
+    {
+      "path": "food-culture/produce/farah-watermelon/index.html",
+      "before": "943c65b17a80afea7a529ea931e9d98173728ba69d9702c703fd045303b07680",
+      "after": "0b7daba030c1c3cc39c4cc0668c53e80fcc9f1e22bf5dfd67403577e9b70cef1"
+    },
+    {
+      "path": "food-culture/produce/jalalabad-sugarcane/index.html",
+      "before": "21873cbaac584f89637353a78d5b1f22843749fd3e2d8a575e53b7e464f319f3",
+      "after": "2e785ba9080fb77f5ec7aa805bfee0a9015668f2ebabdfc5a18d1340cc4d6de2"
+    },
+    {
+      "path": "food-culture/produce/kandahar-grapes/index.html",
+      "before": "2496d40449dbaabdb63f798e408519412b1004721554de58e80184eb542e5a9f",
+      "after": "8c7f89fac93ef3d88597bef9059610fb10747e80b978ff69ceabe9bfc54479e9"
+    },
+    {
+      "path": "food-culture/produce/kandahar-pomegranates/index.html",
+      "before": "48f1a3ccb93626101eadf6ddd77a0cba9b1610c2b4e24029b865fb7183db8e8d",
+      "after": "32ab972dcab75cda1bd3b0b03688f115bd66c45c994f4e2033079e3efceebc41"
+    },
+    {
+      "path": "food-culture/produce/qurut-markets-of-bamyan/index.html",
+      "before": "f6570da1ab2176193e020196382927dc34b148f3da081503fef640254000425b",
+      "after": "c8ab45006606276b60dd8efe32adf93a2202a247fc06671739dfd3626976af14"
+    },
+    {
+      "path": "food-culture/produce/wardak-apples/index.html",
+      "before": "95a020c9a778cf6021f7adb58ae872d2eaaa023dfd0ebe900eda4834a6fec7f4",
+      "after": "163381606ad01c3fb905ba6f815beec48e7a0316b451f71ae20579ce6a9c35de"
+    },
+    {
+      "path": "food-culture/qaroot-khurti/index.html",
+      "before": "90bfa400e7ed2cfcb640c337b3b3b93a9e76d7dbeb02375da92b9f9ee548da00",
+      "after": "aa50e05d98a3bcd8ba81ec2b5525c8f57de24ba5b30c0b7430a57efa7b301690"
+    },
+    {
+      "path": "food-culture/samangan-pistachios/index.html",
+      "before": "a0c52d8b0c2d9367eeaaf9bf3de1dd107f9ebe9f529d56a55183a3948d8d0ad3",
+      "after": "d444a3ef1031c13e3c6d216481dadf416822f2dbe479346a946f0dbfd8f6c328"
+    },
+    {
+      "path": "food-culture/sambosa-pastry/index.html",
+      "before": "ae1d644b27acab61b43e882b899ebf94d9d6e8b1f579c52c3a0fea28f90f3fa2",
+      "after": "d02166235c18e312cdbe3ed83dbbd7ec7f1aa91dc138a6f818c4aa7cb24b7adb"
+    },
+    {
+      "path": "food-culture/sheermal-bread/index.html",
+      "before": "75db03a920d1e9cc0ec754cd6465f124f7740be04fca4908c8c9b2cade8843a2",
+      "after": "ba50e578ee6efdb3c12c2cce600cae3d02e06b4cbb0d3c22b15b62e158e157fb"
+    },
+    {
+      "path": "food-culture/shorwa-soup/index.html",
+      "before": "9fd5fb91453ce63bedef1f8891cb19fcbfa75e3a6109ece243a1bac73e71a57b",
+      "after": "967d975ceb19ed4ae482686d8e450965e9b52fa8e91e08f67ef5b9258a3875e0"
+    },
+    {
+      "path": "hotels/arg_herat/index.html",
+      "before": "3b78cd75a5b8b416cc6d31d4899051813f66fbcdab38025c95a797a5e1e3ae92",
+      "after": "b2e6f813fe11405273575d7e339b2e0b97ea4fc128748ff36504756d9fe2f71b"
+    },
+    {
+      "path": "hotels/barat_mazar/index.html",
+      "before": "882b52969234d35a007607071d4c61ada9f357af879c96e0c726a3214560817c",
+      "after": "378a75543be35ca4e8ecf996c37a49dd193b25cdcb528cf73b6a9bf6555b33c2"
+    },
+    {
+      "path": "hotels/cont_kandahar/index.html",
+      "before": "5a824b87ca2d3d2cf14bd6922fcc639a12bd1cbb55f7fea91d3f39cd829e81af",
+      "after": "49a26959a1d346c90942bdc1498b97cad4000f0ded1552a193a80220fefd47ec"
+    },
+    {
+      "path": "hotels/dubai_kandahar/index.html",
+      "before": "e7363b7fd179b74b22cd9381abef8b628642de770fc9f9f0c10a3f6bcd6ec61d",
+      "after": "3f95bed6cf1bface5752cce39f7c06816c2bf24a62220c7a995181459503c006"
+    },
+    {
+      "path": "hotels/dunya_faizabad/index.html",
+      "before": "21bf6629e109dbb77085dedcd2f61b4dd61d7e42036787dd4d46e2104c663204",
+      "after": "319329f44dfcccad6502e1be356a5bea92fc6c132d49c6286027c999a4d29cd8"
+    },
+    {
+      "path": "hotels/ghazanfar_mazar/index.html",
+      "before": "d5a2abd5bf157d18b282626cd03cd9e5cafac8a6fdc09835abbd2ed1b6c712ec",
+      "after": "a30e27ef53406253f9964878b371a63b7c551c7325c1fabe38d1714c35b383ba"
+    },
+    {
+      "path": "hotels/gholghola/index.html",
+      "before": "f28c00ab5e2f20cb4dd6aa20c071687aa8ade431767f4ea23f8cc260352c52b8",
+      "after": "74580c8da213e2dae10857f4b65f8b660a889b7acdaea4e5d3b79c14726522d7"
+    },
+    {
+      "path": "hotels/index.html",
+      "before": "5b6cc68e822b827463388f2c7584dbbc13f893dba35155eb6f426c689724fa5b",
+      "after": "91712e2abb8a49cde27e5d0772852e97fe541355c4596dcec7265ec4a7acd994"
+    },
+    {
+      "path": "hotels/intercon_kabul/index.html",
+      "before": "af03458cad6d1034acfe3f91eb06ed20c25746d846b667d0f590fff9e58b9b1d",
+      "after": "51441803619662f1366339b950cc6a3c1cb3b5b6181f53ce45fe96de27266df8"
+    },
+    {
+      "path": "hotels/kabul_grand/index.html",
+      "before": "a817d8566113bb055ce6836566c8d15f6d0db71fe9e5d30a8ad1f8ab63014188",
+      "after": "5675e418a39a7ae5458021c51739860cb2b5ebf23ca26583cef7b2d73ac1e5b6"
+    },
+    {
+      "path": "hotels/kabul_star/index.html",
+      "before": "9a536cbd9ac3cbaace1c27e6639b6a8fec65ed3fdb433c25cf1597881aabccd2",
+      "after": "2a728860184fe87d6de4e830c5cd848ee7d0d579f1ddb348237aa6a1ab34b1d6"
+    },
+    {
+      "path": "hotels/kefayat_mazar/index.html",
+      "before": "c5264ffdb03bb60bb594fd3a02c6527726e251ec3aea64771e6d7c4ccb273097",
+      "after": "c51fc5df668fe0751133f6b459deaf80390c2256814a69df09e1fe642ced28e5"
+    },
+    {
+      "path": "hotels/khyber_kabul/index.html",
+      "before": "a8c632f3c2f406ee501b59c6e4788bec05d325ec71c43eda308e71c9106e277b",
+      "after": "639479250503e348e8ecdaae1d3edc6b1e348f779e48205913841f3296bae048"
+    },
+    {
+      "path": "hotels/nfc_kandahar/index.html",
+      "before": "457b639b41a5dcf3fe0579823fc832da86eaffccf4666d1a7d502735a3206fb5",
+      "after": "f50da1594d37b74de2071bfdb837c21032c863df4129f2e785f47cab710d123c"
+    },
+    {
+      "path": "hotels/park_star/index.html",
+      "before": "28d8de974de2255383d173eead359bea7547e6ae5f5d95bd2609b91b37ce86ad",
+      "after": "fd304da65ba9ab9bb7911705a851b70e0421dfad05580b3d1569a68babee8255"
+    },
+    {
+      "path": "hotels/qasri_kokcha/index.html",
+      "before": "8a9e8da5b881b45c04cc8d7934b407b6d6a62f74ec7f2add426f10568e2fda2a",
+      "after": "354b9bca07e12eb4cdc24e9d006c44eead74aa53383520bd39383f16d278860c"
+    },
+    {
+      "path": "hotels/royal_bamyan/index.html",
+      "before": "157c7c5cbeab87337e6e7247155eb8b16e0ff96f81a47289c8cf19060bd41b7b",
+      "after": "a5a30b9c9168e9a15faf0ec5524ed358407118a0055889520cdbe22b6f40dcb3"
+    },
+    {
+      "path": "hotels/royal_kandahar/index.html",
+      "before": "3d83b39611b10ce8be11ec1e94612981cdf3eb3f8607833f1cb406f2d5cb0874",
+      "after": "2c752364be6bae2648de11ba36c378f6dbbeb2566c0998bdedd52b6bec2ab050"
+    },
+    {
+      "path": "hotels/sadaf_herat/index.html",
+      "before": "c98be48c1916ed465b996c15cf4d0932e60bf70ade717898dc715fc559c0b996",
+      "after": "24eee6285c789dc5ca12043ddc84c5bab0fd2a0fa93b40c23ba0adf09c192859"
+    },
+    {
+      "path": "hotels/spinghar-jbad/index.html",
+      "before": "4087a3b686aee72769ad767ca1b8f2d81c55caf35e041cde4ff72b7649f95d84",
+      "after": "2ed972f99a25660e132b92179c1c697a316c40ac0c7bb01c13f69f86a6b5ce7e"
+    },
+    {
+      "path": "hotels/taj_ghaz/index.html",
+      "before": "ac7ca9b80285ba68dc3685e79e2ace830ad00d54b13cea5b0634513691349a61",
+      "after": "27f79a9a186aeee1db70572c7cb0ad3bbf8a3e57c65ecfa8efc7e0e149d9140e"
+    },
+    {
+      "path": "hotels/taj_kabul/index.html",
+      "before": "8af437b01a77cc792b2d938faf47d0831d3b69b8220b00f88b038bde11746bc7",
+      "after": "0cfe32a7500e953d34770d12b345523b5d448684f46eab746111c0ad47845ad1"
+    },
+    {
+      "path": "hubs/bamyan-city/index.html",
+      "before": "d6e8005e79b143af7b7efb4483a200852b9857e5e0bbfbc77e089211d873256b",
+      "after": "8a9cd94f3ab16c3683d14ecac1221838f6e7ae9c414310bbeac8e61d8d9752a5"
+    },
+    {
+      "path": "hubs/faizabad-city/index.html",
+      "before": "48b7abf188d65569bca48cdf75b44d094f35fe1dbb74ed94a9c734c69b775c61",
+      "after": "87018b04a8a4e486782fb172da7fed9d2d427dd4de0fbb78c6824ec9274f7b49"
+    },
+    {
+      "path": "hubs/ghazni-city/index.html",
+      "before": "d3780937eef47408306dc6267deaf307b726836428bb0cfd32d9e43c6c956239",
+      "after": "446b8fda241311b6265c3d806912426142e69e79519dc50b72b13b5b88ad5225"
+    },
+    {
+      "path": "hubs/herat-city/index.html",
+      "before": "8f8494bd401e71db7df356f1598aeca4e1a1fcf1cb76cd39145311df8ecf0d70",
+      "after": "df764e27233e4a64fda30ee421e47d97f6655f293d46bb748d5d0bece1bb4410"
+    },
+    {
+      "path": "hubs/index.html",
+      "before": "201198beb9534952fbc17f0b52ee743517e6899489f79d06127e25b7c682ef24",
+      "after": "10c633bc43c8a443730067e900847cc66a149beb9e3323cd4760b68cc2cc8ac1"
+    },
+    {
+      "path": "hubs/jalalabad-city/index.html",
+      "before": "331bc3068e66a4dde566f6781da4736af560d9dbfe0c8fc945f3e67361ad6c06",
+      "after": "67a7e56a50399528feb5e1b0eac2f59d19c07aa26692d35451f3a67a847dfd23"
+    },
+    {
+      "path": "hubs/kabul-city/index.html",
+      "before": "4b71367f0bf0a7c3e5bcc66356d6e355f7193276e4a2ebc105ee87f5275fb02f",
+      "after": "389b032862b81d4f634aaa6deffcbdf1490b187c003a0a2ba473f2f89d3452a7"
+    },
+    {
+      "path": "hubs/kandahar-city/index.html",
+      "before": "20868d46466f65f483457591d24ed37815b8e7646c9a780bf8c49f4eb3a80792",
+      "after": "3a03a83eb13f468487de67df284ae4890e826ec9f0828dc834b1fb326de0983b"
+    },
+    {
+      "path": "hubs/mazar-e-sharif/index.html",
+      "before": "7b013a70cd8c407400a5d6c7f43079235163ab12ba2f6c14aaf0aa60645249b8",
+      "after": "6c24b47a0b040bc2671842d8959e2d98a6f94867d203f525cf03ac1cddfb1e00"
+    },
+    {
+      "path": "index.html",
+      "before": "069162ebf2ad27e672e2ed9af63161cc2ac874d954fd9dca5dfb63924a69377b",
+      "after": "8e100839bbe585f9b224466ce7566eb9e3a1e85b4e19ca426575717dcc3a30ea"
+    },
+    {
+      "path": "maplibre-explorer/experiences.js",
+      "before": null,
+      "after": "fb473ef0b03bff5feda6a0b12f218e872a00aaa49ba1aa24a2818043786156f8"
+    },
+    {
+      "path": "maplibre-explorer/index.html",
+      "before": "ebe7f60ac6c610c2555b2505274b0769a5f9303a931bbc590b0e4d339c74f5b5",
+      "after": "e6362cef2733de08db27ed832fd42a0ede93bb2ee7c107885923ffa0d091745e"
+    },
+    {
+      "path": "maplibre-explorer/review.js",
+      "before": "6f717f97d00336e3b96795f8a6af1c98cafce85e99c89c78efd66263b04242d6",
+      "after": "b11eacd08f0330d391486efcdf994486e50c6f08d49fd397a69a22d13f6d343d"
+    },
+    {
+      "path": "policies/index.html",
+      "before": "19cfdf495f2d19882adf6ee7435a9fe9c6225e442c4c2f8bebe215c6db426442",
+      "after": "57fa775a6968c8ba3a70b25a47f16d7a49af8d5373b606f1900b2f5417f79129"
+    },
+    {
+      "path": "privacy/index.html",
+      "before": "e97065c8b27ab18da45c4e133ebaf36f7e126c84ae42b6438aa69ec208ff1ff1",
+      "after": "1fb26a9cacba4b450313c569bbd18c20a684a8da892b34bea736d26d4fc3f0c4"
+    },
+    {
+      "path": "regions/central/index.html",
+      "before": "3beb3d41d553fca201f7dd367fab42e9617b2c60616b2a5863e1792c47ed160b",
+      "after": "031525d529cfae6e7aefcfd5c5635c25d9322edb1fe96b823a5e687855d22d4e"
+    },
+    {
+      "path": "regions/east/index.html",
+      "before": "80a26c91cccb8f4746826bd6d1a1d6116ab7244e984412218fa7529b0c831b74",
+      "after": "211b9286a186e3b327efec77e461183ced0cdf83d6176271a9ec99c6536bd742"
+    },
+    {
+      "path": "regions/north/index.html",
+      "before": "e1824d1542b33f4cb1239e7cfa520aa39b2cfc605270d5f6ab949712384627cb",
+      "after": "6af4c9c46dc2ec8cebd6053dfc35cc0e566f4da53c66b05c4b2f95c91a0ba8b8"
+    },
+    {
+      "path": "regions/south/index.html",
+      "before": "97bd698b8aa86c18014ea84ca6c5dbcac611e2c7610bb4aca41a450ae5358494",
+      "after": "762d7fdf4519b3b9b516fe875934027a524ccf9c6be5512b7ec255406e6447b1"
+    },
+    {
+      "path": "regions/west/index.html",
+      "before": "8db3000e4965c8668077b734a82008eae0458c20c0c7b17aba7745567a5247f0",
+      "after": "ea35f5cb63671dc25344a751a265d48f600d1d88a9a9be851579534256ace0cf"
+    },
+    {
+      "path": "restaurants/buzkashi-and-uzbek-palaw/index.html",
+      "before": "ada0a375ce1442c3437744fa91397e57c21643e70fe6fddc54e57139f4c7de15",
+      "after": "3cc649dcae8a0d223c8ddb4f7ee0b63a0b54421c81798bc743bdc4ba78f0892f"
+    },
+    {
+      "path": "restaurants/shor-chai-of-badakhshan/index.html",
+      "before": "4924421e658151e2b203b69dab03b3258f1c19da031bd425863a526a4302d063",
+      "after": "c56ebd70375ba777b7e780bf2e53f14b7a9577736a7fabca46dec85f04d4c4b5"
+    },
+    {
+      "path": "restaurants/tashqurghan-dried-fruits/index.html",
+      "before": "9f0e2ae71f7ea762577153c9e0e6f43d714915cbbbd81fd34766d70f9f5f8e6f",
+      "after": "fa447438e6623d14c4243d5b422beecaee0eac458e9ffff5b4580ae9ed25d668"
+    },
+    {
+      "path": "restaurants/ziyafat-restaurant/index.html",
+      "before": "0440a11ca9c1240e480113c0a79e17bb2732cb10362d0d56d000ee0cc26df3ae",
+      "after": "91fededddf884f6049ee507a5d40a238872edc18333e2e673f3be21df12b0964"
+    },
+    {
+      "path": "return-journeys/diaspora/index.html",
+      "before": "9e258ece5e12a84153367366e48cadc1d506511b37d86e3e0949fedc9a13a589",
+      "after": "a1fdd7d91c80ce0f5169bfd7d50ebaab4d1be204d221d7fbeec758ab2140ee08"
+    },
+    {
+      "path": "return-journeys/index.html",
+      "before": "495886f957018adc6f4ab66a21940d395f38dd741d54ae5dfd13acd14e55ada1",
+      "after": "7fff4ab2318f7b2e83daf45331b1a9aa16716656304f7e5a32b236504bd21747"
+    },
+    {
+      "path": "return-journeys/veterans-contractors-diplomats/index.html",
+      "before": "e0fcf1a08b5a84cc32188e6e608173a9edce6aaa3af2821e7f74289ed5988347",
+      "after": "1004ea1ca5afef40c9c0a40cc40e6acc7a8f2360dd87ab1f48f96980b3aaca24"
+    },
+    {
+      "path": "safety/index.html",
+      "before": "fa6dc56157f2701422f759c62af372000dba5ca8d6093b9046e674b2821bcbab",
+      "after": "891d98e5cc83e85092e23b2b632cc978ce189d69ac4a4b2ee37b768586857a69"
+    },
+    {
+      "path": "specialist-services/business-investment/index.html",
+      "before": "320e7d40edcdd45bff17bb472e995e9659676b455f3de7686bbedb18d50a2dde",
+      "after": "92542d0f012e8843319bf2f871dee0e958f6648f745bd1e6db6c764ca55fee57"
+    },
+    {
+      "path": "specialist-services/index.html",
+      "before": "789f567189ca2c5e144cd300d67659b882d6fcefe134edbd072cfeb21ef26274",
+      "after": "50c17ac3ac2853406a1da3fa238217b1f51497d85ae11783f789f1c03b0e6a03"
+    },
+    {
+      "path": "specialist-services/media-journalist/index.html",
+      "before": "cded939f3692f88d0392fb343d0877fe5a1d2bd912f697a6c293edc535c317b3",
+      "after": "5b67a5afc07f149e781cf2f1451a96560ce99c6b2e4c95401a9683270bb9ac12"
+    },
+    {
+      "path": "specialist-services/noshaq-expedition-support/index.html",
+      "before": "a39b5381cb04cbee95b4b6e1e4923a821fa2f2c4e28d417d7659376dc2efb711",
+      "after": "7fb1c5a7491827ffb6de212ab1278ebde3b74c17fa96b44e20d54f3d1f77a3cd"
+    },
+    {
+      "path": "specialist-services/photography-documentary/index.html",
+      "before": "86c87fb4a123275ab7f112f710df583ceecc358a1d5c5e11361def18f286638c",
+      "after": "a5d41092c193ae06b03e22a155d0f06c6e6fea89fdaadac5ce5e4fec0a3f658a"
+    },
+    {
+      "path": "specialist-services/scientific-research/index.html",
+      "before": "fc455594b1904bef1de89c29c8f959508cc5a5fc5acf26d8b6401c847d122512",
+      "after": "6d0b6406968dd9853fd07ac48af26a331157fa2500e7f7b1e00cdb218930c636"
+    },
+    {
+      "path": "specialist-services/ski-expeditions/index.html",
+      "before": "bf8333f823e79a193ee33fdd48b37029ad057c7a8793d470ff9102fa13e48ecd",
+      "after": "cf26a52ffccb9b4186f50276af3d8a062dc1bf83fc50c5c95d8054eb75597cf5"
+    },
+    {
+      "path": "terms/index.html",
+      "before": "be9a489c1b077e940b0950a47576828cd9f7f39f4ba52d9bdb2ab5e4811f4f06",
+      "after": "07ad3d0b47e76a8746631a625fe3ae454f9d0bfdc0dfdf7fb69385639850826f"
+    },
+    {
+      "path": "tours/afghanistan-discovery-tour-fall/index.html",
+      "before": "84c7a7c3d8eb0a676cb434fe711bd0a9d280ed57c01a1bb37c2382742d93f147",
+      "after": "eeb3ea276ac047752afc73d73862efc8791869b877a045126cd77fe3e4d92dfe"
+    },
+    {
+      "path": "tours/afghanistan-discovery-tour-spring/index.html",
+      "before": "60224f8e7342248a974a73a3dc80e8f3a654a499cadfc5fa95d335793207c1c9",
+      "after": "a6c81ffe3ba8afdf468b4d02860772c29f521cb1af4fb6ef43067db267ffd9a0"
+    },
+    {
+      "path": "tours/bamyan-skiing-tour/index.html",
+      "before": "cf426bb524192ac3a5f87aff05d36b777090b55fc48d39984d77048bbcc7909f",
+      "after": "41af32cb36694a2f2eb7c9333cf5ffadefda3496ba631d24ada73a8bae4c3606"
+    },
+    {
+      "path": "tours/buzkashi-expedition/index.html",
+      "before": "2dc7e4317fac8980f3d761edd2d95f32354c931b5694887244fc6d9f95810b07",
+      "after": "adbfe8a1920242255f51b897392a1fd6a310a01407a4c1be77083f732e49586d"
+    },
+    {
+      "path": "tours/central-afghanistan-discovery/index.html",
+      "before": "63f69de8554d7e14b1e38869a21042f528597457da499973c6abd3bd08431033",
+      "after": "97933ba6dfc814eea0634af1b16bc0eda10d30a9d2dbd6e051e1694d6f549f5d"
+    },
+    {
+      "path": "tours/index.html",
+      "before": "fe7f0ce455dcc6cabd10b034816995a36e3d780a45663045d94863bb5b63a285",
+      "after": "86092e15ef779d49952d677945aecf2a51858f4e72f96021497fbcc559076c5c"
+    },
+    {
+      "path": "tours/kabul-surroundings/index.html",
+      "before": "f2c8fd0453925fd0b45a7a647f43e66f08e7d9f72249186ee40d7482f476acb1",
+      "after": "90cadb5d31ac655478456ba2b3e4b5c81005b51ef3dcbf620cdbf392b931ee0e"
+    },
+    {
+      "path": "tours/kandahar-durrani-empire-tour/index.html",
+      "before": "cbe7ce5c1aeb3a745d900c6a9c7e518895f886541f7009e90e92d14f19b2db68",
+      "after": "627b290ef618e18370ccc4ae8eff62535da675ac1cc38cacb05c28d1fffc139f"
+    },
+    {
+      "path": "tours/panjshir-valley-emeralds-history/index.html",
+      "before": "09d758029f14145cefa431ad2421ec057aa3152b378d92d8f4a6dc1d172059d1",
+      "after": "6bd32a55766bdc789254a62b3d0a258e38bc5eb37ead39defc9f93199199f72c"
+    },
+    {
+      "path": "tours/summer-circuit/index.html",
+      "before": "049bf2449b5615dd10b8195ea4d80b14f2ee455134f3640358ebc68eb7657fc9",
+      "after": "85984f69aea6bbb556bc58c3ac09ae6ab04a039a6dc5f597b6d5535a394fd548"
+    },
+    {
+      "path": "tours/timurid-grandeur-herat-tour/index.html",
+      "before": "e8daa13fa81b5ed9dc99aab71d94d53acbaaec5ace57c4ef6455cfc71ef7355d",
+      "after": "17cdb36094c8302aa50f9898491a3abb944924840bca02ebb1ba11ab6425bd87"
+    },
+    {
+      "path": "tours/treasures-of-silk-road-afghanistan/index.html",
+      "before": "6c57dfb7dd9a1535ed846514d451d86cb13ba1bc451d912a1d0272f0db3fbcbb",
+      "after": "90e57b11b72d2760ed62eb11887baef4c98202f8a229bda5c189c32159646995"
+    },
+    {
+      "path": "tours/weekend-in-kabul/index.html",
+      "before": "7a0e8eee31c9f1b6ff201f91f893a76d5358db760550647f344a082b821b747a",
+      "after": "bb667ff2bc3bf7bac844d7c32854c85c20a7a3973132f589030d8f05d3addbeb"
+    },
+    {
+      "path": "tours/winter-circuit/index.html",
+      "before": "5bfc00634275912cdeaf60af1bb2558c4e104eeb3a25ad9020d9e1796fcd5643",
+      "after": "549ed5b546e005653c26d34dbcd5d46a940656f97f3eb27bcbe47888fb2d53c7"
+    },
+    {
+      "path": "transportation/index.html",
+      "before": "6c169a851eaacccb8058c9f6a97e74c8a0d1dcfe0dbfa0790579ff1c4885e83f",
+      "after": "da302d0c90ef2dde019245cc619a30d365527c8972f1cc039b5eae0ba0680f23"
+    },
+    {
+      "path": "visa-entry/index.html",
+      "before": "ea6ee9ee2d669e20aea95b54366ee61ca83aada9968152de1fc7b67b7f91cff5",
+      "after": "5a3f68472120cf135b0a37f89a41869c386fbb68886a39a0145168657e95989f"
+    }
+  ],
+  "rollback_support_files": [
+    {
+      "path": "_astro/_slug_.Dazc-cy9.css",
+      "sha256": "43e8780c7090552f0d654818473678624d55fa71f15bae2b6454e8098ee769c9"
+    },
+    {
+      "path": "_astro/hoisted.BI07cfdP.js",
+      "sha256": "32a7d1406af0bf0a9a5357f829b28f9681e244b00dd927a3f022523062ce5c8c"
+    },
+    {
+      "path": "_astro/hoisted.BkLJyecB.js",
+      "sha256": "dbd9549fad0112138d11a8b68dee8b49ece4ad5f320da36193a44eb8da6111fe"
+    },
+    {
+      "path": "_astro/hoisted.Bo2eww5O.js",
+      "sha256": "f669e851eb6b20159da8465a08bf50d6510bdb762df05689332e2833eb18d5e6"
+    },
+    {
+      "path": "_astro/hoisted.Cl3q-6bp.js",
+      "sha256": "f378639c68f3c71a5b4a3af55af660ac205eda40cf0ed7b2770864ef7760285d"
+    },
+    {
+      "path": "_astro/hoisted.CxJ3kd3g.js",
+      "sha256": "1b83f3f31b80e34a3b3d67882a7c1ff2a6753149fa8ee45418389c20a81e1fa3"
+    },
+    {
+      "path": "_astro/hoisted.DcR2e336.js",
+      "sha256": "4735fe5576468178e4bafc542873b6c2a12af32efab9c43bce18d79e334927bc"
+    },
+    {
+      "path": "_astro/hoisted.Lc1q_RRE.js",
+      "sha256": "5caa908d155d86eb4055887274127a184cb9779e0d0547e9c00ad027228f497f"
+    },
+    {
+      "path": "_astro/hoisted.boYFKoBa.js",
+      "sha256": "9d18294167b62a669787aed1999fcbde7f835dfcf9ddc7e01b87abdad3495032"
+    },
+    {
+      "path": "_astro/hoisted.labShU1t.js",
+      "sha256": "18f523ff0a2c26104d158539322a0bf00fb515c93e33af36a0ef95c3187a9006"
+    },
+    {
+      "path": "_astro/index.BHYpGdAM.css",
+      "sha256": "1df280b6a8df719247e5668fb3f21f6828e11993d31d89866ece9243a4dcdac5"
+    },
+    {
+      "path": "_astro/index.BNNkdfOF.css",
+      "sha256": "b1c110b65f2789cbee48076b4fa46f18450929d10911a32bc597474a44bd1a9c"
+    },
+    {
+      "path": "_astro/index.Bn5PhfCB.css",
+      "sha256": "ccaa97566c7a7f34e1915a67c9ae37dfecd7de312f99655bfc5e2bbc345728a6"
+    },
+    {
+      "path": "_astro/index.BqwB4xmL.css",
+      "sha256": "8d3441c07526bf5230d94feb393ce43f739a0d0b1aa98d3fd2d3fea5b53d99ca"
+    }
+  ],
+  "archives": {
+    "candidate.zip": {
+      "sha256": "1bd58082e80f34dcefc593b82b1e0ec0fd6ab83c94165b277b08b41de84f37be",
+      "bytes": 5502952
+    },
+    "rollback.zip": {
+      "sha256": "37f8b8568235e3c397c84cc1de7fdfb8759692b0e551df3cd5c8a019b8b83b4f",
+      "bytes": 4991618
+    }
+  }
+}
