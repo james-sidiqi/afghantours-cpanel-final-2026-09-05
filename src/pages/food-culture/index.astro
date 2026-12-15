@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import EditorialPhotoStrip from '../../components/EditorialPhotoStrip.astro';
 import editorialPhotoStrips from '../../data/editorial-photo-strips.json';
 import { getCollection } from 'astro:content';
+import { isRejectedImage } from '../../data/rejectedImages';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -28,11 +29,11 @@ for (const item of allFoodItems) {
 // Faizabad landscape) render as intentional image-free cards.
 const NO_CARD_IMAGE = new Set();
 // Use visually reviewed, correctly matched existing card images.
-const CARD_IMAGE_OVERRIDE = { "produce/jalalabad-sugarcane": "/assets/images/food/produce/jalalabad-sugarcane/card.webp", "drinks/shor-chai-of-badakhshan": "/assets/images/food/drinks/shor-chai-of-badakhshan/thumb.webp", "drinks/sheer-chai": "/assets/images/food/drinks/sheer-chai/thumb.webp", "dishes/bolani": "/assets/images/food/dishes/bolani/thumb.webp", "desserts/jalebi": "/assets/images/food/sweets/jelabi/thumb.webp",  'dishes/kabul-kabob': '/assets/images/food/dishes/kabul-kabob/thumb.webp', 'dishes/kandahari-rosh': '/assets/images/food/dishes/kandahari-rosh/thumb.webp' };
+const CARD_IMAGE_OVERRIDE = { "dishes/ash": "/assets/images/food/dishes/ash/thumb.webp", "dishes/bodana": "/assets/images/food/dishes/bodana/thumb.webp", "dishes/kabuli-pulao": "/assets/images/food/dishes/kabuli-pulao/thumb.webp", "dishes/chapli-kabob": "/assets/images/food/dishes/chapli-kabob/thumb.webp", "dishes/kunar-trout": "/assets/images/food/dishes/kunar-trout/thumb.webp", "dishes/chiken-korma": "/assets/images/food/dishes/chiken-korma/thumb.webp", "dishes/mantu": "/assets/images/food/dishes/mantu/thumb.webp", "dishes/naan": "/assets/images/food/dishes/naan/thumb.webp", "dishes/qurmay-qachaloo": "/assets/images/food/dishes/qurmay-qachaloo/thumb.webp", "dishes/banjan-sia": "/assets/images/food/dishes/banjan-sia/thumb.webp", "dishes/shor-nakhut": "/assets/images/food/dishes/shor-nakhut/thumb.webp", "dishes/dopiaza": "/assets/images/food/dishes/dopiaza/thumb.webp",  "produce/jalalabad-sugarcane": "/assets/images/food/produce/jalalabad-sugarcane/card.webp", "drinks/shor-chai-of-badakhshan": "/assets/images/food/drinks/shor-chai-of-badakhshan/thumb.webp", "drinks/sheer-chai": "/assets/images/food/drinks/sheer-chai/thumb.webp", "dishes/bolani": "/assets/images/food/dishes/bolani/thumb.webp", "desserts/jalebi": "/assets/images/food/sweets/jelabi/thumb.webp",  'dishes/kabul-kabob': '/assets/images/food/dishes/kabul-kabob/thumb.webp', 'dishes/kandahari-rosh': '/assets/images/food/dishes/kandahari-rosh/thumb.webp' };
 // Per-card focal point so the subject stays in frame in the fixed card crop.
 const CONTAIN_CARD = new Set(['produce/jalalabad-sugarcane']);
-const CARD_FOCUS = { 'dried-fruits/paktia-pine-nuts': '50% 12%', 'produce/farah-watermelon': '50% 24%', 'produce/kandahar-grapes': '58% 50%' };
-const publicFile = (src) => !!src && !/\/placeholders\//.test(src) &&
+const CARD_FOCUS = { 'drinks/sheer-chai': '50% 35%', 'dried-fruits/paktia-pine-nuts': '50% 12%', 'produce/farah-watermelon': '50% 24%', 'produce/kandahar-grapes': '58% 50%' };
+const publicFile = (src) => !!src && !isRejectedImage(src) && !/\/placeholders\//.test(src) &&
   fs.existsSync(path.join(process.cwd(), 'public', String(src).replace(/^\/+/, '')));
 const imageForId = (id) => {
   if (NO_CARD_IMAGE.has(id)) return null;
@@ -41,6 +42,7 @@ const imageForId = (id) => {
   return [
     CARD_IMAGE_OVERRIDE[id],
     item?.data?.card_image,
+    `/assets/images/food/${folder}/thumb.webp`,
     item?.data?.image,
     item?.data?.hero_image,
     `/assets/images/food/${folder}/hero.webp`,
@@ -56,7 +58,6 @@ const imageForId = (id) => {
 const FLAT_FOOD_SLUGS = {
   'dishes/kandahari-rosh': 'kandahar-rosht',
   'dishes/chiken-korma': 'korma-e-herati',
-  'dishes/chicken-kabuli': 'chicken-qabili',
   'dishes/kabuli-pulao': 'kabuli-pulao',
   'produce/kandahar-pomegranate': 'kandahar-pomegranate',
   'dried-fruits/samangan-pistachios': 'samangan-pistachios',
@@ -268,8 +269,8 @@ const produce = [
   {
     id: 'produce/wardak-apples',
     title: 'Fresh Afghan Apples',
-    location: 'Maidan Wardak, Ghazni, Kabul, Paktia',
-    description: `Crisp seasonal apples. Maidan Wardak is the leading apple-producing province, alongside Ghazni, Kabul and Paktia.`,
+    location: 'Maidan Wardak, Ghazni, Kabul, Paktia, Logar',
+    description: `Crisp seasonal apples. Maidan Wardak is the leading apple-producing province, alongside Ghazni, Kabul and Paktia. Logar also contributes to the region’s orchard produce.`,
   },
   {
     id: 'dried-fruits/herat-saffron',
@@ -534,7 +535,7 @@ const hubCardImages: Record<string, string> = {
       </div>
     </section>
     <section id="share-a-meal" class="food-journey-band">
-      <div><p class="kicker">Food on the journey</p><h2>Share a Meal. Discover a Place.</h2><p>From a bowl of mountain tea to a freshly grilled kabob, discover Afghanistan through its kitchens, markets and hospitality. We arrange food stops to suit your route and preferences.</p><a href="/custom-requests/">Plan Your Own Journey →</a></div>
+      <div><p class="kicker">Food on the journey</p><h2>Experience Afghan food in the places that give it meaning.</h2><p>From a bowl of mountain tea to a freshly grilled kabob, discover Afghanistan through its kitchens, markets and hospitality. We arrange food stops to suit your route and preferences.</p><a href="/custom-requests/">Plan Your Own Journey →</a></div>
       <img class="food-journey-photo"
         src="/assets/images/experiences/food-culture-shared-meal.webp"
         srcset="/assets/images/experiences/food-culture-shared-meal-640w.webp 640w, /assets/images/experiences/food-culture-shared-meal.webp 1132w"
@@ -1302,21 +1303,13 @@ const hubCardImages: Record<string, string> = {
     .category-grid { grid-template-columns: 1fr !important; }
   }
 .food-experience-nav{max-width:1120px;margin:0 auto;padding:3rem 1.25rem 1.5rem}.back-experiences{color:#9c620d;font-weight:700}.food-experience-nav h2{font-family:Georgia,serif;font-size:clamp(2rem,4vw,3rem);margin:1rem 0}.food-quicklinks{display:flex;flex-wrap:wrap;gap:.65rem}.food-quicklinks a{background:#17382d;color:#fff;padding:.85rem 1rem;border-radius:8px;font-weight:700;text-decoration:none}
-  .food-journey-band{position:relative;isolation:isolate;display:grid;align-items:center;width:min(1120px,calc(100% - 2rem));min-height:clamp(19rem,33vw,26rem);margin:1rem auto 2rem;background:#06110d;color:#fff8ee;border-radius:16px;overflow:hidden;scroll-margin-top:7rem}
-  .food-journey-band .food-journey-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;z-index:-2}
-  .food-journey-band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,14,11,.96) 0%,rgba(8,25,18,.92) 38%,rgba(9,37,26,.64) 70%,rgba(9,37,26,.46) 100%)}
-  .food-journey-band>div{width:min(100%,40rem);padding:clamp(1.4rem,4vw,3.25rem)}
-  .food-journey-band h2{font:700 clamp(2rem,4vw,3.3rem)/1.08 Georgia,serif;margin:.5rem 0 1rem;color:#fff8ee}
+  .food-journey-band{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1.5rem;width:min(1120px,calc(100% - 2rem));margin:1rem auto 2rem;padding:1.5rem;background:#fff9ef;color:#17382d;border:1px solid #e4d8c1;border-radius:16px;scroll-margin-top:7rem}
+  .food-journey-band .food-journey-photo{display:block;width:100%;height:auto;aspect-ratio:1132/597;object-fit:contain;border-radius:10px}
+  .food-journey-band h2{font:700 clamp(1.55rem,3vw,2.3rem)/1.15 Georgia,serif;margin:.5rem 0 1rem}
   .food-journey-band p{line-height:1.7}
-  .food-journey-band .kicker,.food-journey-band a{color:#f2c46b;font-weight:700}
-  .food-journey-band a{text-underline-offset:.23em}
-  .food-journey-band a:focus-visible{outline:2px solid #f2c46b;outline-offset:4px}
-  @media(max-width:700px){
-    .food-journey-band{min-height:23rem;align-items:end}
-    .food-journey-band>div{padding:7rem 1.35rem 1.55rem}
-    .food-journey-band .food-journey-photo{object-position:54% center}
-    .food-journey-band::before{background:linear-gradient(180deg,rgba(9,37,26,.35) 0%,rgba(7,26,18,.66) 39%,rgba(5,14,11,.96) 69%,#06110d 100%)}
-  }
+  .food-journey-band .kicker,.food-journey-band a{color:#8a5a12;font-weight:700}
+  @media(max-width:700px){.food-journey-band{grid-template-columns:1fr;padding:1rem}.food-journey-band .food-journey-photo{grid-row:1}}
+
   .experience-hub { margin: 1.5rem 0 2rem; }
   .experience-hub-title {
     margin: 0 0 .85rem;

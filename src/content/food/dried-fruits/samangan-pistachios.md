@@ -8,7 +8,6 @@ image: "/assets/images/food/dried-fruits/samangan-pistachios/pistachio-closeup-h
 card_image: "/assets/images/food/dried-fruits/samangan-pistachios/pistachio-closeup-card.webp"
 gallery_images:
   - "/assets/images/food/dried-fruits/samangan-pistachios/pistachio-market.webp"
-  - "/assets/images/food/dried-fruits/samangan-pistachios/badghis-pistachio-tree.webp"
   - "/assets/images/food/dried-fruits/samangan-pistachios/gallery-01.webp"
   - "/assets/images/food/dried-fruits/samangan-pistachios/gallery-02.webp"
 ---

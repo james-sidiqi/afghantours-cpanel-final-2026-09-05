@@ -1,0 +1,516 @@
+[
+  {
+    "width": 390,
+    "imgs": [
+      {
+        "alt": "Aush",
+        "src": "/assets/images/food/dishes/ash/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Aushak",
+        "src": "/assets/images/food/dishes/aushak/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Bodana",
+        "src": "/assets/images/food/dishes/bodana/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Bolani",
+        "src": "/assets/images/food/dishes/bolani/thumb.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Afghan Kabob",
+        "src": "/assets/images/food/dishes/kabul-kabob/thumb.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Rosh (Rosht)",
+        "src": "/assets/images/food/dishes/kandahari-rosh/thumb.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Qabeli Palaw",
+        "src": "/assets/images/food/dishes/kabuli-palaw/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Chapli Kabob",
+        "src": "/assets/images/food/dishes/chapli-kabob/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Grilled Trout by the Kunar River",
+        "src": "/assets/images/food/dishes/kunar-trout/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Chicken Korma",
+        "src": "/assets/images/food/dishes/chiken-korma/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Mantu",
+        "src": "/assets/images/food/dishes/mantu/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Naan",
+        "src": "/assets/images/food/dishes/naan/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Qurmay Qachaloo (Potato Curry)",
+        "src": "/assets/images/food/dishes/qurmay-qachaloo/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Banjan Sia (Eggplant)",
+        "src": "/assets/images/food/dishes/banjan-sia/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Kadoo (Pumpkin)",
+        "src": "/assets/images/food/dishes/kadoo/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Sabzi Palak (Spinach)",
+        "src": "/assets/images/food/dishes/sabzi-palak/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Shor Nakhut (Spicy Chickpeas)",
+        "src": "/assets/images/food/dishes/shor-nakhut/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Dopiaza",
+        "src": "/assets/images/food/dishes/dopiaza/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Qawardagh (Qurdagh)",
+        "src": "/assets/images/food/dishes/qawardagh/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Shola-e-Ghorbandi",
+        "src": "/assets/images/food/dishes/shola-e-ghorbandi/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Halwa",
+        "src": "/assets/images/food/sweets/halwa/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Halwa Sona",
+        "src": "/assets/images/food/sweets/halwa-sona/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Jalebi (Jelabi)",
+        "src": "/assets/images/food/sweets/jelabi/thumb.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Firni",
+        "src": "/assets/images/food/sweets/firni/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Sheer Birinj (Sheer Barinj)",
+        "src": "/assets/images/food/sweets/sheer-birinj/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Sheer Khorma",
+        "src": "/assets/images/food/sweets/sheer-khurma/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Gosh-e-Fil",
+        "src": "/assets/images/food/sweets/gosh-e-fil/hero-owner-20261121.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Sheer Pira",
+        "src": "/assets/images/food/sweets/sheer-pira/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Sheer Yakh",
+        "src": "/assets/images/food/sweets/sheer-yakh/sheer-e-yakh-owner-20261121.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Kulcha Cookie",
+        "src": "/assets/images/food/sweets/kulcha-cookie/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Dogh",
+        "src": "/assets/images/food/drinks/dogh/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Green Tea",
+        "src": "/assets/images/food/drinks/green-tea/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Saffron Tea",
+        "src": "/assets/images/food/drinks/saffron-tea/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Sheer Chai",
+        "src": "/assets/images/food/drinks/sheer-chai/thumb.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Shor Chai",
+        "src": "/assets/images/food/drinks/shor-chai-of-badakhshan/thumb.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Melons",
+        "src": "/assets/images/food/produce/balkh-melons/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Potatoes",
+        "src": "/assets/images/food/dishes/bamyan-potatoes/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Mulberries",
+        "src": "/assets/images/food/produce/mulberries/crops/gallery-02.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Watermelons",
+        "src": "/assets/images/food/produce/watermelons/market-sellers-720w.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Sugarcane",
+        "src": "/assets/images/food/produce/jalalabad-sugarcane/card.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Afghan Grapes",
+        "src": "/assets/images/food/produce/kandahar-grapes/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Pomegranates",
+        "src": "/assets/images/food/produce/kandahar-pomegranate/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Fresh Afghan Apples",
+        "src": "/assets/images/food/produce/wardak-apples/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Saffron",
+        "src": "/assets/images/food/dried-fruit/herat-saffron/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Almonds",
+        "src": "/assets/images/food/dried-fruit/balkh-almonds/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Dried Fruits",
+        "src": "/assets/images/food/dried-fruits/dried-fruits/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Raisins",
+        "src": "/assets/images/food/dried-fruit/herat-raisins/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Walnuts",
+        "src": "/assets/images/food/dried-fruit/panjshir-walnuts/gallery-01.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Pistachios",
+        "src": "/assets/images/food/dried-fruits/samangan-pistachios/pistachio-closeup-card.webp",
+        "loaded": false
+      },
+      {
+        "alt": "The Pine Nut Harvest of Paktia",
+        "src": "/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/hero.webp",
+        "loaded": false
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "imgs": [
+      {
+        "alt": "Aush",
+        "src": "/assets/images/food/dishes/ash/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Aushak",
+        "src": "/assets/images/food/dishes/aushak/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Bodana",
+        "src": "/assets/images/food/dishes/bodana/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Bolani",
+        "src": "/assets/images/food/dishes/bolani/thumb.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Afghan Kabob",
+        "src": "/assets/images/food/dishes/kabul-kabob/thumb.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Rosh (Rosht)",
+        "src": "/assets/images/food/dishes/kandahari-rosh/thumb.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Qabeli Palaw",
+        "src": "/assets/images/food/dishes/kabuli-palaw/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Chapli Kabob",
+        "src": "/assets/images/food/dishes/chapli-kabob/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Grilled Trout by the Kunar River",
+        "src": "/assets/images/food/dishes/kunar-trout/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Chicken Korma",
+        "src": "/assets/images/food/dishes/chiken-korma/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Mantu",
+        "src": "/assets/images/food/dishes/mantu/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Naan",
+        "src": "/assets/images/food/dishes/naan/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Qurmay Qachaloo (Potato Curry)",
+        "src": "/assets/images/food/dishes/qurmay-qachaloo/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Banjan Sia (Eggplant)",
+        "src": "/assets/images/food/dishes/banjan-sia/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Kadoo (Pumpkin)",
+        "src": "/assets/images/food/dishes/kadoo/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Sabzi Palak (Spinach)",
+        "src": "/assets/images/food/dishes/sabzi-palak/hero.webp",
+        "loaded": true
+      },
+      {
+        "alt": "Shor Nakhut (Spicy Chickpeas)",
+        "src": "/assets/images/food/dishes/shor-nakhut/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Dopiaza",
+        "src": "/assets/images/food/dishes/dopiaza/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Qawardagh (Qurdagh)",
+        "src": "/assets/images/food/dishes/qawardagh/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Shola-e-Ghorbandi",
+        "src": "/assets/images/food/dishes/shola-e-ghorbandi/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Halwa",
+        "src": "/assets/images/food/sweets/halwa/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Halwa Sona",
+        "src": "/assets/images/food/sweets/halwa-sona/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Jalebi (Jelabi)",
+        "src": "/assets/images/food/sweets/jelabi/thumb.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Firni",
+        "src": "/assets/images/food/sweets/firni/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Sheer Birinj (Sheer Barinj)",
+        "src": "/assets/images/food/sweets/sheer-birinj/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Sheer Khorma",
+        "src": "/assets/images/food/sweets/sheer-khurma/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Gosh-e-Fil",
+        "src": "/assets/images/food/sweets/gosh-e-fil/hero-owner-20261121.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Sheer Pira",
+        "src": "/assets/images/food/sweets/sheer-pira/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Sheer Yakh",
+        "src": "/assets/images/food/sweets/sheer-yakh/sheer-e-yakh-owner-20261121.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Kulcha Cookie",
+        "src": "/assets/images/food/sweets/kulcha-cookie/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Dogh",
+        "src": "/assets/images/food/drinks/dogh/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Green Tea",
+        "src": "/assets/images/food/drinks/green-tea/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Saffron Tea",
+        "src": "/assets/images/food/drinks/saffron-tea/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Sheer Chai",
+        "src": "/assets/images/food/drinks/sheer-chai/thumb.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Shor Chai",
+        "src": "/assets/images/food/drinks/shor-chai-of-badakhshan/thumb.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Melons",
+        "src": "/assets/images/food/produce/balkh-melons/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Potatoes",
+        "src": "/assets/images/food/dishes/bamyan-potatoes/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Mulberries",
+        "src": "/assets/images/food/produce/mulberries/crops/gallery-02.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Watermelons",
+        "src": "/assets/images/food/produce/watermelons/market-sellers-720w.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Sugarcane",
+        "src": "/assets/images/food/produce/jalalabad-sugarcane/card.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Afghan Grapes",
+        "src": "/assets/images/food/produce/kandahar-grapes/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Pomegranates",
+        "src": "/assets/images/food/produce/kandahar-pomegranate/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Fresh Afghan Apples",
+        "src": "/assets/images/food/produce/wardak-apples/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Saffron",
+        "src": "/assets/images/food/dried-fruit/herat-saffron/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Almonds",
+        "src": "/assets/images/food/dried-fruit/balkh-almonds/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Dried Fruits",
+        "src": "/assets/images/food/dried-fruits/dried-fruits/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Raisins",
+        "src": "/assets/images/food/dried-fruit/herat-raisins/hero.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Walnuts",
+        "src": "/assets/images/food/dried-fruit/panjshir-walnuts/gallery-01.webp",
+        "loaded": false
+      },
+      {
+        "alt": "Pistachios",
+        "src": "/assets/images/food/dried-fruits/samangan-pistachios/pistachio-closeup-card.webp",
+        "loaded": false
+      },
+      {
+        "alt": "The Pine Nut Harvest of Paktia",
+        "src": "/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/hero.webp",
+        "loaded": false
+      }
+    ]
+  },
+  {
+    "airportLink": "http://127.0.0.1:3000/hubs/mazar-e-sharif-city/",
+    "missingIconStatus": 404
+  }
+]

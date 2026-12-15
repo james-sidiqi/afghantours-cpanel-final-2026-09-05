@@ -1,0 +1,144 @@
+[
+  {
+    "width": 390,
+    "cards": [
+      {
+        "name": "Aush",
+        "src": "/assets/images/food/dishes/ash/thumb.webp"
+      },
+      {
+        "name": "Bodana",
+        "src": "/assets/images/food/dishes/bodana/thumb.webp"
+      },
+      {
+        "name": "Qabeli Palaw",
+        "src": "/assets/images/food/dishes/kabuli-pulao/thumb.webp"
+      },
+      {
+        "name": "Chapli Kabob",
+        "src": "/assets/images/food/dishes/chapli-kabob/thumb.webp"
+      },
+      {
+        "name": "Grilled Trout by the Kunar River",
+        "src": "/assets/images/food/dishes/kunar-trout/thumb.webp"
+      },
+      {
+        "name": "Chicken Korma",
+        "src": "/assets/images/food/dishes/chiken-korma/thumb.webp"
+      },
+      {
+        "name": "Mantu",
+        "src": "/assets/images/food/dishes/mantu/thumb.webp"
+      },
+      {
+        "name": "Naan",
+        "src": "/assets/images/food/dishes/naan/thumb.webp"
+      },
+      {
+        "name": "Qurmay Qachaloo (Potato Curry)",
+        "src": "/assets/images/food/dishes/qurmay-qachaloo/thumb.webp"
+      },
+      {
+        "name": "Banjan Sia (Eggplant)",
+        "src": "/assets/images/food/dishes/banjan-sia/thumb.webp"
+      },
+      {
+        "name": "Shor Nakhut (Spicy Chickpeas)",
+        "src": "/assets/images/food/dishes/shor-nakhut/thumb.webp"
+      },
+      {
+        "name": "Dopiaza",
+        "src": "/assets/images/food/dishes/dopiaza/thumb.webp"
+      },
+      {
+        "name": "Afghan Kabob",
+        "src": "/assets/images/food/dishes/kabul-kabob/thumb.webp"
+      },
+      {
+        "name": "Rosh (Rosht)",
+        "src": "/assets/images/food/dishes/kandahari-rosh/thumb.webp"
+      },
+      {
+        "name": "Shor Chai",
+        "src": "/assets/images/food/drinks/shor-chai-of-badakhshan/thumb.webp"
+      }
+    ],
+    "airportCardClick": "published Mazar hub loaded",
+    "parsaIcon": "existing mosque SVG, HTTP 200",
+    "fullCup": true,
+    "originalMeal": true,
+    "overflow": false,
+    "jsErrors": []
+  },
+  {
+    "width": 768,
+    "cards": [
+      {
+        "name": "Aush",
+        "src": "/assets/images/food/dishes/ash/thumb.webp"
+      },
+      {
+        "name": "Bodana",
+        "src": "/assets/images/food/dishes/bodana/thumb.webp"
+      },
+      {
+        "name": "Qabeli Palaw",
+        "src": "/assets/images/food/dishes/kabuli-pulao/thumb.webp"
+      },
+      {
+        "name": "Chapli Kabob",
+        "src": "/assets/images/food/dishes/chapli-kabob/thumb.webp"
+      },
+      {
+        "name": "Grilled Trout by the Kunar River",
+        "src": "/assets/images/food/dishes/kunar-trout/thumb.webp"
+      },
+      {
+        "name": "Chicken Korma",
+        "src": "/assets/images/food/dishes/chiken-korma/thumb.webp"
+      },
+      {
+        "name": "Mantu",
+        "src": "/assets/images/food/dishes/mantu/thumb.webp"
+      },
+      {
+        "name": "Naan",
+        "src": "/assets/images/food/dishes/naan/thumb.webp"
+      },
+      {
+        "name": "Qurmay Qachaloo (Potato Curry)",
+        "src": "/assets/images/food/dishes/qurmay-qachaloo/thumb.webp"
+      },
+      {
+        "name": "Banjan Sia (Eggplant)",
+        "src": "/assets/images/food/dishes/banjan-sia/thumb.webp"
+      },
+      {
+        "name": "Shor Nakhut (Spicy Chickpeas)",
+        "src": "/assets/images/food/dishes/shor-nakhut/thumb.webp"
+      },
+      {
+        "name": "Dopiaza",
+        "src": "/assets/images/food/dishes/dopiaza/thumb.webp"
+      },
+      {
+        "name": "Afghan Kabob",
+        "src": "/assets/images/food/dishes/kabul-kabob/thumb.webp"
+      },
+      {
+        "name": "Rosh (Rosht)",
+        "src": "/assets/images/food/dishes/kandahari-rosh/thumb.webp"
+      },
+      {
+        "name": "Shor Chai",
+        "src": "/assets/images/food/drinks/shor-chai-of-badakhshan/thumb.webp"
+      }
+    ],
+    "airportCardClick": "published Mazar hub loaded",
+    "parsaIcon": "existing mosque SVG, HTTP 200",
+    "fullCup": true,
+    "originalMeal": true,
+    "overflow": false,
+    "jsErrors": []
+  }
+]
