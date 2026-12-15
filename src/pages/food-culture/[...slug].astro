@@ -727,7 +727,7 @@ const contactHref = buildInquiryHref({
   )}
 
   {!NO_RELATED_JOURNEYS.has(foodPath) && relatedTours.length > 0 && <TourCardGrid tours={relatedTours} title={`Journeys connected to ${title}`} intro={`These published AfghanTours journeys reference this food or cultural experience directly or through their itinerary planning.`} />}
-  <PageContactCard text="Have questions about Afghan cuisine or dietary requirements?" />
+  <PageContactCard href={contactHref} text="Have questions about Afghan cuisine or dietary requirements?" />
 
   <dialog id="food-gallery-dialog" class="food-dialog">
     <button type="button" class="food-dialog-close" aria-label="Close image">×</button>

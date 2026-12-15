@@ -2,7 +2,7 @@
 const { label = 'Related tours', featured = false } = Astro.props;
 ---
 <div class="horizontal-collection" data-horizontal-collection>
-  <div class="rail-controls" hidden={featured}><span>{label}</span><button type="button" data-rail-step="-1" aria-label={`Previous ${label}`}>←</button><button type="button" data-rail-step="1" aria-label={`Next ${label}`}>→</button></div>
+  {!featured && <div class="rail-controls"><span>{label}</span><button type="button" data-rail-step="-1" aria-label={`Previous ${label}`}>←</button><button type="button" data-rail-step="1" aria-label={`Next ${label}`}>→</button></div>}
   <div class="horizontal-rail" data-featured-track={featured || undefined} tabindex="0" role="region" aria-label={label}><slot /></div>
 </div>
 <script>

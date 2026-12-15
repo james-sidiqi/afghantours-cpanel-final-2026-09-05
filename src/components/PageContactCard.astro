@@ -1,10 +1,10 @@
 ---
-const { text = 'Our Kabul-based team is available to answer your questions and help you plan your journey through Afghanistan.' } = Astro.props;
+const { href = '/contact/', text = 'Our Kabul-based team is available to answer your questions and help you plan your journey through Afghanistan.' } = Astro.props;
 ---
 <aside class="page-contact" aria-label="Have Questions?">
   <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H7l-5 3 1-7a8 8 0 1 1 18-4Z"/><path d="M7 9h10M7 13h7"/></svg>
   <div><h2>Have Questions?</h2><p>{text}</p></div>
-  <a href="/contact/">Contact Us</a>
+  <a href={href}>Contact Us</a>
 </aside>
 <style>
 .page-contact{display:flex;align-items:center;gap:1.25rem;max-width:1120px;margin:2rem auto;padding:1.5rem;border-block:1px solid #d9d1c1;color:var(--at-green,#183128)}
