@@ -7,6 +7,7 @@
  */
 import { getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PolicyDocument from '../../components/PolicyDocument.astro';
 import { LEGAL_IDENTITY } from '../../lib/legal';
 
 const entry = await getEntry('legal', 'cancellation-refund-rescheduling');
@@ -23,7 +24,7 @@ const d = entry.data;
     <article class="content-card" data-policy-document data-hide-whatsapp>
       <p class="legal-doc__eyebrow">Policy</p>
       <h1>{d.title}</h1>
-      <Content />
+      <PolicyDocument entry={entry}><Content /></PolicyDocument>
     </article>
     <p class="legal-doc__identity" data-legal-identity>{LEGAL_IDENTITY}</p>
     <p class="legal-doc__related"><a href="/terms/">Terms</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/contact/">Contact</a></p>

@@ -2,6 +2,7 @@
 import editorial from "../data/editorialImages.json";
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getEntry } from 'astro:content';
+import PolicyDocument from '../components/PolicyDocument.astro';
 import { LEGAL_IDENTITY } from '../lib/legal';
 
 export function getStaticPaths() {
@@ -394,7 +395,7 @@ const trustItems = [
               <article class="content-card" data-legal-document={legalDocSlug} data-hide-whatsapp>
                 <p class="legal-doc__eyebrow">Policy</p>
                 <h1>{legalDoc.data.title}</h1>
-                <LegalDocContent />
+                <PolicyDocument entry={legalDoc}><LegalDocContent /></PolicyDocument>
               </article>
               <p class="legal-doc__related"><a href="/cancellation-refund-rescheduling/">Cancellation, Refund &amp; Rescheduling Policy</a> · <a href={Astro.params.slug === 'terms' ? '/privacy/' : '/terms/'}>{Astro.params.slug === 'terms' ? 'Privacy Policy' : 'Terms & Conditions'}</a> · <a href="/contact/">Contact</a></p>
             </section>

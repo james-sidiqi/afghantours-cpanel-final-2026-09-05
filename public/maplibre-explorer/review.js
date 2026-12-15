@@ -7,7 +7,8 @@ const country=[[60.35,29.25],[75.15,38.75]];
 const countryViewport=[[57.8,12],[77.7,53]];
 const params=new URLSearchParams(location.search), requested=params.get('scope'), mode=params.get('mode')==='experiences'?'experiences':'destinations';
 const activitySelect=Q('activity-select'), activityNote=Q('activity-note'), reference=Q('show-reference');
-const activityCatalog=window.afghanToursPlanningActivities||{};
+const experienceData=window.afghanToursExperiences||{points:[],inventory:[]};
+const activityCatalog=Object.fromEntries(experienceData.inventory.map(e=>[e.slug,e]));
 let nationalLabels=[], nationalRing=[], simplified=false;
 const roadsControl=Q('show-roads');
 const roadsId='main-roads';
@@ -26,24 +27,14 @@ function valid(id){return id==='country'||!!D.hubs[id]||id?.startsWith('province
 if(valid(requested))activeHub=requested;
 else if(requested){const hit=Object.entries(D.hubs).find(([id,h])=>id.toLowerCase()===requested.toLowerCase()||h.place.url?.split('/').filter(Boolean).at(-1)===requested.toLowerCase());if(hit)activeHub=hit[0];}
 const initialScope=activeHub;
-if(mode==='experiences'){Q('activity-nav').hidden=false;for(const [id,a] of Object.entries(activityCatalog))activitySelect.add(new Option(a.name,id));}
+const eMapped=slug=>experienceData.points.some(p=>p.subject===slug);
+if(mode==='experiences'){Q('activity-nav').hidden=false;for(const [id,a] of Object.entries(activityCatalog))activitySelect.add(new Option(a.name+(eMapped(id)?'':' — location pending'),id));}
 const isReference=p=>['airport','border'].includes(p.kind);
 byHub.value=activeHub;
 const regions=Object.values(D.regions), provinces=Object.values(D.provinces).sort((a,b)=>a.name.localeCompare(b.name)), hubs=Object.values(D.hubs).map(h=>h.place);
 const current=(search=false)=>{
  const ids=allowed(), showRef=search||reference.checked;
- if(mode==='experiences'&&activitySelect.value){
-  const entry=activityCatalog[activitySelect.value];
-  if(!entry)return [];
-  const found=hubs.filter(h=>entry.hubs.includes(h.id)&&(!ids||ids.includes(h.province)));
-  const rows=found.map(h=>({...h,id:'activity-'+activitySelect.value+'-'+h.id,kind:'activity-planning',name:entry.name+' from '+h.name,category:'Activity planning hub',description:'Planning hub, not a fixed venue. Confirm exact sites and access during trip planning.',url:'/activities/'+activitySelect.value+'/'}));
-  if(activitySelect.value==='skiing'){
-   const point=D.points.find(p=>p.id==='BMY-005');
-   if(point&&(!ids||ids.includes(point.province)))rows.push({...point,kind:'activity-site',name:'Skiing in the Koh-e Baba Range',category:'Skiing area'});
-  }
-  return rows;
- }
- if(mode==='experiences')return D.points.filter(p=>(p.kind==='experience'||p.category==='Cultural experience')&&(!ids||ids.includes(p.province)));
+ if(mode==='experiences')return experienceData.points.filter(p=>(!activitySelect.value||p.subject===activitySelect.value)&&(!ids||ids.includes(p.province)));
  if(type()==='country')return showRef?[...regions,...provinces,...hubs,...D.points.filter(p=>search||isReference(p))]:[...regions,...hubs];
  if(type()==='hub')return [D.hubs[activeHub].place,...D.hubs[activeHub].places.filter(p=>p.id!==activeHub&&(showRef||!isReference(p)))];
  const pts=[...hubs,...D.points].filter(p=>ids.includes(p.province)&&(showRef||!isReference(p)));
@@ -51,7 +42,7 @@ const current=(search=false)=>{
 };
 function setCategories(){
  category.replaceChildren(new Option('All categories',''));
- [...new Set(current(true).map(p=>p.category))].sort().forEach(s=>category.add(new Option(s,s)));
+ [...new Set(mode==='experiences'?experienceData.inventory.map(e=>e.category):current(true).map(p=>p.category))].sort().forEach(s=>category.add(new Option(s,s)));
 }
 function node(tag,cls,content){const n=document.createElement(tag);if(cls)n.className=cls;if(content)n.textContent=content;return n;}
 function showCards(){
@@ -59,6 +50,8 @@ function showCards(){
  filtered=current(Boolean(phrase||category.value)).filter(p=>(!category.value||p.category===category.value)&&(!phrase||[p.name,p.description,p.category,p.province&&D.provinces[p.province]?.name].some(t=>String(t||'').toLowerCase().includes(phrase))));
  // Promoting an exact search result makes its pin tappable even when
  // nearby places overlap at country zoom (e.g. Kunduz City and city farmlands).
+ const requestedPoint=params.get('place');
+ if(!selected&&requestedPoint&&filtered.some(p=>p.id===requestedPoint))selected=requestedPoint;
  const exact=phrase?filtered.findIndex(p=>p.name.toLowerCase()===phrase):-1;
  if(exact>=0){const [match]=filtered.splice(exact,1);filtered.unshift(match);selected=match.id;}
  else if(!filtered.some(p=>p.id===selected))selected=filtered[0]?.id??null;
@@ -278,7 +271,7 @@ reference.addEventListener('change',showCards);
 activitySelect.addEventListener('change',()=>{
  query.value='';selected=null;setCategories();showCards();
  const a=activityCatalog[activitySelect.value];
- activityNote.textContent=a?(a.hubs.length?'Pins show planning hubs, not exact activity sites.':'This activity has no fixed mapped site.'):'Pins show experiences with mapped locations.';
+ activityNote.textContent=a?(eMapped(activitySelect.value)?'Pins show reviewed sites or areas; confirm access during planning.':a.reason):'Pins show reviewed sites or areas. Experiences with locations pending remain in the selector and catalogs.';
  if(filtered.length===1)selectPlace(filtered[0].id,false,'focus');
 });
 Q('clear-explorer-filters').addEventListener('click',()=>{query.value='';category.value='';showCards();query.focus({preventScroll:true});});
