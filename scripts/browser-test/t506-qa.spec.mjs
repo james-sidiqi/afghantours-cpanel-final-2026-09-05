@@ -47,7 +47,7 @@ async function brokenImages(page) {
 
 test('map: published explorer scopes and tour days', async ({page}) => {
   const f=await explorer(page);await f.locator('#hub').selectOption('province-BMY');await expect(f.locator('#heading')).toContainText('Bamyan');
-  await f.locator('#hub').selectOption('region-central');await expect(f.locator('#scope')).toHaveText('Region');await f.locator('#hub').selectOption('KBLC');await expect(f.locator('#heading')).toContainText('Kabul');
+  await f.locator('#hub').selectOption('region-CENTRAL');await expect(f.locator('#scope')).toHaveText('Region');await f.locator('#hub').selectOption('KBLC');await expect(f.locator('#heading')).toContainText('Kabul');
   const root=await tourMap(page);await root.locator('[data-map-day="1"]').click();await expect(root.locator('.td-map-summary')).toContainText('Day 1');
 });
 

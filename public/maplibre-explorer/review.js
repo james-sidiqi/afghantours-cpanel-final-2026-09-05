@@ -26,6 +26,8 @@ const title=()=>type()==='country'?'Afghanistan':type()==='hub'?D.hubs[activeHub
 function valid(id){return id==='country'||!!D.hubs[id]||id?.startsWith('province-')&&!!D.provinces[id.slice(9)]||id?.startsWith('region-')&&!!D.regions[id.slice(7)];}
 if(valid(requested))activeHub=requested;
 else if(requested){const hit=Object.entries(D.hubs).find(([id,h])=>id.toLowerCase()===requested.toLowerCase()||h.place.url?.split('/').filter(Boolean).at(-1)===requested.toLowerCase());if(hit)activeHub=hit[0];}
+// A precise place link uses its reviewed province context so the national backdrop does not obscure the local base map.
+if(params.get('place')&&activeHub==='country'){const target=[...D.points,...experienceData.points].find(p=>p.id===params.get('place'));if(target?.province&&D.provinces[target.province])activeHub='province-'+target.province;}
 const initialScope=activeHub;
 const returnPath=params.get('from');
 if(returnPath?.startsWith('/')&&new URL(returnPath,location.origin).origin===location.origin){const back=document.createElement('a');back.href=returnPath;back.textContent='← Return to page';back.className='map-return';Q('activity-nav').before(back);}
@@ -70,7 +72,7 @@ function showCards(){
   if(p.url){const detail=node('a','place-link area-guide','Read guide ↗');detail.href=pageOrigin+p.url;detail.target='_blank';detail.rel='noopener';row.append(detail);}
  }else if(p.kind==='office'){
   const details=node('a','place-link outline-link','Office details ↗');details.href=pageOrigin+p.url;details.target='_blank';details.rel='noopener';row.append(details);
-  const directions=node('a','place-link area-guide','Get directions ↗');directions.href=p.directions;directions.target='_blank';directions.rel='noopener';row.append(directions);
+  const directions=node('button','place-link area-guide','View on AfghanTours Map');directions.type='button';directions.addEventListener('click',()=>selectPlace(p.id,true,'focus'));row.append(directions);
  }else if(p.url){
   const detail=node('a','place-link',(p.linkLabel||'View place')+' ↗');detail.href=pageOrigin+p.url;detail.target='_blank';detail.rel='noopener';row.append(detail);
  }
@@ -393,6 +395,6 @@ try{
   // The opaque backdrop sits above *all* basemap layers, so basemap labels,
   // roads, and mismatched border geometry cannot leak through at any zoom.
   map.addLayer({id:'national-backdrop',type:'background',layout:{visibility:type()==='country'?'visible':'none'},paint:{'background-color':'#182923','background-opacity':1}});
-  ready=true;statusBox.hidden=!simplified;if(simplified)statusBox.textContent='Simplified base map. Main roads and AfghanTours places are shown where available.';controls(true);addBoundaries();refreshMarkers();paint();frame();if(params.get('place'))selectPlace(params.get('place'),true,'focus');
+  ready=true;statusBox.hidden=!simplified;if(simplified)statusBox.textContent='Simplified base map. Main roads and AfghanTours places are shown where available.';controls(true);addBoundaries();refreshMarkers();paint();frame();if(params.get('place')){const target=filtered.find(p=>p.id===params.get('place'));selectPlace(params.get('place'),true,false);if(target&&target.kind!=='area')map.jumpTo({center:target.coords,zoom:Math.min(15,Math.max(6,Number(params.get('zoom'))||12))});}
  });
 }catch(e){appFallback();}

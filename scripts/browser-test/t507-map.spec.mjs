@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {explorer,tourMap} from './maplibre-helpers.mjs';
 test('desktop map keeps its photo panel inside the viewport at 820',async({page})=>{
- await page.setViewportSize({width:820,height:1100});const f=await explorer(page);const box=await f.locator('.discovery').boundingBox();expect(box).not.toBeNull();expect(box.x).toBeGreaterThan(400);expect(box.x+box.width).toBeLessThanOrEqual(821);
+ await page.setViewportSize({width:820,height:1100});const f=await explorer(page);const box=await f.locator('.discovery').boundingBox();expect(box).not.toBeNull();expect(box.x).toBeGreaterThanOrEqual(0);expect(box.width).toBeLessThanOrEqual(410);const canvas=await f.locator('.map-zone').boundingBox();expect(canvas.x).toBeGreaterThanOrEqual(box.x+box.width-2);expect(canvas.x+canvas.width).toBeLessThanOrEqual(821);
 });
 test('province mask uses the reviewed province layer',async({page})=>{
  const f=await explorer(page,'/destinations/bamyan/');await expect(f.locator('#hub')).toHaveValue('province-BMY');const iframe=page.frames().find(x=>x.url().includes('/maplibre-explorer/'));
@@ -9,7 +9,7 @@ test('province mask uses the reviewed province layer',async({page})=>{
  const filter=await iframe.evaluate(()=>map.getFilter('outside-scope'));expect(JSON.stringify(filter)).toContain('BMY');expect(await iframe.evaluate(()=>map.getPaintProperty('outside-scope','fill-opacity'))).toBeGreaterThan(.8);
 });
 test('region selection applies its province codes',async({page})=>{
- const f=await explorer(page,'/regions/central/');await expect(f.locator('#hub')).toHaveValue('region-central');expect(await f.locator('.card').count()).toBeGreaterThan(1);
+ const f=await explorer(page,'/regions/central/');await expect(f.locator('#hub')).toHaveValue('region-CENTRAL');expect(await f.locator('.card').count()).toBeGreaterThan(1);
  const iframe=page.frames().find(x=>x.url().includes('/maplibre-explorer/'));await iframe.waitForFunction(()=>typeof map!=='undefined'&&map.getLayer('outside-scope'));const filter=await iframe.evaluate(()=>map.getFilter('outside-scope'));expect(JSON.stringify(filter)).toContain('BMY');
 });
 test('hub cards and markers select the same published attraction',async({page})=>{

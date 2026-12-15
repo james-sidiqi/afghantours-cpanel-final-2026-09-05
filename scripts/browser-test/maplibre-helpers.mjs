@@ -8,6 +8,6 @@ export async function explorer(page,path='/destinations/'){
 export async function tourMap(page){
  await page.goto('/tours/weekend-in-kabul/',{waitUntil:'domcontentloaded'});
  const root=page.locator('[data-maplibre-itinerary]').first();
- await expect(root.locator('.td-pin').first()).toBeVisible({timeout:30000});
+ await expect(root.locator('.td-map-pin').first()).toBeVisible({timeout:30000});
  return root;
 }
