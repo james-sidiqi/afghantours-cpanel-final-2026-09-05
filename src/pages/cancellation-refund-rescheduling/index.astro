@@ -21,11 +21,13 @@ const d = entry.data;
 
 <BaseLayout title={`${d.title} | AfghanTours`} description={d.description}>
   <main class="legal-doc">
+    <PolicyDocument entry={entry}>
     <article class="content-card" data-policy-document data-hide-whatsapp>
       <p class="legal-doc__eyebrow">Policy</p>
       <h1>{d.title}</h1>
-      <PolicyDocument entry={entry}><Content /></PolicyDocument>
+      <Content />
     </article>
+    </PolicyDocument>
     <p class="legal-doc__identity" data-legal-identity>{LEGAL_IDENTITY}</p>
     <p class="legal-doc__related"><a href="/terms/">Terms</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/contact/">Contact</a></p>
   </main>

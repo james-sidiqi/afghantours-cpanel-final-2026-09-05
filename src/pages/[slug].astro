@@ -392,11 +392,13 @@ const trustItems = [
         <>
           {legalDocLive && LegalDocContent ? (
             <section class="legal-doc legal-doc--embedded">
+              <PolicyDocument entry={legalDoc}>
               <article class="content-card" data-legal-document={legalDocSlug} data-hide-whatsapp>
                 <p class="legal-doc__eyebrow">Policy</p>
                 <h1>{legalDoc.data.title}</h1>
-                <PolicyDocument entry={legalDoc}><LegalDocContent /></PolicyDocument>
+                <LegalDocContent />
               </article>
+              </PolicyDocument>
               <p class="legal-doc__related"><a href="/cancellation-refund-rescheduling/">Cancellation, Refund &amp; Rescheduling Policy</a> · <a href={Astro.params.slug === 'terms' ? '/privacy/' : '/terms/'}>{Astro.params.slug === 'terms' ? 'Privacy Policy' : 'Terms & Conditions'}</a> · <a href="/contact/">Contact</a></p>
             </section>
           ) : (
