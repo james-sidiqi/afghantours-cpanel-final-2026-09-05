@@ -1,0 +1,5 @@
+{
+  "src/pages/[slug].astro": true,
+  "src/layouts/Header.astro": true,
+  "src/layouts/Footer.astro": true
+}

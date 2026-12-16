@@ -1,0 +1,14 @@
+{
+  "same_key_post_count": 2,
+  "reference": "AT-2026-00004",
+  "original_records_after_retry": 1,
+  "complete_plan_preserved": true,
+  "optional_month_rooms_accepted": true,
+  "quote_only_selection_accepted": true,
+  "changed_payload_same_key_status": 409,
+  "new_attempt_new_reference": true,
+  "existing_desk_reader": "atb_load_inquiries: same intact record",
+  "authenticated_desk_open_and_draft_save": "UNVERIFIED: actual entry requires isolated MySQL/InnoDB and existing staff/MFA; no pilot substitution",
+  "mail_sent": false,
+  "original_inquiry_unchanged_by_read_and_conflict": true
+}

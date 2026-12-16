@@ -1,0 +1,29 @@
+---
+const { name, title, items } = Astro.props;
+---
+<div class="pick-group" data-pick-group={name}>
+  <h3 id={`picks-${name}`}>{title} <small data-count={name}></small></h3>
+  <div class="pick-rail" role="region" aria-labelledby={`picks-${name}`} tabindex="0">
+    {items.map((item) => <article class="pick-card" data-choice-row data-provinces={item.provinces.join(' ')} style={`--pick-color:${item.color}`}>
+      {item.image && !item.image.includes('/placeholders/') ? <img src={item.image} alt={item.label} width="360" height="270" loading="lazy" decoding="async" /> : <p class="photo-pending">Photograph to confirm</p>}
+      <div class="pick-copy"><small>{item.category}</small><h4>{item.label}</h4>
+        <input type="checkbox" name={name} value={item.id} data-label={item.label} hidden tabindex="-1" />
+        <button type="button" data-pick aria-pressed="false" aria-label={`Add ${item.label}`}>Add <span class="sr-only">{item.label}</span></button>
+      </div>
+    </article>)}
+  </div>
+  <p data-empty={name} hidden>No matches in these provinces. Try another province or keep your current picks.</p>
+</div>
+<style>
+.pick-group { min-width:0; margin-block:1.25rem; }
+h3 { font:700 1.3rem/1.3 var(--font-display,Georgia,serif); margin:0 0 .75rem; } h3 small { font:400 .85rem system-ui; }
+.pick-rail { display:flex; gap:.8rem; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; padding:.15rem .15rem .8rem; }
+.pick-card { flex:0 0 min(230px,78vw); scroll-snap-align:start; border:1px solid #ded1ba; border-top:4px solid var(--pick-color); border-radius:10px; overflow:hidden; background:#fffdf8; display:flex; flex-direction:column; }
+.pick-card>img { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; display:block; }
+.pick-copy { padding:.75rem; display:flex; flex-direction:column; flex:1; gap:.5rem; } h4 { margin:0; font:700 1.05rem/1.3 var(--font-display,Georgia,serif); } small { color:var(--pick-color); font-size:.75rem; }
+button { margin-top:auto; background:var(--pick-color); color:white; border:0; border-radius:6px; min-height:44px; padding:.6rem; font:700 .9rem system-ui; cursor:pointer; }
+button[aria-pressed=true] { outline:2px solid var(--pick-color); outline-offset:2px; }
+button:focus-visible,.pick-rail:focus-visible { outline:3px solid #896635; outline-offset:3px; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); }
+.photo-pending { padding:1rem; margin:0; background:#ece4d4; } [hidden] { display:none!important; }
+</style>

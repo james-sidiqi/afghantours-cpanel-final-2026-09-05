@@ -1,0 +1,55 @@
+[
+  {
+    "width": 320,
+    "photoRows": 3,
+    "horizontalSwipe": true,
+    "selectionPersists": true,
+    "summaryRemoval": true,
+    "keyboardAddRemove": true,
+    "publicPrices": "off",
+    "overflow": false,
+    "jsErrors": []
+  },
+  {
+    "allCatalogPhotosDecoded": 123
+  },
+  {
+    "browserLostResponseRetry": true,
+    "reference": "AT-2026-00007",
+    "oneStoredInquiry": true,
+    "quoteOnlyWishlistSubmitted": true
+  },
+  {
+    "width": 390,
+    "photoRows": 3,
+    "horizontalSwipe": true,
+    "selectionPersists": true,
+    "summaryRemoval": true,
+    "keyboardAddRemove": true,
+    "publicPrices": "off",
+    "overflow": false,
+    "jsErrors": []
+  },
+  {
+    "width": 768,
+    "photoRows": 3,
+    "horizontalSwipe": true,
+    "selectionPersists": true,
+    "summaryRemoval": true,
+    "keyboardAddRemove": true,
+    "publicPrices": "off",
+    "overflow": false,
+    "jsErrors": []
+  },
+  {
+    "width": 1440,
+    "photoRows": 3,
+    "horizontalSwipe": true,
+    "selectionPersists": true,
+    "summaryRemoval": true,
+    "keyboardAddRemove": true,
+    "publicPrices": "off",
+    "overflow": false,
+    "jsErrors": []
+  }
+]

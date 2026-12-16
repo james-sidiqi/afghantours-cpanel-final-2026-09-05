@@ -117,11 +117,22 @@ function aim_store_new(array $record, string $ipHash = ''): array {
     $cfg = aim_cfg();
     $now = aim_now();
     return atb_with_lock(static function () use ($record, $cfg, $now, $ipHash) {
+        // Builder attempt keys live in the existing inquiry record, under its existing lock.
+        // Scan every retained row so retries do not expire with the legacy fingerprint window.
+        $attempt=$record['submission_key']??null;
+        if($attempt!==null){
+            if(!is_string($attempt)||!preg_match('/^[a-f0-9-]{36}$/D',$attempt)||!is_string($record['submission_digest']??null))throw new InvalidArgumentException('Invalid request key.');
+            $path=aim_inquiries_path();$handle=is_file($path)?fopen($path,'rb'):false;
+            if($handle){try{while(($line=fgets($handle))!==false){$row=json_decode($line,true);if(is_array($row)&&($row['submission_key']??null)===$attempt){
+                if(!hash_equals((string)($row['submission_digest']??''),$record['submission_digest']))throw new DomainException('Submission key conflict',409);
+                return ['record'=>$row,'duplicate'=>true,'rate_limited'=>false];
+            }}}finally{fclose($handle);}}
+        }
         $fp = aim_fingerprint($record);
         $recent = aim_recent_rows();
         $cutDup = $now->modify('-' . (int)$cfg['dedupe_minutes'] . ' minutes')->format(DATE_ATOM);
         foreach (array_reverse($recent) as $r) {
-            if (($r['fingerprint'] ?? '') === $fp && (string)($r['received_at'] ?? '') >= $cutDup) return ['record' => $r, 'duplicate' => true, 'rate_limited' => false];
+            if ($attempt===null && ($r['fingerprint'] ?? '') === $fp && (string)($r['received_at'] ?? '') >= $cutDup) return ['record' => $r, 'duplicate' => true, 'rate_limited' => false];
         }
         if ($ipHash !== '') {
             $cutRate = $now->modify('-' . (int)$cfg['rate_limit']['window_minutes'] . ' minutes')->format(DATE_ATOM);
@@ -140,9 +151,10 @@ function aim_store_new(array $record, string $ipHash = ''): array {
         atb_write_json_atomic($seqPath, $seq);
         $ref = sprintf('AT-%s-%05d', $year, $n);
         $kind = aim_route($record);
+        $byotMailOff=($record['flow']??'')==='custom'&&($record['entity_slug']??'')==='build-my-tour';
         $rec = ['id' => $ref, 'reference' => $ref, 'received_at' => $now->format(DATE_ATOM), 'status' => 'new', 'route' => $kind,
             'assigned_to' => (string)$cfg['default_owner'], 'fingerprint' => $fp, 'ip_hash' => $ipHash,
-            'notification' => ['status' => 'pending', 'attempts' => 0], 'ack' => ['status' => aim_valid_email((string)($record['email'] ?? '')) && $cfg['ack_enabled'] ? 'pending' : 'not_applicable', 'attempts' => 0],
+            'notification' => ['status' => $byotMailOff ? 'not_applicable' : 'pending', 'attempts' => 0], 'ack' => ['status' => !$byotMailOff && aim_valid_email((string)($record['email'] ?? '')) && $cfg['ack_enabled'] ? 'pending' : 'not_applicable', 'attempts' => 0],
             'history' => [['at' => $now->format(DATE_ATOM), 'by' => 'system', 'action' => 'assigned', 'to' => (string)$cfg['default_owner']]]] + $record;
         if (!atb_append_jsonl(aim_inquiries_path(), $rec)) throw new RuntimeException('Inquiry store write failed');
         return ['record' => $rec, 'duplicate' => false, 'rate_limited' => false];
