@@ -33,8 +33,8 @@ const tiers = ['Budget','Standard','Premium','Luxury'];
           <div class="fields">
             <label>Transport<select name="transport" required><option value="" disabled selected>Choose a tier</option>{tiers.map(x=><option value={x.toLowerCase()}>{x}</option>)}</select></label>
             <label>Accommodation<select name="accommodation" required><option value="" disabled selected>Choose a tier</option>{tiers.map(x=><option value={x.toLowerCase()}>{x}</option>)}</select></label>
-            <label>Open to domestic flights?<select name="flights"><option value="no">No, travel by road</option><option value="yes">Yes, where useful</option></select></label>
-            <label>Meals<select name="meals"><option value="breakfast">Breakfast included</option><option value="all-inclusive">All meals, snacks &amp; refreshments</option></select></label>
+            <label>Open to domestic flights?<select name="flights"><option value="no">Road only</option><option value="yes">Yes, where useful</option></select></label>
+            <label>Meals<select name="meals"><option value="breakfast">Breakfast included</option><option value="all-inclusive">All-inclusive</option></select></label>
           </div>
           <p class="muted">Breakfast is always included. The upgrade adds all meals, snacks and refreshments.</p>
         </section>
