@@ -1,0 +1,48 @@
+[
+  {
+    "width": 320,
+    "values": [
+      "no",
+      "all-inclusive"
+    ],
+    "metrics": [
+      {
+        "label": "Road only",
+        "width": 252,
+        "text": 78.816162109375,
+        "available": 214.39999999999998
+      },
+      {
+        "label": "All-inclusive",
+        "width": 252,
+        "text": 96.3521728515625,
+        "available": 214.39999999999998
+      }
+    ],
+    "explanationPreserved": true,
+    "overflow": false
+  },
+  {
+    "width": 390,
+    "values": [
+      "no",
+      "all-inclusive"
+    ],
+    "metrics": [
+      {
+        "label": "Road only",
+        "width": 154,
+        "text": 78.816162109375,
+        "available": 116.39999999999998
+      },
+      {
+        "label": "All-inclusive",
+        "width": 154,
+        "text": 96.3521728515625,
+        "available": 116.39999999999998
+      }
+    ],
+    "explanationPreserved": true,
+    "overflow": false
+  }
+]

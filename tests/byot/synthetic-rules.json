@@ -1,0 +1,202 @@
+{
+  "synthetic_only": true,
+  "validity_confirmed": true,
+  "source": "Synthetic test fixture",
+  "skiers_per_specialist": 5,
+  "items": {
+    "ACT-SKI": {
+      "type": "ski",
+      "equipment": {
+        "low": 11400,
+        "high": 11400,
+        "source": "SYNTHETIC TEST VALUE"
+      },
+      "specialist": {
+        "low": 12700,
+        "high": 12700,
+        "source": "SYNTHETIC TEST VALUE"
+      },
+      "province": "BMY"
+    },
+    "ACT-CYC": {
+      "type": "cycling",
+      "rental": {
+        "low": 14000,
+        "high": 21900,
+        "source": "SYNTHETIC TEST VALUE"
+      }
+    },
+    "ACT-HIK": {
+      "type": "included"
+    },
+    "ACT-SHP": {
+      "type": "included"
+    },
+    "ACT-SGT": {
+      "type": "included"
+    },
+    "ACT-BRD": {
+      "type": "specialist_optional",
+      "specialist": {
+        "low": 15300,
+        "high": 15300,
+        "source": "SYNTHETIC TEST VALUE"
+      }
+    },
+    "ACT-FSH": {
+      "type": "specialist_optional",
+      "specialist": {
+        "low": 16600,
+        "high": 16600,
+        "source": "SYNTHETIC TEST VALUE"
+      }
+    },
+    "ACT-HRS": {
+      "type": "horse",
+      "half": {
+        "low": 17900,
+        "high": 17900,
+        "source": "SYNTHETIC TEST VALUE"
+      },
+      "full": {
+        "low": 19200,
+        "high": 19200,
+        "source": "SYNTHETIC TEST VALUE"
+      }
+    },
+    "ACT-TRK": {
+      "type": "trek",
+      "fixer": {
+        "low": 20500,
+        "high": 20500,
+        "source": "SYNTHETIC TEST VALUE"
+      },
+      "lodging": {
+        "low": 21800,
+        "high": 21800,
+        "source": "SYNTHETIC TEST VALUE"
+      },
+      "pass": {
+        "low": 23100,
+        "high": 23100,
+        "source": "SYNTHETIC TEST VALUE",
+        "fixed_sell_usd_cents": 1234
+      }
+    },
+    "cultural:buzkashi": {
+      "type": "admission",
+      "basic": {
+        "low": 24400,
+        "high": 24400,
+        "source": "SYNTHETIC TEST VALUE"
+      },
+      "better": {
+        "low": 25700,
+        "high": 25700,
+        "source": "SYNTHETIC TEST VALUE"
+      }
+    },
+    "cultural:pahlawani": {
+      "type": "admission",
+      "basic": {
+        "low": 27000,
+        "high": 27000,
+        "source": "SYNTHETIC TEST VALUE"
+      },
+      "better": {
+        "low": 28300,
+        "high": 28300,
+        "source": "SYNTHETIC TEST VALUE"
+      }
+    },
+    "cultural:gudiparan-bazi": {
+      "type": "kite",
+      "kite": {
+        "low": 29600,
+        "high": 29600,
+        "source": "SYNTHETIC TEST VALUE"
+      },
+      "expert": {
+        "low": 30900,
+        "high": 30900,
+        "source": "SYNTHETIC TEST VALUE"
+      }
+    },
+    "cultural:glassblowers-of-herat": {
+      "type": "per_participant",
+      "session": {
+        "low": 32200,
+        "high": 32200,
+        "source": "SYNTHETIC TEST VALUE"
+      }
+    },
+    "cultural:istalif-pottery": {
+      "type": "pottery",
+      "session": {
+        "low": 33500,
+        "high": 33500,
+        "source": "SYNTHETIC TEST VALUE"
+      }
+    },
+    "cultural:afghan-carpets": {
+      "type": "shop"
+    },
+    "cultural:custom-afghan-clothing": {
+      "type": "shop"
+    },
+    "unbound:mir-zaman-box-camera": {
+      "type": "per_participant",
+      "session": {
+        "low": 34800,
+        "high": 34800,
+        "source": "SYNTHETIC TEST VALUE"
+      },
+      "binding_status": "No active PR69 catalog entry; private costing rule only"
+    },
+    "CUL-JAL-ADK": {
+      "type": "culinary"
+    },
+    "cultural:afghan-weddings": {
+      "type": "quote_only"
+    },
+    "CUL-HRT-ARG": {
+      "type": "culinary"
+    },
+    "CUL-KBL-AZZ": {
+      "type": "culinary"
+    },
+    "CUL-BMY-QRT": {
+      "type": "culinary"
+    },
+    "CUL-KBL-DOG": {
+      "type": "culinary"
+    },
+    "cultural:eid-qurban-animal-markets": {
+      "type": "quote_only"
+    },
+    "cultural:kaftar-bazi": {
+      "type": "quote_only"
+    },
+    "cultural:kuchi-nomads": {
+      "type": "quote_only"
+    },
+    "CUL-JAL-KTR": {
+      "type": "culinary"
+    },
+    "CUL-MZR-MAN": {
+      "type": "culinary"
+    },
+    "CUL-HRT-SIC": {
+      "type": "culinary"
+    },
+    "cultural:sarasiab-village": {
+      "type": "quote_only"
+    },
+    "CUL-KBL-SPO": {
+      "type": "culinary"
+    },
+    "CUL-KBL-CHA": {
+      "type": "culinary"
+    }
+  }
+}

@@ -276,6 +276,22 @@ $notes = clamp_field(first_nonempty('notes', 'message'), MAX_NOTES);
 $country = clamp_field(field('country'), 80);
 $interest = clamp_field(field('interest'), MAX_FIELD);
 
+// Build My Tour extends the existing intake; other forms retain their current contract.
+$isByot=$flow==='custom'&&$entitySlug==='build-my-tour';
+$byotPlan=null;$submissionKey='';
+if(field('byot_plan')!==''){
+    try{
+        if($flow!=='custom'||$entitySlug!=='build-my-tour')throw new InvalidArgumentException('Invalid builder request.');
+        require_once __DIR__.'/booking/lib/byot-plan.php';
+        $submissionKey=field('submission_key');
+        if(!preg_match('/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/D',$submissionKey))throw new InvalidArgumentException('Refresh this request before sending.');
+        $byotPlan=byot_plan_validate(field('byot_plan'));
+        $notes=byot_plan_notes($byotPlan,clamp_field(field('message'),800));
+        $travelers=$byotPlan['adults'].' adult(s), '.$byotPlan['children'].' child(ren)';
+        $preferredDates=$byotPlan['month'];$availableTime=$byotPlan['days'].' day(s)';$transport=$byotPlan['transport'];$accommodation=$byotPlan['accommodation'];
+    }catch(Throwable $e){respond_json(422,['ok'=>false,'message'=>'Please review your trip selections and try again.']);}
+}
+
 // Booking fields (spec Part 7). All optional; existing fields above are unchanged.
 $departureId = clamp_field(field('departure_id'), 60);
 $departureStart = clamp_field(field('departure_start'), 10);
@@ -579,6 +595,11 @@ $inquiryRecord = [
     'counts_toward_capacity' => false,
 ];
 
+if($byotPlan!==null){
+    $inquiryRecord['byot_plan']=$byotPlan;$inquiryRecord['submission_key']=$submissionKey;
+    $inquiryRecord['submission_digest']=hash('sha256',json_encode([$byotPlan,$name,strtolower($email),clamp_field(field('message'),800)],JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR));
+}
+
 if ($dryRunRequested) {
     respond_json(200, [
         'ok' => true,
@@ -618,11 +639,15 @@ if ($mailLibOk) {
     try {
         $ipHash = hash('sha256', (string)($_SERVER['REMOTE_ADDR'] ?? '') . '|afghantours-rl');
         $stored = aim_store_new($inquiryRecord, $ipHash);
+    } catch (DomainException $e) {
+        if($e->getCode()===409)respond_json(409,['ok'=>false,'message'=>'This request key was already used for different details. Start a new inquiry.']);
+        $stored=null;
     } catch (Throwable $e) {
         error_log('[afghantours inquiry] store failed: ' . $e->getMessage());
         $stored = null;
     }
 }
+if($isByot&&($stored===null||(($stored['record']??null)===null&&!($stored['rate_limited']??false))))respond_json(503,['ok'=>false,'message'=>'We could not confirm a stored request. Your picks are safe to retry.']);
 if ($stored !== null && $stored['rate_limited']) {
     $msg = 'Too many requests were sent from your connection in a short time. Please wait a few minutes, or contact us on WhatsApp +93 780 123 456.';
     if (wants_json()) {
@@ -634,7 +659,7 @@ if ($stored !== null && $stored['rate_limited']) {
 $reference = null;
 if ($stored !== null && $stored['record'] !== null) {
     $reference = (string)$stored['record']['id'];
-    if (!$stored['duplicate']) {
+    if (!$stored['duplicate'] && !$isByot) {
         // 2) Internal notification (To primary, leadership per private config, Reply-To visitor), then 3) ack — both status-tracked.
         // A failure leaves the record flagged for the cron retry queue and the /manage/ failure view; nothing is discarded.
         aim_deliver($reference, $body . "\n\nAdmin reference: " . $reference, $subject);

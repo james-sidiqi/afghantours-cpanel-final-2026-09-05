@@ -1,28 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { parseCSV, isActive } from '../../lib/csv';
-import locationsCsv from '../../../data/locations.csv?raw';
-import attractionsCsv from '../../../data/attractions_master.csv?raw';
-import activitiesCsv from '../../../data/activities.csv?raw';
-import activityHubsCsv from '../../../data/activity_hubs.csv?raw';
-const locations = parseCSV(locationsCsv).filter(x => isActive(x.is_active));
-const provinces = locations.filter(x => x.type === 'province').sort((a,b)=>a.name.localeCompare(b.name));
-const provinceCodes = new Set(provinces.map(x=>x.location_code));
-const bySlug = new Map(locations.map(x=>[x.slug,x]));
-const byCode = new Map(locations.map(x=>[x.location_code,x]));
-function provinceFor(slug: string) {
-  let row = bySlug.get(slug);
-  const seen = new Set<string>();
-  while (row && !seen.has(row.location_code)) {
-    if (provinceCodes.has(row.location_code)) return row.location_code;
-    seen.add(row.location_code);
-    row = byCode.get(row.parent_code);
-  }
-  return '';
-}
-const links = parseCSV(activityHubsCsv).filter(x=>isActive(x.is_active));
-const places = parseCSV(attractionsCsv).filter(x=>isActive(x.is_active) && x.attraction_code && x.name && provinceCodes.has(x.province_code)).sort((a,b)=>a.name.localeCompare(b.name));
-const activities = parseCSV(activitiesCsv).filter(x=>isActive(x.is_active) && x.activity_code && x.name).sort((a,b)=>a.name.localeCompare(b.name));
+import PickRow from '../../components/byot/PickRow.astro';
+import { byotCatalog } from '../../lib/byot-catalog';
+const { provinces,pickRows } = await byotCatalog();
 const tiers = ['Budget','Standard','Premium','Luxury'];
 ---
 <BaseLayout title="Build My Tour | AfghanTours" description="Tell us how you want to travel. Our Kabul team will build your itinerary and confirm the price.">
@@ -53,9 +33,10 @@ const tiers = ['Budget','Standard','Premium','Luxury'];
           <div class="fields">
             <label>Transport<select name="transport" required><option value="" disabled selected>Choose a tier</option>{tiers.map(x=><option value={x.toLowerCase()}>{x}</option>)}</select></label>
             <label>Accommodation<select name="accommodation" required><option value="" disabled selected>Choose a tier</option>{tiers.map(x=><option value={x.toLowerCase()}>{x}</option>)}</select></label>
-            <label>Open to domestic flights?<select name="flights"><option value="no">No, travel by road</option><option value="yes">Yes, where useful</option></select></label>
-            <label>Meals<select name="meals"><option value="breakfast">Breakfast included</option><option value="all-inclusive">All meals, snacks &amp; refreshments</option></select></label>
+            <label>Domestic Flights<select name="flights"><option value="no">Road only</option><option value="yes">Yes, where useful</option></select></label>
+            <label>Meals<select name="meals"><option value="breakfast">Breakfast included</option><option value="all-inclusive">All-inclusive</option></select></label>
           </div>
+          <p class="muted">Breakfast is always included. The upgrade adds all meals, snacks and refreshments.</p>
         </section>
         <section>
           <p class="kicker">03 · TRIP WISHLIST</p>
@@ -64,14 +45,10 @@ const tiers = ['Budget','Standard','Premium','Luxury'];
           <details><summary>Provinces <span data-count="provinces"></span></summary><div class="choices">
             {provinces.map(p=><label><input type="checkbox" name="provinces" value={p.location_code} data-label={p.name}/>{p.name}</label>)}
           </div></details>
-          <details><summary>Attractions <span data-count="attractions"></span></summary><div class="choices">
-            {places.map(p=><label data-provinces={p.province_code}><input type="checkbox" name="attractions" value={p.attraction_code} data-label={p.name}/>{p.name}</label>)}
-            <p data-empty="attractions" hidden>No matches in these provinces.</p>
-          </div></details>
-          <details><summary>Activities <span data-count="activities"></span></summary><div class="choices">
-            {activities.map(a=><label data-provinces={[...new Set(links.filter(l=>l.activity_slug===a.slug).map(l=>provinceFor(l.hub_slug)).filter(Boolean))].join(' ')}><input type="checkbox" name="activities" value={a.activity_code} data-label={a.name}/>{a.name}</label>)}
-            <p data-empty="activities" hidden>No matches in these provinces.</p>
-          </div></details>
+          <PickRow name="attractions" title="Attractions" items={pickRows.attractions} />
+          <PickRow name="activities" title="Activities" items={pickRows.activities} />
+          <PickRow name="experiences" title="Experiences" items={pickRows.experiences} />
+          <div class="your-picks"><h3>Your picks</h3><p data-picks-empty>No picks yet. You can submit without choosing any.</p><ul data-picked-list aria-label="Your selected highlights"></ul></div>
           <p class="muted" data-choice-status role="status"></p>
         </section>
         <aside class="estimate">
@@ -105,14 +82,15 @@ const tiers = ['Budget','Standard','Premium','Luxury'];
   h1{font-size:clamp(2.25rem,6vw,4rem)}h2{font-size:clamp(1.25rem,3vw,1.75rem)}
   p{margin:0 0 .65rem}.kicker{font-size:.72rem;font-weight:750;letter-spacing:.13em;color:#6f4f23}
   a{color:#284d35;text-decoration:underline;text-underline-offset:3px}
-  form{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:1rem;align-items:start}
+  form{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;align-items:start}
   section,.estimate{background:#fcf9f1;border:1px solid #ded1ba;border-radius:12px;padding:clamp(1rem,3vw,1.4rem);grid-column:1}
-  .estimate{grid-column:2;grid-row:1 / span 3;position:sticky;top:6rem}
+  .estimate{grid-column:1;position:static}
   .amount{font-size:1.45rem;font-weight:750}.muted,small{color:#536052;font-size:.88rem}
   .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
   .fields label,.notes{display:grid;gap:.25rem;font-weight:650;min-width:0}
   input:not([type=checkbox]),select,textarea{box-sizing:border-box;min-height:44px;min-width:0;max-width:100%;width:100%;padding:.55rem;border:1px solid #b4a888;border-radius:6px;background:#fff;font:inherit;color:inherit}
   .notes{margin:1rem 0}.choices{max-height:13rem;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem .75rem}
+  .fields select[name="flights"],.fields select[name="meals"]{height:44px;align-self:end}
   .choices label{display:flex;align-items:center;gap:.4rem;min-height:36px;font-size:.89rem}
   .choices input{accent-color:#284d35;width:18px;height:18px;flex:none}
   details{border-top:1px solid #e4d9c6;padding:.4rem 0}summary{padding:.5rem 0;min-height:40px;font-weight:750;cursor:pointer}
@@ -120,6 +98,7 @@ const tiers = ['Budget','Standard','Premium','Luxury'];
   button{min-height:48px;padding:.65rem 1rem;margin-bottom:.5rem;border-radius:7px;background:#244636;color:white;font:inherit;font-weight:750;border:0}
   button:disabled{opacity:.6}
   :where(a,input,select,textarea,summary,button):focus-visible{outline:3px solid #896635;outline-offset:2px}
+  .your-picks{border-top:1px solid #ded1ba;padding-top:1rem}.your-picks ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.5rem}.your-picks button{min-height:44px;font-size:.88rem;margin:0}.columns,form,section{min-width:0}
   [hidden]{display:none!important}
   @media(max-width:740px){form{display:grid;grid-template-columns:minmax(0,1fr)}.estimate{position:static;grid-column:1;grid-row:auto}}
   @media(max-width:365px){.fields,.choices{grid-template-columns:minmax(0,1fr)}button{width:100%}}
