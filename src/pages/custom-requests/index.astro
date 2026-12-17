@@ -21,6 +21,7 @@ const tiers = ['Budget','Standard','Premium','Luxury'];
           <h2>How long are you traveling?</h2>
           <div class="fields">
             <label>Trip length (days)<input name="days" type="number" value="5" min="1" max="60" required inputmode="numeric" /></label>
+            <label>Preferred dates <small>Optional</small><input name="preferred_dates" type="text" maxlength="500" placeholder="e.g. early June, or dates flexible" /></label>
             <label>Travel month <small>Optional</small><input name="month" type="month" /></label>
             <label>Adults<input name="adults" type="number" value="2" min="1" max="30" required inputmode="numeric" /></label>
             <label>Children<input name="children" type="number" value="0" min="0" max="30" required inputmode="numeric" /></label>
