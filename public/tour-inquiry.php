@@ -288,7 +288,7 @@ if(field('byot_plan')!==''){
         $byotPlan=byot_plan_validate(field('byot_plan'));
         $notes=byot_plan_notes($byotPlan,clamp_field(field('message'),800));
         $travelers=$byotPlan['adults'].' adult(s), '.$byotPlan['children'].' child(ren)';
-        $preferredDates=$byotPlan['month'];$availableTime=$byotPlan['days'].' day(s)';$transport=$byotPlan['transport'];$accommodation=$byotPlan['accommodation'];
+        $preferredDates=$byotPlan['preferred_dates']??$byotPlan['preferred_start']??$byotPlan['month'];$availableTime=$byotPlan['days'].' day(s)';$transport=$byotPlan['transport'];$accommodation=$byotPlan['accommodation'];
     }catch(Throwable $e){respond_json(422,['ok'=>false,'message'=>'Please review your trip selections and try again.']);}
 }
 
@@ -596,7 +596,7 @@ $inquiryRecord = [
 ];
 
 if($byotPlan!==null){
-    $inquiryRecord['byot_plan']=$byotPlan;$inquiryRecord['submission_key']=$submissionKey;
+    $inquiryRecord['byot_plan']=$byotPlan;$inquiryRecord['byot_selection']=byot_selection_snapshot($byotPlan);$inquiryRecord['submission_key']=$submissionKey;
     $inquiryRecord['submission_digest']=hash('sha256',json_encode([$byotPlan,$name,strtolower($email),clamp_field(field('message'),800)],JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR));
 }
 

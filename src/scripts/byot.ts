@@ -10,7 +10,7 @@ function setup(root:HTMLElement,form:HTMLFormElement){
  const submit=form.querySelector<HTMLButtonElement>('button[type=submit]')!;
  const choices=(name:string)=>[...form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)];
  let sending=false;let attempt:{signature:string;key:string}|undefined;
- function plan(){const fd=new FormData(form);return {schema:'byot-plan-v2',days:Number(fd.get('days')),month:String(fd.get('month')||''),preferred_start:String(fd.get('preferred_start')||''),adults:Number(fd.get('adults')),children:Number(fd.get('children')),rooms:fd.get('rooms')?Number(fd.get('rooms')):null,transport:String(fd.get('transport')||''),accommodation:String(fd.get('accommodation')||''),flights:String(fd.get('flights')||'no'),meals:String(fd.get('meals')||'breakfast'),...Object.fromEntries(groups.map(g=>[g,choices(g).map(x=>x.value).sort()]))};}
+ function plan(){const fd=new FormData(form);return {schema:'byot-plan-v2',days:Number(fd.get('days')),month:String(fd.get('month')||''),preferred_dates:String(fd.get('preferred_dates')||''),adults:Number(fd.get('adults')),children:Number(fd.get('children')),rooms:fd.get('rooms')?Number(fd.get('rooms')):null,transport:String(fd.get('transport')||''),accommodation:String(fd.get('accommodation')||''),flights:String(fd.get('flights')||'no'),meals:String(fd.get('meals')||'breakfast'),...Object.fromEntries(groups.map(g=>[g,choices(g).map(x=>x.value).sort()]))};}
  function render(){
   const provinces=new Set(choices('provinces').map(x=>x.value));
   for(const name of groups){
@@ -30,7 +30,7 @@ function setup(root:HTMLElement,form:HTMLFormElement){
   root.querySelector<HTMLElement>('[data-picks-empty]')!.hidden=!!list.children.length;
  }
  root.hidden=false;render();
- root.addEventListener('click',e=>{const b=(e.target as Element).closest<HTMLButtonElement>('[data-pick]');if(!b)return;const input=b.closest('article')!.querySelector<HTMLInputElement>('input')!;if(!input.checked&&highlights.reduce((n,g)=>n+choices(g).length,0)>=18){choiceStatus.textContent='Choose up to 18 highlights. You can add more in your notes.';return;}input.checked=!input.checked;choiceStatus.textContent='';render();});
+ root.addEventListener('click',e=>{const b=(e.target as Element).closest<HTMLButtonElement>('[data-pick]');if(!b)return;const input=b.closest('article')!.querySelector<HTMLInputElement>('input')!;input.checked=!input.checked;choiceStatus.textContent='';render();});
  form.addEventListener('input',()=>render());
  form.addEventListener('submit',async e=>{
   e.preventDefault();if(sending)return;
