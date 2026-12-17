@@ -10,7 +10,7 @@ function setup(root:HTMLElement,form:HTMLFormElement){
  const submit=form.querySelector<HTMLButtonElement>('button[type=submit]')!;
  const choices=(name:string)=>[...form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)];
  let sending=false;let attempt:{signature:string;key:string}|undefined;
- function plan(){const fd=new FormData(form);return {schema:'byot-plan-v2',days:Number(fd.get('days')),month:String(fd.get('month')||''),adults:Number(fd.get('adults')),children:Number(fd.get('children')),rooms:fd.get('rooms')?Number(fd.get('rooms')):null,transport:String(fd.get('transport')||''),accommodation:String(fd.get('accommodation')||''),flights:String(fd.get('flights')||'no'),meals:String(fd.get('meals')||'breakfast'),...Object.fromEntries(groups.map(g=>[g,choices(g).map(x=>x.value).sort()]))};}
+ function plan(){const fd=new FormData(form);return {schema:'byot-plan-v2',days:Number(fd.get('days')),month:String(fd.get('month')||''),preferred_start:String(fd.get('preferred_start')||''),adults:Number(fd.get('adults')),children:Number(fd.get('children')),rooms:fd.get('rooms')?Number(fd.get('rooms')):null,transport:String(fd.get('transport')||''),accommodation:String(fd.get('accommodation')||''),flights:String(fd.get('flights')||'no'),meals:String(fd.get('meals')||'breakfast'),...Object.fromEntries(groups.map(g=>[g,choices(g).map(x=>x.value).sort()]))};}
  function render(){
   const provinces=new Set(choices('provinces').map(x=>x.value));
   for(const name of groups){

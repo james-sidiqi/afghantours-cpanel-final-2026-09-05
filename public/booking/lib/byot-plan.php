@@ -5,6 +5,9 @@ function byot_plan_validate(string $raw): array {
     if (strlen($raw)>16000) throw new InvalidArgumentException('Trip details are too long.');
     $p=json_decode($raw,true,16,JSON_THROW_ON_ERROR);
     if (!is_array($p)||($p['schema']??'')!=='byot-plan-v2') throw new InvalidArgumentException('Invalid trip format.');
+    $preferred=$p['preferred_start']??'';
+    if(!is_string($preferred)||($preferred!==''&&(!preg_match('/^20\d{2}-\d{2}-\d{2}$/D',$preferred)||date('Y-m-d',strtotime($preferred))!==$preferred)))throw new InvalidArgumentException('Check the preferred arrival date.');
+    unset($p['preferred_start']);
     $keys=['schema','days','month','adults','children','rooms','transport','accommodation','flights','meals','provinces','attractions','activities','experiences'];
     if (array_diff(array_keys($p),$keys)||array_diff($keys,array_keys($p))) throw new InvalidArgumentException('Invalid trip fields.');
     foreach(['days'=>[1,60],'adults'=>[1,30],'children'=>[0,29]] as $k=>[$min,$max])if(!is_int($p[$k])||$p[$k]<$min||$p[$k]>$max)throw new InvalidArgumentException('Check the trip and group size.');
@@ -20,12 +23,14 @@ function byot_plan_validate(string $raw): array {
         $p[$k]=array_values(array_unique($p[$k]));sort($p[$k],SORT_STRING);if($k!=='provinces')$count+=count($p[$k]);
     }
     if($count>18)throw new InvalidArgumentException('Choose up to 18 highlights.');
+    if($preferred!=='')$p['preferred_start']=$preferred;
     ksort($p,SORT_STRING);return $p;
 }
 function byot_plan_notes(array $p,string $message):string {
     $catalog=json_decode((string)file_get_contents(dirname(__DIR__,2).'/data/byot-options.json'),true,32,JSON_THROW_ON_ERROR);
     $lines=['Build My Tour · '.$p['days'].' days','Travel month: '.($p['month']?:'Flexible'),'Travelers: '.$p['adults'].' adult(s), '.$p['children'].' child(ren)','Rooms: '.($p['rooms']??'Help me decide'),'Transport: '.$p['transport'].'; accommodation: '.$p['accommodation'],'Domestic flights: '.$p['flights'],'Breakfast included; meals: '.$p['meals'],'Estimate: staff review; no public price'];
     foreach(['provinces','attractions','activities','experiences'] as $k)$lines[]=ucfirst($k).': '.($p[$k]?implode(', ',array_map(static fn($id)=>$catalog[$k][$id]['label'].' ['.$id.']',$p[$k])):'Open to suggestions');
+    $lines[]='Preferred arrival: '.($p['preferred_start']??'Flexible');
     $lines[]='Guest notes: '.$message;$notes=implode("\n",$lines);
     if(mb_strlen($notes)>4000)throw new InvalidArgumentException('Please shorten your notes or choose fewer highlights.');return $notes;
 }
