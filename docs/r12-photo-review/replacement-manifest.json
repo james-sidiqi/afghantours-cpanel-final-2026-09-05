@@ -1,0 +1,78 @@
+{
+  "candidate": "7db74a09aff22ce423034b52aaa87b3135acf550",
+  "replacement_assets": [
+    {
+      "file": "dragon-valley-owner-upload.webp",
+      "sha256": "5559ef545d6abbada4be34712d2f02a06a257745aa55c2d8629a5a011396d19c",
+      "bytes": 204628,
+      "provenance": "owner-supplied/approved; provenance should be recorded"
+    },
+    {
+      "file": "dried-mulberries-illustrative.webp",
+      "sha256": "f11440cd6ea3be6b3a48bea69479c61e6b2bc211e1931606d8659978d2cb5505",
+      "bytes": 289864,
+      "provenance": "AI-generated illustrative still life; no factual scene/attribution claim"
+    },
+    {
+      "file": "fresh-mulberries-owner-supplied.webp",
+      "sha256": "b436e3ab0c6cbfdd6f0d25674ba516a1c7d57efa381f65e6442428dec6e5864f",
+      "bytes": 361344,
+      "provenance": "owner-supplied/approved; provenance should be recorded"
+    },
+    {
+      "file": "istalif-owner-supplied.webp",
+      "sha256": "5f08bb26c59c3f88f93b23990df74b19204f20a3ef714d01b2e9dbb324324f6e",
+      "bytes": 187814,
+      "provenance": "owner-supplied/approved; provenance should be recorded"
+    },
+    {
+      "file": "kabul-city-owner-selected.webp",
+      "sha256": "890af357aaffa63ce05a60e553e0fe4419f386e23b67cb9024adaab9aa32529a",
+      "bytes": 257536,
+      "provenance": "owner-selected, ownership/source confirmation required"
+    },
+    {
+      "file": "melons-illustrative.webp",
+      "sha256": "3334ea728d67c420d294f8373160f2563afe13823178bd339631261fdbecc781",
+      "bytes": 267976,
+      "provenance": "AI-generated illustrative still life; no factual scene/attribution claim"
+    },
+    {
+      "file": "nuristan-owner-selected.webp",
+      "sha256": "4391209e70d1b05f285a804b9520155d0e692c051176e19db27ddad02f063cea",
+      "bytes": 215324,
+      "provenance": "owner-selected, ownership/source confirmation required"
+    },
+    {
+      "file": "pine-nut-harvest-owner-supplied.webp",
+      "sha256": "b8a23ad8335b9713a9cf9b1275bfadba5c26239a975c163065ad531b21ded8cd",
+      "bytes": 388224,
+      "provenance": "owner-supplied/approved; provenance should be recorded"
+    },
+    {
+      "file": "raisins-illustrative.webp",
+      "sha256": "a8efbcf601dd25f7ca3f874128749dc1c8e01751fcd086b2139c699d35af8520",
+      "bytes": 288490,
+      "provenance": "AI-generated illustrative still life; no factual scene/attribution claim"
+    },
+    {
+      "file": "sightseeing-owner-supplied.webp",
+      "sha256": "508c54843e6d7b6b8a8ce33bfd453c34c3dc8f4e5d04e4a01f2a8d491e1a5658",
+      "bytes": 242632,
+      "provenance": "owner-supplied/approved; provenance should be recorded"
+    },
+    {
+      "file": "watermelon-illustrative.webp",
+      "sha256": "571a42c9bf6cef3bc82a5cd3d8ef1bcd749e472c7289f5e4f828952efda480f8",
+      "bytes": 322820,
+      "provenance": "AI-generated illustrative still life; no factual scene/attribution claim"
+    }
+  ],
+  "additional_rights_warning": {
+    "path": "public/assets/images/food/produce/kunduz-melon/hero.webp",
+    "sha256": "54d36f2060fbf5fce85a5c2c9193a9f0022860ddebe67475492ebf8b01225825",
+    "live_http_status": 200,
+    "warning": "RFE/RL watermark visible; no licence documentation verified. Exclude from release pending rights clearance; do not use as substitute."
+  },
+  "dragon_upload_library_id": "libfile_2ea53cef21848191a88fe1b621713c25"
+}

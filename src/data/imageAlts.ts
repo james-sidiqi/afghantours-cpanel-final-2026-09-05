@@ -1,6 +1,10 @@
 // Alt text for images whose photo credit is still pending (no visible credit line yet).
 // Credits are tracked in docs/image-register-*.csv; move an entry to photoCredits.ts once confirmed.
 export const IMAGE_ALTS: Record<string, string> = {
+  "/assets/images/food/produce/balkh-melons/melons-illustrative.webp": "Whole and sliced honey melons (illustrative image).",
+  "/assets/images/food/dried-fruit/herat-raisins/raisins-illustrative.webp": "Dark and golden raisins in ceramic bowls (illustrative image).",
+  "/assets/images/food/produce/watermelons/watermelon-illustrative.webp": "Whole and sliced watermelons (illustrative image).",
+  "/assets/images/food/produce/mulberries/dried-mulberries-illustrative.webp": "Dried mulberries (illustrative image).",
   "/assets/images/experiences/cultural/buzkashi/venues/faizabad/thumb.webp": "Buzkashi grounds in Faizabad",
   "/assets/images/experiences/cultural/buzkashi/venues/mazar-e-sharif/thumb.webp": "Buzkashi grounds in Mazar-e-Sharif",
   "/assets/images/experiences/cultural/buzkashi/venues/kabul/thumb.webp": "Buzkashi grounds in Kabul",

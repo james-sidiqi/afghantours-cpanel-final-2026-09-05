@@ -3,8 +3,8 @@ title: "Melons"
 food_slug: balkh-melon
 section: food_content
 save_to: src/content/food/produce/balkh-melon.md
-hero_image: "/assets/images/food/produce/balkh-melons/hero.webp"
-image: "/assets/images/food/produce/balkh-melons/hero.webp"
+hero_image: "/assets/images/food/produce/balkh-melons/melons-illustrative.webp"
+image: "/assets/images/food/produce/balkh-melons/melons-illustrative.webp"
 ---
 
 ### Overview

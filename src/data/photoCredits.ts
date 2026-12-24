@@ -3,17 +3,77 @@ import { IMAGE_ALTS } from './imageAlts';
 // Source of truth for <PhotoCredits> and the /photo-credits/ page.
 export interface PhotoCredit { paths: string[]; author: string; license: string; licenseUrl: string; source: string; alt: string; note: string }
 export const PHOTO_CREDITS: PhotoCredit[] = [
-  {"paths": ["/assets/images/experiences/cultural/afghan-weddings/crops/gallery-01.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/hero.webp", "/assets/images/experiences/cultural/afghan-weddings/hero.webp"], "author": "AfghanTours", "license": "© AfghanTours", "licenseUrl": "", "source": "", "alt": "Illuminated wedding hall at night with a City Star sign and a lit archway entrance", "note": "Supplied and approved by James 2026-10-14 (t245)"},
-  {"paths": ["/assets/images/experiences/cultural/afghan-weddings/gallery/gallery-02.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/gallery-05.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/gallery-04.webp"], "author": "AfghanTours", "license": "© AfghanTours", "licenseUrl": "", "source": "", "alt": "Interior of a large wedding hall with a gold domed ceiling and chandeliers above seated guests", "note": "Supplied and approved by James 2026-10-14 (t245)"},
-  {"paths": ["/assets/images/experiences/cultural/afghan-weddings/gallery/gallery-01.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/gallery-03.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/gallery-02.webp"], "author": "AfghanTours", "license": "© AfghanTours", "licenseUrl": "", "source": "", "alt": "Guests at a wedding table set with rice, side dishes and canned drinks", "note": "Supplied and approved by James 2026-10-14 (t245)"},
-  {"paths": ["/assets/images/food/produce/mulberries/gallery/gallery-03.webp", "/assets/images/food/produce/mulberries/crops/gallery-03.webp", "/assets/images/food/produce/mulberries/crops/gallery-02.webp"], "author": "AfghanTours", "license": "© AfghanTours", "licenseUrl": "", "source": "", "alt": "Basket of fresh white, pink and black mulberries", "note": "Supplied and approved by James 2026-10-14 (t245)"},
-  {"paths": ["/assets/images/food/produce/mulberries/gallery/gallery-02.webp", "/assets/images/food/produce/mulberries/crops/gallery-01.webp", "/assets/images/food/produce/mulberries/crops/hero.webp"], "author": "AfghanTours", "license": "© AfghanTours", "licenseUrl": "", "source": "", "alt": "Fresh black mulberries in a clear tub on a patterned carpet", "note": "Supplied and approved by James 2026-10-14 (t245)"},
+  {
+    "paths": [
+      "/assets/images/experiences/cultural/afghan-weddings/crops/gallery-01.webp",
+      "/assets/images/experiences/cultural/afghan-weddings/crops/hero.webp",
+      "/assets/images/experiences/cultural/afghan-weddings/hero.webp"
+    ],
+    "author": "AfghanTours",
+    "license": "© AfghanTours",
+    "licenseUrl": "",
+    "source": "",
+    "alt": "Illuminated wedding hall at night with a City Star sign and a lit archway entrance",
+    "note": "Supplied and approved by James 2026-10-14 (t245)"
+  },
+  {
+    "paths": [
+      "/assets/images/experiences/cultural/afghan-weddings/gallery/gallery-02.webp",
+      "/assets/images/experiences/cultural/afghan-weddings/crops/gallery-05.webp",
+      "/assets/images/experiences/cultural/afghan-weddings/crops/gallery-04.webp"
+    ],
+    "author": "AfghanTours",
+    "license": "© AfghanTours",
+    "licenseUrl": "",
+    "source": "",
+    "alt": "Interior of a large wedding hall with a gold domed ceiling and chandeliers above seated guests",
+    "note": "Supplied and approved by James 2026-10-14 (t245)"
+  },
+  {
+    "paths": [
+      "/assets/images/experiences/cultural/afghan-weddings/gallery/gallery-01.webp",
+      "/assets/images/experiences/cultural/afghan-weddings/crops/gallery-03.webp",
+      "/assets/images/experiences/cultural/afghan-weddings/crops/gallery-02.webp"
+    ],
+    "author": "AfghanTours",
+    "license": "© AfghanTours",
+    "licenseUrl": "",
+    "source": "",
+    "alt": "Guests at a wedding table set with rice, side dishes and canned drinks",
+    "note": "Supplied and approved by James 2026-10-14 (t245)"
+  },
+  {
+    "paths": [
+      "/assets/images/food/produce/mulberries/gallery/gallery-03.webp",
+      "/assets/images/food/produce/mulberries/crops/gallery-03.webp",
+      "/assets/images/food/produce/mulberries/crops/gallery-02.webp"
+    ],
+    "author": "AfghanTours",
+    "license": "© AfghanTours",
+    "licenseUrl": "",
+    "source": "",
+    "alt": "Basket of fresh white, pink and black mulberries",
+    "note": "Supplied and approved by James 2026-10-14 (t245)"
+  },
+  {
+    "paths": [
+      "/assets/images/food/produce/mulberries/gallery/gallery-02.webp",
+      "/assets/images/food/produce/mulberries/crops/gallery-01.webp",
+      "/assets/images/food/produce/mulberries/crops/hero.webp"
+    ],
+    "author": "AfghanTours",
+    "license": "© AfghanTours",
+    "licenseUrl": "",
+    "source": "",
+    "alt": "Fresh black mulberries in a clear tub on a patterned carpet",
+    "note": "Supplied and approved by James 2026-10-14 (t245)"
+  },
   {
     "paths": [
       "/assets/images/food/produce/mulberries/gallery/gallery-01.webp"
     ],
     "author": "AfghanTours",
-    "license": "\u00a9 AfghanTours",
+    "license": "© AfghanTours",
     "licenseUrl": "",
     "source": "",
     "alt": "Fresh dark mulberries in a clear tub on an Afghan carpet, Kabul",
@@ -66,53 +126,6 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     "paths": [
-      "/assets/images/attractions/chicken-street/hero.webp",
-      "/assets/images/attractions/chicken-street/thumb.webp"
-    ],
-    "author": "Casimiri at English Wikipedia",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Kabul_Antiquity_Shop2.jpg",
-    "alt": "Shelves of antiques and traditional crafts in a shop on Chicken Street, Kabul",
-    "note": ""
-  },
-  {
-    "paths": [
-      "/assets/images/attractions/dragon-valley-dara-e-ajdahar/hero.webp",
-      "/assets/images/attractions/dragon-valley-dara-e-ajdahar/thumb.webp"
-    ],
-    "author": "Danial",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Dragon_Valley.jpg",
-    "alt": "Folded ochre ridges of Dragon Valley (Darra-e Ajdahar) near Bamyan",
-    "note": ""
-  },
-  {
-    "paths": [
-      "/assets/images/attractions/shahr-e-gholghola/hero.webp",
-      "/assets/images/attractions/shahr-e-gholghola/thumb.webp"
-    ],
-    "author": "WilliamEHenry",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Shahr-e-Gholghola.jpg",
-    "alt": "Ruined mud-brick citadel of Shahr-e-Gholghola on its hill near Bamyan",
-    "note": ""
-  },
-  {
-    "paths": [
-      "/assets/images/food/produce/central-valley-mulberries/hero.webp"
-    ],
-    "author": "Zeynel Cebeci",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Dried_mulberries,_Malatya_01.jpg",
-    "alt": "Dried white mulberries",
-    "note": ""
-  },
-  {
-    "paths": [
       "/assets/images/attractions/wakhan-corridor/hero.webp",
       "/assets/images/attractions/wakhan-corridor/thumb.webp"
     ],
@@ -122,18 +135,6 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Sahrad.jpg",
     "alt": "Wide valley and mountains near Sarhad-e Broghil in the Wakhan Corridor",
     "note": ""
-  },
-  {
-    "paths": [
-      "/assets/images/attractions/nuristan-national-park/gallery/gallery-05.webp",
-      "/assets/images/attractions/barg-e-matal-lakes/thumb.webp"
-    ],
-    "author": "Abdul Qahar Nuristan",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Kashtun_da_waygale_Nuristan_-_panoramio.jpg",
-    "alt": "Rocky mountainside with scattered trees in Nuristan",
-    "note": "Illustrative photo: Kashtun village, Waygal valley, Nuristan"
   },
   {
     "paths": [
@@ -184,17 +185,6 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     "paths": [
-      "/assets/images/food/dried-fruits/paktia-pine-nuts/hero.webp"
-    ],
-    "author": "Abdul qayoum",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Pinus_gerardiana_forest,_Khost_Province,_Afghanistan.jpg",
-    "alt": "Chilgoza pine forest in south-eastern Afghanistan",
-    "note": ""
-  },
-  {
-    "paths": [
       "/assets/images/food/dried-fruits/badghis-pistachios/hero.webp"
     ],
     "author": "Ayri8888",
@@ -202,42 +192,6 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:A_Wild_Pistachio_Tree-Feshgeldarre_Mountains.jpg",
     "alt": "Wild pistachio tree on a dry hillside",
-    "note": ""
-  },
-  {
-    "paths": [
-      "/assets/images/food/produce/balkh-melons/hero.webp",
-      "/assets/images/food/produce/balkh-melons/thumb.webp"
-    ],
-    "author": "Julian-G. Albert",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Great_honey_melons_in_Aqcha.jpg",
-    "alt": "Honey melons at a northern Afghan market",
-    "note": ""
-  },
-  {
-    "paths": [
-      "/assets/images/food/produce/farah-watermelon/hero.webp",
-      "/assets/images/food/produce/farah-watermelon/thumb.webp"
-    ],
-    "author": "PAULIX04",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Fresh_Watermelons_Stacked.jpg",
-    "alt": "Stacked fresh watermelons at a market stall",
-    "note": ""
-  },
-  {
-    "paths": [
-      "/assets/images/food/dried-fruit/herat-raisins/hero.webp",
-      "/assets/images/food/dried-fruit/herat-raisins/thumb.webp"
-    ],
-    "author": "Bim24",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Raisins_1.jpg",
-    "alt": "A mix of golden and dark raisins",
     "note": ""
   },
   {
@@ -251,28 +205,6 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     "paths": [
-      "/assets/images/experiences/cultural/istalif-pottery/gallery-02.webp"
-    ],
-    "author": "Tigerlily143",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Istalif-shop-pottery.jpg",
-    "alt": "Glazed turquoise pottery on display in an Istalif shop",
-    "note": ""
-  },
-  {
-    "paths": [
-      "/assets/images/experiences/cultural/istalif-pottery/gallery/03.webp"
-    ],
-    "author": "Afghanistan Matters from Brunssum, Netherlands",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Pottery_Merchant_(4311459614).jpg",
-    "alt": "A pottery merchant in Istalif with his wares",
-    "note": ""
-  },
-  {
-    "paths": [
       "/assets/images/experiences/cultural/istalif-pottery/gallery/04.webp"
     ],
     "author": "Annemarie Schwarzenbach",
@@ -280,65 +212,6 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     "licenseUrl": "",
     "source": "https://commons.wikimedia.org/wiki/File:CH-NB_-_Afghanistan,_Jstalif_(Istalif)-_Geb%C3%A4ude_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-21-026.jpg",
     "alt": "Historical photograph of pottery stacked outside a house in Istalif",
-    "note": ""
-  },
-  {
-    "paths": [
-      "/assets/images/experiences/cultural/istalif-pottery/gallery/05.webp"
-    ],
-    "author": "Christopher Killalea",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Istalif_Village,_Kabul_Province,_Afghanistan.JPG",
-    "alt": "Istalif village on its hillside above the Shamali Plain",
-    "note": ""
-  },
-  {
-    "paths": [
-      "/assets/images/experiences/activities/shopping/hero.webp",
-      "/assets/images/experiences/activities/shopping/thumb.webp"
-    ],
-    "author": "Jim Kelly",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:2009_shopping_Herat_Afghanistan_(4072194273).jpg",
-    "alt": "A fruit seller with his cart in a Herat bazaar",
-    "note": ""
-  },
-  {
-    "paths": [
-      "/assets/images/experiences/activities/sightseeing/hero.webp"
-    ],
-    "author": "AhmadElhan",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Rowza_Shrine_Hazrat_Ali_Mazar-e_Sharif_Afghanistan......._front.jpg",
-    "alt": "The blue-tiled Shrine of Hazrat Ali in Mazar-e Sharif",
-    "note": ""
-  },
-  {
-    "paths": [
-      "/assets/images/experiences/activities/hiking/hero.webp",
-      "/assets/images/experiences/activities/hiking/thumb.webp"
-    ],
-    "author": "Peretz Partensky from San Francisco, USA",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Jalalabad,_Afghanistan_(5397994701).jpg",
-    "alt": "Sunset over the hills north of the Kabul River near Jalalabad",
-    "note": ""
-  },
-  {
-    "paths": [
-      "/assets/images/custom-tours/veteran-return/hero.webp",
-      "/assets/images/custom-tours/veteran-return/thumb.webp",
-      "/assets/images/custom-tours/veteran-return/thumb.webp"
-    ],
-    "author": "Jim Kelly",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Kabul_skyline_-a.jpg",
-    "alt": "Kabul city skyline against the mountains",
     "note": ""
   },
   {

@@ -1,0 +1,350 @@
+{
+  "scope": "Pinned repository source, NOT independently substituted for exact current Codex candidate",
+  "baseline": "17dbd35c19468e04d29c6f0773178c25a8d1321f",
+  "candidate": "7db74a09aff22ce423034b52aaa87b3135acf550",
+  "owner_policy": "No third-party licensed photos or public third-party photo credits in release. Preserve original source files privately; verify every current image before changing it.",
+  "confirmed_licensed": [
+    {
+      "record": 4,
+      "subject": "Central Valley mulberries",
+      "path": "public/assets/images/food/produce/central-valley-mulberries/hero.webp",
+      "actual_sha256": "0e13efaa36ff8827165042df9631f1d9878ef9ebf4c38d3556d3b1f759339549",
+      "git_blob": "363f4dabb91e9233f06373beeb58d82c21601423",
+      "recorded_author": "Zeynel Cebeci",
+      "recorded_license": "CC BY-SA 4.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:Dried_mulberries,_Malatya_01.jpg",
+      "matching_source_aliases": [],
+      "decision": "REMOVE_FROM_PUBLIC_RELEASE_CONFIRMED_VISUAL_MATCH"
+    },
+    {
+      "record": 5,
+      "subject": "Nuristan mountainside",
+      "path": "public/assets/images/attractions/nuristan-national-park/gallery/gallery-05.webp",
+      "actual_sha256": "6f301652ac7f874204beaf3835fb7e85f4d3fbcc82f6331ee72e081638bbc4f5",
+      "git_blob": "445d4131fb4d02eb4279e7e3e73b9119e60a221c",
+      "recorded_author": "Abdul Qahar Nuristan",
+      "recorded_license": "CC BY-SA 3.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:Kashtun_da_waygale_Nuristan_-_panoramio.jpg",
+      "matching_source_aliases": [
+        "public/assets/images/attractions/nuristan-national-park/gallery-mountainside-trees.webp"
+      ],
+      "decision": "REMOVE_FROM_PUBLIC_RELEASE_CONFIRMED_VISUAL_MATCH"
+    },
+    {
+      "record": 6,
+      "subject": "Paktia pine nuts",
+      "path": "public/assets/images/food/dried-fruits/paktia-pine-nuts/hero.webp",
+      "actual_sha256": "c596ab23c4a9388dd04f3c77aaba43bf41b167dee6c283e001e86742fba2ec5f",
+      "git_blob": "f23f5cb4ab92f63fa24c90f9ed8606161d7c3bfa",
+      "recorded_author": "Abdul qayoum",
+      "recorded_license": "CC BY 3.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:Pinus_gerardiana_forest,_Khost_Province,_Afghanistan.jpg",
+      "matching_source_aliases": [],
+      "decision": "REMOVE_FROM_PUBLIC_RELEASE_CONFIRMED_VISUAL_MATCH"
+    },
+    {
+      "record": 7,
+      "subject": "Balkh melons",
+      "path": "public/assets/images/food/produce/balkh-melons/hero.webp",
+      "actual_sha256": "23ca9a0c10515209e6332b3b551fd000d0d3e85f6c5900f5a6fb2435bfd53a1a",
+      "git_blob": "086857989925d181643c0b89891154e5ddf2d29e",
+      "recorded_author": "Julian-G. Albert",
+      "recorded_license": "CC BY 2.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:Great_honey_melons_in_Aqcha.jpg",
+      "matching_source_aliases": [],
+      "decision": "REMOVE_FROM_PUBLIC_RELEASE_CONFIRMED_VISUAL_MATCH"
+    },
+    {
+      "record": 7,
+      "subject": "Balkh melons",
+      "path": "public/assets/images/food/produce/balkh-melons/thumb.webp",
+      "actual_sha256": "f6174fb65dd0edae1fef8fdf0567c85fb61d0aeb80f7b0fbb45e72b4e9526ccf",
+      "git_blob": "322b58684a5e1a67550a2a789c26a2b23bcf3bc2",
+      "recorded_author": "Julian-G. Albert",
+      "recorded_license": "CC BY 2.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:Great_honey_melons_in_Aqcha.jpg",
+      "matching_source_aliases": [],
+      "decision": "REMOVE_FROM_PUBLIC_RELEASE_CONFIRMED_VISUAL_MATCH"
+    },
+    {
+      "record": 8,
+      "subject": "Farah watermelon",
+      "path": "public/assets/images/food/produce/farah-watermelon/thumb.webp",
+      "actual_sha256": "984beac578a09bd03db8410c6ec59c557bbfd097665123d52c8f48e6ab701c03",
+      "git_blob": "95cc83d8f32c8ee79feb80be4284d164cbb9fdc1",
+      "recorded_author": "PAULIX04",
+      "recorded_license": "CC BY-SA 4.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:Fresh_Watermelons_Stacked.jpg",
+      "matching_source_aliases": [],
+      "decision": "REMOVE_FROM_PUBLIC_RELEASE_CONFIRMED_VISUAL_MATCH"
+    },
+    {
+      "record": 9,
+      "subject": "Herat raisins",
+      "path": "public/assets/images/food/dried-fruit/herat-raisins/hero.webp",
+      "actual_sha256": "0ccc80f06ea834501aab50d698aa840b3b4bc560d9f61e14206a4298690f0160",
+      "git_blob": "911ac9853f52a999ebdd83386c46245abb8db430",
+      "recorded_author": "Bim24",
+      "recorded_license": "CC BY 4.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:Raisins_1.jpg",
+      "matching_source_aliases": [
+        "public/assets/images/food/dried-fruits/herat-raisins/hero.webp"
+      ],
+      "decision": "REMOVE_FROM_PUBLIC_RELEASE_CONFIRMED_VISUAL_MATCH"
+    },
+    {
+      "record": 9,
+      "subject": "Herat raisins",
+      "path": "public/assets/images/food/dried-fruit/herat-raisins/thumb.webp",
+      "actual_sha256": "e241d7c7837a462764084041857f8d3c14c890428e28bb74f3101923195b9394",
+      "git_blob": "c29a5c4642a3fe7de5eab113ce105bdcc1957b32",
+      "recorded_author": "Bim24",
+      "recorded_license": "CC BY 4.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:Raisins_1.jpg",
+      "matching_source_aliases": [
+        "public/assets/images/food/dried-fruits/herat-raisins/thumb.webp"
+      ],
+      "decision": "REMOVE_FROM_PUBLIC_RELEASE_CONFIRMED_VISUAL_MATCH"
+    },
+    {
+      "record": 10,
+      "subject": "Istalif pottery shop",
+      "path": "public/assets/images/experiences/cultural/istalif-pottery/gallery-02.webp",
+      "actual_sha256": "d4e6a80f9c1db0fc0509378dd6f51fb7a6c91b5c1b8709f8004261b4c328a45f",
+      "git_blob": "541111ca01c33a195d6117994a9c54017679d231",
+      "recorded_author": "Tigerlily143",
+      "recorded_license": "CC BY-SA 4.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:Istalif-shop-pottery.jpg",
+      "matching_source_aliases": [],
+      "decision": "REMOVE_FROM_PUBLIC_RELEASE_CONFIRMED_VISUAL_MATCH"
+    },
+    {
+      "record": 11,
+      "subject": "Istalif pottery merchant",
+      "path": "public/assets/images/experiences/cultural/istalif-pottery/gallery/03.webp",
+      "actual_sha256": "d790af445ed2bfd49ab051e8afc2fc62153fa94c915f1ebf967f434b0a2c721f",
+      "git_blob": "f366663009fbb52f7785fdbcc666a37caca24e92",
+      "recorded_author": "Afghanistan Matters",
+      "recorded_license": "CC BY 2.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:Pottery_Merchant_(4311459614).jpg",
+      "matching_source_aliases": [],
+      "decision": "REMOVE_FROM_PUBLIC_RELEASE_CONFIRMED_VISUAL_MATCH"
+    },
+    {
+      "record": 12,
+      "subject": "Istalif village",
+      "path": "public/assets/images/experiences/cultural/istalif-pottery/gallery/05.webp",
+      "actual_sha256": "1de9c90a86b2ae1ef826a98d6a57c148f6f2e4205493f651439b618c989e6182",
+      "git_blob": "e2f2f514aaff1a5a7a5852b89a1bad9add3b787c",
+      "recorded_author": "Christopher Killalea",
+      "recorded_license": "CC BY-SA 3.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:Istalif_Village,_Kabul_Province,_Afghanistan.JPG",
+      "matching_source_aliases": [],
+      "decision": "REMOVE_FROM_PUBLIC_RELEASE_CONFIRMED_VISUAL_MATCH"
+    },
+    {
+      "record": 14,
+      "subject": "Sightseeing / Mazar shrine",
+      "path": "public/assets/images/experiences/activities/sightseeing/hero.webp",
+      "actual_sha256": "fc1a3f745202815780d6f83e0a21828c2fe3440daa910ee69d2c62b04ed77b73",
+      "git_blob": "16338a84120fc6e4a06f39a74ead9697d417d14f",
+      "recorded_author": "AhmadElhan",
+      "recorded_license": "CC BY-SA 4.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:Rowza_Shrine_Hazrat_Ali_Mazar-e_Sharif_Afghanistan......._front.jpg",
+      "matching_source_aliases": [],
+      "decision": "REMOVE_FROM_PUBLIC_RELEASE_CONFIRMED_VISUAL_MATCH"
+    },
+    {
+      "record": 16,
+      "subject": "Veteran return / Kabul skyline",
+      "path": "public/assets/images/custom-tours/veteran-return/hero.webp",
+      "actual_sha256": "80a0ccea5d907a54793afae407cebbe20dac43d82bc3546abfe227d7e7a2e6c1",
+      "git_blob": "05bb160b1bacc13fcb99b8f5c64d7b5ccdce4768",
+      "recorded_author": "Jim Kelly",
+      "recorded_license": "CC BY 2.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:Kabul_skyline_-a.jpg",
+      "matching_source_aliases": [],
+      "decision": "REMOVE_FROM_PUBLIC_RELEASE_CONFIRMED_VISUAL_MATCH"
+    },
+    {
+      "record": 16,
+      "subject": "Veteran return / Kabul skyline",
+      "path": "public/assets/images/custom-tours/veteran-return/thumb.webp",
+      "actual_sha256": "4980e7bfdf390c464d4d6d02320c4faf88d58f10d5c8ca415331e4865f914670",
+      "git_blob": "89713868ad1b06613ae3cef36a36e33ab9284260",
+      "recorded_author": "Jim Kelly",
+      "recorded_license": "CC BY 2.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:Kabul_skyline_-a.jpg",
+      "matching_source_aliases": [
+        "public/assets/images/tours/custom/veteran-return/gallery-01.webp",
+        "public/assets/images/tours/custom/veteran-return/gallery/gallery-01.webp"
+      ],
+      "decision": "REMOVE_FROM_PUBLIC_RELEASE_CONFIRMED_VISUAL_MATCH"
+    }
+  ],
+  "stale_credit": [
+    {
+      "record": 1,
+      "subject": "Chicken Street",
+      "path": "public/assets/images/attractions/chicken-street/hero.webp",
+      "actual_sha256": "2f81ea7dd4b5a0bf92b2b3dea72a2559042419da79403df23809e8f1d0b35f52",
+      "git_blob": "0a688d05b845ed0892c47f45d028fe9069635582",
+      "recorded_author": "Casimiri at English Wikipedia",
+      "recorded_license": "CC BY-SA 3.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:Kabul_Antiquity_Shop2.jpg",
+      "matching_source_aliases": [
+        "public/assets/images/attractions/chicken-street/card.webp"
+      ],
+      "decision": "CORRECT_STALE_CREDIT_VERIFY_REPLACEMENT_OWNERSHIP",
+      "owner_evidence": "Amir personally confirmed he took this photograph on Dec 24, 2026; preserve both variants."
+    },
+    {
+      "record": 1,
+      "subject": "Chicken Street",
+      "path": "public/assets/images/attractions/chicken-street/thumb.webp",
+      "actual_sha256": "77ced2118cbf4c9e6095e80092e56499be0660c6d1430c675307f79566e93604",
+      "git_blob": "6b0216914c6f91e5850aece90a67f80c96f9bce3",
+      "recorded_author": "Casimiri at English Wikipedia",
+      "recorded_license": "CC BY-SA 3.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:Kabul_Antiquity_Shop2.jpg",
+      "matching_source_aliases": [],
+      "decision": "CORRECT_STALE_CREDIT_VERIFY_REPLACEMENT_OWNERSHIP",
+      "owner_evidence": "Amir personally confirmed he took this photograph on Dec 24, 2026; preserve both variants."
+    },
+    {
+      "record": 2,
+      "subject": "Dragon Valley",
+      "path": "public/assets/images/attractions/dragon-valley-dara-e-ajdahar/hero.webp",
+      "actual_sha256": "f7a79e229147504045c9216720dbbd390a9f92eaa988493f3c1575f7fc984d65",
+      "git_blob": "ba3a4a09988704a4a1d35b870ace7907cc1c99d6",
+      "recorded_author": "Danial",
+      "recorded_license": "CC BY-SA 4.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:Dragon_Valley.jpg",
+      "matching_source_aliases": [],
+      "decision": "CORRECT_STALE_CREDIT_VERIFY_REPLACEMENT_OWNERSHIP"
+    },
+    {
+      "record": 2,
+      "subject": "Dragon Valley",
+      "path": "public/assets/images/attractions/dragon-valley-dara-e-ajdahar/thumb.webp",
+      "actual_sha256": "dce7e37811193de0a1bb2a28c6ce70100410e7ecaf6674a77db91058f1a3555c",
+      "git_blob": "1d2a5610db7dc6f42e146eff219994d29cb4f975",
+      "recorded_author": "Danial",
+      "recorded_license": "CC BY-SA 4.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:Dragon_Valley.jpg",
+      "matching_source_aliases": [],
+      "decision": "CORRECT_STALE_CREDIT_VERIFY_REPLACEMENT_OWNERSHIP"
+    },
+    {
+      "record": 3,
+      "subject": "Shahr-e Gholghola",
+      "path": "public/assets/images/attractions/shahr-e-gholghola/hero.webp",
+      "actual_sha256": "71db09c0de11894ad14220da2057a4e42273b752727753ebac7d7a53234d62a0",
+      "git_blob": "39015a3cad9c9c29df63e82d2e3be7614804b19b",
+      "recorded_author": "WilliamEHenry",
+      "recorded_license": "CC BY-SA 4.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:Shahr-e-Gholghola.jpg",
+      "matching_source_aliases": [],
+      "decision": "CORRECT_STALE_CREDIT_VERIFY_REPLACEMENT_OWNERSHIP"
+    },
+    {
+      "record": 3,
+      "subject": "Shahr-e Gholghola",
+      "path": "public/assets/images/attractions/shahr-e-gholghola/thumb.webp",
+      "actual_sha256": "bcd4a75a0d1a15bda745c4f235f37975068278aa411b63202a7550dbe3da562f",
+      "git_blob": "cee3108bfd5ed06ad4e23daa6be6a1c56fc5ae63",
+      "recorded_author": "WilliamEHenry",
+      "recorded_license": "CC BY-SA 4.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:Shahr-e-Gholghola.jpg",
+      "matching_source_aliases": [],
+      "decision": "CORRECT_STALE_CREDIT_VERIFY_REPLACEMENT_OWNERSHIP"
+    },
+    {
+      "record": 5,
+      "subject": "Nuristan mountainside",
+      "path": "public/assets/images/attractions/barg-e-matal-lakes/thumb.webp",
+      "actual_sha256": "42d8b156dd54a785bbc851da8ace05c61c8fb777d77b1065aa96f5048ec8bbc9",
+      "git_blob": "320d4142186101da3ab286e55876fad13d0269b1",
+      "recorded_author": "Abdul Qahar Nuristan",
+      "recorded_license": "CC BY-SA 3.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:Kashtun_da_waygale_Nuristan_-_panoramio.jpg",
+      "matching_source_aliases": [],
+      "decision": "CORRECT_STALE_CREDIT_VERIFY_REPLACEMENT_OWNERSHIP"
+    },
+    {
+      "record": 8,
+      "subject": "Farah watermelon",
+      "path": "public/assets/images/food/produce/farah-watermelon/hero.webp",
+      "actual_sha256": "fa639e36fdb034e48c9dde90b73c697223902b1f2b59658bbf4b5cf2613a38ed",
+      "git_blob": "c3cb3ec6227bc2524c7290ab26bef916ebe54935",
+      "recorded_author": "PAULIX04",
+      "recorded_license": "CC BY-SA 4.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:Fresh_Watermelons_Stacked.jpg",
+      "matching_source_aliases": [],
+      "decision": "CORRECT_STALE_CREDIT_VERIFY_REPLACEMENT_OWNERSHIP"
+    },
+    {
+      "record": 13,
+      "subject": "Shopping / Herat bazaar",
+      "path": "public/assets/images/experiences/activities/shopping/hero.webp",
+      "actual_sha256": "12046bf448883a243aef89bf932e19101e21ba52e28677466df8003577ee73e0",
+      "git_blob": "849ec55a43b446eb79e8936e6069d87ae29d88cf",
+      "recorded_author": "Jim Kelly",
+      "recorded_license": "CC BY 2.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:2009_shopping_Herat_Afghanistan_(4072194273).jpg",
+      "matching_source_aliases": [
+        "public/assets/images/experiences/activities/shopping/gallery/page-01.webp"
+      ],
+      "decision": "CORRECT_STALE_CREDIT_VERIFY_REPLACEMENT_OWNERSHIP"
+    },
+    {
+      "record": 13,
+      "subject": "Shopping / Herat bazaar",
+      "path": "public/assets/images/experiences/activities/shopping/thumb.webp",
+      "actual_sha256": "a0c415ff30c157eabd9f50931a65445a1f3b676b1cc6db61652cb099a6dd2978",
+      "git_blob": "5c81b955cca0a5bb0f471b05fbc9f7c6874ff80c",
+      "recorded_author": "Jim Kelly",
+      "recorded_license": "CC BY 2.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:2009_shopping_Herat_Afghanistan_(4072194273).jpg",
+      "matching_source_aliases": [],
+      "decision": "CORRECT_STALE_CREDIT_VERIFY_REPLACEMENT_OWNERSHIP"
+    },
+    {
+      "record": 15,
+      "subject": "Hiking / Jalalabad hills",
+      "path": "public/assets/images/experiences/activities/hiking/hero.webp",
+      "actual_sha256": "d5d3c5c59e0f0fc329d001fb02e21acb397977e8fb6ca193dba7d2ee9b17606f",
+      "git_blob": "c08e61a9ede5922f87a5f40f5b309c148aa11a37",
+      "recorded_author": "Peretz Partensky",
+      "recorded_license": "CC BY-SA 2.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:Jalalabad,_Afghanistan_(5397994701).jpg",
+      "matching_source_aliases": [],
+      "decision": "CORRECT_STALE_CREDIT_VERIFY_REPLACEMENT_OWNERSHIP"
+    },
+    {
+      "record": 15,
+      "subject": "Hiking / Jalalabad hills",
+      "path": "public/assets/images/experiences/activities/hiking/thumb.webp",
+      "actual_sha256": "9e5159ae78ce3fbd85e9f2f6ba3ea2966f347093a86bd11d909a30dfd3f0899d",
+      "git_blob": "866ff2a10515a78bb9a106e75617761f111cb338",
+      "recorded_author": "Peretz Partensky",
+      "recorded_license": "CC BY-SA 2.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:Jalalabad,_Afghanistan_(5397994701).jpg",
+      "matching_source_aliases": [],
+      "decision": "CORRECT_STALE_CREDIT_VERIFY_REPLACEMENT_OWNERSHIP"
+    },
+    {
+      "record": 17,
+      "subject": "Birding",
+      "path": "public/assets/images/experiences/activities/birding/hero.webp",
+      "actual_sha256": "938b7eb3d4c703f69617b42498506ce91698e24f5e614b0670ad276ac5af31ff",
+      "git_blob": "88feafb8ca85ac669c1928eeec71f7d7e2f26055",
+      "recorded_author": "Glynn Morris",
+      "recorded_license": "CC BY 4.0",
+      "registered_original": "https://commons.wikimedia.org/wiki/File:European_Roller_imported_from_iNaturalist_photo_150544_on_28_February_2024.jpg",
+      "matching_source_aliases": [],
+      "decision": "CORRECT_STALE_CREDIT_VERIFY_REPLACEMENT_OWNERSHIP",
+      "owner_evidence": "docs/PHOTO-PROVENANCE-AND-NAMING-2026-10-14.md specifically identifies new peacock as AfghanTours jsp-012 and old Commons photo as European roller."
+    }
+  ]
+}

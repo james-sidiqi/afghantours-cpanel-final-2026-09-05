@@ -721,10 +721,6 @@
     "public/assets/images/provinces/nuristan/hero.webp",
     "public/assets/images/tours/custom/scientific-expeditions/hero.webp"
   ],
-  "4980e7bfdf390c464d4d6d02320c4faf88d58f10d5c8ca415331e4865f914670": [
-    "public/assets/images/custom-tours/veteran-return/thumb.webp",
-    "public/assets/images/tours/custom/veteran-return/gallery/gallery-01.webp"
-  ],
   "f65c73d0bb2b4a49cbe9ef54b844adc6e2cdf6252198435595de44acc41e5b78": [
     "public/assets/images/custom-tours/scientific-expeditions/hero.webp",
     "public/assets/images/tours/custom/scientific-expeditions/gallery/gallery-02.webp"
@@ -849,14 +845,6 @@
   "04b85ea74aa31d53cef8c85bbbc0b953142eb0dcf3e92f68579c73f325ac8a92": [
     "public/assets/images/food/drinks/sheer-chai/gallery-03.webp",
     "public/assets/images/food/drinks/sheer-chai/owner-restored.webp"
-  ],
-  "e241d7c7837a462764084041857f8d3c14c890428e28bb74f3101923195b9394": [
-    "public/assets/images/food/dried-fruit/herat-raisins/thumb.webp",
-    "public/assets/images/food/dried-fruits/herat-raisins/thumb.webp"
-  ],
-  "0ccc80f06ea834501aab50d698aa840b3b4bc560d9f61e14206a4298690f0160": [
-    "public/assets/images/food/dried-fruit/herat-raisins/hero.webp",
-    "public/assets/images/food/dried-fruits/herat-raisins/hero.webp"
   ],
   "fdcd5d08deda9bfbb76c610b966952832046822f7c8bd6678c3839622624b3fb": [
     "public/assets/images/food/dried-fruit/panjshir-walnuts/thumb.webp",

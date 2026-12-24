@@ -1,0 +1,142 @@
+{
+  "/assets/images/attractions/nuristan-national-park/gallery-07.webp": {
+    "old_sha256": "c32e96b08c4a90da32f7b297c65fff91704d6814d0011cbe2af6aa9ecb6d2b28",
+    "replacement": "/assets/images/attractions/nuristan-national-park/hero.webp",
+    "sha256": "9bf496b620b888f2da606223d67ae71a9f6680c4ad7bdf6877c5d553a673c41d"
+  },
+  "/assets/images/attractions/nuristan-national-park/gallery-mountainside-trees.webp": {
+    "old_sha256": "6f301652ac7f874204beaf3835fb7e85f4d3fbcc82f6331ee72e081638bbc4f5",
+    "replacement": "/assets/images/attractions/nuristan-national-park/hero.webp",
+    "sha256": "9bf496b620b888f2da606223d67ae71a9f6680c4ad7bdf6877c5d553a673c41d"
+  },
+  "/assets/images/attractions/nuristan-national-park/gallery/gallery-05.webp": {
+    "old_sha256": "6f301652ac7f874204beaf3835fb7e85f4d3fbcc82f6331ee72e081638bbc4f5",
+    "replacement": "/assets/images/attractions/nuristan-national-park/hero.webp",
+    "sha256": "9bf496b620b888f2da606223d67ae71a9f6680c4ad7bdf6877c5d553a673c41d"
+  },
+  "/assets/images/custom-tours/veteran-return/hero.webp": {
+    "old_sha256": "80a0ccea5d907a54793afae407cebbe20dac43d82bc3546abfe227d7e7a2e6c1",
+    "replacement": "/assets/images/attractions/chicken-street/hero.webp",
+    "sha256": "2f81ea7dd4b5a0bf92b2b3dea72a2559042419da79403df23809e8f1d0b35f52"
+  },
+  "/assets/images/custom-tours/veteran-return/thumb.webp": {
+    "old_sha256": "4980e7bfdf390c464d4d6d02320c4faf88d58f10d5c8ca415331e4865f914670",
+    "replacement": "/assets/images/attractions/chicken-street/hero.webp",
+    "sha256": "2f81ea7dd4b5a0bf92b2b3dea72a2559042419da79403df23809e8f1d0b35f52"
+  },
+  "/assets/images/experiences/activities/sightseeing/hero.webp": {
+    "old_sha256": "fc1a3f745202815780d6f83e0a21828c2fe3440daa910ee69d2c62b04ed77b73",
+    "replacement": "/assets/images/experiences/activities/sightseeing/gallery/gallery-04.webp",
+    "sha256": "508c54843e6d7b6b8a8ce33bfd453c34c3dc8f4e5d04e4a01f2a8d491e1a5658"
+  },
+  "/assets/images/experiences/activities/sightseeing/thumb.webp": {
+    "old_sha256": "6cb5b024a5f69b291c67d1c6274ba8fe01fbf784e16ebd9d5063a25b61c90d4d",
+    "replacement": "/assets/images/experiences/activities/sightseeing/gallery/gallery-04.webp",
+    "sha256": "508c54843e6d7b6b8a8ce33bfd453c34c3dc8f4e5d04e4a01f2a8d491e1a5658"
+  },
+  "/assets/images/experiences/cultural/istalif-pottery/gallery-02.webp": {
+    "old_sha256": "d4e6a80f9c1db0fc0509378dd6f51fb7a6c91b5c1b8709f8004261b4c328a45f",
+    "replacement": "/assets/images/experiences/cultural/istalif-pottery/hero.webp",
+    "sha256": "5f08bb26c59c3f88f93b23990df74b19204f20a3ef714d01b2e9dbb324324f6e"
+  },
+  "/assets/images/experiences/cultural/istalif-pottery/gallery/03.webp": {
+    "old_sha256": "d790af445ed2bfd49ab051e8afc2fc62153fa94c915f1ebf967f434b0a2c721f",
+    "replacement": "/assets/images/experiences/cultural/istalif-pottery/hero.webp",
+    "sha256": "5f08bb26c59c3f88f93b23990df74b19204f20a3ef714d01b2e9dbb324324f6e"
+  },
+  "/assets/images/experiences/cultural/istalif-pottery/gallery/05.webp": {
+    "old_sha256": "1de9c90a86b2ae1ef826a98d6a57c148f6f2e4205493f651439b618c989e6182",
+    "replacement": "/assets/images/experiences/cultural/istalif-pottery/hero.webp",
+    "sha256": "5f08bb26c59c3f88f93b23990df74b19204f20a3ef714d01b2e9dbb324324f6e"
+  },
+  "/assets/images/food/dried-fruit/herat-raisins/hero.webp": {
+    "old_sha256": "0ccc80f06ea834501aab50d698aa840b3b4bc560d9f61e14206a4298690f0160",
+    "replacement": "/assets/images/food/dried-fruit/herat-raisins/raisins-illustrative.webp",
+    "sha256": "a8efbcf601dd25f7ca3f874128749dc1c8e01751fcd086b2139c699d35af8520"
+  },
+  "/assets/images/food/dried-fruit/herat-raisins/thumb.webp": {
+    "old_sha256": "e241d7c7837a462764084041857f8d3c14c890428e28bb74f3101923195b9394",
+    "replacement": "/assets/images/food/dried-fruit/herat-raisins/raisins-illustrative.webp",
+    "sha256": "a8efbcf601dd25f7ca3f874128749dc1c8e01751fcd086b2139c699d35af8520"
+  },
+  "/assets/images/food/dried-fruits/herat-raisins/hero.webp": {
+    "old_sha256": "0ccc80f06ea834501aab50d698aa840b3b4bc560d9f61e14206a4298690f0160",
+    "replacement": "/assets/images/food/dried-fruit/herat-raisins/raisins-illustrative.webp",
+    "sha256": "a8efbcf601dd25f7ca3f874128749dc1c8e01751fcd086b2139c699d35af8520"
+  },
+  "/assets/images/food/dried-fruits/herat-raisins/thumb.webp": {
+    "old_sha256": "e241d7c7837a462764084041857f8d3c14c890428e28bb74f3101923195b9394",
+    "replacement": "/assets/images/food/dried-fruit/herat-raisins/raisins-illustrative.webp",
+    "sha256": "a8efbcf601dd25f7ca3f874128749dc1c8e01751fcd086b2139c699d35af8520"
+  },
+  "/assets/images/food/dried-fruits/paktia-pine-nuts/hero.webp": {
+    "old_sha256": "c596ab23c4a9388dd04f3c77aaba43bf41b167dee6c283e001e86742fba2ec5f",
+    "replacement": "/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/gallery/gallery-01.webp",
+    "sha256": "b8a23ad8335b9713a9cf9b1275bfadba5c26239a975c163065ad531b21ded8cd"
+  },
+  "/assets/images/food/dried-fruits/paktia-pine-nuts/thumb.webp": {
+    "old_sha256": "47a9a74d28faf83f815f886cfed2cdc38e1d9253ec3c0f66a408fc026c7da5d7",
+    "replacement": "/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/gallery/gallery-01.webp",
+    "sha256": "b8a23ad8335b9713a9cf9b1275bfadba5c26239a975c163065ad531b21ded8cd"
+  },
+  "/assets/images/food/produce/balkh-melons/hero.webp": {
+    "old_sha256": "23ca9a0c10515209e6332b3b551fd000d0d3e85f6c5900f5a6fb2435bfd53a1a",
+    "replacement": "/assets/images/food/produce/balkh-melons/melons-illustrative.webp",
+    "sha256": "3334ea728d67c420d294f8373160f2563afe13823178bd339631261fdbecc781"
+  },
+  "/assets/images/food/produce/balkh-melons/thumb.webp": {
+    "old_sha256": "f6174fb65dd0edae1fef8fdf0567c85fb61d0aeb80f7b0fbb45e72b4e9526ccf",
+    "replacement": "/assets/images/food/produce/balkh-melons/melons-illustrative.webp",
+    "sha256": "3334ea728d67c420d294f8373160f2563afe13823178bd339631261fdbecc781"
+  },
+  "/assets/images/food/produce/central-valley-mulberries/hero.webp": {
+    "old_sha256": "0e13efaa36ff8827165042df9631f1d9878ef9ebf4c38d3556d3b1f759339549",
+    "replacement": "/assets/images/food/produce/mulberries/dried-mulberries-illustrative.webp",
+    "sha256": "f11440cd6ea3be6b3a48bea69479c61e6b2bc211e1931606d8659978d2cb5505"
+  },
+  "/assets/images/food/produce/central-valley-mulberries/thumb.webp": {
+    "old_sha256": "78472332beff329c18fb305237bf09cefc957113d873df1559aceaf4c7e41852",
+    "replacement": "/assets/images/food/produce/mulberries/dried-mulberries-illustrative.webp",
+    "sha256": "f11440cd6ea3be6b3a48bea69479c61e6b2bc211e1931606d8659978d2cb5505"
+  },
+  "/assets/images/food/produce/farah-watermelon/thumb.webp": {
+    "old_sha256": "984beac578a09bd03db8410c6ec59c557bbfd097665123d52c8f48e6ab701c03",
+    "replacement": "/assets/images/food/produce/watermelons/watermelon-illustrative.webp",
+    "sha256": "571a42c9bf6cef3bc82a5cd3d8ef1bcd749e472c7289f5e4f828952efda480f8"
+  },
+  "/assets/images/food/produce/kunduz-melon/gallery-01.webp": {
+    "old_sha256": "726aa12f6254686c71e9dd247afa44bd394ceff81e6075e385fab1792e318552",
+    "replacement": "/assets/images/food/produce/balkh-melons/melons-illustrative.webp",
+    "sha256": "3334ea728d67c420d294f8373160f2563afe13823178bd339631261fdbecc781"
+  },
+  "/assets/images/food/produce/kunduz-melon/gallery-1.webp": {
+    "old_sha256": "6da9313b1fcdaf981afbe90284404294f3c18ef00c4bc96bcf3dd2e4f6b8d2f6",
+    "replacement": "/assets/images/food/produce/balkh-melons/melons-illustrative.webp",
+    "sha256": "3334ea728d67c420d294f8373160f2563afe13823178bd339631261fdbecc781"
+  },
+  "/assets/images/food/produce/kunduz-melon/gallery/gallery-01.webp": {
+    "old_sha256": "726aa12f6254686c71e9dd247afa44bd394ceff81e6075e385fab1792e318552",
+    "replacement": "/assets/images/food/produce/balkh-melons/melons-illustrative.webp",
+    "sha256": "3334ea728d67c420d294f8373160f2563afe13823178bd339631261fdbecc781"
+  },
+  "/assets/images/food/produce/kunduz-melon/hero.webp": {
+    "old_sha256": "54d36f2060fbf5fce85a5c2c9193a9f0022860ddebe67475492ebf8b01225825",
+    "replacement": "/assets/images/food/produce/balkh-melons/melons-illustrative.webp",
+    "sha256": "3334ea728d67c420d294f8373160f2563afe13823178bd339631261fdbecc781"
+  },
+  "/assets/images/food/produce/kunduz-melon/thumb.webp": {
+    "old_sha256": "6a0b9ab347cb22db724e5b6903e0c54085e3687dddc0bade7bebe293a3db00d9",
+    "replacement": "/assets/images/food/produce/balkh-melons/melons-illustrative.webp",
+    "sha256": "3334ea728d67c420d294f8373160f2563afe13823178bd339631261fdbecc781"
+  },
+  "/assets/images/tours/custom/veteran-return/gallery-01.webp": {
+    "old_sha256": "4980e7bfdf390c464d4d6d02320c4faf88d58f10d5c8ca415331e4865f914670",
+    "replacement": "/assets/images/attractions/chicken-street/hero.webp",
+    "sha256": "2f81ea7dd4b5a0bf92b2b3dea72a2559042419da79403df23809e8f1d0b35f52"
+  },
+  "/assets/images/tours/custom/veteran-return/gallery/gallery-01.webp": {
+    "old_sha256": "4980e7bfdf390c464d4d6d02320c4faf88d58f10d5c8ca415331e4865f914670",
+    "replacement": "/assets/images/attractions/chicken-street/hero.webp",
+    "sha256": "2f81ea7dd4b5a0bf92b2b3dea72a2559042419da79403df23809e8f1d0b35f52"
+  }
+}

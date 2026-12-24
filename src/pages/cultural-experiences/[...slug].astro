@@ -1,4 +1,5 @@
 ---
+import { IMAGE_ALTS as photoAlts } from '../../data/imageAlts';
 import '../../styles/journey-photo-card.css';
 import PhotoCredits from '../../components/PhotoCredits.astro';
 import { isRejectedImage, isRejectedFor, imageSha256 } from '../../data/rejectedImages';
@@ -972,7 +973,7 @@ const uniqueGalleryImages = (items = []) =>
                     <li>
                       {entry.href ? (
                         <a class="pairing-link" href={entry.href}>
-                          {entry.thumb ? <img src={entry.thumb} alt="" loading="lazy" decoding="async" width="44" height="44" /> : <span class="pairing-link__dot" aria-hidden="true"></span>}
+                          {entry.thumb ? <img src={entry.thumb} alt={entry.thumb.endsWith("-illustrative.webp") ? photoAlts[entry.thumb] : ""} loading="lazy" decoding="async" width="44" height="44" /> : <span class="pairing-link__dot" aria-hidden="true"></span>}
                           <span>{entry.label}</span>
                         </a>
                       ) : (
@@ -992,7 +993,7 @@ const uniqueGalleryImages = (items = []) =>
                     <li>
                       {entry.href ? (
                         <a class="pairing-link" href={entry.href}>
-                          {entry.thumb ? <img src={entry.thumb} alt="" loading="lazy" decoding="async" width="44" height="44" /> : <span class="pairing-link__dot" aria-hidden="true"></span>}
+                          {entry.thumb ? <img src={entry.thumb} alt={entry.thumb.endsWith("-illustrative.webp") ? photoAlts[entry.thumb] : ""} loading="lazy" decoding="async" width="44" height="44" /> : <span class="pairing-link__dot" aria-hidden="true"></span>}
                           <span>{entry.label}</span>
                         </a>
                       ) : (

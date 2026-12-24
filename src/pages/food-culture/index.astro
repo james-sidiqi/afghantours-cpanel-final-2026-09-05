@@ -1,4 +1,5 @@
 ---
+import { IMAGE_ALTS } from '../../data/imageAlts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EditorialPhotoStrip from '../../components/EditorialPhotoStrip.astro';
 import editorialPhotoStrips from '../../data/editorial-photo-strips.json';
@@ -595,7 +596,7 @@ const hubCardImages: Record<string, string> = {
           <article class="food-card">
             <div class="food-card__image">
               {imageForId(item.id)
-                ? <img src={imageForId(item.id)} alt={item.title} loading="lazy" style={[CARD_FOCUS[item.id] ? `object-position:${CARD_FOCUS[item.id]}` : "", CONTAIN_CARD.has(item.id) ? "object-fit:contain;background:#fbf6ed" : ""].filter(Boolean).join(";") || undefined} />
+                ? <img src={imageForId(item.id)} alt={IMAGE_ALTS[imageForId(item.id)] || item.title} loading="lazy" style={[CARD_FOCUS[item.id] ? `object-position:${CARD_FOCUS[item.id]}` : "", CONTAIN_CARD.has(item.id) ? "object-fit:contain;background:#fbf6ed" : ""].filter(Boolean).join(";") || undefined} />
                 : <span class="food-card__noimg" aria-hidden="true">{item.title.split(':')[0]}</span>}
             </div>
             <p>{item.location}</p>
@@ -620,7 +621,7 @@ const hubCardImages: Record<string, string> = {
           <article class="food-card">
             <div class="food-card__image">
               {imageForId(item.id)
-                ? <img src={imageForId(item.id)} alt={item.title} loading="lazy" style={[CARD_FOCUS[item.id] ? `object-position:${CARD_FOCUS[item.id]}` : "", CONTAIN_CARD.has(item.id) ? "object-fit:contain;background:#fbf6ed" : ""].filter(Boolean).join(";") || undefined} />
+                ? <img src={imageForId(item.id)} alt={IMAGE_ALTS[imageForId(item.id)] || item.title} loading="lazy" style={[CARD_FOCUS[item.id] ? `object-position:${CARD_FOCUS[item.id]}` : "", CONTAIN_CARD.has(item.id) ? "object-fit:contain;background:#fbf6ed" : ""].filter(Boolean).join(";") || undefined} />
                 : <span class="food-card__noimg" aria-hidden="true">{item.title.split(':')[0]}</span>}
             </div>
             <p>{item.location}</p>
@@ -638,7 +639,7 @@ const hubCardImages: Record<string, string> = {
           <article class="food-card">
             <div class="food-card__image">
               {imageForId(item.id)
-                ? <img src={imageForId(item.id)} alt={item.title} loading="lazy" />
+                ? <img src={imageForId(item.id)} alt={IMAGE_ALTS[imageForId(item.id)] || item.title} loading="lazy" />
                 : <span class="food-card__noimg" aria-hidden="true">{item.title.split(':')[0]}</span>}
             </div>
             <p>{item.location}</p>
@@ -661,7 +662,7 @@ const hubCardImages: Record<string, string> = {
           <article class="food-card dark">
             <div class="food-card__image">
               {imageForId(item.id)
-                ? <img src={imageForId(item.id)} alt={item.title} loading="lazy" style={[CARD_FOCUS[item.id] ? `object-position:${CARD_FOCUS[item.id]}` : "", CONTAIN_CARD.has(item.id) ? "object-fit:contain;background:#fbf6ed" : ""].filter(Boolean).join(";") || undefined} />
+                ? <img src={imageForId(item.id)} alt={IMAGE_ALTS[imageForId(item.id)] || item.title} loading="lazy" style={[CARD_FOCUS[item.id] ? `object-position:${CARD_FOCUS[item.id]}` : "", CONTAIN_CARD.has(item.id) ? "object-fit:contain;background:#fbf6ed" : ""].filter(Boolean).join(";") || undefined} />
                 : <span class="food-card__noimg" aria-hidden="true">{item.title.split(':')[0]}</span>}
             </div>
             <p>{item.location}</p>
@@ -684,7 +685,7 @@ const hubCardImages: Record<string, string> = {
           <article id={item.id === 'produce/farah-watermelon' ? 'watermelons' : undefined} class="food-card">
             <div class="food-card__image">
               {imageForId(item.id)
-                ? <img src={imageForId(item.id)} alt={item.title} loading="lazy" style={[CARD_FOCUS[item.id] ? `object-position:${CARD_FOCUS[item.id]}` : "", CONTAIN_CARD.has(item.id) ? "object-fit:contain;background:#fbf6ed" : ""].filter(Boolean).join(";") || undefined} />
+                ? <img src={imageForId(item.id)} alt={IMAGE_ALTS[imageForId(item.id)] || item.title} loading="lazy" style={[CARD_FOCUS[item.id] ? `object-position:${CARD_FOCUS[item.id]}` : "", CONTAIN_CARD.has(item.id) ? "object-fit:contain;background:#fbf6ed" : ""].filter(Boolean).join(";") || undefined} />
                 : <span class="food-card__noimg" aria-hidden="true">{item.title.split(':')[0]}</span>}
             </div>
             <p>{item.location}</p>
@@ -707,7 +708,7 @@ const hubCardImages: Record<string, string> = {
           <article class="food-card gold">
             <div class="food-card__image">
               {imageForId(item.id)
-                ? <img src={imageForId(item.id)} alt={item.title} loading="lazy" style={[CARD_FOCUS[item.id] ? `object-position:${CARD_FOCUS[item.id]}` : "", CONTAIN_CARD.has(item.id) ? "object-fit:contain;background:#fbf6ed" : ""].filter(Boolean).join(";") || undefined} />
+                ? <img src={imageForId(item.id)} alt={IMAGE_ALTS[imageForId(item.id)] || item.title} loading="lazy" style={[CARD_FOCUS[item.id] ? `object-position:${CARD_FOCUS[item.id]}` : "", CONTAIN_CARD.has(item.id) ? "object-fit:contain;background:#fbf6ed" : ""].filter(Boolean).join(";") || undefined} />
                 : <span class="food-card__noimg" aria-hidden="true">{item.title.split(':')[0]}</span>}
             </div>
             <p>{item.location}</p>

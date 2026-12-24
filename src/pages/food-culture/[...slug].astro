@@ -707,7 +707,7 @@ const contactHref = buildInquiryHref({
             return (
               <a class="related-food-card" href={foodHref(candidate)}>
                 <div class="related-food-image">
-                  <img src={foodImage(candidate)} alt={candidateData.title} loading="lazy" />
+                  <img src={foodImage(candidate)} alt={altFor(foodImage(candidate),candidateData.title)} loading="lazy" />
                 </div>
 
                 <div class="related-food-copy">
@@ -734,7 +734,7 @@ const contactHref = buildInquiryHref({
 
   <dialog id="food-gallery-dialog" class="food-dialog">
     <button type="button" class="food-dialog-close" aria-label="Close image">×</button>
-    <img id="food-gallery-dialog-image" src={heroImage} alt={title} />
+    <img id="food-gallery-dialog-image" src={heroImage} alt={altFor(heroImage,title)} />
   </dialog>
 </BaseLayout>
 

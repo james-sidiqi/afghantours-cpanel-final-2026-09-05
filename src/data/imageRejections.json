@@ -42,6 +42,182 @@
       "block_public_asset": true,
       "reason": "Owner explicitly rejected this Eid Gah Mosque photograph and all copies/crops globally on 2026-12-23. Do not reuse anywhere; await owner-approved replacement.",
       "date": "2026-12-23"
+    },
+    {
+      "path": "/assets/images/food/dried-fruit/herat-raisins/hero.webp",
+      "sha256": "0ccc80f06ea834501aab50d698aa840b3b4bc560d9f61e14206a4298690f0160",
+      "block_public_asset": true,
+      "size_bytes": 116966,
+      "reason": "R12 rights exclusion or derivative. See docs/r12-photo-review.",
+      "date": "2026-12-24"
+    },
+    {
+      "path": "/assets/images/food/produce/central-valley-mulberries/hero.webp",
+      "sha256": "0e13efaa36ff8827165042df9631f1d9878ef9ebf4c38d3556d3b1f759339549",
+      "block_public_asset": true,
+      "size_bytes": 455202,
+      "reason": "R12 rights exclusion or derivative. See docs/r12-photo-review.",
+      "date": "2026-12-24"
+    },
+    {
+      "path": "/assets/images/experiences/cultural/istalif-pottery/gallery/05.webp",
+      "sha256": "1de9c90a86b2ae1ef826a98d6a57c148f6f2e4205493f651439b618c989e6182",
+      "block_public_asset": true,
+      "size_bytes": 193802,
+      "reason": "R12 rights exclusion or derivative. See docs/r12-photo-review.",
+      "date": "2026-12-24"
+    },
+    {
+      "path": "/assets/images/food/produce/balkh-melons/hero.webp",
+      "sha256": "23ca9a0c10515209e6332b3b551fd000d0d3e85f6c5900f5a6fb2435bfd53a1a",
+      "block_public_asset": true,
+      "size_bytes": 166088,
+      "reason": "R12 rights exclusion or derivative. See docs/r12-photo-review.",
+      "date": "2026-12-24"
+    },
+    {
+      "path": "/assets/images/food/dried-fruits/paktia-pine-nuts/thumb.webp",
+      "sha256": "47a9a74d28faf83f815f886cfed2cdc38e1d9253ec3c0f66a408fc026c7da5d7",
+      "block_public_asset": true,
+      "size_bytes": 59228,
+      "reason": "R12 rights exclusion or derivative. See docs/r12-photo-review.",
+      "date": "2026-12-24"
+    },
+    {
+      "path": "/assets/images/custom-tours/veteran-return/thumb.webp",
+      "sha256": "4980e7bfdf390c464d4d6d02320c4faf88d58f10d5c8ca415331e4865f914670",
+      "block_public_asset": true,
+      "size_bytes": 37214,
+      "reason": "R12 rights exclusion or derivative. See docs/r12-photo-review.",
+      "date": "2026-12-24"
+    },
+    {
+      "path": "/assets/images/food/produce/kunduz-melon/hero.webp",
+      "sha256": "54d36f2060fbf5fce85a5c2c9193a9f0022860ddebe67475492ebf8b01225825",
+      "block_public_asset": true,
+      "size_bytes": 144148,
+      "reason": "R12 rights exclusion or derivative. See docs/r12-photo-review.",
+      "date": "2026-12-24"
+    },
+    {
+      "path": "/assets/images/food/produce/kunduz-melon/thumb.webp",
+      "sha256": "6a0b9ab347cb22db724e5b6903e0c54085e3687dddc0bade7bebe293a3db00d9",
+      "block_public_asset": true,
+      "size_bytes": 228880,
+      "reason": "R12 rights exclusion or derivative. See docs/r12-photo-review.",
+      "date": "2026-12-24"
+    },
+    {
+      "path": "/assets/images/experiences/activities/sightseeing/thumb.webp",
+      "sha256": "6cb5b024a5f69b291c67d1c6274ba8fe01fbf784e16ebd9d5063a25b61c90d4d",
+      "block_public_asset": true,
+      "size_bytes": 67550,
+      "reason": "R12 rights exclusion or derivative. See docs/r12-photo-review.",
+      "date": "2026-12-24"
+    },
+    {
+      "path": "/assets/images/food/produce/kunduz-melon/gallery-1.webp",
+      "sha256": "6da9313b1fcdaf981afbe90284404294f3c18ef00c4bc96bcf3dd2e4f6b8d2f6",
+      "block_public_asset": true,
+      "size_bytes": 172656,
+      "reason": "R12 rights exclusion or derivative. See docs/r12-photo-review.",
+      "date": "2026-12-24"
+    },
+    {
+      "path": "/assets/images/attractions/nuristan-national-park/gallery/gallery-05.webp",
+      "sha256": "6f301652ac7f874204beaf3835fb7e85f4d3fbcc82f6331ee72e081638bbc4f5",
+      "block_public_asset": true,
+      "size_bytes": 421194,
+      "reason": "R12 rights exclusion or derivative. See docs/r12-photo-review.",
+      "date": "2026-12-24"
+    },
+    {
+      "path": "/assets/images/food/produce/kunduz-melon/gallery/gallery-01.webp",
+      "sha256": "726aa12f6254686c71e9dd247afa44bd394ceff81e6075e385fab1792e318552",
+      "block_public_asset": true,
+      "size_bytes": 334528,
+      "reason": "R12 rights exclusion or derivative. See docs/r12-photo-review.",
+      "date": "2026-12-24"
+    },
+    {
+      "path": "/assets/images/food/produce/central-valley-mulberries/thumb.webp",
+      "sha256": "78472332beff329c18fb305237bf09cefc957113d873df1559aceaf4c7e41852",
+      "block_public_asset": true,
+      "size_bytes": 153794,
+      "reason": "R12 rights exclusion or derivative. See docs/r12-photo-review.",
+      "date": "2026-12-24"
+    },
+    {
+      "path": "/assets/images/custom-tours/veteran-return/hero.webp",
+      "sha256": "80a0ccea5d907a54793afae407cebbe20dac43d82bc3546abfe227d7e7a2e6c1",
+      "block_public_asset": true,
+      "size_bytes": 91870,
+      "reason": "R12 rights exclusion or derivative. See docs/r12-photo-review.",
+      "date": "2026-12-24"
+    },
+    {
+      "path": "/assets/images/food/produce/farah-watermelon/thumb.webp",
+      "sha256": "984beac578a09bd03db8410c6ec59c557bbfd097665123d52c8f48e6ab701c03",
+      "block_public_asset": true,
+      "size_bytes": 76908,
+      "reason": "R12 rights exclusion or derivative. See docs/r12-photo-review.",
+      "date": "2026-12-24"
+    },
+    {
+      "path": "/assets/images/attractions/nuristan-national-park/gallery-07.webp",
+      "sha256": "c32e96b08c4a90da32f7b297c65fff91704d6814d0011cbe2af6aa9ecb6d2b28",
+      "block_public_asset": true,
+      "size_bytes": 2269788,
+      "reason": "R12 rights exclusion or derivative. See docs/r12-photo-review.",
+      "date": "2026-12-24"
+    },
+    {
+      "path": "/assets/images/food/dried-fruits/paktia-pine-nuts/hero.webp",
+      "sha256": "c596ab23c4a9388dd04f3c77aaba43bf41b167dee6c283e001e86742fba2ec5f",
+      "block_public_asset": true,
+      "size_bytes": 150602,
+      "reason": "R12 rights exclusion or derivative. See docs/r12-photo-review.",
+      "date": "2026-12-24"
+    },
+    {
+      "path": "/assets/images/experiences/cultural/istalif-pottery/gallery-02.webp",
+      "sha256": "d4e6a80f9c1db0fc0509378dd6f51fb7a6c91b5c1b8709f8004261b4c328a45f",
+      "block_public_asset": true,
+      "size_bytes": 298366,
+      "reason": "R12 rights exclusion or derivative. See docs/r12-photo-review.",
+      "date": "2026-12-24"
+    },
+    {
+      "path": "/assets/images/experiences/cultural/istalif-pottery/gallery/03.webp",
+      "sha256": "d790af445ed2bfd49ab051e8afc2fc62153fa94c915f1ebf967f434b0a2c721f",
+      "block_public_asset": true,
+      "size_bytes": 177864,
+      "reason": "R12 rights exclusion or derivative. See docs/r12-photo-review.",
+      "date": "2026-12-24"
+    },
+    {
+      "path": "/assets/images/food/dried-fruit/herat-raisins/thumb.webp",
+      "sha256": "e241d7c7837a462764084041857f8d3c14c890428e28bb74f3101923195b9394",
+      "block_public_asset": true,
+      "size_bytes": 68378,
+      "reason": "R12 rights exclusion or derivative. See docs/r12-photo-review.",
+      "date": "2026-12-24"
+    },
+    {
+      "path": "/assets/images/food/produce/balkh-melons/thumb.webp",
+      "sha256": "f6174fb65dd0edae1fef8fdf0567c85fb61d0aeb80f7b0fbb45e72b4e9526ccf",
+      "block_public_asset": true,
+      "size_bytes": 72278,
+      "reason": "R12 rights exclusion or derivative. See docs/r12-photo-review.",
+      "date": "2026-12-24"
+    },
+    {
+      "path": "/assets/images/experiences/activities/sightseeing/hero.webp",
+      "sha256": "fc1a3f745202815780d6f83e0a21828c2fe3440daa910ee69d2c62b04ed77b73",
+      "block_public_asset": true,
+      "size_bytes": 289654,
+      "reason": "R12 rights exclusion or derivative. See docs/r12-photo-review.",
+      "date": "2026-12-24"
     }
   ],
   "placement": [

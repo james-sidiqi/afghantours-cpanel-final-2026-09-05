@@ -2,6 +2,7 @@
 title: "Watermelons"
 food_slug: farah-watermelon
 card_image: "/assets/images/food/produce/watermelons/market-sellers-720w.webp"
+hero_image: "/assets/images/food/produce/watermelons/watermelon-illustrative.webp"
 section: food_content
 save_to: src/content/food/produce/farah-watermelon.md
 ---

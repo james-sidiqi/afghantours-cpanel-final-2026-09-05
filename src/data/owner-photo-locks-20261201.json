@@ -378,6 +378,78 @@
       "sha256": "6b19817a91fbd1657f8381633f8dc0cc5a5c968356bf0db9eceb44062b6870f0",
       "git_blob": "92e00886df99fe9d62e5be270bde3252fc95725e",
       "note": "Exact-byte consolidation from public/assets/images/food/dried-fruits/paktia-pine-nuts/harvest/gallery-3.webp on 2026-12-23."
+    },
+    "public/assets/images/attractions/dragon-valley-dara-e-ajdahar/hero.webp": {
+      "status": "approved",
+      "sha256": "5559ef545d6abbada4be34712d2f02a06a257745aa55c2d8629a5a011396d19c",
+      "git_blob": "91648b2becfdbb46d148cb639aa7b6484c8114f6",
+      "note": "R12 verified selection. See replacement-manifest.json for provenance."
+    },
+    "public/assets/images/food/produce/mulberries/dried-mulberries-illustrative.webp": {
+      "status": "approved",
+      "sha256": "f11440cd6ea3be6b3a48bea69479c61e6b2bc211e1931606d8659978d2cb5505",
+      "git_blob": "bb3b8cb0a69bed8749ff3bd1cc4dee27953b78fa",
+      "note": "R12 verified selection. See replacement-manifest.json for provenance."
+    },
+    "public/assets/images/experiences/cultural/istalif-pottery/hero.webp": {
+      "status": "approved",
+      "sha256": "5f08bb26c59c3f88f93b23990df74b19204f20a3ef714d01b2e9dbb324324f6e",
+      "git_blob": "f2e2e148666479a3370a67cc88c3750efb74fc72",
+      "note": "R12 verified selection. See replacement-manifest.json for provenance."
+    },
+    "public/assets/images/food/produce/balkh-melons/melons-illustrative.webp": {
+      "status": "approved",
+      "sha256": "3334ea728d67c420d294f8373160f2563afe13823178bd339631261fdbecc781",
+      "git_blob": "658b00e2382c92c11a3e85a3b49098336cb605c4",
+      "note": "R12 verified selection. See replacement-manifest.json for provenance."
+    },
+    "public/assets/images/food/dried-fruit/herat-raisins/raisins-illustrative.webp": {
+      "status": "approved",
+      "sha256": "a8efbcf601dd25f7ca3f874128749dc1c8e01751fcd086b2139c699d35af8520",
+      "git_blob": "b24c6c2c03da54b5c23d023423b5f94736d18480",
+      "note": "R12 verified selection. See replacement-manifest.json for provenance."
+    },
+    "public/assets/images/food/produce/watermelons/watermelon-illustrative.webp": {
+      "status": "approved",
+      "sha256": "571a42c9bf6cef3bc82a5cd3d8ef1bcd749e472c7289f5e4f828952efda480f8",
+      "git_blob": "7797a4ad415e018c27c698d4ef849dc688dac6d4",
+      "note": "R12 verified selection. See replacement-manifest.json for provenance."
+    },
+    "public/assets/images/attractions/chicken-street/hero.webp": {
+      "status": "approved",
+      "sha256": "2f81ea7dd4b5a0bf92b2b3dea72a2559042419da79403df23809e8f1d0b35f52",
+      "git_blob": "0a688d05b845ed0892c47f45d028fe9069635582",
+      "note": "R12 verified selection. See replacement-manifest.json for provenance."
+    },
+    "public/assets/images/attractions/dragon-valley-dara-e-ajdahar/thumb.webp": {
+      "status": "approved",
+      "sha256": "713c98ed5c4e5495290138f7c5ffb535f669491288d8c5619762ce0dada6e74b",
+      "git_blob": "1fc44d2be5dd2d0ebdc4faace7c8672c5ef563b2",
+      "note": "R12 verified selection. See replacement-manifest.json for provenance."
+    },
+    "public/assets/images/attractions/dragon-valley-dara-e-ajdahar/sizes/hero-800w.webp": {
+      "status": "approved",
+      "sha256": "b15f5248de58b099840c18e48dc0388671f74356fee9baa9e1b8687f4a8f7cbc",
+      "git_blob": "fa7229e1b4bb928b51c82b6e655c0a109ef38c98",
+      "note": "R12 verified selection. See replacement-manifest.json for provenance."
+    },
+    "public/assets/images/attractions/chicken-street/card.webp": {
+      "status": "approved",
+      "sha256": "2f81ea7dd4b5a0bf92b2b3dea72a2559042419da79403df23809e8f1d0b35f52",
+      "git_blob": "0a688d05b845ed0892c47f45d028fe9069635582",
+      "note": "R12 verified selection. See replacement-manifest.json for provenance."
+    },
+    "public/assets/images/attractions/chicken-street/thumb.webp": {
+      "status": "approved",
+      "sha256": "77ced2118cbf4c9e6095e80092e56499be0660c6d1430c675307f79566e93604",
+      "git_blob": "6b0216914c6f91e5850aece90a67f80c96f9bce3",
+      "note": "R12 verified selection. See replacement-manifest.json for provenance."
+    },
+    "public/assets/images/experiences/activities/birding/hero.webp": {
+      "status": "approved",
+      "sha256": "938b7eb3d4c703f69617b42498506ce91698e24f5e614b0670ad276ac5af31ff",
+      "git_blob": "88feafb8ca85ac669c1928eeec71f7d7e2f26055",
+      "note": "R12 verified selection. See replacement-manifest.json for provenance."
     }
   },
   "unresolved": []
