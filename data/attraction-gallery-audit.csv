@@ -4,7 +4,6 @@ badakhshan-mountains-and-lakes,/assets/images/attractions/badakhshan-mountains-a
 badakhshan-mountains-and-lakes,/assets/images/attractions/badakhshan-mountains-and-lakes/hero.jpeg,excluded,duplicate_of_hero,/assets/images/attractions/badakhshan-mountains-and-lakes/hero.webp
 badakhshan-mountains-and-lakes,/assets/images/attractions/badakhshan-mountains-and-lakes/hero.webp,excluded,hero_already_displayed,/assets/images/attractions/badakhshan-mountains-and-lakes/hero.webp
 badakhshan-mountains-and-lakes,/assets/images/attractions/badakhshan-mountains-and-lakes/gallery-01.webp,display,unique_photo,
-wakhan-corridor,/assets/images/attractions/wakhan-corridor/card.webp,excluded,thumbnail_or_card_role,
 wakhan-corridor,/assets/images/attractions/wakhan-corridor/thumb.webp,excluded,thumbnail_or_card_role,
 wakhan-corridor,/assets/images/attractions/wakhan-corridor/hero.webp,excluded,hero_already_displayed,/assets/images/attractions/wakhan-corridor/hero.webp
 wakhan-corridor,/assets/images/attractions/wakhan-corridor/gallery/gallery-01.webp,display,unique_photo,
@@ -72,7 +71,6 @@ buddha-niches-of-bamyan,/assets/images/attractions/buddha-niches-of-bamyan/galle
 buddha-niches-of-bamyan,/assets/images/attractions/buddha-niches-of-bamyan/gallery-1.webp,excluded,same_photo_resized,/assets/images/attractions/buddha-niches-of-bamyan/gallery/gallery-01.webp
 buddha-niches-of-bamyan,/assets/images/attractions/buddha-niches-of-bamyan/gallery/gallery-01.webp,display,unique_photo,
 buddha-niches-of-bamyan,/assets/images/attractions/buddha-niches-of-bamyan/gallery/gallery-02.webp,display,unique_photo,
-shahr-e-gholghola,/assets/images/attractions/shahr-e-gholghola/card.webp,excluded,thumbnail_or_card_role,
 shahr-e-gholghola,/assets/images/attractions/shahr-e-gholghola/thumb.webp,excluded,thumbnail_or_card_role,
 shahr-e-gholghola,/assets/images/attractions/shahr-e-gholghola/hero.webp,excluded,hero_already_displayed,/assets/images/attractions/shahr-e-gholghola/hero.webp
 shahr-e-gholghola,/assets/images/attractions/shahr-e-gholghola/gallery-1.webp,excluded,same_photo_resized,/assets/images/attractions/shahr-e-gholghola/gallery/gallery-03.webp
@@ -101,7 +99,6 @@ koh-e-baba-range,/assets/images/attractions/koh-e-baba-range/gallery/gallery-01.
 koh-e-baba-range,/assets/images/attractions/koh-e-baba-range/gallery-1.webp,display,unique_photo,
 dragon-valley-dara-e-ajdahar,/assets/images/attractions/dragon-valley-dara-e-ajdahar/thumb.webp,excluded,thumbnail_or_card_role,
 dragon-valley-dara-e-ajdahar,/assets/images/attractions/dragon-valley-dara-e-ajdahar/hero.webp,excluded,hero_already_displayed,/assets/images/attractions/dragon-valley-dara-e-ajdahar/hero.webp
-dragon-valley-dara-e-ajdahar,/assets/images/attractions/dragon-valley-dara-e-ajdahar/gallery-01.webp,display,unique_photo,
 daykundi-highlands,/assets/images/attractions/daykundi-highlands/thumb.webp,excluded,thumbnail_or_card_role,
 daykundi-highlands,/assets/images/attractions/daykundi-highlands/hero.webp,excluded,hero_already_displayed,/assets/images/attractions/daykundi-highlands/hero.webp
 daykundi-highlands,/assets/images/attractions/daykundi-highlands/gallery/gallery-01.webp,display,unique_photo,
@@ -199,7 +196,6 @@ herat-friday-mosque-masjid-e-jami,/assets/images/attractions/herat-friday-mosque
 herat-friday-mosque-masjid-e-jami,/assets/images/attractions/herat-friday-mosque-masjid-e-jami/gallery/gallery-07.webp,display,unique_photo,
 herat-minarets-musalla-complex,/assets/images/attractions/herat-minarets-musalla-complex/thumb.webp,excluded,thumbnail_or_card_role,
 herat-minarets-musalla-complex,/assets/images/attractions/herat-minarets-musalla-complex/hero.webp,excluded,hero_already_displayed,/assets/images/attractions/herat-minarets-musalla-complex/hero.webp
-herat-minarets-musalla-complex,/assets/images/attractions/herat-minarets-musalla-complex/gallery-01.webp,display,unique_photo,
 herat-minarets-musalla-complex,/assets/images/attractions/herat-minarets-musalla-complex/gallery/gallery-02.webp,display,unique_photo,
 herat-minarets-musalla-complex,/assets/images/attractions/herat-minarets-musalla-complex/gallery-2.webp,display,unique_photo,
 herat-minarets-musalla-complex,/assets/images/attractions/herat-minarets-musalla-complex/gallery/gallery-04.webp,display,unique_photo,
@@ -463,7 +459,5 @@ paktika-highlands,/assets/images/attractions/paktika-highlands/gallery/gallery-0
 paktika-highlands,/assets/images/attractions/paktika-highlands/hero.webp,excluded,hero_already_displayed,
 paktika-highlands,/assets/images/attractions/paktika-highlands/thumb.webp,excluded,thumbnail_or_card_role,
 sar-e-pol-meadows,/assets/images/attractions/sar-e-pol-meadows/gallery/gallery-01.webp,display,owner_review_20261130,
-sar-e-pol-meadows,/assets/images/attractions/sar-e-pol-meadows/gallery/gallery-02.webp,display,owner_review_20261130,
-sar-e-pol-meadows,/assets/images/attractions/sar-e-pol-meadows/gallery/gallery-03.webp,display,owner_review_20261130,
 sar-e-pol-meadows,/assets/images/attractions/sar-e-pol-meadows/hero.webp,excluded,hero_already_displayed,
 sar-e-pol-meadows,/assets/images/attractions/sar-e-pol-meadows/thumb.webp,excluded,thumbnail_or_card_role,

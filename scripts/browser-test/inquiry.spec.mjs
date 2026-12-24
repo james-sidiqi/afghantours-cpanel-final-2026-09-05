@@ -52,13 +52,29 @@ test('tour dialog traps focus and Escape restores the opener', async ({ page }) 
 
 test('featured booking labels and Weekend options match the catalog', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('[data-featured-section]')).toContainText('Scheduled Departure · Private Tour');
-  // Multiple cards are visible; each remains accessible in the shared horizontal rail.
-  const target = page.locator('[data-featured-panel]').filter({ hasText: 'Weekend in Kabul' });
+  const section = page.locator('[data-home-featured]');
+  const visible = section.locator('[data-tour-card]:visible');
+  await expect(visible.locator('h3')).toHaveText([
+    'Central Afghanistan Discovery', 'Weekend in Kabul', 'Bamyan Skiing Tour',
+  ]);
+  for (const filter of ['private_tour', 'scheduled_departure', 'featured']) {
+    const button = section.locator(`[data-tour-filter="${filter}"]`);
+    await button.click();
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect(visible).toHaveCount(3);
+    for (const card of await visible.all()) {
+      if (filter === 'featured') await expect(card).toHaveAttribute('data-featured', 'true');
+      else await expect(card).toHaveAttribute('data-types', new RegExp(filter));
+    }
+  }
+  const target = visible.filter({ hasText: 'Weekend in Kabul' });
   await expect(target).toHaveCount(1);
-  await target.scrollIntoViewIfNeeded();
-  await target.locator('[data-featured-open]').click();
-  await page.locator('[data-featured-modal-contact]').click();
+  await expect(target.locator('.journey-type')).toHaveText('Scheduled & private');
+  await target.click();
+  await expect(page).toHaveURL(/\/tours\/weekend-in-kabul\/$/);
+  const opener = page.locator('a[href*="/contact/"][href*="entity_slug=weekend-in-kabul"]').first();
+  await expect(opener).toHaveAttribute('href', /entity_code=WKND/);
+  await opener.click();
   const form = page.locator('[data-tour-inquiry-form]');
   await expect(form).toBeVisible();
   await expect(form.locator('[data-inquiry-arrival-row]')).toBeVisible();

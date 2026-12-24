@@ -1,0 +1,3 @@
+  '/assets/images/attractions/wakhan-corridor/card.webp': 'Mountain stream winding through a green meadow below a high mountain',
+  '/assets/images/attractions/shahr-e-gholghola/card.webp': 'Close view of a ruined mud-brick tower at Shahr-e Gholghola against a blue sky',
+  '/assets/images/attractions/dragon-valley-dara-e-ajdahar/gallery-01.webp': 'Rolling ochre hills and mountain ridges near Bamyan',

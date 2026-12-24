@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import fs from 'node:fs';
 import path from 'node:path';
 const aliases = JSON.parse(fs.readFileSync('src/data/assetAliases.json','utf8'));
@@ -34,3 +35,15 @@ for(const [oldPath,dest] of Object.entries(release)){
 }
 console.log('Release-only canonical files:',Object.keys(release).length,'bytes saved:',freed);
 console.log('Canonical asset aliases:',Object.keys(aliases).length,'rewritten files:',changed);
+
+// Hash the final, alias-rewritten bytes. The explorer is also used as an iframe.
+const explorer = 'dist/maplibre-explorer/index.html';
+const mapVersion = file => createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0,16);
+let markup = fs.readFileSync(explorer, 'utf8');
+for (const file of ['catalog.js','activities.js','experiences.js','review.js','review.css']) {
+  const url = './' + file;
+  const attr = new RegExp('"' + quote(url) + '(?:[?][^"]*)?"', 'g');
+  if (!markup.match(attr)) throw Error('Missing map dependency: ' + file);
+  markup = markup.replace(attr, '"' + url + '?v=' + mapVersion(path.join(path.dirname(explorer),file)) + '"');
+}
+fs.writeFileSync(explorer, markup);

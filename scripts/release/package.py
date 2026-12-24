@@ -10,7 +10,7 @@ import sys
 import zipfile
 from pathlib import Path, PurePosixPath
 
-PAGES = set('about activities attractions border-crossings cancellation-refund-rescheduling policies contact cultural-experiences custom-requests destinations experiences faq faqs food-culture hotels hubs privacy regions restaurants return-journeys safety specialist-services terms tours transportation visa-entry'.split())
+PAGES = set('explore plan information about activities attractions border-crossings cancellation-refund-rescheduling policies contact cultural-experiences custom-requests destinations experiences faq faqs food-culture hotels hubs privacy regions restaurants return-journeys safety specialist-services terms tours transportation visa-entry'.split())
 ROOT_FILES = {'index.html', '404.html', 'robots.txt', 'sitemap.xml', 'version.json'}
 ASSET_EXTS = set('.css .js .webp .png .jpg .jpeg .gif .avif .svg .ico .woff .woff2 .ttf .mp4 .webm .webmanifest'.split())
 PROTECTED = set('booking manage payments photo-credits private afghantours-private config backup backups'.split())
@@ -141,8 +141,9 @@ def check_map_dependencies(files):
     required = set()
     if explorer in files or any(b'/maplibre-explorer/index.html' in b for b in html):
         required.update('maplibre-explorer/' + n for n in EXPLORER_REQUIRED)
-        if b'./activities.js' in files.get(explorer, b''):
-            required.add('maplibre-explorer/activities.js')
+        for script in ('activities.js', 'experiences.js'):
+            if ('./' + script).encode() in files.get(explorer, b''):
+                required.add('maplibre-explorer/' + script)
     if tour_script in files or any(b'/maplibre-tour/itinerary.js' in b for b in html):
         required.update('maplibre-tour/' + n for n in TOUR_MAP_FILES)
         required.update({
@@ -153,6 +154,22 @@ def check_map_dependencies(files):
     missing = required - files.keys()
     if missing:
         raise ValueError('Missing rendered map dependencies: ' + ', '.join(sorted(missing)))
+    # Only versioned local references use the content digest contract.
+    for dep, token in re.findall(rb'["\']\./([a-z-]+\.(?:css|js))\?v=([^"\']*)', files.get(explorer, b'')):
+        key = 'maplibre-explorer/' + dep.decode()
+        if key not in files or token.decode() != digest(files[key])[:16]:
+            raise ValueError('Stale or missing map dependency: ' + key)
+
+
+
+def check_static_routes(files):
+    # Sitemap entries must survive the allowlist, even on a clean host.
+    for route in re.findall(rb'<loc>https://afghantours[.]com(/[^<]*)</loc>', files['sitemap.xml']):
+        name = route.decode().lstrip('/')
+        if not name or name.endswith('/'):
+            name += 'index.html'
+        if name not in files:
+            raise ValueError(f'Sitemap target excluded from package: {name}')
 
 
 def build(dist, out, commit, release_id, built_at, base=None):
@@ -184,6 +201,7 @@ def build(dist, out, commit, release_id, built_at, base=None):
     if not {'index.html', 'robots.txt', 'sitemap.xml'} <= files.keys():
         raise ValueError('Incomplete build: index.html, robots.txt and sitemap.xml required')
     check_map_dependencies(files)
+    check_static_routes(files)
     previous = read_manifest(base, True) if base else None
     if previous and previous['release_id'] == release_id:
         raise ValueError('Previous and new release IDs must differ')

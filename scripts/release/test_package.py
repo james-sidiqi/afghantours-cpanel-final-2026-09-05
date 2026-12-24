@@ -29,6 +29,27 @@ class ReleaseTests(unittest.TestCase):
     def build(self, out=None, sha='a' * 40, base=None):
         return pkg.build(self.dist, out or self.out, sha, 'at-20261018-' + sha[:8], '2026-10-18T00:00:00Z', base)
 
+    def test_navigation_and_map_dependencies(self):
+        for route in ('explore', 'plan', 'information'):
+            self.assertTrue(pkg.allowed(route + '/index.html'))
+            self.assertFalse(pkg.allowed(route + '/manage/index.html'))
+            self.assertFalse(pkg.allowed(route + '/index.php'))
+        files = {'maplibre-explorer/' + key: b'' for key in pkg.EXPLORER_REQUIRED}
+        files['maplibre-explorer/index.html'] = b'<script src="./experiences.js?v=123"></script>'
+        with self.assertRaisesRegex(ValueError, 'experiences.js'):
+            pkg.check_map_dependencies(files)
+
+        files['maplibre-explorer/experiences.js'] = b'changed'
+        with self.assertRaisesRegex(ValueError, 'Stale'):
+            pkg.check_map_dependencies(files)
+
+    def test_missing_sitemap_route_fails_closed(self):
+        self.put('sitemap.xml', '<url><loc>https://afghantours.com/explore/</loc></url>')
+        with self.assertRaisesRegex(ValueError, 'explore'):
+            self.build()
+        self.put('explore/index.html', 'Explore')
+        self.assertIn('explore/index.html', self.build()['files'])
+
     def test_protected_paths_never_ship(self):
         for name in ['.htaccess', 'tour-inquiry.php', 'booking/departures.php', 'manage/index.php',
                      'data/booking/inventory.json', '.well-known/token', 'photo-credits/index.html',

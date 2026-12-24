@@ -8,6 +8,27 @@ audit = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(audit)
 
 class ImageHistoryAuditTests(unittest.TestCase):
+    def test_alias_chain_requires_real_destination(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            data = root / 'src/data'
+            data.mkdir(parents=True)
+            (data / 'assetAliases.json').write_text('{"/assets/a.webp":"/assets/b.webp"}')
+            release = data / 'releaseAssetAliases.json'
+            release.write_text('{"/assets/b.webp":"/assets/c.webp"}')
+            issues = []
+            audit.check_image_refs(root, issues)
+            self.assertTrue(any(i[1] == 'missing-asset' for i in issues))
+            target = root / 'public/assets/c.webp'
+            target.parent.mkdir(parents=True)
+            target.write_bytes(b'fixture')
+            issues.clear()
+            audit.check_image_refs(root, issues)
+            self.assertEqual(issues, [])
+            release.write_text('{"/assets/b.webp":"/assets/a.webp"}')
+            with self.assertRaises(ValueError):
+                audit.check_image_refs(root, [])
+
     def test_missing_active_image_is_still_an_error(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

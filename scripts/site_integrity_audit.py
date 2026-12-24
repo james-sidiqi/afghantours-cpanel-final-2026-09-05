@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import re
 import sys
 from collections import Counter, defaultdict
@@ -75,7 +76,34 @@ def check_text(root: Path, issues):
                 add_issue(issues, 'WARN', 'copy-quality', f'Collapsed word {bad!r}; expected {good!r}.', rel(root, p))
 
 
+def image_aliases(root: Path):
+    aliases = {}
+    for filename in ('assetAliases.json', 'releaseAssetAliases.json'):
+        registry = root / 'src/data' / filename
+        if not registry.exists():
+            continue
+        for key, value in json.loads(registry.read_text()).items():
+            if key in aliases or any(not v.startswith('/') or '..' in Path(v).parts for v in (key, value)):
+                raise ValueError(f'Invalid asset mapping for {key}')
+            aliases[key] = value
+    resolved = {}
+    for key in aliases:
+        current, chain = key, set()
+        while current in aliases:
+            if current in chain:
+                raise ValueError(f'Asset alias cycle at {current}')
+            chain.add(current)
+            current = aliases[current]
+        resolved[key] = current
+    return resolved
+
+
 def check_image_refs(root: Path, issues):
+    aliases = image_aliases(root)
+    for key, dest in aliases.items():
+        if not (root / 'public' / dest.lstrip('/')).is_file():
+            add_issue(issues, 'ERROR', 'missing-asset', f'Unresolved alias {key} -> {dest}', 'src/data')
+
     asset_re = re.compile(r"/assets/[A-Za-z0-9_./()\-]+\.(?:webp|png|jpe?g|gif|svg|mp4|webm|mov)", re.I)
     seen = set()
     for p in iter_text_files(root):
@@ -92,8 +120,8 @@ def check_image_refs(root: Path, issues):
             if key in seen:
                 continue
             seen.add(key)
-            target = root / 'public' / ref.lstrip('/')
-            if not target.exists():
+            target = root / 'public' / aliases.get(ref, ref).lstrip('/')
+            if not target.is_file():
                 add_issue(issues, 'ERROR', 'missing-asset', f'Referenced asset does not exist: {ref}', rel(root, p))
 
 
