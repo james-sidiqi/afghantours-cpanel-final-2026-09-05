@@ -112,9 +112,10 @@ test('key pages photos, typography, overflow, no step chrome', async ({ page }) 
   }
 });
 
-test('extra mobile widths home + destinations nav', async ({ page }) => {
-  await page.route('https://tile.openstreetmap.org/**', (route) => route.abort());
-  for (const w of [320, 375, 430, 820, 1024, 1180]) {
+// Isolate each viewport so a navigation failure does not mask the other widths.
+for (const w of [320, 375, 430, 820, 1024, 1180]) {
+  test(`home and destination navigation at ${w}px`, async ({ page }) => {
+    await page.route('https://tile.openstreetmap.org/**', (route) => route.abort());
     await page.setViewportSize({ width: w, height: w < 800 ? 720 : 900 });
     for (const url of ['/', '/destinations/', '/food-culture/', '/transportation/']) {
       await page.goto(url, { waitUntil: 'load' });
@@ -122,5 +123,5 @@ test('extra mobile widths home + destinations nav', async ({ page }) => {
       expect(broken, `broken images ${url} @${w}`).toEqual([]);
       await noOverflow(page);
     }
-  }
-});
+  });
+}
