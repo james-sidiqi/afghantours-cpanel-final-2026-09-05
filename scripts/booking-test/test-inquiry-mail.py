@@ -288,6 +288,18 @@ try:
         check('X-AfghanTours-Type: acknowledgement' in m[1] and 'From: AfghanTours Reservations <reservations@afghantours.com>' in m[1] and 'does not constitute a confirmed reservation' in m[1], f'{kind}: reservations acknowledgement sent')
     pre = json.loads(subprocess.run(['node', str(ROOT / 'scripts/booking-test/contact-prefill.mjs'), ''], capture_output=True, text=True).stdout)
     check(pre['flow'] == 'general' and pre['entity_type'] == 'general', 'plain /contact/ stays general (info@)')
+    pre = json.loads(subprocess.run(
+        ['node', str(ROOT / 'scripts/booking-test/contact-prefill.mjs'), 'type=transportation&topic=Airport%20Transfers'],
+        capture_output=True, text=True, check=True).stdout)
+    check(pre['entity_name'] == 'Airport Transfers' and pre['entity_type'] == 'transportation'
+          and pre['flow'] == 'custom', 'Transport prefill preserves the requested service')
+    n0 = len(emls(outW))
+    st, j = post(dict(pre, name='Test Transfer', email='transfer@example.com', notes='Synthetic transport test'))
+    messages = emls(outW)[n0:]
+    check(st == 200 and j.get('reference') and len(messages) == 2
+          and 'To: reservations@afghantours.com' in messages[0] and 'Airport Transfers' in messages[0],
+          'Transport request stored, sent to local reservations sink and acknowledged')
+
 finally:
     srv.terminate()
 
