@@ -36,3 +36,7 @@ Wardak is commonly crossed on central-highland routes, but stops depend on the d
 [Ask the Kabul team on WhatsApp](https://wa.me/93780123456)
 
 Wardak's highland orchards are known for apples grown in the province's cool mountain climate. They are commonly sold fresh in Kabul and regional markets.
+
+## Logar orchards
+
+Logar’s gardens and orchards also produce apples for nearby markets. Orchard visits are seasonal and require advance coordination; they are part of Fresh Afghan Apples rather than a separate experience.

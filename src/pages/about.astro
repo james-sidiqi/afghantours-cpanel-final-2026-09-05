@@ -7,12 +7,12 @@ import editorial from '../data/editorialImages.json';
 <BaseLayout
   title="About AfghanTours | Licensed Kabul Tour Operator"
   description="AfghanTours is an American-led, Kabul-based Afghanistan tour operator working with an Afghan team, local guides, drivers, and partners across the country."
-  image="/assets/images/page-assets/field-access/afghanistan-sign-group.webp"
+  image="/assets/images/page-assets/about/travelers/citadel-walk-with-guides.webp"
 >
   
 
   <section class="about-hero">
-    <div class="about-hero__media"><img src="/assets/images/page-assets/field-access/afghanistan-sign-group.webp" alt="Travel group at an Afghanistan welcome sign" fetchpriority="high" /></div>
+    <div class="about-hero__media"><img src="/assets/images/page-assets/about/travelers/citadel-walk-with-guides.webp" alt="Guides and travelers walking through a historic Afghan citadel" fetchpriority="high" /></div>
     <div class="about-hero__overlay"></div>
     <div class="about-hero__content">
       <p class="eyebrow">Licensed Kabul-based tour operator</p>
@@ -23,54 +23,111 @@ import editorial from '../data/editorialImages.json';
     </div>
   </section>
 
-  <section class="about-intro">
+  <section class="about-intro" aria-labelledby="about-intro-heading">
     <div class="section-wrap about-intro__grid">
       <div class="about-intro__copy">
-        <p class="eyebrow">Working From Kabul</p>
-        <h2>We do not parachute in for the season.</h2>
-
-        <p>
-          Leadership is American-led and the team is Afghan. President / Co-Founder
-          James “Amir” Sidiqi and Vice President / Co-Founder Mohammad “Edrees” Rahimi
-          run the company from Kabul.
-        </p>
-
-        <p>
-          We plan tourism, documentary work, expeditions, and related logistics with
-          people we already know. Drivers, guides, hotel partners, and local contacts
-          are part of the working relationships behind each journey.
-        </p>
-
-        <p>
-          The question everyone asks is whether a trip is “safe.” We will not answer
-          that with a guarantee. We answer it with routing, local coordination, and a
-          willingness to change the day.
-        </p>
-
+        <p class="eyebrow">Working from Kabul</p>
+        <h2 id="about-intro-heading">Meet AfghanTours</h2>
+        <p>Founded in 2024, AfghanTours is a licensed Kabul-based tour operator. We plan private journeys, expeditions and specialist travel with an Afghan team and local partners.</p>
+        <p>From the first conversation to the road, our goal is to help you experience Afghanistan through its people, history, food and landscapes.</p>
+        <div class="about-intro__facts" aria-label="AfghanTours at a glance">
+          <div><strong>2024</strong><span>Founded</span></div>
+          <div><strong>Kabul</strong><span>Based locally</span></div>
+          <div><strong>Licensed</strong><span>Tour operator</span></div>
+        </div>
       </div>
-
-      <figure class="about-intro__figure about-intro__figure--stack">
-        <img
-          src="/assets/images/page-assets/about/team-member-office-desk.webp"
-          alt="A team member working at an office desk"
-          width="636"
-          height="701"
-          loading="lazy"
-        />
-        <img
-          src={editorial["mountain-valley-road-stop"].src}
-          alt={editorial["mountain-valley-road-stop"].alt}
-          width="920"
-          height="650"
-          loading="lazy"
-        />
+      <figure class="about-intro__figure">
+        <img src="/assets/images/page-assets/people/group-photos/tour-group-winter.webp" alt="AfghanTours group sharing a moment together on a snowy journey" width="960" height="819" loading="lazy" />
+        <figcaption>On the road with AfghanTours.</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="founding-story at-review-story" id="our-story" data-hide-whatsapp aria-labelledby="founding-story-heading">
+    <div class="section-wrap">
+      <p class="eyebrow">Our story</p>
+      <h2 id="founding-story-heading">Why we founded AfghanTours</h2>
+      <p class="founding-story__byline">James “Amir” Sidiqi, Co-Founder</p>
+      <div class="at-story-cards"><article class="at-story-card"><img src="/assets/images/page-assets/editorial-pool/field-visits/mountain-valley-road-stop.webp" alt="Travelers and vehicles beside a mountain valley road" loading="lazy" decoding="async" /><div class="at-story-card__copy"><h3>Experience on the ground</h3><p>Having worked in Afghanistan since 2010, I have witnessed both the country’s challenges and its extraordinary potential. As improvements in security and access opened up opportunities for travel, Edrees and I saw a chance to contribute to Afghanistan’s future through tourism.</p></div></article><article class="at-story-card"><img src="/assets/images/experiences/food-culture-shared-meal.webp" alt="People sharing a meal together" loading="lazy" decoding="async" /><div class="at-story-card__copy"><h3>A proud tradition of hospitality</h3><p>For decades, Afghanistan has been defined internationally by conflict. Yet its people have a proud history of welcoming guests, sharing their hospitality and caring for visitors. After generations of hardship, Afghans deserve opportunities to build a more prosperous future.</p></div></article><article class="at-story-card"><img src="/assets/images/experiences/cultural/glassblowers-of-herat/thumb.webp" alt="Traditional glassworking at a local workshop" loading="lazy" decoding="async" /><div class="at-story-card__copy"><h3>Building a future through tourism</h3><p>We founded AfghanTours in 2024 to introduce travelers to the Afghanistan we know and love, while helping tourism grow into an important pillar of the country’s economy. Every journey can support local guides, drivers, hotels, restaurants, artisans and communities.</p></div></article></div>
+      <p class="at-story-closing">Come for the history, stay for the hospitality. Help us build the future of Afghan tourism.</p>
+    </div>
+  </section>
+
+  <section class="leadership-section" id="about-team">
+    <div class="section-wrap">
+      <p class="eyebrow">Leadership</p>
+      <h2>Our founders</h2>
+      <p class="leadership-tagline">Two co-founders, one locally based team.</p>
+      <div class="leadership-grid">
+        <article>
+          <img src="/assets/images/page-assets/people/guides/partner-james.webp" alt="James Amir Sidiqi" width="900" height="720" loading="lazy" />
+          <div>
+            <p class="card-kicker">President / Co-Founder</p>
+            <h3>James “Amir” Sidiqi</h3>
+            <p>
+              Amir brings experience working in Afghanistan since 2010, across operations, logistics, contracting, mining and tourism. He leads business operations and trip planning from Kabul.
+            </p>
+          </div>
+        </article>
+        <article>
+          <img src="/assets/images/page-assets/people/guides/edrees-white-4runner.webp" alt="Mohammad Edrees Rahimi" width="900" height="720" loading="lazy" />
+          <div>
+            <p class="card-kicker">Vice President / Co-Founder</p>
+            <h3>Mohammad “Edrees” Rahimi</h3>
+            <p>
+              Edrees brings Afghan leadership, cultural knowledge, provincial coordination and the relationships that support day-to-day travel planning and delivery.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="our-team-section">
+    <div class="section-wrap">
+      <p class="eyebrow">Our Team</p>
+      <h2>The people behind your journey.</h2>
+      <p class="our-team-intro">Guides, drivers, translators and local operations colleagues make each journey possible. Here are moments from our team’s work on the road and in the places we visit.</p>
+      <div class="our-team-grid">
+        <figure>
+          <img src="/assets/images/page-assets/people/guides/guides-on-tour.webp" alt="AfghanTours guides on tour" width="900" height="700" loading="lazy" />
+          <figcaption>Guides on tour</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/images/page-assets/field-access/blue-mosque-cultural-access.webp" alt="AfghanTours guide with travelers" width="900" height="700" loading="lazy" />
+          <figcaption>A cultural-site visit</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/images/page-assets/people/guides/fahim-smiling-buddha-bamyan-snow.webp" alt="AfghanTours guide with travelers in Bamyan snow" width="900" height="700" loading="lazy" />
+          <figcaption>A winter journey in Bamyan</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/images/page-assets/people/guides/fahim-kandahar_mosque.webp" alt="Mosque visit during an AfghanTours journey" width="900" height="700" loading="lazy" />
+          <figcaption>A mosque visit on tour</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/images/heroes/tour-guide-and-tourists.webp" alt="Traveler with AfghanTours guide" width="900" height="700" loading="lazy" />
+          <figcaption>Local guiding</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/images/page-assets/people/guides/guide-james-explaining.webp" alt="Guide briefing during a field visit" width="900" height="700" loading="lazy" />
+          <figcaption>A briefing in the field</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/images/page-assets/people/guides/edrees-and-tourist-bamyan-snow.webp" alt="Field team with traveler in Bamyan snow" width="900" height="700" loading="lazy" />
+          <figcaption>Travel in the highlands</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/images/page-assets/about/street-scene-team.webp" alt="A team member and a driver with local people on a city street" width="703" height="760" loading="lazy" />
+          <figcaption>Exploring a busy bazaar in Kabul</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
   <section class="access-cards">
     <div class="section-wrap">
-      <p class="eyebrow">What Makes Us Different</p>
+      <p class="eyebrow">How we operate</p>
       <h2>Local planning, cultural context, and routes built for real conditions.</h2>
 
       <div class="access-cards__grid">
@@ -86,7 +143,7 @@ import editorial from '../data/editorialImages.json';
             <p class="card-kicker">Local Planning</p>
             <h3>Routes and transport that fit the day.</h3>
             <p>
-              Standard journeys use 4WD vehicles and trusted drivers. Timing and routing are planned
+              Vehicles and vetted local drivers are selected to fit each journey. Timing and routing are planned
               around road conditions, seasons, access, and the itinerary in front of us.
             </p>
           </div>
@@ -132,11 +189,6 @@ import editorial from '../data/editorialImages.json';
     </div>
   </section>
 
-
-  
-  
-
-
   <section class="about-license-v6">
     <div class="section-wrap">
       <div class="about-license-v6__card">
@@ -163,6 +215,7 @@ import editorial from '../data/editorialImages.json';
               <dd>Kabul, Afghanistan</dd>
             </div>
           </dl>
+          <p><a href="/contact/#kabul-office">Office hours, directions and contact details →</a></p>
 
           <figure class="about-license-v6__team">
             <img
@@ -197,74 +250,9 @@ import editorial from '../data/editorialImages.json';
     </dialog>
   </section>
 
+  <GuestFilms page="about" title="Traveller films" intro="A film made by a guest who travelled with us: Kabul seen through a visitor’s eyes." />
 
-  <section class="leadership-section" id="about-team">
-    <div class="section-wrap">
-      <p class="eyebrow">Leadership</p>
-      <h2>American-led. Afghan-operated. Based in Kabul.</h2>
-      <p class="leadership-tagline">President / Co-Founder James “Amir” Sidiqi and Vice President / Co-Founder Mohammad “Edrees” Rahimi run AfghanTours from Kabul.</p>
-      <div class="leadership-grid">
-        <article>
-          <img src="/assets/images/page-assets/people/guides/partner-james.webp" alt="James Amir Sidiqi" width="900" height="720" loading="lazy" />
-          <div>
-            <p class="card-kicker">President / Co-Founder</p>
-            <h3>James “Amir” Sidiqi</h3>
-            <p>
-              On-the-ground Afghanistan experience since 2010 across logistics, contracting,
-              mining, tourism, media support, and expedition coordination.
-            </p>
-          </div>
-        </article>
-        <article>
-          <img src="/assets/images/page-assets/people/guides/edrees-white-4runner.webp" alt="Mohammad Edrees Rahimi" width="900" height="720" loading="lazy" />
-          <div>
-            <p class="card-kicker">Vice President / Co-Founder</p>
-            <h3>Mohammad “Edrees” Rahimi</h3>
-            <p>
-              Afghan leadership, cultural knowledge, provincial coordination, and the local
-              relationships behind day-to-day travel planning.
-            </p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="our-team-section">
-    <div class="section-wrap">
-      <p class="eyebrow">Our Team</p>
-      <h2>Guides, drivers, and partners on the road.</h2>
-      <p class="our-team-intro">The journeys are carried by Afghan colleagues who work with us across hubs and routes. Photos below are from approved field assets.</p>
-      <div class="our-team-grid">
-        <figure>
-          <img src="/assets/images/page-assets/people/guides/guides-on-tour.webp" alt="AfghanTours guides on tour" width="900" height="700" loading="lazy" />
-        </figure>
-        <figure>
-          <img src="/assets/images/page-assets/field-access/blue-mosque-cultural-access.webp" alt="AfghanTours guide with travelers" width="900" height="700" loading="lazy" />
-        </figure>
-        <figure>
-          <img src="/assets/images/page-assets/people/guides/fahim-smiling-buddha-bamyan-snow.webp" alt="AfghanTours guide with travelers in Bamyan snow" width="900" height="700" loading="lazy" />
-        </figure>
-        <figure>
-          <img src="/assets/images/page-assets/people/guides/fahim-kandahar_mosque.webp" alt="Mosque visit during an AfghanTours journey" width="900" height="700" loading="lazy" />
-        </figure>
-        <figure>
-          <img src="/assets/images/heroes/tour-guide-and-tourists.webp" alt="Traveler with AfghanTours guide" width="900" height="700" loading="lazy" />
-        </figure>
-        <figure>
-          <img src="/assets/images/page-assets/people/guides/guide-james-explaining.webp" alt="Guide briefing during a field visit" width="900" height="700" loading="lazy" />
-        </figure>
-        <figure>
-          <img src="/assets/images/page-assets/people/guides/edrees-and-tourist-bamyan-snow.webp" alt="Field team with traveler in Bamyan snow" width="900" height="700" loading="lazy" />
-        </figure>
-        <figure>
-          <img src="/assets/images/page-assets/about/street-scene-team.webp" alt="A team member and a driver with local people on a city street" width="703" height="760" loading="lazy" />
-        </figure>
-      </div>
-    </div>
-  </section>
-
-<section class="about-final-cta">
+  <section class="about-final-cta">
     <div class="section-wrap">
       <p class="eyebrow">Plan With Us</p>
       <h2>Start with the trip you actually want to take.</h2>
@@ -968,7 +956,15 @@ import editorial from '../data/editorialImages.json';
     })();
   </script>
 
-  <GuestFilms page="about" title="Traveller films" intro="A film made by a guest who travelled with us: Kabul seen through a visitor’s eyes." />
+
+<style>
+  .about-intro{padding-block:clamp(1.8rem,4vw,3rem)}
+  .about-intro__grid{display:block;max-width:1180px}
+  .about-intro__copy{max-width:55rem}
+  .leadership-section,.our-team-section{padding-block:clamp(2.25rem,4.5vw,4rem)}
+  .our-team-grid figcaption{font-size:.8rem;padding:.55rem .65rem;color:#183128;background:#fffdf8;line-height:1.25}
+  .about-license-v6__copy>a,.about-license-v6__copy p a{color:#183128;font-weight:700;text-decoration:underline}
+</style>
 </BaseLayout>
 
 <style>
@@ -1226,5 +1222,81 @@ import editorial from '../data/editorialImages.json';
     grid-row: span 1 !important;
   }
 }
+
+</style>
+
+<style>
+.founding-story{background:#183128;color:#fff8ec;padding:clamp(2.5rem,5vw,5rem) 0}
+.founding-story__grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(1.5rem,5vw,5rem);align-items:start}
+.founding-story .eyebrow{color:#e5bb6d}.founding-story h2{color:#fff8ec;font-family:Georgia,serif;font-size:clamp(2.1rem,4vw,3.7rem);line-height:1.03;margin:.6rem 0 1rem}
+.founding-story__byline{color:#e5bb6d;font-weight:700}.founding-story__copy p{line-height:1.8;margin:0 0 1.1rem;color:#faf4e8}.founding-story__copy .founding-story__closing{font-family:Georgia,serif;font-size:1.35rem;color:#e5bb6d;font-weight:700;margin:1.5rem 0 0}
+@media(max-width:720px){.founding-story__grid{grid-template-columns:1fr;gap:.7rem}.founding-story__copy p{font-size:.96rem}}
+</style>
+
+<style>
+/* Owner review: distinct editorial chapters, using real AfghanTours photography. */
+.about-hero{min-height:clamp(440px,53vw,600px);background:#12251d}
+.about-hero__media img{object-position:center 68%}
+.about-hero__overlay{background:linear-gradient(90deg,rgba(10,28,24,.95),rgba(10,28,24,.84) 29%,rgba(10,28,24,.53) 52%,rgba(10,28,24,.13) 100%),linear-gradient(0deg,rgba(10,28,24,.45),transparent 52%)}
+.about-hero__content{align-self:center;padding:clamp(3rem,6vw,6rem) 0}
+.about-hero h1{font-size:clamp(3rem,5.8vw,5.75rem)!important;max-width:680px;line-height:.98}
+.about-hero p:not(.eyebrow){max-width:570px}
+.about-hero p.about-hero__subhead{color:#e9c57d;font-weight:700}
+.about-intro{background:#f3eadc;padding-block:clamp(3rem,6vw,5.5rem)!important;border-bottom:1px solid #ded2be}
+.about-intro__grid{display:grid!important;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(1.75rem,5vw,4rem);align-items:center}
+.about-intro__copy{max-width:none;min-width:0}
+.about-intro h2{font-size:clamp(2.25rem,4vw,3.9rem)!important;margin:.55rem 0 1.2rem;line-height:1.03}
+.about-intro__copy .eyebrow{font-size:.76rem;color:#94621e;letter-spacing:.2em;font-weight:900;margin:0}
+.about-intro__copy p:not(.eyebrow){font-size:1.02rem;line-height:1.75;margin-bottom:1.2rem}
+.about-intro__figure{border-radius:1.05rem;box-shadow:0 15px 34px rgba(27,35,26,.14);background:#fffaf1}
+.about-intro__figure img{aspect-ratio:1.36;height:auto;min-height:0;max-height:none;object-position:center 53%;object-fit:cover}
+.about-intro__figure figcaption{font-size:.83rem;padding:.68rem .95rem;color:#183128}
+.about-intro__facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:1.7rem;padding-top:1.25rem;border-top:1px solid #d9cab3}
+.about-intro__facts>div{display:flex;flex-direction:column;gap:.25rem;min-width:0}
+.about-intro__facts strong{font-family:Georgia,serif;color:#183128;font-size:clamp(1.05rem,2.3vw,1.65rem);line-height:1.05}
+.about-intro__facts span{font-size:.76rem;font-weight:650;color:#4c5348}
+.founding-story{padding-block:clamp(3rem,6vw,5.5rem);background:#183128;border-block:1px solid #2d493d}
+.founding-story__grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.75rem,5vw,4.8rem);align-items:start}
+.founding-story h2{font-size:clamp(2.35rem,3.65vw,3.45rem)!important;line-height:1.04;max-width:580px}
+.founding-story__photo{margin:1.6rem 0 0;overflow:hidden;border:1px solid rgba(229,187,109,.28);border-radius:1rem;background:#102920}
+.founding-story__photo img{display:block;width:100%;aspect-ratio:1.5;object-fit:cover;object-position:center 43%}
+.founding-story__photo figcaption{padding:.7rem .9rem;color:#f5e1c5;font-size:.83rem;line-height:1.4}
+.founding-story__copy .founding-story__chapter{font-size:.73rem;text-transform:uppercase;letter-spacing:.13em;font-weight:900;color:#e5bb6d;margin:0 0 .55rem;line-height:1.4}
+.founding-story__copy p:not(.founding-story__chapter):not(.founding-story__closing){margin:0 0 1.5rem;line-height:1.75}
+.founding-story__copy .founding-story__closing{border-top:1px solid rgba(229,187,109,.35);padding-top:1.15rem;margin-top:.4rem;font-size:clamp(1.25rem,2vw,1.55rem)}
+.leadership-section{background:#f8f2e7!important;padding-block:clamp(3rem,6vw,5rem)!important}
+.our-team-section{background:#fffdf8!important;border-block:1px solid #d9cdbb;padding-block:clamp(3rem,6vw,5rem)!important}
+.leadership-section h2,.our-team-section h2,.access-cards h2{font-size:clamp(2.2rem,4vw,3.55rem)!important;line-height:1.05}
+.access-cards{background:#203d33!important;padding-block:clamp(3rem,6vw,5rem)!important;border-block:1px solid #304f40}
+.access-cards>.section-wrap>.eyebrow{color:#ebc57e}
+.access-cards>.section-wrap>h2{color:#fff8ec}
+.access-cards article{background:#fffaf1}
+.about-license-v6{background:#eee3d0!important;border-block:1px solid #d8c7ab;padding-block:clamp(3rem,6vw,5rem)!important}
+.about-final-cta{background:#102a20}
+@media(max-width:880px){
+  .about-intro__grid,.founding-story__grid{grid-template-columns:1fr!important;gap:1.5rem}
+  .about-intro__figure img{aspect-ratio:1.55}
+  .founding-story__photo img{aspect-ratio:1.8;object-position:center 32%}
+}
+@media(max-width:560px){
+  .about-hero{min-height:440px}
+  .about-hero__content{padding:3rem 0}
+  .about-hero__media img{object-position:69% 72%}
+  .about-hero__overlay{background:linear-gradient(90deg,rgba(10,28,24,.88),rgba(10,28,24,.62)),linear-gradient(0deg,rgba(10,28,24,.52),transparent)}
+  .about-intro__facts{gap:.7rem}
+  .founding-story__photo img{aspect-ratio:1.42}
+}
+</style>
+
+<style is:global>
+
+.at-review-story .at-story-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2rem;align-items:stretch}
+.at-review-story .at-story-card{overflow:hidden;border-radius:14px;background:#102920;border:1px solid #4b5f4b;display:flex;flex-direction:column;min-width:0}
+.at-review-story .at-story-card>img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.at-review-story .at-story-card__copy{padding:1.25rem;flex:1}
+.at-review-story .at-story-card h3{color:#ead099;font-family:Georgia,serif;font-size:clamp(1.35rem,2vw,1.8rem);line-height:1.16;margin:0 0 .8rem}
+.at-review-story .at-story-card p{font-size:1rem;line-height:1.65;color:#fff8ee;margin:0}
+.at-review-story .at-story-closing{font-family:Georgia,serif;font-size:clamp(1.35rem,2.2vw,1.9rem);line-height:1.3;color:#e5bb6d;max-width:50rem;margin:1.75rem 0 0;padding-top:1.3rem;border-top:1px solid #a78245}
+@media(max-width:800px){.at-review-story .at-story-cards{grid-template-columns:1fr;gap:1rem;margin-top:1.3rem}.at-review-story .at-story-card__copy{padding:1rem}.at-review-story .at-story-card>img{aspect-ratio:16/10}}
 
 </style>

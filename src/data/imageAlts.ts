@@ -1,6 +1,10 @@
 // Alt text for images whose photo credit is still pending (no visible credit line yet).
 // Credits are tracked in docs/image-register-*.csv; move an entry to photoCredits.ts once confirmed.
 export const IMAGE_ALTS: Record<string, string> = {
+  "/assets/images/experiences/cultural/buzkashi/venues/faizabad/thumb.webp": "Buzkashi grounds in Faizabad",
+  "/assets/images/experiences/cultural/buzkashi/venues/mazar-e-sharif/thumb.webp": "Buzkashi grounds in Mazar-e-Sharif",
+  "/assets/images/experiences/cultural/buzkashi/venues/kabul/thumb.webp": "Buzkashi grounds in Kabul",
+
   "/assets/images/experiences/cultural/sarasiab-village/gallery/calf-and-dog-upright.webp": "A brown calf nuzzles a dog in a sunny courtyard in Sarasiab Village",
   "/assets/images/hubs/mazar-e-sharif/hero.webp": "The blue-tiled Shrine of Hazrat Ali and its courtyard in Mazar-e-Sharif",
   "/assets/images/hubs/mazar-e-sharif/thumb.webp": "The Blue Mosque in Mazar-e-Sharif",
@@ -27,8 +31,6 @@ export const IMAGE_ALTS: Record<string, string> = {
 
   "/assets/images/attractions/timur-shah-durrani-mausoleum/hero.webp": "The domed Timur Shah Durrani Mausoleum lit at dusk",
   "/assets/images/attractions/timur-shah-durrani-mausoleum/thumb.webp": "The domed Timur Shah Durrani Mausoleum lit at dusk",
-  "/assets/images/attractions/eid-gah-mosque/hero.webp": "Facade of Kabul’s Eid Gah Mosque in 2004",
-  "/assets/images/attractions/eid-gah-mosque/thumb.webp": "Facade of Kabul’s Eid Gah Mosque in 2004",
   "/assets/images/experiences/cultural/sarasiab-village/hero.webp": "A tree-lined water channel and earthen walls in Sarasiab Village",
   "/assets/images/attractions/timur-shah-durrani-mausoleum/gallery/gallery-01.webp": "Brick arches and niches inside the mausoleum",
   "/assets/images/attractions/timur-shah-durrani-mausoleum/gallery/gallery-02.webp": "Intersecting brick vaults inside the mausoleum",

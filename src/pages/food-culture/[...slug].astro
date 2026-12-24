@@ -1,6 +1,8 @@
 ---
 import PageContactCard from '../../components/PageContactCard.astro';
 import { isRejectedImage } from '../../data/rejectedImages';
+import assetAliases from '../../data/assetAliases.json';
+import { normalizeImagePath } from '../../lib/images';
 import PhotoCredits from '../../components/PhotoCredits.astro';
 import { altFor } from '../../data/photoCredits';
 import fs from 'node:fs';
@@ -347,7 +349,7 @@ const galleryCandidates: string[] = [];
 
 const addGalleryImage = (value: any) => {
   if (!value) return;
-  const src = String(value).trim();
+  const src = normalizeImagePath(String(value).trim(), '');
   if (src && !/\/crops\//.test(src) && !isRejectedImage(src) && !galleryCandidates.includes(src)) galleryCandidates.push(src);
 };
 
@@ -369,7 +371,8 @@ const scanFoodImageFolder = (publicFolder: string) => {
   try {
     if (!fs.existsSync(diskFolder)) return;
 
-    let files = fs.readdirSync(diskFolder)
+    const logicalFiles = Object.keys(assetAliases).filter(oldPath => oldPath.startsWith(publicFolder) && !oldPath.slice(publicFolder.length).includes('/')).map(oldPath=>oldPath.slice(publicFolder.length));
+    let files = [...new Set([...fs.readdirSync(diskFolder), ...logicalFiles])]
       .filter((file) =>
         /\.(webp|jpg|jpeg|png|avif)$/i.test(file)
       )

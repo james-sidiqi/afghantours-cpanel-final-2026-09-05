@@ -1,0 +1,152 @@
+{
+  "build-my-journey": {
+    "file": "public/assets/images/page-assets/planning-concepts/build-my-journey/hero.webp",
+    "source_filename": "IMG_9029.jpeg",
+    "source_dimensions": [
+      1792,
+      1008
+    ],
+    "dimensions": [
+      1600,
+      900
+    ],
+    "sha256": "662fcff9cb3326ba200a610291de469d45101ab8921c07e78d095b25a2a97869",
+    "bytes": 187376,
+    "usage": "AI-generated conceptual editorial artwork; not documentary evidence of a specific location, guest, business or vehicle."
+  },
+  "visa-entry": {
+    "file": "public/assets/images/page-assets/planning-concepts/visa-entry/hero.webp",
+    "source_filename": "IMG_9031.jpeg",
+    "source_dimensions": [
+      1792,
+      1008
+    ],
+    "dimensions": [
+      1600,
+      900
+    ],
+    "sha256": "7036887062534039d464e3e8e94170b97512cc7f90482f680283dd1ead48a7c3",
+    "bytes": 120674,
+    "usage": "AI-generated conceptual editorial artwork; not documentary evidence of a specific location, guest, business or vehicle."
+  },
+  "private-tours": {
+    "file": "public/assets/images/page-assets/planning-concepts/private-tours/hero.webp",
+    "source_filename": "FDC902FC-77DB-46EB-84E8-0E01560FBCBA.jpeg",
+    "source_dimensions": [
+      1344,
+      756
+    ],
+    "dimensions": [
+      1344,
+      756
+    ],
+    "sha256": "992ae1b2d23aa9bb99bcc1f9a9e119b770986de66cc4e4ae9469fe84e7331cf4",
+    "bytes": 126490,
+    "usage": "AI-generated conceptual editorial artwork; not documentary evidence of a specific location, guest, business or vehicle."
+  },
+  "transportation": {
+    "file": "public/assets/images/page-assets/planning-concepts/transportation/hero.webp",
+    "source_filename": "IMG_9040.jpeg",
+    "source_dimensions": [
+      1792,
+      1008
+    ],
+    "dimensions": [
+      1600,
+      900
+    ],
+    "sha256": "c77d6fc20ecdaeb9339699f4f14eecdd7b6e7942d5da4934e569763e096f4870",
+    "bytes": 293224,
+    "usage": "AI-generated conceptual editorial artwork; not documentary evidence of a specific location, guest, business or vehicle."
+  },
+  "travel-preparation": {
+    "file": "public/assets/images/page-assets/planning-concepts/travel-preparation/hero.webp",
+    "source_filename": "IMG_9041.jpeg",
+    "source_dimensions": [
+      1792,
+      1008
+    ],
+    "dimensions": [
+      1600,
+      900
+    ],
+    "sha256": "70c8ec158190e8367460a8255fdacabdc81e88b22ecb979601893c4ad799ffc1",
+    "bytes": 250766,
+    "usage": "AI-generated conceptual editorial artwork; not documentary evidence of a specific location, guest, business or vehicle."
+  },
+  "photography-tours": {
+    "file": "public/assets/images/page-assets/planning-concepts/photography-tours/hero.webp",
+    "source_filename": "IMG_9042.jpeg",
+    "source_dimensions": [
+      1792,
+      1008
+    ],
+    "dimensions": [
+      1600,
+      900
+    ],
+    "sha256": "d5806df469d3f2fa089430296bb912b27a3eb0cd10a1a48645d230e8149ee85a",
+    "bytes": 113864,
+    "usage": "AI-generated conceptual editorial artwork; not documentary evidence of a specific location, guest, business or vehicle."
+  },
+  "specialist-expeditions": {
+    "file": "public/assets/images/page-assets/planning-concepts/specialist-expeditions/hero.webp",
+    "source_filename": "C1FC817D-A981-45E0-A031-487EB554172B.jpeg",
+    "source_dimensions": [
+      1533,
+      672
+    ],
+    "dimensions": [
+      1533,
+      672
+    ],
+    "sha256": "41a2354df0f9194ff906faafe79319e5a6061e223ef70048b4246d043f7f8cd4",
+    "bytes": 254486,
+    "usage": "AI-generated conceptual editorial artwork; not documentary evidence of a specific location, guest, business or vehicle."
+  },
+  "contact": {
+    "file": "public/assets/images/page-assets/planning-concepts/contact/hero.webp",
+    "source_filename": "IMG_9045.jpeg",
+    "source_dimensions": [
+      1792,
+      1008
+    ],
+    "dimensions": [
+      1600,
+      900
+    ],
+    "sha256": "9d34b3625ad1e00cd5a4c70dd05d2d8b2cb2c865f14e461110e6780cc411510b",
+    "bytes": 146436,
+    "usage": "AI-generated conceptual editorial artwork; not documentary evidence of a specific location, guest, business or vehicle."
+  },
+  "return-journeys": {
+    "file": "public/assets/images/page-assets/planning-concepts/return-journeys/hero.webp",
+    "source_filename": "IMG_9048.jpeg",
+    "source_dimensions": [
+      1792,
+      1008
+    ],
+    "dimensions": [
+      1600,
+      900
+    ],
+    "sha256": "8bd1f9f8b2a06ea313682f4b1f81f66818e26eb930b66013893fcc48e97815aa",
+    "bytes": 246818,
+    "usage": "AI-generated conceptual editorial artwork; not documentary evidence of a specific location, guest, business or vehicle."
+  },
+  "responsible-tourism": {
+    "file": "public/assets/images/page-assets/planning-concepts/responsible-tourism/hero.webp",
+    "source_filename": "A9464F03-62DE-4062-939A-3C9436CDB06E.jpeg",
+    "source_dimensions": [
+      1344,
+      756
+    ],
+    "dimensions": [
+      1344,
+      756
+    ],
+    "sha256": "0243023ccfbd8a01df29cc620081f582fac4b118276a54247a94d9a35041be28",
+    "bytes": 126076,
+    "usage": "AI-generated conceptual editorial artwork; not documentary evidence of a specific location, guest, business or vehicle."
+  }
+}

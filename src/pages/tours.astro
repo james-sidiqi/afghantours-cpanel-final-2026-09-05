@@ -1,105 +1,84 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import FeaturedTours from '../components/FeaturedTours.astro';
 import PageHero from '../components/PageHero.astro';
+import FeaturedTours from '../components/FeaturedTours.astro';
 import TourDirectory from '../components/TourDirectory.astro';
-import { getItineraryTours } from '../lib/buildRelations';
-import { catalogByCategory, getCategory } from '../lib/booking/site';
+import { getItineraryTours, getSpecialistServices } from '../lib/buildRelations';
+import { getCategory } from '../lib/booking/site';
+import { landingGroups } from '../data/sectionNavigation';
 
-const itineraryTours = getItineraryTours().filter((tour) => tour.is_active !== false && tour.slug);
-// Classification A–D comes from data/booking/tours-catalog.json (James's spec, Part 2).
-const inCategory = (key: string) => {
-  const order = catalogByCategory(key).map((t) => t.slug);
-  return itineraryTours
-    .filter((tour) => order.includes(tour.slug))
-    .sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
-};
-const groupTours = inCategory('A');
-const groupAndPrivate = inCategory('B');
-const privateTours = inCategory('C');
-const services = catalogByCategory('D');
-const cat = { A: getCategory('A'), B: getCategory('B'), C: getCategory('C'), D: getCategory('D') };
-
-const featuredTours = itineraryTours
-  .filter((tour) => String(tour.is_featured ?? '').trim() === '1')
-  .slice(0, 8);
+const itineraryTours = getItineraryTours().filter(tour => tour.is_active !== false && tour.slug);
+const featuredTours = itineraryTours.filter(tour => String(tour.is_featured ?? '').trim() === '1').slice(0, 8);
+const featuredDepartures = ['weekend-in-kabul', 'winter-circuit', 'summer-circuit', 'buzkashi-expedition']
+  .flatMap(slug => itineraryTours.filter(tour => tour.slug === slug));
+const services = getSpecialistServices();
+const previewServices = ['photography-documentary', 'scientific-research', 'media-journalist']
+  .flatMap(slug => services.filter(service => service.slug === slug));
+const tourLinks = landingGroups[0].links;
+const hero = '/assets/images/heroes/tours/hero.webp';
 ---
 
-<BaseLayout
-  title="Tours | AfghanTours"
-  description="Explore scheduled and private Afghanistan tours, with routes and itineraries planned from Kabul."
-  image="/assets/images/heroes/tours/hero.webp"
->
-  <PageHero
-    eyebrow="Tour Packages"
-    title="Explore Afghanistan with AfghanTours"
-    text="Scheduled departures, private tours and journeys tailored to your interests."
-    video="/assets/images/heroes/tours/hero.mp4"
-    poster="/assets/images/heroes/tours/hero.webp"
-    image="/assets/images/heroes/tours/hero.webp"
-    compact
-  />
+<BaseLayout title="Tours | AfghanTours" description="Explore scheduled departures, private tours and custom journeys with AfghanTours." image={hero}>
+  <PageHero eyebrow="Tour Packages" title="Explore Afghanistan with AfghanTours" text="Scheduled departures, private tours and journeys tailored to your interests." image={hero} compact />
+
+  <nav class="tour-wrap tour-jumps" aria-label="On this Tours page">
+    {tourLinks.map(([label, href]) => <a href={href}>{label}</a>)}
+  </nav>
 
   <FeaturedTours tours={featuredTours} />
 
-  <section class="tour-list-intro">
-    <div>
-      <p>Tour Packages</p>
-      <h2>Group Departures &amp; Private Tours</h2>
-      <span>
-        Choose a scheduled departure or a private journey on one of our established routes. For something different, build a custom journey around your own dates and interests. Scheduled group tours of five days or more operate with 6–18 travelers; private journeys have no group minimum.
-      </span>
-      <nav class="class-jump" aria-label="Tour categories">
-        <a href="#scheduled-tours">{cat.A.label}</a>
-        <a href="#scheduled-private-tours">{cat.B.label}</a>
-        <a href="#private-tours">{cat.C.label}</a>
-        <a href="#custom-specialist">{cat.D.label}</a>
-      </nav>
+  <section class="tour-section tour-section--paper" id="scheduled-tours">
+    <div class="tour-wrap">
+      <p class="kicker">Group departures</p>
+      <h2>Scheduled Tours</h2>
+      <p>{getCategory('A').summary} Ask us about running a route privately on your dates.</p>
+      <a class="tour-action" id="scheduled-private-tours" href="/tours/all/#scheduled-private-tours">See all scheduled and private itineraries →</a>
+    </div>
+    <TourDirectory tours={featuredDepartures} showFilters={false} singleRow={true} id="tour-directory-a" />
+  </section>
+
+  <section class="tour-section" id="private-tours">
+    <div class="tour-wrap tour-split editorial-plan-card editorial-plan-card--private">
+      <div>
+        <p class="kicker">An established itinerary, on your dates</p>
+        <h2>Private Tours</h2>
+        <p>Choose an existing AfghanTours route and ask us to run it for your party. Private tours have no group minimum and are quoted separately.</p>
+      </div>
+      <a class="tour-action" href="/tours/all/#private-tours">View private tours →</a>
     </div>
   </section>
 
-  <section class="class-band" id="scheduled-tours">
-    <div class="class-wrap">
-      <p class="class-kicker">{cat.A.label}</p>
-      <h2>Published group departures</h2>
-      <p class="class-copy">{cat.A.summary} Each tour can also run privately.</p>
+  <section class="tour-section tour-section--paper" id="build-my-journey">
+    <div class="tour-wrap tour-split editorial-plan-card editorial-plan-card--build">
+      <div>
+        <p class="kicker">Build Your Own Tour</p>
+        <h2>Build My Journey</h2>
+        <p>Start with your dates, interests and places you'd like to see. Our team will work with you on an itinerary that fits.</p>
+      </div>
+      <a class="tour-action" href="/custom-requests/">Request a custom journey →</a>
     </div>
-    <TourDirectory tours={groupTours} showFilters={false} id="tour-directory-a" />
   </section>
 
-  <section class="class-band class-band--alt" id="scheduled-private-tours">
-    <div class="class-wrap">
-      <p class="class-kicker">{cat.B.label}</p>
-      <h2>Selected group dates, or your own</h2>
-      <p class="class-copy">{cat.B.summary}</p>
-    </div>
-    <TourDirectory tours={groupAndPrivate} showFilters={false} id="tour-directory-b" />
-  </section>
-
-  <section class="class-band" id="private-tours">
-    <div class="class-wrap">
-      <p class="class-kicker">{cat.C.label}</p>
-      <h2>Private dates on established routes</h2>
-      <p class="class-copy">{cat.C.summary}</p>
-    </div>
-    <TourDirectory tours={privateTours} showFilters={false} id="tour-directory-c" />
-  </section>
-
-  <section class="class-band class-band--alt services" id="custom-specialist">
-    <div class="class-wrap">
-      <p class="class-kicker">{cat.D.label}</p>
-      <h2>Planned around your brief</h2>
-      <p class="class-copy">{cat.D.summary} Route designed around your requirements.</p>
-      <ul class="service-list">
-        {services.map((svc) => (
-          <li><a href={svc.current_page}>{svc.name}</a></li>
+  <section class="tour-section" id="custom-specialist">
+    <div class="tour-wrap">
+      <p class="kicker">Planned around your brief</p>
+      <h2>Specialist Services</h2>
+      <div class="specialist-row" tabindex="0" role="region" aria-label="Featured specialist services">
+        {previewServices.map(service => (
+          <a class="specialist-card" href={`/specialist-services/${service.slug}/`}>
+            <img src={service.slug === 'photography-documentary' ? '/assets/images/page-assets/planning-concepts/photography-tours/hero.webp' : service.hero_image_path || service.image_path} alt="" loading="lazy" decoding="async" width="640" height="360" />
+            <div>
+              <h3>{service.name}</h3>
+              <p>{service.summary}</p>
+              <span>{service.cta_label || 'Request a Proposal'} →</span>
+            </div>
+          </a>
         ))}
-      </ul>
-      <p class="service-more">
-        <a href="/custom-requests/">Build My Journey</a>
-        <a href="/specialist-services/">All specialist services</a>
-        <a href="/return-journeys/">Return journeys</a>
-      </p>
+      </div>
+      <div class="tour-jumps">
+        <a href="/specialist-services/">All specialist services →</a>
+        <a href="/return-journeys/">Return Journeys →</a>
+      </div>
     </div>
   </section>
   <!-- Winter Circuit: show the next eligible future departure from the public feed, otherwise keep "Ask about dates". -->
@@ -134,104 +113,40 @@ const featuredTours = itineraryTours
 </BaseLayout>
 
 <style>
-  .tour-list-intro {
-    background: var(--at-white);
-    color: var(--at-ink);
-    padding: clamp(3.5rem, 5vw, 5rem) 0 1rem;
-    border-top: 1px solid rgba(16,24,32,.08);
-  }
-  .tour-list-intro > div {
-    width: min(1180px, calc(100% - 2rem));
-    margin: 0 auto;
-  }
-  /* Readable measure without indenting the block off the 1180px container edge. */
-  .tour-list-intro > div > * { max-width: 900px; }
-  .tour-list-intro p {
-    margin: 0;
-    color: var(--at-gold-text);
-    font-size: .72rem;
-    letter-spacing: .22em;
-    text-transform: uppercase;
-    font-weight: 900;
-  }
-  .tour-list-intro h2 {
-    font-family: var(--font-display);
-    font-size: clamp(2.6rem, 4.5vw, 4.2rem);
-    line-height: .98;
-    letter-spacing: -.05em;
-    margin: .5rem 0 1rem;
-  }
-  .tour-list-intro span {
-    color: var(--at-text);
-    line-height: 1.75;
-    font-size: 1.05rem;
-  }
-  .class-band { padding-top: 1.5rem; }
-  .class-band--alt { background: var(--at-paper); padding-bottom: 1rem; }
-  .class-wrap {
-    width: min(1180px, calc(100% - 2rem));
-    margin: 0 auto;
-    padding-top: 1.5rem;
-  }
-  .class-wrap > * { max-width: 900px; }
-  .class-kicker {
-    margin: 0;
-    color: var(--at-gold-text);
-    font-size: .72rem;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    font-weight: 900;
-  }
-  .class-wrap h2 {
-    font-family: var(--font-display);
-    font-size: clamp(1.8rem, 3vw, 2.4rem);
-    margin: .4rem 0 .6rem;
-  }
-  .class-copy { color: var(--at-text); line-height: 1.65; margin: 0 0 .5rem; }
-  .class-jump { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 1.4rem; }
-  .class-jump a { color: #101820; font-size: .86rem; font-weight: 800; text-decoration: underline; text-decoration-color: #d9a02d; text-underline-offset: 4px; }
-  .services { padding-bottom: 4rem; }
-  .service-list { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid #e3d8c6; }
-  .service-list li { border-bottom: 1px solid #e3d8c6; }
-  .service-list a { display: block; padding: .95rem 0; color: #101820; font-family: Georgia, "Times New Roman", serif; font-size: 1.2rem; text-decoration: none; }
-  .service-list a:hover { color: #9a5d04; }
-  .service-list li:nth-child(odd) a { padding-right: 1.5rem; }
-  .service-more { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin: 1.3rem 0 0; }
-  .service-more a { color: #9a5d04; font-size: .78rem; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; }
-  @media (max-width: 640px) { .service-list { grid-template-columns: 1fr; } .service-list li:nth-child(odd) a { padding-right: 0; } }
-  .outbound {
-    width: min(1180px, calc(100% - 2rem));
-    margin: 0 auto 4.5rem;
-  }
-  .outbound-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-  }
-  .outbound-card {
-    background: var(--at-paper);
-    border: 1px solid var(--border-soft);
-    border-radius: .75rem;
-    padding: 1.35rem 1.25rem;
-    text-decoration: none;
-    color: inherit;
-    box-shadow: 0 10px 28px rgba(50,36,18,.06);
-  }
-  .outbound-card p {
-    margin: 0;
-    color: var(--at-gold-text);
-    font-size: .68rem;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    font-weight: 900;
-  }
-  .outbound-card h3 {
-    font-family: var(--font-display);
-    font-size: 1.45rem;
-    margin: .45rem 0 .55rem;
-  }
-  .outbound-card span { color: var(--at-text); line-height: 1.55; display: block; font-size: .95rem; }
-  @media (max-width: 900px) {
-    .outbound-grid { grid-template-columns: 1fr; }
-  }
+  .tour-wrap{width:min(1180px,calc(100% - 2rem));margin-inline:auto}
+  .tour-section{padding:clamp(2rem,4vw,3.5rem) 0;scroll-margin-top:7rem}
+  :global(#featured-section),#scheduled-private-tours{scroll-margin-top:7rem}
+  .tour-section--paper{background:var(--at-paper,#f7f4ee)}
+  .tour-section h2{color:var(--at-ink,#101820);font-family:var(--font-display,Georgia);font-size:clamp(2rem,4vw,3rem);line-height:1.08;margin:.35rem 0 .65rem}
+  .tour-section p:not(.kicker){color:var(--at-text,#4b5563);line-height:1.6;max-width:67ch;margin:0 0 1rem}
+  .kicker{color:var(--at-gold-text,#845500);font-size:.72rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;margin:0}
+  .tour-jumps{display:flex;flex-wrap:wrap;gap:.15rem 1.2rem;padding:1rem 0;align-items:center}
+  .tour-jumps a,.tour-action{display:inline-flex;align-items:center;min-height:44px;font-weight:800;color:var(--at-ink,#101820);text-decoration:underline;text-decoration-color:var(--at-gold-text,#845500);text-underline-offset:4px}
+  .tour-split{display:flex;gap:1rem 2rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .tour-split .tour-action{padding:.15rem 1rem;border:1px solid var(--border-soft,#e5dccf);border-radius:.4rem;background:var(--at-white,#fff)}
+  .specialist-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:1rem;overflow-x:auto;scroll-snap-type:x proximity;padding:.3rem .15rem .85rem}
+  .specialist-card{display:flex;flex-direction:column;border:1px solid var(--border-soft,#e5dccf);border-radius:.65rem;overflow:hidden;color:inherit;text-decoration:none;scroll-snap-align:start}
+  .specialist-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+  .specialist-card div{padding:1rem}
+  .specialist-card h3{font-family:var(--font-display,Georgia);font-size:1.35rem;line-height:1.15;margin:0 0 .45rem}
+  .specialist-card span{font-weight:800;color:var(--at-gold-text,#845500)}
+  a:focus-visible,.specialist-row:focus-visible{outline:3px solid var(--at-gold-text,#845500);outline-offset:2px}
+</style>
+
+<style>
+.editorial-plan-card{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:center;justify-content:start;gap:0;box-sizing:border-box;min-height:clamp(270px,31vw,360px);padding:clamp(1.5rem,4vw,3.4rem);border-radius:1.3rem;background-color:#183128;background-size:cover;background-position:center 51%;box-shadow:0 14px 35px rgba(25,39,31,.12)}
+.editorial-plan-card--private{background-image:linear-gradient(90deg,rgba(12,35,27,.94) 0%,rgba(12,35,27,.82) 34%,rgba(12,35,27,.60) 54%,rgba(12,35,27,.14) 100%),url('/assets/images/page-assets/planning-concepts/private-tours/hero.webp')}
+.editorial-plan-card--build{background-image:linear-gradient(90deg,rgba(12,35,27,.65) 0%,rgba(12,35,27,.55) 43%,rgba(12,35,27,.18) 100%),url('/assets/images/page-assets/planning-concepts/build-my-journey/hero.webp')}
+.editorial-plan-card>div{max-width:600px;min-width:0}
+.editorial-plan-card .kicker{color:#edc778;font-size:.75rem}
+.editorial-plan-card h2{color:#fffaf1!important;font-size:clamp(2.15rem,3.6vw,3.1rem)!important}
+.editorial-plan-card p:not(.kicker){color:#fffaf1!important;max-width:49ch}
+.editorial-plan-card .tour-action{justify-self:start;background:#d6a548;color:#13251e;font-weight:850;text-decoration:none;border-color:#d6a548;border-radius:999px;padding:.65rem 1.15rem;min-height:44px}
+.editorial-plan-card .tour-action:hover{background:#edc778}
+@media(max-width:720px){
+ .editorial-plan-card{min-height:0;padding:2.6rem 1.25rem;background-position:70% center}
+ .editorial-plan-card--private{background-image:linear-gradient(90deg,rgba(12,35,27,.9),rgba(12,35,27,.67)),url('/assets/images/page-assets/planning-concepts/private-tours/hero.webp')}
+ .editorial-plan-card--build{background-image:linear-gradient(90deg,rgba(12,35,27,.90),rgba(12,35,27,.65)),url('/assets/images/page-assets/planning-concepts/build-my-journey/hero.webp')}
+ .editorial-plan-card h2{font-size:clamp(1.9rem,8vw,2.45rem)!important}
+}
 </style>

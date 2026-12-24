@@ -8,7 +8,7 @@ tier: premium
 star_rating: 5
 cover_image: /assets/images/hotels/kabul/taj/hotel-exterior-1.webp
 gallery_images:
-  - /assets/images/hotels/kabul/taj/hotel-pool-1.webp
+  - /assets/images/hotels/kabul/taj/gallery/gallery-01.webp
 ---
 
 ### Overview

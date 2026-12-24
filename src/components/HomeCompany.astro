@@ -1,0 +1,50 @@
+---
+const people = [
+  { title:'James “Amir” Sidiqi', role:'President / Co-Founder', copy:'Based in Kabul, Amir brings on-the-ground experience in Afghanistan since 2010, including logistics, tourism and expedition support.', image:'/assets/images/page-assets/people/guides/partner-james.webp', alt:'James Amir Sidiqi' },
+  { title:'Mohammad “Edrees” Rahimi', role:'Vice President / Co-Founder', copy:'Edrees leads local coordination and works with the people our tours depend on, from the planning desk to the road.', image:'/assets/images/page-assets/people/guides/edrees-white-4runner.webp', alt:'Mohammad Edrees Rahimi beside a tour vehicle' },
+  { title:'Our team on the road', role:'Guides, drivers & translators', copy:'Afghan colleagues guide travelers, interpret conversations and handle transport across our routes.', image:'/assets/images/page-assets/people/guides/guides-on-tour.webp', alt:'AfghanTours field team with travelers' },
+];
+
+---
+<section class="company-wrap" aria-labelledby="home-company-title">
+  <p class="company-kicker">Meet AfghanTours</p>
+  <h2 id="home-company-title">Travel with people who know Afghanistan.</h2>
+  <p class="company-mission">Afghanistan’s proud tradition of hospitality deserves to be experienced. We founded AfghanTours to share the country we know and love and help tourism grow into a source of opportunity for its people.</p>
+  <div class="company-grid">
+    {people.map(({title, role, copy, image, alt}) => (
+      <article class="company-card">
+        <img src={image} alt={alt} loading="lazy" decoding="async" width="640" height="360" />
+        <div class="company-copy">
+          {role && <p class="company-role">{role}</p>}
+          <h3>{title}</h3>
+          <p>{copy}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+  <a class="company-cta" href="/about/#our-story">Meet the AfghanTours team and read our story →</a>
+</section>
+<style>
+  .company-wrap{width:min(1180px,calc(100% - 2rem));margin:auto;padding:clamp(2.25rem,5vw,4rem) 0}
+  .company-kicker{font-size:.72rem;font-weight:900;letter-spacing:.2em;color:var(--at-gold-text,#845500);text-transform:uppercase;margin:0}
+  .company-wrap h2{font-family:var(--font-display,Georgia);font-size:clamp(2rem,4.4vw,4.1rem);line-height:.98;letter-spacing:-.04em;margin:.55rem 0 1.25rem;max-width:19ch}
+  .company-mission{max-width:67ch;line-height:1.7;margin:0 0 1.2rem;color:#374151}
+  .company-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+  .company-card{border-radius:.75rem;border:1px solid var(--border-soft,#e5dccf);overflow:hidden;background:var(--at-white,#fff)}
+  .company-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+  .company-card:nth-child(-n+2) img{object-position:center 36%}
+  .company-copy{padding:1rem}
+  .company-card h3{font-family:var(--font-display,Georgia);font-size:clamp(1.18rem,2vw,1.6rem);margin:0 0 .45rem;line-height:1.12}
+  .company-card p{color:var(--at-text,#374151);margin:0;line-height:1.55}
+  .company-card .company-role{font-weight:850;color:var(--at-gold-text,#845500);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.35rem}
+  .company-cta{display:inline-flex;min-height:44px;align-items:center;margin-top:.65rem;color:#183128;font-weight:850;text-underline-offset:4px}
+  .company-cta:focus-visible{outline:2px solid #8b5c16;outline-offset:2px}
+  @media (max-width:895px){.company-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:580px){
+    .company-grid{grid-template-columns:1fr;gap:.7rem}
+    .company-card{display:grid;grid-template-columns:29% minmax(0,1fr)}
+    .company-card img{aspect-ratio:auto;height:100%;min-height:112px}
+    .company-copy{padding:.7rem .8rem}
+    .company-card p:not(.company-role){font-size:.88rem}
+  }
+</style>

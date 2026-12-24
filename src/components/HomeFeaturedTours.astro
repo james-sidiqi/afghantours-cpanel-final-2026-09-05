@@ -1,0 +1,88 @@
+---
+import { getTours } from '../lib/buildRelations';
+import { getCatalogTour, tourPriceLabel } from '../lib/booking/site';
+const ordered = ['central-afghanistan-discovery','weekend-in-kabul','bamyan-skiing-tour','afghanistan-discovery-tour-spring','treasures-of-silk-road-afghanistan','timurid-grandeur-herat-tour','panjshir-valley-emeralds-history','kabul-surroundings','kandahar-durrani-empire-tour'];
+const rows = getTours().filter((t:any)=>t.slug && t.is_active !== false);
+const cards = ordered.flatMap(slug => {
+  const tour = rows.find((t:any)=>t.slug===slug);
+  const catalog = getCatalogTour(slug);
+  if(!tour || !catalog || catalog.active===false) return [];
+  const types = catalog.booking_types || [];
+  const image = tour.hero_image || tour.hero_image_path || tour.image || tour.overview_image || tour.overview_image_path || `/assets/images/featured-tours/${slug}/hero.webp`;
+  const title = tour.title || tour.name;
+  const price = slug === 'bamyan-skiing-tour' ? 'Price on request' : tourPriceLabel(slug);
+  const season = tour.season || '';
+  const meta = [tour.duration_days ? `${tour.duration_days} days` : '',tour.travel_style||tour.style,tour.activity_level,season].filter(Boolean);
+  return [{slug,title,image,price,types,meta,summary:tour.summary||tour.description||'',availability:slug==='bamyan-skiing-tour'?'Departure availability to be confirmed':''}];
+});
+const featured = cards.slice(0,3).map(c=>c.slug);
+---
+<section class="home-featured" id="featured-section" aria-labelledby="featured-title" data-home-featured data-hide-whatsapp>
+  <p class="kicker">Featured Tours</p>
+  <h2 id="featured-title">Curated journeys built around real access.</h2>
+  <p class="intro">From a short city break to the central highlands and a seasonal adventure, explore ways to experience Afghanistan.</p>
+  <div class="tour-navigation">
+    <div class="filters" role="group" aria-label="Filter featured tours">
+      <button type="button" data-tour-filter="featured" aria-pressed="true">Featured</button>
+      <button type="button" data-tour-filter="scheduled_departure" aria-pressed="false">Scheduled tours</button>
+      <button type="button" data-tour-filter="private_tour" aria-pressed="false">Private tours</button>
+    </div>
+    <a class="custom-link" href="/custom-requests/">Build My Journey →</a>
+  </div>
+  <div class="home-featured-grid" aria-label="Featured journeys" data-tour-grid>
+    {cards.map(c => (
+      <a class="journey" href={`/tours/${c.slug}/`} data-tour-card data-featured={featured.includes(c.slug)?'true':'false'} data-types={c.types.join(' ')} hidden={!featured.includes(c.slug)}>
+        <img src={c.image} alt={c.title} loading="lazy" decoding="async" width="640" height="420"/>
+        <div class="journey-copy">
+          <p class="journey-type">{c.types.includes('scheduled_departure') ? (c.types.includes('private_tour')?'Scheduled & private':'Scheduled tour') : 'Private tour'}</p>
+          <h3>{c.title}</h3>
+          <div class="meta">{c.meta.map((m:any)=><span>{m}</span>)}</div>
+          <p class="summary">{c.summary}</p>
+          {c.availability && <p class="availability">{c.availability}</p>}
+          <div class="journey-foot"><span class="price">{c.price}</span><span class="tour-cta">View full itinerary →</span></div>
+        </div>
+      </a>
+    ))}
+  </div>
+  <div class="tour-more">
+    <a data-tour-more href="/tours/all/">Explore all tours →</a>
+    <a href="/return-journeys/">Return journeys</a>
+    <a href="/specialist-services/">Specialist services</a>
+  </div>
+  <p class="sr-only" data-tour-count aria-live="polite">Showing three featured journeys.</p>
+</section>
+<script>
+  document.querySelectorAll('[data-home-featured]').forEach(section=>{
+    const buttons=Array.from(section.querySelectorAll<HTMLButtonElement>('[data-tour-filter]'));
+    const cards=Array.from(section.querySelectorAll<HTMLElement>('[data-tour-card]'));
+    const more=section.querySelector<HTMLAnchorElement>('[data-tour-more]');
+    const grid=section.querySelector<HTMLElement>('[data-tour-grid]');
+    const count=section.querySelector('[data-tour-count]');
+    buttons.forEach(button=>button.addEventListener('click',()=>{
+      const key=button.dataset.tourFilter;
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      let eligible=cards.filter(card=>key==='featured'?card.dataset.featured==='true':card.dataset.types?.split(' ').includes(key||''));
+      if(key==='private_tour')eligible=[...eligible.filter(card=>card.dataset.types==='private_tour'),...eligible.filter(card=>card.dataset.types!=='private_tour')];
+      const shown=new Set(eligible.slice(0,3));
+      cards.forEach(card=>card.hidden=!shown.has(card));
+      if(more)more.href=key==='scheduled_departure'?'/tours/#scheduled-tours':key==='private_tour'?'/tours/all/#private-tours':'/tours/all/';
+      if(count)count.textContent=`Showing ${shown.size} journeys.`;
+      if(grid)grid.scrollLeft=0;
+    }));
+  });
+</script>
+<style>
+.home-featured{width:min(1180px,calc(100% - 2rem));margin:auto;padding:clamp(2.5rem,5vw,4rem) 0}
+.kicker{font-size:.72rem;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#8b5c16;margin:0}
+h2{font:700 clamp(2.2rem,4.2vw,4rem)/1 Georgia,serif;letter-spacing:-.04em;color:#183128;margin:.5rem 0 .8rem;max-width:19ch}
+.intro{max-width:65ch;color:#465349;line-height:1.65;margin:0 0 1.35rem}
+.tour-navigation{display:flex;align-items:center;justify-content:space-between;gap:.9rem;flex-wrap:wrap;margin-bottom:1rem}
+.filters{display:flex;gap:.45rem;flex-wrap:wrap}.filters button,.custom-link{min-height:44px;display:inline-flex;align-items:center;border:1px solid #ccb99b;border-radius:999px;padding:.65rem 1rem;background:#fff9ee;font-weight:800;cursor:pointer;text-decoration:none;color:#183128;font-size:.84rem}.filters button[aria-pressed=true]{background:#183128;color:#fff8ec;border-color:#183128}.custom-link{background:#d6a548;border-color:#d6a548}
+.home-featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.journey{display:flex;flex-direction:column;min-width:0;border:1px solid #ded5c6;border-radius:1rem;overflow:hidden;background:#fffaf4;color:#183128;text-decoration:none;box-shadow:0 10px 30px #18312814;transition:transform .15s,border .15s}.journey[hidden]{display:none!important}.journey:hover{transform:translateY(-3px);border-color:#b78a40}.journey img{display:block;width:100%;aspect-ratio:16/10;height:auto;object-fit:cover}
+.journey-copy{padding:1.15rem;display:flex;flex-direction:column;flex:1}.journey-type{font-size:.65rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#845500;margin:0 0 .4rem}.journey h3{font:700 clamp(1.3rem,2.1vw,1.9rem)/1.1 Georgia,serif;letter-spacing:-.025em;margin:0 0 .7rem}.meta{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.65rem}.meta span{background:#eee7d8;border-radius:100px;padding:.3rem .55rem;font-size:.7rem;font-weight:750}.summary{font-size:.88rem;line-height:1.55;margin:0 0 .7rem;color:#465349;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.availability{margin:0 0 .6rem;font-size:.76rem;font-weight:750;color:#845500}.journey-foot{display:flex;flex-direction:column;gap:.65rem;margin-top:auto;padding-top:.7rem;border-top:1px solid #e4dccb}.price{font-weight:900;color:#183128}.tour-cta{align-self:start;min-height:44px;display:inline-flex;align-items:center;background:#183128;color:#fffaf4;padding:.65rem .9rem;border-radius:999px;font-size:.8rem;font-weight:850}
+.tour-more{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.15rem}.tour-more a{font-weight:750;color:#845500;text-underline-offset:3px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}button:focus-visible,a:focus-visible{outline:3px solid #ae7b24;outline-offset:3px}
+@media(max-width:760px){.home-featured-grid{display:flex;overflow-x:auto;gap:.8rem;padding:0 0 1rem;scroll-snap-type:x mandatory;scrollbar-width:thin}.journey{flex:0 0 min(86%,360px);scroll-snap-align:start}.journey-copy{padding:.9rem}.filters button,.custom-link{padding:.6rem .75rem}.tour-navigation{gap:.5rem}}
+@media(prefers-reduced-motion:reduce){.journey{transition:none}.journey:hover{transform:none}}
+@media(min-width:768px){#featured-section.home-featured > div{min-height:0!important;padding-bottom:0!important}}
+</style>

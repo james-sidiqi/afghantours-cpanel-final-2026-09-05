@@ -131,7 +131,7 @@ const mapData = {
   activities: showExperiences ? activityCatalog : [],
   experiencePoints: showExperiences ? (experiencePoints as any[]).map((e) => ({
     id: e.id, province: ({"CUL-BUZ-FAI":"BDK","CUL-BUZ-MZR":"BAL","CUL-BUZ-KBL":"KBL"} as Record<string,string>)[e.id], loc: ({"CUL-BUZ-FAI":"FAIC","CUL-BUZ-MZR":"MAZC","CUL-BUZ-KBL":"KBLC"} as Record<string,string>)[e.id], kind: "experience", lat: e.latitude, lon: e.longitude, name: e.name,
-    category: "Cultural experience", image: "", summary: e.summary,
+    category: "Cultural experience", image: photo(e.image), summary: e.summary,
     href: e.slug ? `/cultural-experiences/${e.slug}/` : "", linkLabel: "View experience",
     icon: "/assets/map-icons/buzkashi-map-pin.webp",
   })) : [],

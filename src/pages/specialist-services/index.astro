@@ -7,10 +7,10 @@ const services = getSpecialistServices();
 <BaseLayout
   title="Specialist Services | AfghanTours"
   description="Tailored ground support in Afghanistan for photographers, researchers, journalists, business visitors and mountaineering teams."
-  image="/assets/images/custom-tours/scientific-expeditions/hero.webp"
+  image="/assets/images/page-assets/planning-concepts/specialist-expeditions/hero.webp"
 >
-  <section class="svc-hero at-photo-hero">
-    <img class="at-photo-hero__media" src="/assets/images/custom-tours/scientific-expeditions/hero.webp" alt="" aria-hidden="true" decoding="async" fetchpriority="high" />
+  <section class="svc-hero at-photo-hero at-concept-hero">
+    <img class="at-photo-hero__media" src="/assets/images/page-assets/planning-concepts/specialist-expeditions/hero.webp" alt="" aria-hidden="true" decoding="async" fetchpriority="high" />
     <div class="svc-wrap">
       <p class="kicker">Specialist Services</p>
       <h1>Expert ground support, built around your work.</h1>
@@ -33,7 +33,7 @@ const services = getSpecialistServices();
         {services.map((s) => (
           <a class="svc-card" href={`/specialist-services/${s.slug}/`}>
             <div class="svc-card__img">
-              <img src={s.hero_image_path || s.image_path} alt={s.name} loading="lazy" />
+              <img src={s.slug === 'photography-documentary' ? '/assets/images/page-assets/planning-concepts/photography-tours/hero.webp' : s.hero_image_path || s.image_path} alt={s.slug === 'photography-documentary' ? 'Illustrative camera preparation' : s.name} loading="lazy" />
             </div>
             <div class="svc-card__body">
               <p class="svc-card__label">Specialist service</p>

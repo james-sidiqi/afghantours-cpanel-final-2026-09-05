@@ -7,7 +7,7 @@ card_description: "Traditional Afghan milk-based sweet confection."
 hero_image: "/assets/images/food/sweets/sheer-pira/hero.webp"
 image: "/assets/images/food/sweets/sheer-pira/hero.webp"
 card_image: "/assets/images/food/sweets/sheer-pira/hero.webp"
-gallery_images: ["/assets/images/food/sweets/sheer-pira/gallery-01.webp", "/assets/images/food/sweets/sheer-pira/gallery-02.webp"]
+gallery_images: ["/assets/images/food/sweets/sheer-pira/gallery/gallery-01.webp", "/assets/images/food/sweets/sheer-pira/gallery/gallery-02.webp"]
 gallery_mode: "explicit"
 gallery_exclude_hero: true
 ---

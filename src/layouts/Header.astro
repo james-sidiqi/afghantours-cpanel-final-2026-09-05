@@ -1,8 +1,10 @@
 ---
 import { toTitleCase } from "../lib/titleCase";
 
+import { landingGroups } from '../data/sectionNavigation';
+
 const tourLinks = [
-  ['All Tours', '/tours/'],
+  ['All Tours', '/tours/all/'],
   ['Scheduled Tours', '/tours/#scheduled-tours'],
   ['Private Tours', '/tours/#private-tours'],
   ['Build My Journey', '/custom-requests/'],
@@ -70,6 +72,7 @@ const titledInformationLinks = titleLinks(informationLinks);
             <span class="site-nav__chevron" aria-hidden="true"></span>
           </button>
           <div class="site-dropdown" id={`site-dd-${id}`} data-nav-panel>
+            <a href={landingGroups.find(group => group.key === id)?.url}>{label} overview</a>
             {links.map(([l, href]: any) => <a href={href}>{l}</a>)}
           </div>
         </div>

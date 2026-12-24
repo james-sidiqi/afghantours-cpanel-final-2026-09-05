@@ -8,7 +8,7 @@ image: "/assets/images/food/dishes/kabuli-palaw/hero.webp"
 gallery_images:
   - "/assets/images/food/dishes/kabuli-palaw/hero.webp"
   - "/assets/images/food/dishes/kabuli-pulao/hero.webp"
-  - "/assets/images/food/dishes/kabuli-pulao/gallery-01.webp"
+  - "/assets/images/food/dishes/kabuli-pulao/gallery/gallery-01.webp"
 ---
 
 ### Qabeli Palaw

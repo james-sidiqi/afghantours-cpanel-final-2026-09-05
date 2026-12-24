@@ -39,3 +39,30 @@
 @media(max-width:720px){
   .card-select img[src$="/buzkashi-sport-reference.webp"]{min-height:114px}
 }
+
+/* Homepage-only compact map: selected result paired with the map. */
+.home-compact .brand{display:none}
+.home-compact .app{grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(275px,32%) minmax(0,1fr)}
+.home-compact .picker{grid-row:1;padding:14px}
+.home-compact .discovery{grid-row:2/4}
+.home-compact .map-zone{grid-row:1/3}
+.home-compact .attribution{grid-row:3}
+.home-compact .cards{overflow:visible}
+.home-compact .cards .card:not(.active){display:none}
+.home-compact .layer-options{display:none}
+.home-compact .card-select{display:block}
+.home-compact .card-select img{width:100%;height:165px;max-height:165px}
+.home-compact .card-copy em{display:block}
+@media(max-width:720px){
+.home-compact .app{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(260px,1fr) auto auto;height:100dvh;min-height:0;overflow:hidden}
+.home-compact .picker{position:relative;inset:auto;grid-column:1;grid-row:1;margin:0;padding:8px 12px;border-radius:0;box-shadow:none}
+.home-compact .map-zone{position:relative;inset:auto;grid-column:1;grid-row:2;min-height:260px}
+.home-compact .tools{top:10px}.home-compact .map-status{top:10px}
+.home-compact .discovery{position:relative;inset:auto;grid-column:1;grid-row:3;pointer-events:auto;background:var(--cream);padding:4px 0 0}
+.home-compact .list-heading{box-shadow:none;margin:0;width:100%;padding:8px 12px}
+.home-compact .cards{display:block;padding:0 12px 8px}
+.home-compact .cards:after{display:none}.home-compact .card-select{display:grid;grid-template-columns:110px minmax(0,1fr)}
+.home-compact .card-select img{height:100%;min-height:90px;max-height:130px}
+.home-compact .card-copy em{display:none}
+.home-compact .attribution{position:relative;inset:auto;grid-column:1;grid-row:4}
+}

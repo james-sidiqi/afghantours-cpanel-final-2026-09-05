@@ -4,7 +4,9 @@ title: "Home"
 
 # Experience Afghanistan
 
-Not the headlines. The hospitality. The history. The highlands.
+**The hospitality. The history. The highlands.**
+
+**Not the headlines.**
 
 AfghanTours is a licensed, American-led tour operator based in Kabul. We plan private journeys with local guides, Letter of Invitation support for every booked tour, and routes that can change when the road, the weather, or access changes.
 

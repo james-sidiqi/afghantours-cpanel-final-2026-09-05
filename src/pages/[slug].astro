@@ -265,8 +265,8 @@ const trustItems = [
 
   {page.type === 'contact' ? (
     <main class="contact-landing">
-      <section class="contact-hero at-photo-hero">
-        <img class="at-photo-hero__media" src={page.image} alt="" aria-hidden="true" decoding="async" fetchpriority="high" width="2560" height="1920" />
+      <section class="contact-hero at-photo-hero at-concept-hero">
+        <img class="at-photo-hero__media" src="/assets/images/page-assets/planning-concepts/contact/hero.webp" alt="" aria-hidden="true" decoding="async" fetchpriority="high" width="1600" height="900" />
         <div class="contact-hero__inner">
           <p class="eyebrow">Contact AfghanTours</p>
           <h1>Plan Your Trip to Afghanistan</h1>
@@ -275,7 +275,7 @@ const trustItems = [
       </section>
       <section class="contact-intro">
         <div class="contact-copy">
-          <p class="lead">Tell us where you want to travel, your dates, group size, interests, comfort level, and any special support you need. WhatsApp inquiries are usually fastest.</p>
+          <p class="lead">Send us a general inquiry or a question about an itinerary. If you already know your destinations and travel preferences, use Build My Journey to tell us more. WhatsApp is a quick way to reach our Kabul team.</p>
           <div class="contact-pills" aria-label="Common inquiry types">
             <span>Custom Tours</span>
             <span>Visa Guidance</span>
@@ -284,7 +284,12 @@ const trustItems = [
             <span>Media Support</span>
             <span>Return Visits</span>
           </div>
-          <p class="contact-quick"><a href="https://wa.me/93780123456" target="_blank" rel="noopener noreferrer">WhatsApp +93 780 123 456</a> · <a href="mailto:info@afghantours.com">info@afghantours.com</a></p>
+          <div class="contact-channel-list" aria-label="Ways to contact AfghanTours">
+            <a href="/custom-requests/"><strong>Build My Journey</strong><span>Plan a personalized trip using our itinerary form →</span></a>
+            <a href="https://wa.me/93780123456" target="_blank" rel="noopener noreferrer"><strong>WhatsApp</strong><span>+93 780 123 456 →</span></a>
+            <a href="mailto:reservations@afghantours.com"><strong>Tour reservations</strong><span>reservations@afghantours.com</span></a>
+            <a href="mailto:info@afghantours.com"><strong>General inquiries</strong><span>info@afghantours.com</span></a>
+          </div>
         </div>
 
         <form class="inquiry-form" id="contactInquiryForm" action="/tour-inquiry.php" method="post">
@@ -334,28 +339,40 @@ const trustItems = [
           <h2>Visit Our Office</h2>
           <p><strong>AfghanTours.com</strong><br /><span class="operator-note">Operated by James Tourist & Travel Agency</span></p>
           <p>2nd Floor, Majid Mall<br />Shahr-e-Naw, District 10<br />Kabul, Afghanistan</p>
+          <p><strong>Office hours:</strong> Saturday–Thursday, 8:00 a.m.–8:00 p.m. Kabul time</p>
           <p><strong>Email:</strong> <a href="mailto:info@afghantours.com">info@afghantours.com</a></p>
           <p><strong>Tour reservations:</strong> <a href="mailto:reservations@afghantours.com">reservations@afghantours.com</a></p>
           <p><strong>WhatsApp:</strong> <a href="https://wa.me/93780123456">+93 780 123 456</a></p>
-          <a class="map-link" href="https://share.google/HYS3u9MY3gzVPRy4b" target="_blank" rel="noreferrer">Open in Google Maps</a>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=AfghanTours.com%2C%20Majid%20Mall%2C%20Kabul&amp;query_place_id=ChIJPTNBVABv0TgR3uQ_e-KPlZk" target="_blank" rel="noreferrer">Open in Google Maps</a>
         </article>
 
-        <figure class="map-box office-visual">
-          <img src="/assets/images/page-assets/activities/sightseeing/shopping/majid-mall.webp" alt="Majid Mall in Shahr-e-Naw, Kabul, location of the AfghanTours.com office" loading="lazy" />
-          <figcaption><a class="map-link" href="https://share.google/HYS3u9MY3gzVPRy4b" target="_blank" rel="noreferrer">Open AfghanTours.com in Google Maps</a></figcaption>
-        </figure>
+        <div class="map-box office-map-review">
+          <figure class="office-fallback-photo">
+            <img src="/assets/images/page-assets/activities/sightseeing/shopping/majid-mall.webp" alt="Majid Mall in Shahr-e-Naw, Kabul, location of the AfghanTours.com office" loading="lazy" decoding="async" />
+            <figcaption>Majid Mall, Shahr-e-Naw, Kabul</figcaption>
+          </figure>
+          <details class="office-interactive-map">
+            <summary>Show the interactive office map</summary>
+            <iframe
+              title="Google Maps: AfghanTours Kabul office at Majid Mall"
+              src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1sAfghanTours.com,+Majid+Mall,+Kabul,+Afghanistan!6i16"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+            <p class="office-map-note">If the map does not load, use the Open in Google Maps link above.</p>
+          </details>
+        </div>
       </section>
 
       <section class="trust-section">
-        <p class="eyebrow">Why Travel With Us</p>
-        <h2>Travel with people who know Afghanistan.</h2>
-        <div class="trust-grid">
-          {trustItems.map(([heading, text]) => (
-            <article class="trust-card">
-              {trustImages[heading] && <img class="trust-card__image" src={trustImages[heading]} alt={trustImageAlts[heading] || heading} loading="lazy" />}
-              <div class="trust-card__body"><h3>{heading}</h3><p>{text}</p></div>
-            </article>
-          ))}
+        <p class="eyebrow">Helpful information</p>
+        <h2>Before you travel</h2>
+        <div class="contact-help">
+          <a href="/about/"><strong>Meet AfghanTours</strong><span>Our founders, team and operating license →</span></a>
+          <a href="/visa-entry/"><strong>Visa &amp; Entry</strong><span>Letter of Invitation and entry planning →</span></a>
+          <a href="/safety/"><strong>Safety &amp; travel planning</strong><span>How we review routes and conditions →</span></a>
+          <a href="/faq/"><strong>Frequently Asked Questions</strong><span>Useful answers before you get in touch →</span></a>
         </div>
       </section>
       {showIdentity && <p class="legal-identity" data-legal-identity>{LEGAL_IDENTITY}</p>}
@@ -833,6 +850,20 @@ const trustItems = [
   .trust-grid p{color:#4b5563;line-height:1.7;margin:0}
 
   .operator-note{display:inline-block;margin-top:.25rem;color:#6b6258;font-size:.9rem;font-weight:600}
+  .map-box iframe{display:block;width:100%;height:100%;min-height:420px;border:0;border-radius:1.5rem}
+  .map-box.office-map-review{min-height:0;height:auto;align-self:start;overflow:hidden}.office-fallback-photo{margin:0}.office-fallback-photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:1.5rem 1.5rem 0 0}
+  .office-fallback-photo figcaption{font-size:.85rem;color:#4b5563;padding:.65rem 1rem}
+  .office-interactive-map{padding:0 1rem 1rem}
+  .office-interactive-map summary{color:#183128;font-weight:800;cursor:pointer;padding:.75rem 0}
+  .office-map-note{font-size:.8rem;color:#4b5563}
+  .contact-channel-list,.contact-help{display:grid;gap:.75rem;margin:1.25rem 0}
+  .contact-channel-list a,.contact-help a{display:flex;flex-direction:column;gap:.35rem;border:1px solid #d8ccba;border-radius:.7rem;background:#fffdf8;padding:1rem;color:#183128;text-decoration:none;overflow-wrap:anywhere}
+  .contact-channel-list a:hover,.contact-help a:hover{border-color:#9a681b}
+  .contact-channel-list a:focus-visible,.contact-help a:focus-visible{outline:2px solid #9a681b;outline-offset:2px}
+  .contact-channel-list span,.contact-help span{font-size:.88rem;color:#4b5563;line-height:1.4}
+  .contact-help{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media(max-width:800px){.contact-help{grid-template-columns:repeat(2,minmax(0,1fr))}.map-box iframe{min-height:340px}}
+  @media(max-width:540px){.contact-help{grid-template-columns:1fr}.contact-channel-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.contact-channel-list a{padding:.7rem}.map-box iframe{min-height:300px}}
   .office-visual{position:relative;margin:0}
   .office-visual>img{display:block;width:100%;height:100%;min-height:420px;object-fit:cover}
   .office-visual figcaption{position:absolute;left:1rem;bottom:1rem}

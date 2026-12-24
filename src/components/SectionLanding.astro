@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import { landingGroups } from '../data/sectionNavigation';
+
+interface Props {
+  section: 'explore' | 'plan' | 'info';
+  heading: string;
+  intro: string;
+  image: string;
+  summaries: string[];
+  photos?: string[];
+}
+const { section, heading, intro, image, summaries, photos = [] } = Astro.props;
+const group = landingGroups.find(group => group.key === section)!;
+---
+<BaseLayout title={group.label + ' | AfghanTours'} description={intro} image={image}>
+  <PageHero eyebrow={group.label} title={heading} text={intro} image={image} compact />
+  <section class="overview" aria-label={group.label + ' sections'}>
+    <div class="overview__grid">
+      {group.links.map(([label, href], index) => (
+        <a class="overview__card" href={href}>
+          {photos[index] && <img src={photos[index]} alt="" loading="lazy" decoding="async" width="640" height="360" />}
+          <div class="overview__body">
+            <h2>{label}</h2>
+            <p>{summaries[index]}</p>
+            <span aria-hidden="true">Explore {label} →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .overview{width:min(1180px,calc(100% - 2rem));margin:auto;padding:clamp(2rem,5vw,4rem) 0}
+  .overview__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+  .overview__card{display:flex;flex-direction:column;overflow:hidden;background:var(--at-white,#fff);color:var(--at-ink,#101820);text-decoration:none;border:1px solid var(--border-soft,#e5dccf);border-radius:.65rem;box-shadow:0 8px 24px rgba(50,36,18,.06)}
+  .overview__card:hover{border-color:var(--at-gold-text,#845500)}
+  .overview__card:focus-visible{outline:3px solid var(--at-gold-text,#845500);outline-offset:3px}
+  .overview__card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+  .overview__body{display:flex;flex:1;flex-direction:column;padding:1.2rem}
+  .overview h2{font-family:var(--font-display,Georgia);font-size:clamp(1.45rem,2.5vw,2rem);line-height:1.12;margin:0}
+  .overview p{color:var(--at-text,#4b5563);margin:.55rem 0 1rem;line-height:1.55}
+  .overview span{color:var(--at-gold-text,#845500);font-weight:800;margin-top:auto}
+  @media(max-width:880px){.overview__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:600px){.overview__grid{grid-template-columns:1fr}}
+</style>

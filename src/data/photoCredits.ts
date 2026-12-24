@@ -4,13 +4,13 @@ import { IMAGE_ALTS } from './imageAlts';
 export interface PhotoCredit { paths: string[]; author: string; license: string; licenseUrl: string; source: string; alt: string; note: string }
 export const PHOTO_CREDITS: PhotoCredit[] = [
   {"paths": ["/assets/images/experiences/cultural/afghan-weddings/crops/gallery-01.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/hero.webp", "/assets/images/experiences/cultural/afghan-weddings/hero.webp"], "author": "AfghanTours", "license": "© AfghanTours", "licenseUrl": "", "source": "", "alt": "Illuminated wedding hall at night with a City Star sign and a lit archway entrance", "note": "Supplied and approved by James 2026-10-14 (t245)"},
-  {"paths": ["/assets/images/experiences/cultural/afghan-weddings/gallery-02.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/gallery-05.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/gallery-04.webp"], "author": "AfghanTours", "license": "© AfghanTours", "licenseUrl": "", "source": "", "alt": "Interior of a large wedding hall with a gold domed ceiling and chandeliers above seated guests", "note": "Supplied and approved by James 2026-10-14 (t245)"},
-  {"paths": ["/assets/images/experiences/cultural/afghan-weddings/gallery-01.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/gallery-03.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/gallery-02.webp"], "author": "AfghanTours", "license": "© AfghanTours", "licenseUrl": "", "source": "", "alt": "Guests at a wedding table set with rice, side dishes and canned drinks", "note": "Supplied and approved by James 2026-10-14 (t245)"},
-  {"paths": ["/assets/images/food/produce/mulberries/gallery-03.webp", "/assets/images/food/produce/mulberries/crops/gallery-03.webp", "/assets/images/food/produce/mulberries/crops/gallery-02.webp"], "author": "AfghanTours", "license": "© AfghanTours", "licenseUrl": "", "source": "", "alt": "Basket of fresh white, pink and black mulberries", "note": "Supplied and approved by James 2026-10-14 (t245)"},
-  {"paths": ["/assets/images/food/produce/mulberries/gallery-02.webp", "/assets/images/food/produce/mulberries/crops/gallery-01.webp", "/assets/images/food/produce/mulberries/crops/hero.webp"], "author": "AfghanTours", "license": "© AfghanTours", "licenseUrl": "", "source": "", "alt": "Fresh black mulberries in a clear tub on a patterned carpet", "note": "Supplied and approved by James 2026-10-14 (t245)"},
+  {"paths": ["/assets/images/experiences/cultural/afghan-weddings/gallery/gallery-02.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/gallery-05.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/gallery-04.webp"], "author": "AfghanTours", "license": "© AfghanTours", "licenseUrl": "", "source": "", "alt": "Interior of a large wedding hall with a gold domed ceiling and chandeliers above seated guests", "note": "Supplied and approved by James 2026-10-14 (t245)"},
+  {"paths": ["/assets/images/experiences/cultural/afghan-weddings/gallery/gallery-01.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/gallery-03.webp", "/assets/images/experiences/cultural/afghan-weddings/crops/gallery-02.webp"], "author": "AfghanTours", "license": "© AfghanTours", "licenseUrl": "", "source": "", "alt": "Guests at a wedding table set with rice, side dishes and canned drinks", "note": "Supplied and approved by James 2026-10-14 (t245)"},
+  {"paths": ["/assets/images/food/produce/mulberries/gallery/gallery-03.webp", "/assets/images/food/produce/mulberries/crops/gallery-03.webp", "/assets/images/food/produce/mulberries/crops/gallery-02.webp"], "author": "AfghanTours", "license": "© AfghanTours", "licenseUrl": "", "source": "", "alt": "Basket of fresh white, pink and black mulberries", "note": "Supplied and approved by James 2026-10-14 (t245)"},
+  {"paths": ["/assets/images/food/produce/mulberries/gallery/gallery-02.webp", "/assets/images/food/produce/mulberries/crops/gallery-01.webp", "/assets/images/food/produce/mulberries/crops/hero.webp"], "author": "AfghanTours", "license": "© AfghanTours", "licenseUrl": "", "source": "", "alt": "Fresh black mulberries in a clear tub on a patterned carpet", "note": "Supplied and approved by James 2026-10-14 (t245)"},
   {
     "paths": [
-      "/assets/images/food/produce/mulberries/gallery-01.webp"
+      "/assets/images/food/produce/mulberries/gallery/gallery-01.webp"
     ],
     "author": "AfghanTours",
     "license": "\u00a9 AfghanTours",
@@ -44,7 +44,7 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     "paths": [
-      "/assets/images/experiences/activities/sightseeing/gallery-04.webp"
+      "/assets/images/experiences/activities/sightseeing/gallery/gallery-04.webp"
     ],
     "author": "AfghanTours",
     "license": "© AfghanTours",
@@ -125,7 +125,7 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     "paths": [
-      "/assets/images/attractions/nuristan-national-park/gallery-mountainside-trees.webp",
+      "/assets/images/attractions/nuristan-national-park/gallery/gallery-05.webp",
       "/assets/images/attractions/barg-e-matal-lakes/thumb.webp"
     ],
     "author": "Abdul Qahar Nuristan",
@@ -160,7 +160,7 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     "paths": [
-      "/assets/images/food/produce/kandahar-grapes/gallery-02.webp",
+      "/assets/images/food/produce/kandahar-grapes/gallery/gallery-02.webp",
       "/assets/images/food/produce/kandahar-grapes/gallery/gallery-02.webp"
     ],
     "author": "U.S. Department of Defense (DVIDS)",
@@ -367,7 +367,7 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     "paths": [
-      "/assets/images/attractions/qargha-lake/gallery-04.webp"
+      "/assets/images/attractions/qargha-lake/gallery/gallery-04.webp"
     ],
     "author": "AfghanTours",
     "license": "© AfghanTours",

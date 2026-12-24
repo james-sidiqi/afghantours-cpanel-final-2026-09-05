@@ -1,5 +1,6 @@
 ---
 import { toTitleCase } from '../lib/titleCase';
+import { landingGroups } from '../data/sectionNavigation';
 const year = new Date().getFullYear();
 const officeMapsUrl = '/maplibre-explorer/index.html?place=office-afghantours-kabul&from=%2Fcontact%2F';
 
@@ -16,39 +17,12 @@ const socialLinks = [
 
   <div class="footer-inner">
     <div class="footer-grid">
-      <nav class="footer-col" aria-label="Tours links">
-        <h3>{toTitleCase('Tours')}</h3>
-        <a href="/tours/">All Tours</a>
-        <a href="/tours/#featured-section">Featured Tours</a>
-        <a href="/custom-requests/">Private Tours (Build My Journey)</a>
-        <a href="/specialist-services/">Specialist Services</a>
-      </nav>
-
-      <nav class="footer-col" aria-label="Explore links">
-        <h3>{toTitleCase('Explore')}</h3>
-        <a href="/attractions/">Attractions</a>
-        <a href="/experiences/">Experiences</a>
-        <a href="/activities/">Activities</a>
-        <a href="/destinations/#regions">Regions</a>
-        <a href="/destinations/#provinces">Provinces</a>
-        <a href="/hubs/">Hub Cities</a>
-      </nav>
-
-      <nav class="footer-col" aria-label="Planning links">
-        <h3>{toTitleCase('Plan')}</h3>
-        <a href="/hotels/">Hotels</a>
-        <a href="/transportation/">Transportation</a>
-        <a href="/visa-entry/">Visa &amp; Entry</a>
-        <a href="/faq/">FAQ’s</a>
-      </nav>
-
-      <nav class="footer-col" aria-label="Company links">
-        <h3>{toTitleCase('Company')}</h3>
-        <a href="/about/">About</a>
-        <a href="/safety/">Safety</a>
-        <a href="/policies/">Policies</a>
-        <a href="/contact/">Contact Us</a>
-      </nav>
+      {landingGroups.map(group => (
+        <nav class="footer-col" aria-label={group.label + ' links'}>
+          <h3><a class="footer-landing-link" href={group.url}>{group.label}</a></h3>
+          {group.links.map(([label, href]) => <a href={href}>{label}</a>)}
+        </nav>
+      ))}
     </div>
 
     <div class="footer-top">
@@ -368,4 +342,6 @@ const socialLinks = [
     box-shadow: none !important;
   }
 
+  .footer-col h3 .footer-landing-link { color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; padding: 0; }
+  .footer-landing-link:hover { text-decoration: underline; text-underline-offset: .22em; }
 </style>

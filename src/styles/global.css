@@ -374,3 +374,8 @@ main :where(.at-container, [class*="-band"], [class*="-grid"], [class*="-split"]
     max-width: 100%;
   }
 }
+
+/* Owner-supplied conceptual editorial images. CSS tint keeps raw image unmodified. */
+.at-photo-hero.at-concept-hero::before{background:linear-gradient(90deg,rgba(12,35,27,.88) 0%,rgba(12,35,27,.73) 32%,rgba(12,35,27,.48) 52%,rgba(12,35,27,.13) 100%)}
+.at-concept-hero .at-photo-hero__media{object-position:center 52%}
+@media(max-width:720px){.at-photo-hero.at-concept-hero::before{background:linear-gradient(90deg,rgba(12,35,27,.91),rgba(12,35,27,.65)),linear-gradient(0deg,rgba(12,35,27,.26),transparent 80%)}.at-concept-hero .at-photo-hero__media{object-position:65% center}}

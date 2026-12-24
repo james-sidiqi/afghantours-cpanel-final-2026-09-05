@@ -2,6 +2,9 @@ import { isRejectedImage, isRejectedFor } from '../data/rejectedImages';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import assetAliases from '../data/assetAliases.json';
+const aliases = assetAliases as Record<string,string>;
+const resolveAlias = (value: string): string => aliases[value] || value;
 
 export const PLACEHOLDERS = {
   tour: '/assets/images/placeholders/default-tour.webp',
@@ -73,9 +76,9 @@ export function normalizeImagePath(pathValue?: string | null, fallback = PLACEHO
   if (raw.startsWith('http://') || raw.startsWith('https://')) return raw;
   let cleaned = raw.replace(/^public\//, '').replace(/^\.\//, '');
   if (cleaned.startsWith('/')) cleaned = cleaned.slice(1);
-  if (cleaned.startsWith('assets/')) return `/${cleaned}`;
-  if (cleaned.startsWith('images/')) return `/assets/${cleaned}`;
-  return `/${cleaned}`;
+  if (cleaned.startsWith('assets/')) return resolveAlias(`/${cleaned}`);
+  if (cleaned.startsWith('images/')) return resolveAlias(`/assets/${cleaned}`);
+  return resolveAlias(`/${cleaned}`);
 }
 
 
@@ -125,6 +128,14 @@ export function listPublicImages(publicFolder?: string | null, recursive = true)
   };
 
   walk(diskRoot);
+  // Virtual old gallery paths preserve established discovery and order.
+  const prefix = normalized.replace(/\/+$/, '') + '/';
+  for (const [oldPath, canonical] of Object.entries(aliases)) {
+    if (!oldPath.startsWith(prefix) || isRejectedImage(oldPath) || isRejectedImage(canonical)) continue;
+    const child = oldPath.slice(prefix.length);
+    if ((!recursive && child.includes('/')) || child.includes('/sizes/')) continue;
+    if (assetExists(canonical)) results.push(oldPath);
+  }
 
   return [...new Set(results)].sort((a, b) => {
     const aHero = /\/hero\.[^.]+$/i.test(a) ? 0 : 1;

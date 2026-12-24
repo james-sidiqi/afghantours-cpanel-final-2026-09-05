@@ -18,6 +18,30 @@
       "sha256": "08c93ed869231a4be955aedf29d74fbb4323ee43592031f7a97bd93a90ca3ecf",
       "reason": "Owner rejected Dragon Valley photo 2 sitewide. Removed from active image folders.",
       "date": "2026-12-07"
+    },
+    {
+      "path": "/assets/images/attractions/eid-gah-mosque/hero.webp",
+      "sha256": "d46c43dd3a48d16c85326f37605783c1b1e72fa1d66c40b62069edd89f0fb00d",
+      "size_bytes": 128044,
+      "block_public_asset": true,
+      "reason": "Owner explicitly rejected this Eid Gah Mosque photograph and all copies/crops globally on 2026-12-23. Do not reuse anywhere; await owner-approved replacement.",
+      "date": "2026-12-23"
+    },
+    {
+      "path": "/assets/images/attractions/eid-gah-mosque/thumb.webp",
+      "sha256": "10563bc2e65fab552833064648117bcc6d06544aed54229e5640b6673e2cce4f",
+      "size_bytes": 29056,
+      "block_public_asset": true,
+      "reason": "Owner explicitly rejected this Eid Gah Mosque photograph and all copies/crops globally on 2026-12-23. Do not reuse anywhere; await owner-approved replacement.",
+      "date": "2026-12-23"
+    },
+    {
+      "path": "/maplibre-explorer/photos/KBL-021.webp",
+      "sha256": "10563bc2e65fab552833064648117bcc6d06544aed54229e5640b6673e2cce4f",
+      "size_bytes": 29056,
+      "block_public_asset": true,
+      "reason": "Owner explicitly rejected this Eid Gah Mosque photograph and all copies/crops globally on 2026-12-23. Do not reuse anywhere; await owner-approved replacement.",
+      "date": "2026-12-23"
     }
   ],
   "placement": [

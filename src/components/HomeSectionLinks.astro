@@ -1,0 +1,29 @@
+---
+interface Props {
+  label: string;
+  links: ReadonlyArray<{ title: string; href: string }>;
+  variant?: 'tours' | 'explore';
+}
+const { label, links, variant = 'explore' } = Astro.props;
+---
+<nav class:list={['homepage-browse', 'homepage-browse--' + variant]} aria-label={label}>
+  <span class="browse-label">{label}</span>
+  <ul>
+    {links.map(({title, href}) => <li><a href={href}>{title}</a></li>)}
+  </ul>
+</nav>
+<style>
+  .homepage-browse{display:flex;align-items:baseline;gap:.25rem 1rem}
+  .browse-label{color:var(--at-gold-text,#875814);font-size:.68rem;letter-spacing:.11em;text-transform:uppercase;font-weight:900;min-width:8.5rem}
+  ul{display:flex;flex-wrap:wrap;column-gap:1.1rem;list-style:none;padding:0;margin:0}
+  a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.15rem;color:#183128;font-size:.89rem;font-weight:750;text-decoration:underline;text-decoration-color:#b9904e;text-underline-offset:.25em;text-decoration-thickness:1px}
+  a:hover{color:#8a5215;text-decoration-thickness:2px}
+  a:focus-visible{outline:2px solid #8b5c16;outline-offset:2px}
+  .homepage-browse--explore a{min-height:36px}
+  @media(max-width:700px){
+    .homepage-browse{display:block}
+    .browse-label{display:block}
+    ul{column-gap:.85rem}
+    a,.homepage-browse--explore a{min-height:44px}
+  }
+</style>

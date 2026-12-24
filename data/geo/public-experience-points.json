@@ -1,26 +1,35 @@
 [
   {
     "id": "CUL-BUZ-FAI",
-    "name": "Buzkashi Grounds \u2014 Faizabad",
+    "name": "Buzkashi Grounds — Faizabad",
     "latitude": 37.10798,
     "longitude": 70.55916,
     "slug": "buzkashi",
-    "summary": "Traditional Buzkashi grounds. Matches are seasonal and event-based; confirm local schedules before visiting."
+    "summary": "Traditional Buzkashi grounds. Matches are seasonal and event-based; confirm local schedules before visiting.",
+    "image": "/assets/images/experiences/cultural/buzkashi/venues/faizabad/thumb.webp",
+    "imageAlt": "Buzkashi grounds in Faizabad",
+    "photoSource": "Owner-provided photograph, 2026-12-23"
   },
   {
     "id": "CUL-BUZ-MZR",
-    "name": "Buzkashi Grounds \u2014 Mazar-e-Sharif",
+    "name": "Buzkashi Grounds — Mazar-e-Sharif",
     "latitude": 36.67686,
     "longitude": 67.11872,
     "slug": "buzkashi",
-    "summary": "Traditional Buzkashi grounds. Matches are seasonal and event-based; confirm local schedules before visiting."
+    "summary": "Traditional Buzkashi grounds. Matches are seasonal and event-based; confirm local schedules before visiting.",
+    "image": "/assets/images/experiences/cultural/buzkashi/venues/mazar-e-sharif/thumb.webp",
+    "imageAlt": "Buzkashi grounds in Mazar-e-Sharif",
+    "photoSource": "Owner-provided photograph, 2026-12-23"
   },
   {
     "id": "CUL-BUZ-KBL",
-    "name": "Buzkashi Grounds \u2014 Kabul",
+    "name": "Buzkashi Grounds — Kabul",
     "latitude": 34.53783818751064,
     "longitude": 69.21446986728809,
     "slug": "buzkashi",
-    "summary": "Traditional Buzkashi grounds. Matches are seasonal and event-based; confirm local schedules before visiting."
+    "summary": "Traditional Buzkashi grounds. Matches are seasonal and event-based; confirm local schedules before visiting.",
+    "image": "/assets/images/experiences/cultural/buzkashi/venues/kabul/thumb.webp",
+    "imageAlt": "Buzkashi grounds in Kabul",
+    "photoSource": "Owner-provided photograph, 2026-12-23"
   }
 ]

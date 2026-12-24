@@ -15,9 +15,9 @@ related_tours: ["timurid-grandeur-herat-tour", "timurid-grandeur-herat-tour-add-
 nearby: ["Herat Old City", "Herat Citadel", "Friday Mosque"]
 gallery_exclude:
   - "/assets/images/hubs/herat-city/hero.webp"
-  - "/assets/images/hubs/herat-city/gallery-02.webp"
-  - "/assets/images/hubs/herat-city/gallery-03.webp"
-  - "/assets/images/hubs/herat-city/gallery-01.webp"
+  - "/assets/images/hubs/herat-city/gallery/gallery-02.webp"
+  - "/assets/images/hubs/herat-city/gallery/gallery-03.webp"
+  - "/assets/images/hubs/herat-city/gallery/gallery-01.webp"
   - "/assets/images/hubs/herat-city/thumb.webp"
   - "/assets/images/hubs/herat-city/gallery/gallery-02.webp"
   - "/assets/images/hubs/herat-city/gallery/gallery-03.webp"

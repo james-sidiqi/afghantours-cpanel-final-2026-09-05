@@ -8,7 +8,7 @@ tier: standard
 star_rating: 3
 cover_image: /assets/images/hotels/faizabad/bam-dunya/hotel-exterior-1.webp
 gallery_images:
-  - /assets/images/hotels/faizabad/bam-dunya/hotel-exterior-2.webp
+  - /assets/images/hotels/faizabad/bam-dunya/gallery/gallery-01.webp
 ---
 
 ### Overview

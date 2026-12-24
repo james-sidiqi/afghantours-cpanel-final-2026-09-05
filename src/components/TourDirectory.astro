@@ -1,9 +1,9 @@
 ---
 import { toTitleCase } from '../lib/titleCase';
 import { getCatalogTour, publicSnapshot, tourPriceLabel, tourBookingLabel } from '../lib/booking/site';
-interface Props { tours: any[]; showFilters?: boolean; id?: string }
+interface Props { tours: any[]; showFilters?: boolean; singleRow?: boolean; id?: string }
 
-const { tours = [], showFilters = true, id = 'tour-directory' } = Astro.props;
+const { tours = [], showFilters = true, singleRow = false, id = 'tour-directory' } = Astro.props;
 
 // Booking type first (spec 10 Oct Part 1 §1, §12); travel style stays a secondary descriptor.
 const badgeFor = (tour: any) => tourBookingLabel(tour.slug);
@@ -96,7 +96,7 @@ const priceLabel = (tour:any) => {
     </div>
     </>)}
 
-    <div class="tour-grid" data-tour-grid>
+    <div class:list={["tour-grid", singleRow && "tour-grid--single"]} tabindex={singleRow ? 0 : undefined} role={singleRow ? "region" : undefined} aria-label={singleRow ? "Scheduled tour cards" : undefined} data-tour-grid>
       {tours.map((tour:any, index:number) => (
         <article class="tour-card" data-tour-card data-region={tour.region || ''} data-province={tour.province || ''} data-season={tour.season || ''} data-activity_level={tour.activity_level || ''} data-style={tour.style || ''} data-duration={tour.duration_days || ''} data-index={index}>
           <div class="tour-img">
@@ -231,4 +231,7 @@ const priceLabel = (tour:any) => {
     .filter-bar,.tour-grid{grid-template-columns:1fr}
     .results-row{flex-direction:column}
   }
+  .tour-grid.tour-grid--single{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);overflow-x:auto;scroll-snap-type:x proximity;padding:.25rem .15rem .9rem}
+  .tour-grid--single > *{min-width:0;scroll-snap-align:start}
+  .tour-grid--single:focus-visible{outline:3px solid var(--at-gold-text,#845500);outline-offset:2px}
 </style>

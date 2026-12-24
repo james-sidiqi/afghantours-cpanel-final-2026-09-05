@@ -8,7 +8,7 @@ alternative_name: "Jelabi"
 card_description: "Traditional spiral-shaped fried sweet soaked in sugar syrup."
 hero_image: "/assets/images/food/sweets/jelabi/hero.webp"
 image: "/assets/images/food/sweets/jelabi/hero.webp"
-gallery_images: ["/assets/images/food/sweets/jelabi/gallery-01.webp"]
+gallery_images: ["/assets/images/food/sweets/jelabi/gallery/gallery-01.webp"]
 gallery_mode: "explicit"
 gallery_exclude_hero: true
 ---

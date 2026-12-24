@@ -8,7 +8,7 @@ tier: standard
 star_rating: 3
 cover_image: /assets/images/hotels/kandahar/nfc/hotel-exterior-1.webp
 gallery_images:
-  - /assets/images/hotels/kandahar/nfc/hotel-pool-1.webp
+  - /assets/images/hotels/kandahar/nfc/gallery/gallery-01.webp
 ---
 
 ### Overview

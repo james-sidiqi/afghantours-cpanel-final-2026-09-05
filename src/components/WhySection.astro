@@ -1,5 +1,7 @@
 ---
-const pillars = [
+interface Props { primaryHref?: string; primaryLabel?: string; home?: boolean }
+const { primaryHref = '/tours/', primaryLabel = 'View all tours', home = false } = Astro.props;
+const basePillars = [
   {
     title: 'On the ground in Kabul',
     text: 'Journeys are planned from Kabul around real routes, seasons, access, and operating conditions. Drivers, guides, and hotel partners are people we already work with.',
@@ -32,32 +34,40 @@ const pillars = [
     alt: 'Afghan hospitality in a Bamyan tea house',
     imagePosition: 'center 25%'
   },
-];
+ ];
+const pillars = home ? [
+  basePillars[0],
+  {title:'Route & transport planning',text:'We review routes, weather, access, accommodation and vehicle suitability before each journey and adjust when circumstances change.',image:'/assets/images/page-assets/trust/safety-aware-planning-snow-pass.webp',alt:'Travelers on a snow-cleared mountain pass'},
+  {title:'Transparent pricing',text:'We explain costs and inclusions before your trip so you know what to expect.',image:'/assets/images/page-assets/trust/transparent-pricing-money-changer.webp',alt:'Currency at a Kabul market stall'},
+  {title:'Your trip supports local livelihoods',text:'Your journey supports Afghan guides, drivers, hotels, restaurants and artisans in the communities you visit.',image:'/assets/images/page-assets/planning-concepts/responsible-tourism/hero.webp',alt:'Illustrative exchange of handmade Afghan pottery'}
+] : basePillars;
 ---
 
-<section id="why-afghantours" class="why-section">
+<section id="why-afghantours" class:list={["why-section", home && "why-section--home"]}>
   <img class="why-background" src="/assets/images/hubs/kabul-city/hero.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
   <div class="why-overlay"></div>
 
   <div class="why-wrap">
     <div class="why-copy">
-      <p class="section-eyebrow">Why travel with AfghanTours</p>
-      <h2>Afghanistan is extraordinary. It deserves more than guesswork.</h2>
-
-      <p class="why-subtitle">
-        Private journeys are planned around the country as it actually works:
-        its roads, seasons, access, hospitality, and people.
-      </p>
-
-      <div class="why-actions">
-        <a href="/tours/">View all tours</a>
-        <a
-          href="https://wa.me/93780123456"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          WhatsApp
-        </a>
+      <div class="why-intro">
+        <p class="section-eyebrow">Why travel with AfghanTours</p>
+        <h2>Afghanistan is extraordinary. It deserves more than guesswork.</h2>
+      </div>
+      <div class="why-support">
+        <p class="why-subtitle">
+          Private journeys are planned around the country as it actually works:
+          its roads, seasons, access, hospitality, and people.
+        </p>
+        <div class="why-actions">
+          <a href={primaryHref}>{primaryLabel}</a>
+          {!home && <a
+            href="https://wa.me/93780123456"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp
+          </a>}
+        </div>
       </div>
     </div>
 
@@ -277,4 +287,37 @@ const pillars = [
     }
   }
 .why-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+
+/* Homepage: compact editorial introduction above one consistent card grid. */
+.why-section--home{background:#183128;padding:clamp(3rem,5vw,4.25rem) 0}
+.why-section--home .why-background,.why-section--home .why-overlay{display:none}
+.why-section--home .why-wrap{grid-template-columns:1fr;gap:clamp(1.75rem,3vw,2.75rem)}
+.why-section--home .why-copy{
+  display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,.82fr);
+  gap:clamp(1.75rem,4vw,4rem);align-items:end;max-width:none;width:100%;
+}
+.why-section--home .why-copy h2{
+  font-size:clamp(2.25rem,3.55vw,3.7rem) !important;line-height:1.05;max-width:none;
+  letter-spacing:-.045em;text-wrap:balance;
+}
+.why-section--home .why-intro{min-width:0}
+.why-section--home .why-support{min-width:0;max-width:430px;padding-bottom:.12rem}
+.why-section--home .why-subtitle{margin:0;font-size:1rem;line-height:1.65}
+.why-section--home .why-actions{margin-top:1rem}
+.why-section--home .pillar-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.why-section--home .pillar-card{grid-column:auto;background:#fffaf2;display:flex;flex-direction:column}
+.why-section--home .pillar-card > img{height:auto;aspect-ratio:1.95;object-fit:cover}
+.why-section--home .pillar-card__body{padding:1.1rem 1rem 1.25rem;flex:1}
+@media(max-width:950px){
+  .why-section--home .why-copy{grid-template-columns:1fr;gap:1.15rem}
+  .why-section--home .why-copy h2{max-width:760px}
+  .why-section--home .why-support{max-width:690px}
+  .why-section--home .pillar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  .why-section--home .why-copy h2{font-size:clamp(2rem,8vw,2.55rem) !important;text-wrap:pretty}
+  .why-section--home .why-wrap{gap:1.5rem}
+  .why-section--home .pillar-grid{grid-template-columns:1fr}
+  .why-section--home .pillar-card > img{aspect-ratio:2.15}
+}
 </style>
