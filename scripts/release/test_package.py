@@ -43,6 +43,12 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Stale'):
             pkg.check_map_dependencies(files)
 
+    def test_missing_catalog_pin_is_rejected(self):
+        files = {'maplibre-explorer/' + key: b'' for key in pkg.EXPLORER_REQUIRED}
+        files['maplibre-explorer/catalog.js'] = b'{"icon":"./pins/missing.svg"}'
+        with self.assertRaisesRegex(ValueError, 'pins/missing.svg'):
+            pkg.check_map_dependencies(files)
+
     def test_missing_sitemap_route_fails_closed(self):
         self.put('sitemap.xml', '<url><loc>https://afghantours.com/explore/</loc></url>')
         with self.assertRaisesRegex(ValueError, 'explore'):

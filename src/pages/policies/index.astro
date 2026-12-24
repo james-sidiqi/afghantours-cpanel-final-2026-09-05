@@ -17,8 +17,8 @@ const policies = await Promise.all([
     <div class="policy-index">
       {policies.map(({id,href,title}) => <article class="content-card" id={id}>
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6" /></svg>
-        <h2><a href={href}>{title}</a></h2>
-        <a href={href}>Read policy →</a>
+        <h2>{title}</h2>
+        <a href={href} aria-label={`Read policy — ${title}`}>Read policy →</a>
       </article>)}
     </div>
     <p class="legal-doc__related"><a href="/contact/">Contact AfghanTours about these policies</a></p>
@@ -26,7 +26,13 @@ const policies = await Promise.all([
 </BaseLayout>
 <style>
 .policy-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-.policy-index article{padding:1.25rem;scroll-margin-top:6rem}
+.policy-index article{position:relative;display:flex;flex-direction:column;padding:1.5rem;scroll-margin-top:6rem;background:white;border:1px solid #ded2bb;border-radius:1rem}
+.policy-index svg{color:#875409}
+.policy-index article a{margin-top:auto;color:#205340;font-weight:700}
+.policy-index article a::after{content:"";position:absolute;inset:0}
+.policy-index article:focus-within{outline:3px solid #aa711d;outline-offset:2px}
+.policy-index article:hover{border-color:#ad7726}
+.legal-doc__related{margin-top:2rem}
 .policy-index h2{font-size:1.25rem;margin:.75rem 0 1rem}
 @media(max-width:800px){.policy-index{grid-template-columns:1fr}}
 </style>

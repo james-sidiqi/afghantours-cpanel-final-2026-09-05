@@ -153,6 +153,12 @@ def check_map_dependencies(files):
             'data/maps/afghantours-provinces.geojson',
             'data/maps/afghanToursAdditionalTracks.geojson',
         })
+    # Map cards and pin images are referenced in data scripts, outside the HTML crawl.
+    for script in ('catalog.js', 'activities.js', 'experiences.js'):
+        data = files.get('maplibre-explorer/' + script, b'')
+        for ref in re.findall(rb'"((?:[.]/|/)[^"]+[.](?:svg|webp|jpe?g|png|avif))"', data):
+            asset = ref.decode()
+            required.add('maplibre-explorer/' + asset[2:] if asset.startswith('./') else asset[1:])
     missing = required - files.keys()
     if missing:
         raise ValueError('Missing rendered map dependencies: ' + ', '.join(sorted(missing)))
