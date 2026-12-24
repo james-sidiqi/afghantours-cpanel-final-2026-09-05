@@ -56,6 +56,8 @@ def allowed(name):
         return False
     if len(p.parts) == 1:
         return name in ROOT_FILES
+    if name in {'assets/fonts/inter/OFL.txt', 'assets/fonts/source-serif-4/OFL.txt'}:
+        return True
     if p.parts[0] in {'_astro', 'assets', 'favicon'}:
         return p.suffix.lower() in ASSET_EXTS
     if p.parts[:2] == ('data', 'maps'):

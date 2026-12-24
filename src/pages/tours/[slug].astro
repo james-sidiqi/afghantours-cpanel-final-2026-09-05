@@ -1087,7 +1087,7 @@ const contactHref = buildTourInquiryHref(tour);
                       <div>
                         <strong>{item.name || item.title}</strong>
                         <span>{isAttraction ? "Optional addition · not included" : "Food & culture"}</span>
-                        <a href={href}>See details</a>
+                        <a href={href} aria-label={`See details for ${item.name || item.title}`}>See details</a>
                       </div>
                     </article>
                   );

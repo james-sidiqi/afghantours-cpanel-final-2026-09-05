@@ -115,7 +115,7 @@ const priceLabel = (tour:any) => {
               ? <p class="tour-next" data-winter-circuit-next aria-live="polite">Ask about dates</p>
               : (() => { const n = nextDeparture(tour); return n ? <p class="tour-next" data-next-start={n.start_date}>Next departure: {n.date_label} — {n.status_text}</p> : null; })()}
             <p>{[tour.style, tour.activity_level].filter(Boolean).join(' • ') || 'Private journey'}</p>
-            <a href={`/tours/${tour.slug}/`}>View Tour Details →</a>
+            <a href={`/tours/${tour.slug}/`} aria-label={`View Tour Details — ${tour.title || tour.name}`}>View Tour Details →</a>
           </div>
         </article>
       ))}

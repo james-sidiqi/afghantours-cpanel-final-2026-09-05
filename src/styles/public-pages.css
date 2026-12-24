@@ -1,0 +1,131 @@
+@font-face{font-family:Inter;src:url('/assets/fonts/inter/latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url('/assets/fonts/source-serif-4/latin.woff2') format('woff2');font-weight:200 900;font-display:swap}
+html:root{--font-body:Inter,sans-serif;--font-display:"Source Serif 4",serif}
+body, body :is(p,li,label,button,input,select,textarea,nav,a,small,summary,figcaption){font-family:var(--font-body)!important}
+body :is(h1,h2,h3,h4,h5,h6,.font-display,.editorial-title),body :is(h1,h2,h3,h4,h5,h6) :is(a,span,em,strong){font-family:var(--font-display)!important;letter-spacing:-.027em!important;text-wrap:balance}
+
+/* The public layout owns the reading rhythm. Keep map controls and booking widgets compact. */
+:root {
+  --section-gap: clamp(2.6rem,5vw,5rem);
+  --page-sand: #f2eada;
+  --page-cream: #fbf8f2;
+  --page-forest: #183128;
+  --photo-edge: .79;
+  --photo-clear: .10;
+}
+body main :is(h1,h2,h3,h4) {
+  font-weight: 640;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+body main h1 {line-height:1.06}
+body main h3 {line-height:1.21}
+body main p {text-wrap:pretty}
+body main :is(.eyebrow,.kicker,.section-kicker,.card-kicker,.notice-label) {
+  font-family:var(--font-body);
+  letter-spacing:.15em;
+  line-height:1.5;
+}
+body main :is(.editorial-prose,.act-detail-body,.food-story,.culture-story,.culin-story,.attraction-story,.legal-doc,.sp-body,.rj-body) p {
+  line-height:1.76;
+  max-width:72ch;
+}
+body :focus-visible {outline:3px solid #d59733;outline-offset:4px}
+body main :is(.btn-primary,.btn-secondary,.button-primary,.route-cta__button,.support-card a) {
+  min-height:44px;
+  font-weight:700;
+  line-height:1.35;
+  border-radius:.55rem;
+}
+body :is(.sp,.rj) .btn-primary {background:#e6b960;color:#162b24}
+body :is(.sp,.rj) .btn-primary:hover {background:#f4d28b;color:#13261f}
+
+/* Separate light editorial chapters without tinting full-bleed photographs. */
+body main :is(.act-gallery,.culture-gallery-section,.culin-gallery-section,.related-food-section,
+  .region-provinces,.contact-details-map,.svc-grid-section,.rj-grid-section,.support-section,
+  .class-band:nth-of-type(even),.dest-section:nth-of-type(even)) {
+  background-color:var(--page-sand);
+  padding-block:var(--section-gap);
+}
+body main :is(.act-detail-body,.act-siblings,.culture-index-main,.culin-index-main,.hotel-grid-section,
+  .about-intro,.destination-overview,.region-overview,.hub-overview,.class-band:nth-of-type(odd),
+  .dest-section:nth-of-type(odd)) {
+  background-color:white;
+  padding-block:var(--section-gap);
+}
+body main :is(.tour-detail .tour-section--bordered,.legal-doc .policy-clause,.faq-page details) {
+  border-top:1px solid #d8ccb6;
+}
+body main :is(.sp-body,.rj-body) .notice {
+  background:var(--page-sand);
+  border:0;
+  border-inline-start:4px solid #ad7726;
+  border-radius:.25rem .8rem .8rem .25rem;
+  padding:clamp(1.15rem,3vw,2rem);
+}
+body main :is(.sp-body,.rj-body) .notice-label {color:#754c0e}
+body main :is(.sp-body,.rj-body) .tile,
+body main :is(.policy-grid,.builder) > article {background:white;border:1px solid #e4dac7}
+body main .food-page :is(#desserts,#produce) {
+  background:var(--page-sand);
+  border-radius:1.2rem;
+  padding-inline:clamp(1rem,3vw,2rem);
+}
+body main :is(.svc-card,.rj-card,.related-tour-card,.tour-card,.food-card,.support-card,
+  .tour-excursion-card,.featured-active-card) {
+  border-radius:1rem;
+  box-shadow:0 5px 20px rgb(24 49 40 / .06);
+}
+body main :is(.svc-card__img,.rj-card__img) img {
+  height:auto;
+  aspect-ratio:16/10;
+  object-fit:cover;
+}
+body main .svc-card__body {padding:clamp(1rem,2vw,1.45rem)}
+body main .svc-card__label {color:#875409}
+body main .support-card .support-card__body a {background:var(--page-forest);color:white}
+body main .support-card .support-card__body a:hover {background:#285344}
+body main .about-hero .about-hero__overlay,
+body main .at-photo-hero.at-concept-hero::before {
+  background:linear-gradient(90deg,rgba(9,30,24,var(--photo-edge)),rgba(9,30,24,.60) 38%,rgba(9,30,24,var(--photo-clear)) 91%);
+}
+
+/* Native stretched links preserve tab order, modifier-click and independent preview actions. */
+body main :is(.tour-excursion-card,.tour-card,.featured-active-card,.support-card) {
+  position:relative;
+  isolation:isolate;
+}
+body main :is(.tour-excursion-card,.tour-card,.featured-active-card,.support-card) :is(.tour-body,.featured-active-copy,.featured-actions,.support-card__body,a) {
+  position:static;
+}
+body main :is(.tour-excursion-card,.tour-card,.featured-active-card,.support-card) a[href]::after {
+  content:"";position:absolute;inset:0;z-index:1;cursor:pointer;
+}
+body main .featured-active-card button {position:relative;z-index:2}
+body main :is(.tour-excursion-card,.tour-card,.featured-active-card,.support-card,.food-card):focus-within {
+  outline:3px solid #aa711d;outline-offset:3px;
+}
+@media (hover:hover) {
+  body main :is(.tour-excursion-card,.tour-card,.featured-active-card,.support-card,.svc-card,.rj-card,.related-tour-card):hover {
+    box-shadow:0 9px 26px rgb(24 49 40 / .14);
+  }
+}
+@media(max-width:760px) {
+  :root {--photo-edge:.82;--photo-clear:.38}
+  body main :is(.about-hero,.contact-hero,.home-hero,.visa-hero,.page-hero,.transport-hero-new) h1 {
+    font-size:clamp(2.1rem,9vw,3rem);
+    line-height:1.09;
+  }
+  body main .about-hero .about-hero__overlay,
+  body main .at-photo-hero.at-concept-hero::before {
+    background:linear-gradient(0deg,rgba(9,30,24,var(--photo-edge)),rgba(9,30,24,.58) 61%,rgba(9,30,24,var(--photo-clear)));
+  }
+  body main :is(input:not([type=checkbox],[type=radio]),select,textarea) {font-size:1rem}
+  body main :is(.sp-body,.rj-body,.builder,.content-card) {overflow-wrap:anywhere}
+  body main .contact-hero .contact-hero__inner {padding-block:2.5rem}
+  body main :is(.act-gallery,.culture-gallery-section,.culin-gallery-section) img {max-width:100%}
+}
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  body main :is(.tour-card,.journey,.food-card,.svc-card,.related-tour-card) {transition:none}
+}

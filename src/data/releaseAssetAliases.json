@@ -246,5 +246,8 @@
   "/assets/images/food/produce/mulberries/crops/mulberry-basket-hero.webp": "/assets/images/food/produce/mulberries/crops/gallery-03.webp",
   "/assets/images/food/dishes/kabul-kabob/gallery/gallery-01.webp": "/assets/images/food/dishes/herat-kabob/hero.webp",
   "/assets/images/food/dishes/bolani/owner-restored-card.webp": "/assets/images/food/dishes/bolani/thumb.webp",
-  "/assets/images/food/dishes/bolani/gallery/gallery-07.webp": "/assets/images/food/dishes/bolani/hero.webp"
+  "/assets/images/food/dishes/bolani/gallery/gallery-07.webp": "/assets/images/food/dishes/bolani/hero.webp",
+  "/maplibre-explorer/photos/HERC.webp": "/assets/images/hubs/herat-city/hero.webp",
+  "/maplibre-explorer/pins/buzkashi-map-pin.webp": "/assets/map-icons/buzkashi-map-pin.webp",
+  "/assets/images/tours/featured/treasures-of-silk-road-afghanistan/hero.webp": "/assets/images/featured-tours/treasures-of-silk-road-afghanistan/hero.webp"
 }

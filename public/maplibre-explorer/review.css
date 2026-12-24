@@ -66,3 +66,8 @@
 .home-compact .card-copy em{display:none}
 .home-compact .attribution{position:relative;inset:auto;grid-column:1;grid-row:4}
 }
+
+@font-face{font-family:Inter;src:url('/assets/fonts/inter/latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Source Serif 4';src:url('/assets/fonts/source-serif-4/latin.woff2') format('woff2');font-weight:200 900;font-display:swap}
+body,button,select,input{font-family:Inter,sans-serif}
+h1,h2,h3{font-family:'Source Serif 4',serif}

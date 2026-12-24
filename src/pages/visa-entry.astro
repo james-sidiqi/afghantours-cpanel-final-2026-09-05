@@ -1,4 +1,5 @@
 ---
+import IconTest from "../components/IconTest.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 ---
@@ -73,15 +74,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <div id="journey-document-examples" class="at-visa-steps">
 <article class="at-visa-step">
  <figure><button type="button" aria-label="Enlarge Sample Letter of Invitation" onclick="if(event.target===this)this.querySelector('img').click()"><img data-lightbox data-lightbox-caption="Sample Letter of Invitation" src="/assets/images/heroes/visa-entry/letter-of-invitation-sample.webp" alt="Sample Letter of Invitation" loading="lazy" decoding="async" /></button><figcaption>Sample Letter of Invitation · Tap to enlarge</figcaption></figure>
- <div class="at-visa-step__copy"><p class="at-visa-step__label">Step 01</p><h3>Prepare your documents</h3><p>Entry planning usually begins with documentation: your itinerary, supporting letters, and the papers Afghan missions or electronic channels ask for at the time of application. AfghanTours prepares the Letters of Invitation and confirmations commonly requested, then you submit through a consular post or an approved electronic route, depending on nationality and current procedure.</p></div>
+ <div class="at-visa-step__copy"><span class="at-visa-step__label" aria-hidden="true"><IconTest name="file-check" /></span><h3>Prepare your documents</h3><p>Entry planning usually begins with documentation: your itinerary, supporting letters, and the papers Afghan missions or electronic channels ask for at the time of application. AfghanTours prepares the Letters of Invitation and confirmations commonly requested, then you submit through a consular post or an approved electronic route, depending on nationality and current procedure.</p></div>
  </article>
 <article class="at-visa-step">
  <figure><button type="button" aria-label="Enlarge Sample Afghan Visa" onclick="if(event.target===this)this.querySelector('img').click()"><img data-lightbox data-lightbox-caption="Sample Afghan Visa" src="/assets/images/page-assets/faqs/visa-sample.webp" alt="Sample Afghan Visa" loading="lazy" decoding="async" /></button><figcaption>Sample Afghan Visa · Tap to enlarge</figcaption></figure>
- <div class="at-visa-step__copy"><p class="at-visa-step__label">Step 02</p><h3>Confirm your visa</h3><p>Once a visa is issued or approved, flights can be confirmed with more confidence.</p></div>
+ <div class="at-visa-step__copy"><span class="at-visa-step__label" aria-hidden="true"><IconTest name="shield-check" /></span><h3>Confirm your visa</h3><p>Once a visa is issued or approved, flights can be confirmed with more confidence.</p></div>
  </article>
 <article class="at-visa-step">
  <figure><button type="button" aria-label="Enlarge Passport Control" onclick="if(event.target===this)this.querySelector('img').click()"><img data-lightbox data-lightbox-caption="Passport Control" src="/assets/images/heroes/visa-entry/arrival-counter.webp" alt="Passport Control" loading="lazy" decoding="async" /></button><figcaption>Passport Control · Tap to enlarge</figcaption></figure>
- <div class="at-visa-step__copy"><p class="at-visa-step__label">Step 03</p><h3>Arrive in Kabul</h3><p>On arrival at Kabul International Airport, our team meets you and the journey itself begins — with the paperwork already thought through, rather than left as a surprise at the airport.</p></div>
+ <div class="at-visa-step__copy"><span class="at-visa-step__label" aria-hidden="true"><IconTest name="plane" /></span><h3>Arrive in Kabul</h3><p>On arrival at Kabul International Airport, our team meets you and the journey itself begins — with the paperwork already thought through, rather than left as a surprise at the airport.</p></div>
  </article>
         </div>
       </div>
@@ -314,7 +315,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 .visa-page .at-visa-step img{display:block;width:100%;height:clamp(190px,20vw,260px);object-fit:contain}
 .visa-page .at-visa-step figcaption{margin:.55rem 0 0;color:#ead099;text-align:center;font-size:.85rem;line-height:1.4}
 .visa-page .at-visa-step__copy{padding:1.2rem}
-.visa-page .at-visa-step__label{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#e5bb6d;font-weight:800;margin:0}
+.visa-page .at-visa-step__label{display:block;width:1.6rem;height:1.6rem;margin-bottom:.65rem;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#e5bb6d;font-weight:800;margin:0}
 .visa-page .at-visa-step h3{font-family:Georgia,serif;color:#fff8ed;font-size:1.5rem;line-height:1.2;margin:.4rem 0 .75rem}
 .visa-page .at-visa-step__copy>p:last-child{font-size:1rem;line-height:1.65;color:#fff8ec;margin:0}
 @media(max-width:800px){.visa-page .at-visa-steps{grid-template-columns:1fr}.visa-page .at-visa-step img{height:220px}}

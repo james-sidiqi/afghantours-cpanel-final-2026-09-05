@@ -160,3 +160,29 @@ test('Baghlan directory card and popup load their existing image', async ({ page
   await expect(page.locator('#province-modal-title')).toHaveText('Baghlan');
   await expect.poll(() => page.locator('#province-modal-image').evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
 });
+
+test('all six transport services carry a distinct topic into reservations', async ({ page }) => {
+  await page.goto('/transportation/');
+  const cards = page.locator('.support-card');
+  await expect(cards).toHaveCount(6);
+  const urls = await cards.locator('a').evaluateAll(links => links.map(a => a.href));
+  const topics = urls.map(url => new URL(url).searchParams.get('topic'));
+  expect(new Set(topics).size).toBe(6);
+  for (const [i, url] of urls.entries()) {
+    expect(topics[i]).toBeTruthy();
+    if (i === 0) await cards.first().locator('img').evaluate(img => {
+      img.scrollIntoView({block:'center',behavior:'instant'});
+      const rect = img.getBoundingClientRect();
+      const link = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)?.closest('a');
+      if (!link) throw Error('Transport photo is outside the link');
+      link.click();
+    });
+    else await page.goto(url);
+    await expect(page).toHaveURL(url);
+    const form = page.locator('#contactInquiryForm');
+    await expect(form.locator('[name=flow]')).toHaveValue('custom');
+    await expect(form.locator('[name=entity_type]')).toHaveValue('transportation');
+    await expect(form.locator('[name=entity_name]')).toHaveValue(topics[i]);
+    await expect(form.locator('[name=interest]')).toHaveValue('Transportation — ' + topics[i]);
+  }
+});

@@ -489,7 +489,7 @@ const hubCardImages: Record<string, string> = {
 ---
 
 <BaseLayout
-  title="Culinary Experiences | AfghanTours"
+  title="Afghan Food &amp; Culture | AfghanTours"
   description="Afghan food, tea culture, regional harvests, dried fruits, markets, restaurants, and cultural experiences connected to destination planning."
   image="/assets/images/heroes/food-and-culture/hero.webp"
 >
@@ -601,7 +601,7 @@ const hubCardImages: Record<string, string> = {
             <p>{item.location}</p>
             <h3>{item.title}</h3>
             <span>{item.description}</span>
-            {!item.overviewOnly && <a href={foodHref(item.id)}>View Food Note</a>}
+            {!item.overviewOnly && <a href={foodHref(item.id)} aria-label={`View food note — ${item.title}`}>View Food Note</a>}
           </article>
         ))}
       </div>
@@ -626,7 +626,7 @@ const hubCardImages: Record<string, string> = {
             <p>{item.location}</p>
             <h3>{item.title}</h3>
             <span>{item.description}</span>
-            <a href={foodHref(item.id)}>View Food Note</a>
+            <a href={foodHref(item.id)} aria-label={`View food note — ${item.title}`}>View Food Note</a>
           </article>
         ))}
       </div>
@@ -644,7 +644,7 @@ const hubCardImages: Record<string, string> = {
             <p>{item.location}</p>
             <h3>{item.title}</h3>
             <span>{item.description}</span>
-            <a href={foodHref(item.id)}>View Food Note</a>
+            <a href={foodHref(item.id)} aria-label={`View food note — ${item.title}`}>View Food Note</a>
           </article>
         ))}
       </div>
@@ -667,7 +667,7 @@ const hubCardImages: Record<string, string> = {
             <p>{item.location}</p>
             <h3>{item.title}</h3>
             <span>{item.description}</span>
-            <a href={foodHref(item.id)}>View drink note</a>
+            <a href={foodHref(item.id)} aria-label={`View food note — ${item.title}`}>View drink note</a>
           </article>
         ))}
       </div>
@@ -690,7 +690,7 @@ const hubCardImages: Record<string, string> = {
             <p>{item.location}</p>
             <h3>{item.title}</h3>
             <span>{item.description}</span>
-            <a href={foodHref(item.id)}>View produce note</a>
+            <a href={foodHref(item.id)} aria-label={`View food note — ${item.title}`}>View produce note</a>
           </article>
         ))}
       </div>
@@ -713,7 +713,7 @@ const hubCardImages: Record<string, string> = {
             <p>{item.location}</p>
             <h3>{item.title}</h3>
             <span>{item.description}</span>
-            <a href={foodHref(item.id)}>View dried fruit note</a>
+            <a href={foodHref(item.id)} aria-label={`View food note — ${item.title}`}>View dried fruit note</a>
           </article>
         ))}
       </div>

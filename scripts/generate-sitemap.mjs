@@ -18,8 +18,11 @@ async function walk(dir) {
 function isRedirectStub(html) {
   const sample = html.slice(0, 2500).toLowerCase();
   if (sample.includes('moved permanently')) return true;
-  if (sample.includes('name="robots" content="noindex"')) return true;
-  if (sample.includes("name='robots' content='noindex'")) return true;
+  for (const [meta] of sample.matchAll(/<meta\b[^>]*>/g)) {
+    if (!/\bname\s*=\s*["']robots["']/.test(meta)) continue;
+    const directives = meta.match(/\bcontent\s*=\s*["']([^"']*)["']/)?.[1] || '';
+    if (directives.split(/[\s,]+/).includes('noindex')) return true;
+  }
   if (/http-equiv=["']refresh["']/i.test(sample) && /location\.replace\(/i.test(sample)) return true;
   if (sample.includes('redirecting to:') && sample.includes('http-equiv="refresh"')) return true;
   return false;

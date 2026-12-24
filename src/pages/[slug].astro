@@ -673,13 +673,21 @@ const trustItems = [
       if (!entityName) entityName = niceTitle(interest);
     }
 
+    // Transport requests are itinerary enquiries handled by reservations.
+    if (typeRaw === 'transportation' && !canonicalFlowRaw && !canonicalEntityType) {
+      flow = 'custom';
+      entityType = 'transportation';
+      entityName = (params.get('topic') || 'Transportation').trim().slice(0, 100);
+    }
     if (!flow) flow = 'general';
     if (!entityType) entityType = flow === 'general' ? 'general' : entityType || flow;
 
     if (flow === 'scheduled') productClass = 'scheduled';
     if (flow === 'private-fixed' && !productClass) productClass = 'private-fixed';
 
-    if (flow === 'specialist') {
+    if (entityType === 'transportation') {
+      interestLabel = 'Transportation — ' + entityName;
+    } else if (flow === 'specialist') {
       interestLabel = entityName ? `Specialist service: ${niceTitle(entityName)}` : 'Specialist service inquiry';
     } else if (flow === 'return') {
       interestLabel = entityName ? `Return journey: ${niceTitle(entityName)}` : 'Return journey inquiry';
@@ -722,6 +730,7 @@ const trustItems = [
     }
 
     const extras = [];
+    if (entityType === 'transportation') extras.push(interestLabel);
     if (hub) extras.push(`Preferred hub: ${niceTitle(hub)}`);
     if (dates) extras.push(`Preferred dates: ${dates}`);
     if (params.get('journey') === 'add-activity') extras.push('Request: add this activity to my journey planning.');
