@@ -15,10 +15,10 @@ const sections = [
     href: '/food-culture/',
     aliases: ['food'],
     links: [
-      {label: 'Local dining & tea houses', href: '/food-culture/#experiences'},
-      {label: 'Culinary experiences', href: '/cultural-experiences/culinary/'},
-      {label: 'Traditional dishes', href: '/food-culture/#dishes'},
-      {label: 'Markets & produce', href: '/food-culture/#produce'},
+      {label: 'Local dining & tea houses', icon: 'experience-culinary-dining', href: '/food-culture/#experiences'},
+      {label: 'Culinary experiences', icon: 'experience-culinary-experiences', href: '/cultural-experiences/culinary/'},
+      {label: 'Traditional dishes', icon: 'experience-culinary-dishes', href: '/food-culture/#dishes'},
+      {label: 'Markets & produce', icon: 'experience-culinary-produce', href: '/food-culture/#produce'},
     ],
   },
   {
@@ -29,13 +29,13 @@ const sections = [
     href: '/cultural-experiences/',
     aliases: ['culture', 'crafts', 'history'],
     links: [
-      {label: 'Buzkashi', href: '/cultural-experiences/buzkashi/'},
-      {label: 'Afghan carpets', href: '/cultural-experiences/afghan-carpets/'},
-      {label: 'Custom Afghan clothing', href: '/cultural-experiences/custom-afghan-clothing/'},
-      {label: 'Istalif pottery', href: '/cultural-experiences/istalif-pottery/'},
-      {label: 'Herat glassblowing', href: '/cultural-experiences/glassblowers-of-herat/'},
-      {label: 'Kite flying', href: '/cultural-experiences/gudiparan-bazi/'},
-      {label: 'Kuchi nomads', href: '/cultural-experiences/kuchi-nomads/'},
+      {label: 'Buzkashi', icon: 'buzkashi-map-pin', href: '/cultural-experiences/buzkashi/'},
+      {label: 'Afghan carpets', icon: 'experience-cultural-carpet', href: '/cultural-experiences/afghan-carpets/'},
+      {label: 'Custom Afghan clothing', icon: 'experience-cultural-clothing', href: '/cultural-experiences/custom-afghan-clothing/'},
+      {label: 'Istalif pottery', icon: 'experience-cultural-pottery', href: '/cultural-experiences/istalif-pottery/'},
+      {label: 'Herat glassblowing', icon: 'experience-cultural-glass', href: '/cultural-experiences/glassblowers-of-herat/'},
+      {label: 'Kite flying', icon: 'experience-cultural-kite', href: '/cultural-experiences/gudiparan-bazi/'},
+      {label: 'Kuchi nomads', icon: 'experience-cultural-kuchi', href: '/cultural-experiences/kuchi-nomads/'},
     ],
   },
   {
@@ -45,7 +45,7 @@ const sections = [
     image: '/assets/images/experiences/activities/hero/hero.webp',
     href: '/activities/',
     aliases: ['adventure', 'nature'],
-    links: activities.filter(a => ['hiking','trekking','fishing','skiing','cycling','birding','horse-riding','shopping','sightseeing'].includes(a.slug)).map(a => ({label: a.name, href: '/activities/' + a.slug + '/', icon: a.slug})),
+    links: activities.filter(a => ['hiking','trekking','fishing','skiing','cycling','birding','horse-riding','shopping','sightseeing'].includes(a.slug)).map(a => ({label: a.name, href: '/activities/' + a.slug + '/', icon: 'activity-' + a.slug})),
   },
 ];
 const exists=(s:string)=>fs.existsSync(path.join(process.cwd(),'public',s.replace(/^\//,'')));
@@ -54,7 +54,7 @@ const exists=(s:string)=>fs.existsSync(path.join(process.cwd(),'public',s.replac
 <main class="experiences-page">
  <section class="experience-hero"><div><p class="eyebrow">Afghanistan, your way</p><h1>Experiences in Afghanistan</h1><p>See, taste and do more. Culinary experiences, cultural experiences and activities make the journey your own.</p><a class="primary" href="#experience-categories">Explore experiences</a><a class="secondary" href="/custom-requests/">Build your own tour</a></div></section>
  <section id="experience-categories" class="experience-wrap"><p class="eyebrow">Find your interests</p><h2>What would you like to experience?</h2><div class="experience-grid">
- {sections.map(s=><article id={s.id} class="experience-card">{s.aliases.map(alias => <span id={alias} class="legacy-anchor"></span>)}<a href={s.href} class="card-photo"><img src={exists(s.image)?s.image:'/assets/images/regions/afghanistan.webp'} alt={s.title} loading="lazy"/></a><div class="card-copy"><h3>{s.title}</h3><p>{s.desc}</p><div class="experience-links">{s.links.map(l=><a href={l.href}>{'icon' in l && l.icon && <img src={'/assets/map-icons/activity-'+l.icon+'.webp'} alt="" width="20" height="25"/>}{l.label}</a>)}</div><a class="card-cta" href={s.href}>Explore {s.title.toLowerCase()} →</a></div></article>)}
+ {sections.map(s=><article id={s.id} class="experience-card">{s.aliases.map(alias => <span id={alias} class="legacy-anchor"></span>)}<a href={s.href} class="card-photo"><img src={exists(s.image)?s.image:'/assets/images/regions/afghanistan.webp'} alt={s.title} loading="lazy"/></a><div class="card-copy"><h3>{s.title}</h3><p>{s.desc}</p><div class="experience-links">{s.links.map(l=><a href={l.href}>{'icon' in l && l.icon && <img src={'/assets/map-icons/'+l.icon+'.webp'} alt="" width="20" height="25"/>}{l.label}</a>)}</div><a class="card-cta" href={s.href}>Explore {s.title.toLowerCase()} →</a></div></article>)}
  </div></section>
  <section class="experience-wrap" id="experience-map"><p class="eyebrow">Explore by location</p><h2>Find your next experience</h2><p>Explore destinations and attractions on the interactive map. Specific activity locations and access are confirmed during trip planning.</p><MapLibreExplorer initialScope="country" mode="experiences" title="Explore activities and cultural experiences by location" /></section>
  <section class="journey-cta"><div><p class="eyebrow">Your interests. Your journey.</p><h2>Make it your own.</h2><p>Combine experiences from different regions in a private itinerary or explore our planned tours.</p><a class="primary" href="/custom-requests/">Build your own tour</a><a class="secondary" href="/tours/">Browse tours</a></div></section>

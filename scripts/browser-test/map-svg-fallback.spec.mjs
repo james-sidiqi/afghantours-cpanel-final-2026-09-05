@@ -28,31 +28,38 @@ for (const mode of ['destinations','experiences']) {
   });
 }
 
-test('pending culinary location does not leak source filenames or retain incompatible category selection',async ({page})=>{
+test('culinary experience planning and pending cultural locations remain distinct',async ({page})=>{
  await page.route('**/maplibre-gl.js',route=>route.abort());
  await page.goto('/maplibre-explorer/index.html?scope=country&mode=experiences');
  const filter=page.locator('#toggle-filters');
  if(await filter.isVisible()) await filter.click();
+ if(!(await page.locator('.layer-options').getAttribute('open')!==null))await page.locator('.layer-options summary').click();
+ await page.locator('#show-reference').uncheck();
  await page.locator('#category').selectOption('Culinary Experiences');
  await page.locator('#activity-select').selectOption('mansoor-kabob');
- await expect(page.locator('#empty strong')).toHaveText('Location confirmation needed');
- await expect(page.locator('#empty p')).not.toContainText('.csv');
- await expect(page.locator('.pending-experience-link')).toContainText('Mansoor Kabob');
- await expect(page.locator('[data-fallback-id]')).toHaveCount(0);
+ await expect(page.locator('.card')).toContainText('Mansoor Kabob from Mazar-e-Sharif');
+ await expect(page.locator('[data-fallback-id]')).toHaveCount(1);
  await page.locator('#category').selectOption('Cultural Experiences');
  await expect(page.locator('#activity-select')).toHaveValue('');
  await expect(page.locator('#activity-select option[value="mansoor-kabob"]')).toHaveCount(0);
  await expect(page.locator('[data-fallback-id]').first()).toBeVisible();
+ await page.locator('#activity-select').selectOption('afghan-weddings');
+ await expect(page.locator('#empty strong')).toHaveText('Location confirmation needed');
+ await expect(page.locator('.pending-experience-link')).toContainText('Afghan Weddings');
+ await expect(page.locator('#empty p')).not.toContainText('.csv');
 });
 
 test('activity selection exposes planning hubs and activity detail links', async ({page})=>{
  await page.route('**/maplibre-gl.js',route=>route.abort());
  await page.goto('/maplibre-explorer/index.html?scope=country&mode=experiences');
  await expect(page.locator('.card[data-id^="PLAN-HUB-"]')).toHaveCount(8);
+ if(await page.locator('#toggle-filters').isVisible())await page.locator('#toggle-filters').click();
  await expect(page.locator('.card[data-id="PLAN-HUB-KBLC"] a[href$="/activities/cycling/"]')).toHaveCount(1);
+ if(!(await page.locator('.layer-options').getAttribute('open')!==null))await page.locator('.layer-options summary').click();
+ await page.locator('#show-reference').uncheck();
  await page.locator('#activity-select').selectOption('cycling');
  await expect(page.locator('.card')).toHaveCount(1);
- await expect(page.locator('.card')).toContainText('Planning base, not a fixed activity site');
+ await expect(page.locator('.card')).toContainText('Planning base, not a fixed venue');
  await expect(page.locator('.card a[href$="/activities/cycling/"]')).toHaveCount(1);
  await page.locator('#activity-select').selectOption('birding');
  await expect(page.locator('.pending-experience-link')).toHaveAttribute('href',/\/activities\/birding\//);
@@ -76,4 +83,31 @@ test('tour itinerary fallback uses current verified stop cards without WebGL',as
  await page.locator('[data-map-day="1"]').click();
  await expect(page.locator('.td-map-summary')).toContainText('Day 1');
  await expect(page.locator('.td-fallback-svg')).toBeVisible();
+});
+
+test('fallback retains real roads, airports and borders plus selectable experience categories', async ({page})=>{
+ await page.route('**/maplibre-gl.js',route=>route.abort());
+ await page.goto('/maplibre-explorer/index.html?scope=country&mode=experiences');
+ await expect(page.locator('[data-map-layer="roads"] path').first()).toBeVisible({timeout:20000});
+ if(await page.locator('#toggle-filters').isVisible())await page.locator('#toggle-filters').click();
+ await expect(page.locator('#show-reference')).toBeChecked();
+ await expect(page.locator('.card').filter({hasText:'Kabul International Airport'})).toHaveCount(1);
+ await expect(page.locator('.card').filter({hasText:'Torkham'})).toHaveCount(1);
+ await page.locator('.layer-options summary').click();
+ await page.locator('#show-roads').uncheck();
+ await expect(page.locator('[data-map-layer="roads"]')).toHaveCount(0);
+ await page.locator('#show-tracks').check();
+ await expect(page.locator('[data-map-layer="tracks"] path').first()).toBeVisible({timeout:20000});
+ await page.locator('#show-reference').uncheck();
+ await expect(page.locator('.card').filter({hasText:'Kabul International Airport'})).toHaveCount(0);
+ await expect(page.locator('.card').filter({hasText:'Torkham'})).toHaveCount(0);
+});
+test('experience badges have corresponding WebP icon and working detail links',async({page})=>{
+ await page.goto('/experiences/');
+ const badges=page.locator('.experience-links a');
+ await expect(badges).toHaveCount(20);
+ for(const badge of await badges.all()){
+  await expect(badge.locator('img')).toHaveCount(1);
+  expect(await badge.locator('img').evaluate(img=>img.complete&&img.naturalWidth>0)).toBeTruthy();
+ }
 });

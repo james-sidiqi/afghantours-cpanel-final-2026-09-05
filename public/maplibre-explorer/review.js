@@ -30,29 +30,32 @@ else if(requested){const hit=Object.entries(D.hubs).find(([id,h])=>id.toLowerCas
 // A precise place link uses its reviewed province context so the national backdrop does not obscure the local base map.
 if(params.get('place')&&activeHub==='country'){const target=[...D.points,...experienceData.points].find(p=>p.id===params.get('place'));if(target?.province&&D.provinces[target.province])activeHub='province-'+target.province;}
 const initialScope=activeHub;
+const initialReference=mode==='experiences'&&!params.get('activity');reference.checked=initialReference;
 const returnPath=params.get('from');
 if(returnPath?.startsWith('/')&&new URL(returnPath,location.origin).origin===location.origin){const back=document.createElement('a');back.href=returnPath;back.textContent='← Return to page';back.className='map-return';Q('activity-nav').before(back);}
 const eMapped=slug=>experienceData.points.some(p=>p.subject===slug);
 // Planning hubs are not exact venues. Reuse the approved activity-to-hub
 // relationships and the existing hub coordinates, never infer venue coordinates.
-const activityHubs=window.afghanToursPlanningActivities||{};
+const activityHubs={...(window.afghanToursPlanningActivities||{}),...Object.fromEntries(Object.entries(experienceData.planning||{}).map(([slug,hubs])=>[slug,{hubs}]))};
+const culturalIcons={'afghan-carpets':'cultural-carpet','custom-afghan-clothing':'cultural-clothing','istalif-pottery':'cultural-pottery','glassblowers-of-herat':'cultural-glass','gudiparan-bazi':'cultural-kite','kuchi-nomads':'cultural-kuchi'};
+const subjectIcon=(slug,category)=>category==='Activities'?'/assets/map-icons/activity-'+slug+'.webp':category==='Culinary Experiences'?'/assets/map-icons/experience-culinary-experiences.webp':culturalIcons[slug]?'/assets/map-icons/experience-'+culturalIcons[slug]+'.webp':'/assets/map-icons/city-hub-gold.svg';
 const activityPlanningPoints=Object.entries(activityHubs).flatMap(([slug,entry])=>{
  const activity=activityCatalog[slug];
- if(!activity||activity.category!=='Activities')return [];
+ if(!activity)return [];
  return [...new Set(entry.hubs||[])].flatMap(hubId=>{
   const hub=D.hubs[hubId]?.place;
   if(!hub||!hub.coords?.every(Number.isFinite))return [];
-  return [{...hub,id:'PLAN-'+slug+'-'+hubId,subject:slug,location:hubId,kind:'activity-planning',category:'Activities',
-   name:activity.name+' from '+hub.name,description:'Planning base, not a fixed activity site. Exact route, access and conditions are confirmed during trip planning.',
-   url:activity.url,linkLabel:'View activity',icon:'/assets/map-icons/activity-'+slug+'.webp',planningHub:hub.name}];
+  return [{...hub,id:'PLAN-'+slug+'-'+hubId,subject:slug,location:hubId,kind:'activity-planning',category:activity.category,
+   name:activity.name+' from '+hub.name,description:'Planning base, not a fixed venue. Exact location, access and conditions are confirmed during trip planning.',
+   url:activity.url,linkLabel:'View experience',icon:subjectIcon(slug,activity.category),planningHub:hub.name}];
  });
 });
 const ePlanning=slug=>activityPlanningPoints.some(p=>p.subject===slug);
-const allPlanningHubs=Object.entries(D.hubs).flatMap(([id,{place:hub}])=>{
- const choices=activityPlanningPoints.filter(p=>p.location===id);if(!choices.length)return [];
+const groupedPlanningHubs=categoryFilter=>Object.entries(D.hubs).flatMap(([id,{place:hub}])=>{
+ const choices=activityPlanningPoints.filter(p=>p.location===id&&(!categoryFilter||p.category===categoryFilter));if(!choices.length)return [];
  const names=choices.map(p=>activityCatalog[p.subject].name);
- return [{...hub,id:'PLAN-HUB-'+id,location:id,kind:'activity-planning',category:'Activities',
-  name:hub.name+' — activity planning',description:names.join(', ')+'. Planning base only; exact activity sites are confirmed during trip planning.',
+ return [{...hub,id:'PLAN-HUB-'+id,location:id,kind:'activity-planning',category:categoryFilter||'Experience planning',
+  name:hub.name+' — experience planning',description:names.join(', ')+'. Planning base only; exact sites and access are confirmed during trip planning.',
   url:hub.url,linkLabel:'View travel base',planningHub:hub.name,activityLinks:choices.map(p=>({name:activityCatalog[p.subject].name,url:p.url}))}];
 });
 
@@ -68,7 +71,7 @@ function locationNote(){return 'The exact location has not been verified. Our te
 function refreshExperienceNote(){
  if(mode!=='experiences')return;
  const a=activityCatalog[activitySelect.value];
- activityNote.textContent=a?(ePlanning(activitySelect.value)?'Gold-ring markers show planning bases, not exact activity sites. Confirm routes and access during planning.':eMapped(activitySelect.value)?'Pins show reviewed locations; confirm access during trip planning.':locationNote()):'Explore verified places and activity planning hubs. Gold-ring markers are planning bases, not exact sites.';
+ activityNote.textContent=a?(ePlanning(activitySelect.value)?'Gold-ring markers show planning bases, not exact activity sites. Confirm routes and access during planning.':eMapped(activitySelect.value)?'Pins show reviewed locations; confirm access during trip planning.':locationNote()):'Explore verified places and experience planning hubs. Gold-ring markers are planning bases, not exact sites.';
 }
 const isReference=p=>['airport','border'].includes(p.kind);
 byHub.value=activeHub;
@@ -77,7 +80,8 @@ const current=(search=false)=>{
  const ids=allowed(), showRef=search||reference.checked||params.has('place');
  if(mode==='experiences'){
   const subject=activitySelect.value;
-  const available=subject?[...experienceData.points.filter(p=>p.subject===subject),...activityPlanningPoints.filter(p=>p.subject===subject)]:[...experienceData.points,...allPlanningHubs];
+  const available=subject?[...experienceData.points.filter(p=>p.subject===subject),...activityPlanningPoints.filter(p=>p.subject===subject)]:[...experienceData.points,...groupedPlanningHubs(category.value)];
+  if(reference.checked||params.has('place'))available.push(...D.points.filter(isReference));
   return available.filter(p=>(!ids||ids.includes(p.province))&&(type()!=='hub'||p.kind!=='activity-planning'||p.location===activeHub));
  }
  if(type()==='country')return showRef?[...regions,...provinces,...hubs,...D.points.filter(p=>search||params.has('place')||isReference(p))]:[...regions,...hubs];
@@ -92,7 +96,7 @@ function setCategories(){
 function node(tag,cls,content){const n=document.createElement(tag);if(cls)n.className=cls;if(content)n.textContent=content;return n;}
 function showCards(){
  const phrase=query.value.trim().toLowerCase();
- filtered=current(Boolean(phrase||category.value)).filter(p=>(!category.value||p.category===category.value)&&(!phrase||[p.name,p.description,p.category,p.province&&D.provinces[p.province]?.name].some(t=>String(t||'').toLowerCase().includes(phrase))));
+ filtered=current(Boolean(phrase||category.value)).filter(p=>(!category.value||p.category===category.value||isReference(p)&&reference.checked)&&(!phrase||[p.name,p.description,p.category,p.province&&D.provinces[p.province]?.name].some(t=>String(t||'').toLowerCase().includes(phrase))));
  // Promoting an exact search result makes its pin tappable even when
  // nearby places overlap at country zoom (e.g. Kunduz City and city farmlands).
  const requestedPoint=params.get('place');
@@ -105,7 +109,7 @@ function showCards(){
   const row=node('article','card');row.dataset.id=p.id;
   const select=node('button','card-select');select.type='button';select.addEventListener('click',()=>p.kind==='area'?changeHub(p.id):p.kind==='hub'?changeHub(p.id):selectPlace(p.id,true,'focus'));
   const img=p.image?node('img'):node('span','no-photo','Photo needed');if(p.image){img.src=p.image;img.alt=p.imageAlt||'';img.loading=i<2?'eager':'lazy';img.decoding='async';img.addEventListener('error',()=>{img.replaceWith(node('span','no-photo','Photo needed'));});}
-  const copy=node('span','card-copy');copy.append(node('strong','',p.name),node('small','',p.kind==='activity-planning'?'Activity planning hub':p.category),node('em','',p.description));
+  const copy=node('span','card-copy');copy.append(node('strong','',p.name),node('small','',p.kind==='activity-planning'?'Experience planning hub':p.category),node('em','',p.description));
   if(p.kind==='activity-planning'&&p.image)copy.append(node('small','photo-caption','Photo: '+(p.planningHub||p.name)+' planning hub'));
   select.append(img,copy);row.append(select);
   if(p.activityLinks?.length){const list=node('div','planning-activity-links');for(const a of p.activityLinks){const link=node('a','',a.name);link.href=pageOrigin+a.url;link.target='_blank';link.rel='noopener';list.append(link);}row.append(list);}
@@ -123,7 +127,7 @@ function showCards(){
  Q('empty').hidden=filtered.length>0;
  if(mode==='experiences'){
   const a=activityCatalog[activitySelect.value], pending=a&&!eMapped(activitySelect.value)&&!ePlanning(activitySelect.value);
-  const empty=Q('empty');empty.querySelector('strong').textContent=pending?'Location confirmation needed':'No places match';
+  const empty=Q('empty');if(pending)empty.hidden=false;empty.querySelector('strong').textContent=pending?'Location confirmation needed':'No places match';
   empty.querySelector('p').textContent=pending?locationNote():category.value==='Culinary Experiences'?'Exact culinary venue locations are awaiting verification. Explore the culinary catalog or choose another category.':'Try another search or clear the filters. Only reviewed locations receive pins.';
   empty.querySelector('.pending-experience-link')?.remove();
   if(pending&&a.url){const link=node('a','pending-experience-link','Read about '+a.name+' ↗');link.href=pageOrigin+a.url;link.target='_blank';link.rel='noopener';empty.querySelector('p').after(link);}
@@ -325,11 +329,11 @@ query.addEventListener('input',showCards);category.addEventListener('change',()=
 reference.addEventListener('change',showCards);
 activitySelect.addEventListener('change',()=>{
  query.value='';selected=null;showCards();
- if(filtered.length===1)selectPlace(filtered[0].id,false,'focus');
+ const matches=filtered.filter(p=>!isReference(p));if(matches.length===1)selectPlace(matches[0].id,false,'focus');
 });
 Q('clear-explorer-filters').addEventListener('click',()=>{query.value='';category.value='';activitySelect.value='';syncExperienceChoices();showCards();query.focus({preventScroll:true});});
 Q('prev').onclick=()=>step(-1);Q('next').onclick=()=>step(1);
-Q('zoom-in').onclick=()=>fallbackActive?fallbackZoomBy(1.35):ready&&map.zoomIn();Q('zoom-out').onclick=()=>fallbackActive?fallbackZoomBy(1/1.35):ready&&map.zoomOut();Q('reset').onclick=()=>{activitySelect.value='';activityNote.textContent='Pins show experiences with mapped locations.';reference.checked=false;roadsEnabled=true;changeHub(initialScope);};
+Q('zoom-in').onclick=()=>fallbackActive?fallbackZoomBy(1.35):ready&&map.zoomIn();Q('zoom-out').onclick=()=>fallbackActive?fallbackZoomBy(1/1.35):ready&&map.zoomOut();Q('reset').onclick=()=>{activitySelect.value='';activityNote.textContent='Pins show experiences with mapped locations.';reference.checked=initialReference;roadsEnabled=true;roadsControl.checked=true;changeHub(initialScope);if(fallbackActive)loadFallbackLayer('roads',true);};
 cards.addEventListener('scroll',()=>{
  if(!small.matches||performance.now()<skipUntil)return;
  clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{
@@ -343,13 +347,14 @@ cards.addEventListener('scroll',()=>{
 // The site-owned road network stays available when external tiles are slow or
 // blocked. It belongs below the country and province masks, not above them.
 function syncMainRoads(){
- const scoped=ready&&type()!=='country';
+ if(fallbackActive){roadsControl.disabled=false;roadsControl.checked=roadsEnabled;loadFallbackLayer('roads',roadsEnabled);return;}
+ const scoped=ready;
  const on=scoped&&roadsEnabled;
  roadsControl.disabled=!scoped;
  roadsControl.checked=on;
- const visibility=()=>type()!=='country'&&roadsEnabled?'visible':'none';
+ const visibility=()=>roadsEnabled?'visible':'none';
  if(!ready)return;
- if(map.getLayer(roadsId)){map.setLayoutProperty(roadsId,'visibility',visibility());return;}
+ if(map.getLayer(roadsId)){map.setLayoutProperty(roadsId,'visibility',visibility());map.moveLayer(roadsId,type()==='country'&&map.getLayer('national-seams')?'national-seams':'afghan-outside');return;}
  if(!on||roadsLoad)return;
  roadsLoad=fetch('/data/maps/afghanToursRoadNetwork.geojson')
   .then(r=>{if(!r.ok)throw Error('roads unavailable');return r.json();})
@@ -359,10 +364,10 @@ function syncMainRoads(){
     layout:{visibility:visibility(),'line-cap':'round','line-join':'round'},
     paint:{'line-color':['match',['get','class'],'trunk','#a87033','primary','#9b7947','#68705c'],
      'line-width':['interpolate',['linear'],['zoom'],4,.52,7,1,10,1.85,12,2.35],
-     'line-opacity':simplified?.78:.54}},'afghan-outside');
+     'line-opacity':simplified?.78:.54}},type()==='country'&&map.getLayer('national-seams')?'national-seams':'afghan-outside');
   })
   .catch(()=>{
-   if(type()==='country'||!roadsEnabled)return;
+   if(!roadsEnabled)return;
    roadsControl.checked=false;
    if(simplified){statusBox.hidden=false;statusBox.textContent='Simplified base map. Main roads are unavailable; you can still browse the places.';}
   })
@@ -371,6 +376,7 @@ function syncMainRoads(){
 roadsControl.addEventListener('change',()=>{roadsEnabled=roadsControl.checked;syncMainRoads();});
 const layers=[{check:'show-tracks',id:'reference-tracks',url:'/data/maps/afghanToursAdditionalTracks.geojson',paint:{'line-color':'#946829','line-width':['interpolate',['linear'],['zoom'],4,1,10,3.1],'line-opacity':.86,'line-dasharray':[2,2]}}];
 for(const def of layers)Q(def.check).addEventListener('change',async e=>{
+ if(fallbackActive){Q('track-note').hidden=!e.target.checked;loadFallbackLayer('tracks',e.target.checked);return;}
  if(!ready){e.target.checked=false;return;}
  const on=e.target.checked;
  if(def.id==='reference-tracks')Q('track-note').hidden=!on;
@@ -386,6 +392,13 @@ for(const def of layers)Q(def.check).addEventListener('change',async e=>{
 function controls(enabled){['zoom-in','zoom-out','reset'].forEach(id=>Q(id).disabled=!enabled);}
 
 let fallbackActive=false, fallbackZoom=1, fallbackFocus=null, fallbackShapesRequested=false;
+const fallbackLayers={};
+function loadFallbackLayer(name,on){
+ if(!on||fallbackLayers[name]){renderFallback();return;}
+ fallbackLayers[name]={loading:true};
+ const path=name==='roads'?'afghanToursRoadNetwork.geojson':'afghanToursAdditionalTracks.geojson';
+ fetch('/data/maps/'+path).then(r=>{if(!r.ok)throw Error(path);return r.json();}).then(data=>{fallbackLayers[name]={data};renderFallback();}).catch(()=>{delete fallbackLayers[name];const control=Q(name==='roads'?'show-roads':'show-tracks');control.checked=false;if(name==='roads')roadsEnabled=false;statusBox.textContent='Simplified map. A reference layer could not be loaded.';renderFallback();});
+}
 const svgNS='http://www.w3.org/2000/svg';
 function fallbackSvg(tag,attrs={},content){
  const el=document.createElementNS(svgNS,tag);
@@ -441,6 +454,28 @@ function renderFallback(){
   if(p)path.append(fallbackSvg('title',{},p.name));
   if(visible&&p&&validCoord(p.coords)&&!mobile)labelCandidates.push(p);
  }
+ // The same local GeoJSON road network and reference tracks work without WebGL.
+ if(boundary){
+  const defs=fallbackSvg('defs'),clip=fallbackSvg('clipPath',{id:'fallback-country-clip'});
+  clip.append(fallbackSvg('path',{d:boundary}));defs.append(clip);svg.append(defs);
+  const draw=(name,enabled)=>{
+   if(!enabled||!fallbackLayers[name]?.data)return;
+   const group=fallbackSvg('g',{'data-map-layer':name,'clip-path':'url(#fallback-country-clip)','pointer-events':'none'});
+   const paths={};
+   for(const f of fallbackLayers[name].data.features||[]){
+    const cls=name==='tracks'?'track':String(f.properties?.class||'secondary').replace('_link','');
+    if(name==='roads'&&type()==='country'&&fallbackZoom<2&&cls==='secondary')continue;
+    const lines=f.geometry?.type==='LineString'?[f.geometry.coordinates]:f.geometry?.type==='MultiLineString'?f.geometry.coordinates:[];
+    for(const line of lines){
+     const d=line.filter(validCoord).map((p,i)=>(i?'L':'M')+project(p).map(v=>v.toFixed(1)).join(' ')).join(' ');
+     if(d)(paths[cls]??=[]).push(d);
+    }
+   }
+   for(const [cls,pieces] of Object.entries(paths))group.append(fallbackSvg('path',{d:pieces.join(' '),fill:'none',stroke:cls==='trunk'?'#a87033':cls==='primary'?'#a58b65':cls==='track'?'#946829':'#8d9786','stroke-width':cls==='trunk'?1.4:cls==='track'?1.7:.8,'stroke-opacity':cls==='track'?.9:.72,'stroke-linejoin':'round','stroke-dasharray':cls==='track'?'3 2':'none'}));
+   svg.append(group);
+  };
+  draw('roads',roadsControl.checked);draw('tracks',Q('show-tracks').checked);
+ }
  // Suppress labels that would overlap a pin or another visible label.
  for(const p of labelCandidates){
   const [x,y]=project(p.coords),font=11,half=p.name.length*font*.29+3;
@@ -480,9 +515,9 @@ function appFallback(){
  try{map?.remove();}catch(_){}
  map=null;markers.clear();nationalLabels=[];
  Q('map').classList.add('is-svg-fallback');
- statusBox.hidden=false;statusBox.textContent='Simplified interactive map. Detailed terrain and road layers are unavailable.';
- roadsControl.disabled=true;roadsControl.checked=false;Q('show-tracks').disabled=true;Q('show-tracks').checked=false;Q('track-note').hidden=true;
- controls(true);renderFallback();
+ statusBox.hidden=false;statusBox.textContent='Simplified interactive map. Local roads, reference tracks and places are available.';
+ roadsControl.disabled=false;roadsControl.checked=roadsEnabled;Q('show-tracks').disabled=false;
+ controls(true);renderFallback();loadFallbackLayer('roads',roadsEnabled);loadFallbackLayer('tracks',Q('show-tracks').checked);
  if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>renderFallback()).observe(Q('map'));
  if(!provinceShapes&&!fallbackShapesRequested){
   fallbackShapesRequested=true;

@@ -26,7 +26,21 @@ for(const p of mappings){
  if(!p.coords||!p.coords.every(Number.isFinite)||!entries.some(e=>e.slug===p.subject))throw Error('Invalid public experience mapping: '+p.id);
 }
 const coverage=entries.map(e=>({...e,locations:mappings.filter(p=>p.subject===e.slug&&p.category===e.category).map(p=>p.id),reason:mappings.some(p=>p.subject===e.slug&&p.category===e.category)?null:e.category==='Culinary Experiences'?'Exact public venue coordinates are not verified in data/venue_details.csv.':'No reviewed public site coordinates; hub relationships are planning context only.'}));
-const data={points:mappings,inventory:coverage};
+// Link published experiences to existing travel hubs, without implying a venue.
+const hubIds=Object.fromEntries(Object.entries(catalog.hubs).map(([id,h])=>[h.place.url.split('/').filter(Boolean).at(-1),id]));
+const planning={};
+const addHub=(slug,hubSlug)=>{
+ const id=hubIds[hubSlug];
+ if(!id||!entries.some(e=>e.slug===slug)||mappings.some(p=>p.subject===slug))return;
+ planning[slug]=[...new Set([...(planning[slug]||[]),id])];
+};
+for(const r of csv('data/culinary_experiences.csv').filter(active))addHub(r.slug,r.hub_slug);
+for(const r of csv('data/cultural_experience_hubs.csv').filter(r=>active(r)&&r.review_status==='LOCKED'))addHub(r.experience_slug,r.hub_slug);
+// Owner-approved regional pairings on Dec 26: Herat glassblowers and Kabul kite flying.
+// Workshop/flight site access remains by arrangement, never inferred from a hub.
+addHub('glassblowers-of-herat','herat-city');
+addHub('gudiparan-bazi','kabul-city');
+const data={points:mappings,inventory:coverage,planning};
 fs.writeFileSync('public/maplibre-explorer/experiences.js','window.afghanToursExperiences='+JSON.stringify(data)+';\n');
 fs.mkdirSync('docs/at-punch-list',{recursive:true});
 fs.writeFileSync('docs/at-punch-list/map-reconciliation.json',JSON.stringify({baselineCatalogPoints:catalog.points.length,baselineDefaultMarkers:3,renderedEligibleMarkers:mappings.length,categories:[...new Set(entries.map(e=>e.category))].map(category=>({category,published:entries.filter(e=>e.category===category).length,mappedSubjects:coverage.filter(e=>e.category===category&&e.locations.length).length,mappedLocations:mappings.filter(e=>e.category===category).length})),inventory:coverage,locations:mappings.map(({id,coords,category,subject,evidence})=>({id,coords,category,subject,evidence}))},null,2)+'\n');
