@@ -1,40 +1,95 @@
 ---
 import InternalMapLink from '../../components/InternalMapLink.astro';
-import PageContactCard from '../../components/PageContactCard.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { borderCrossings } from '../../lib/borderCrossings';
+import { buildInquiryHref } from '../../lib/inquiry';
+import borderStyles from '../../styles/border-crossings.css?raw';
 
 export function getStaticPaths() {
   return borderCrossings.map(crossing => ({ params: { slug: crossing.slug }, props: { crossing } }));
 }
 
 const { crossing } = Astro.props;
-
+const label = crossing.name.toLowerCase().endsWith('crossing') ? crossing.name : `${crossing.name} Border Crossing`;
+const inquiry = buildInquiryHref({ flow: 'general', entity_type: 'border_crossing', entity_code: crossing.code, entity_slug: crossing.slug, entity_name: crossing.name });
+const checklist = [
+  { title: 'Crossing availability', text: 'Confirm the crossing is accepting foreign travelers on your travel date, in both directions if applicable.' },
+  { title: 'Documents & permissions', text: 'Confirm current visa, passport, entry or exit requirements with the relevant authorities. AfghanTours does not issue visas.' },
+  { title: 'Collection arrangements', text: 'Agree on the exact collection point on the Afghan side, your expected arrival, luggage and appropriate vehicle.' },
+  { title: 'Road & overnight plan', text: 'Confirm road conditions, realistic travel time, daylight movement and accommodation before committing to the itinerary.' },
+];
 ---
-<BaseLayout title={`${crossing.name} Border Crossing | AfghanTours`} description={`Map reference for ${crossing.name}, on Afghanistan’s border with ${crossing.country}.`}>
-  <main class="bg-stone-50 py-16 text-stone-950">
-    <article class="mx-auto max-w-5xl px-6">
-      <nav aria-label="Breadcrumb"><a class="text-sm font-bold text-emerald-800 underline" href="/border-crossings/">All land border crossings</a></nav>
-      <p class="mt-8 text-xs font-bold uppercase tracking-widest text-emerald-800">{crossing.province} · {crossing.country} border</p>
-      <h1 class="editorial-title mt-3 text-4xl font-black md:text-6xl">{crossing.name} Border Crossing</h1>
-      {crossing.image && <figure class="mt-8 overflow-hidden rounded-2xl bg-stone-200">
-        <img class="h-auto w-full" src={crossing.image} alt={crossing.alt} width={crossing.width} height={crossing.height} fetchpriority="high" decoding="async" />
-      </figure>}
-      <section class="mt-8 rounded-2xl border border-stone-200 bg-white p-6">
-        <h2 class="text-2xl font-black">Location</h2>
-        <p class="mt-3 text-stone-700">{crossing.province}, Afghanistan · Opposite {crossing.counterpart}, {crossing.country}</p>
-        <p class="mt-2 text-stone-700">Reference coordinates: {crossing.latitude.toFixed(6)}, {crossing.longitude.toFixed(6)}</p>
-        <p class="mt-4"><InternalMapLink id={crossing.code} /></p>
-      </section>
-      <p class="mt-6 max-w-3xl leading-7 text-stone-700">This is a reference location, not confirmation of opening hours, visa acceptance, or access for foreign travelers. Confirm current rules on both sides of the border before planning an overland crossing.</p>
-      <section class="mt-8 max-w-3xl leading-7" aria-labelledby="arrival-planning">
-        <h2 id="arrival-planning" class="text-2xl font-black">Planning Your Arrival in Afghanistan</h2>
-        <p>AfghanTours typically welcomes guests upon arrival at Kabul International Airport, where our team arranges airport reception and onward transportation.</p>
-        <p>Guests planning to enter Afghanistan through a land border crossing must coordinate their arrival with AfghanTours well in advance of their trip.</p>
-        <p>Border accessibility, immigration procedures and entry requirements for foreign travelers may vary. Our team can assist with arrival planning, transportation arrangements and coordination based on the intended crossing point and prevailing conditions.</p>
-        <p>For {crossing.name}, discuss onward travel toward {({TRKB:'Jalalabad',SPBB:'Kandahar',ISQB:'Herat',SKBB:'Kunduz'})[crossing.code]}. Agree on a collection point, vehicle, luggage and timing with our team before travel. Road time, crossing procedures and permission for foreign travelers require current confirmation.</p>
-      </section>
-      <PageContactCard text="Planning to enter Afghanistan overland? Coordinate your arrival with our team." />
-    </article>
-  </main>
+<BaseLayout title={`${label} | AfghanTours`} description={`Geographic reference and travel-planning information for ${crossing.name}, on Afghanistan’s border with ${crossing.country}.`} image={crossing.image || undefined} ogImageAlt={crossing.photo?.alt} ogImageWidth={crossing.photo?.width} ogImageHeight={crossing.photo?.height}>
+  <style is:inline set:html={borderStyles}></style>
+  <article class="bc-page" data-border-crossing={crossing.code}>
+    <header class="bc-hero">
+      <div class="bc-wrap">
+        <nav class="bc-breadcrumb" aria-label="Breadcrumb"><a href="/visa-entry/">Visa &amp; Entry</a><span aria-hidden="true">/</span><a href="/border-crossings/">Land border crossings</a><span aria-hidden="true">/</span><span aria-current="page">{crossing.name}</span></nav>
+        <div class="bc-hero-grid">
+          <div class="bc-hero-copy">
+            <p class="bc-kicker">{crossing.direction} · {crossing.country}</p>
+            <h1>{label}</h1>
+            <p class="bc-lead">{crossing.context}</p>
+            <div class="bc-actions"><a class="bc-action bc-action-gold" href={inquiry}>Discuss your arrival <span aria-hidden="true">→</span></a><span class="bc-action bc-action-outline"><InternalMapLink id={crossing.code} /></span></div>
+          </div>
+          {crossing.image && crossing.photo ? (
+            <figure class="bc-hero-photo">
+              <img src={crossing.image} alt={crossing.photo.alt} width={crossing.photo.width} height={crossing.photo.height} fetchpriority="high" decoding="async" />
+              <figcaption>{crossing.name} · Reference photograph</figcaption>
+            </figure>
+          ) : (
+            <div class="bc-hero-reference">
+              <svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M32 58S10 35 10 22a22 22 0 1 1 44 0c0 13-22 36-22 36Z"/><circle cx="32" cy="22" r="8"/><path d="M4 62h56" stroke-width="1"/></svg>
+              <p class="bc-kicker">Geographic reference</p>
+              <strong>{crossing.province} · {crossing.country}</strong>
+              <p>Photo pending confirmation.</p>
+              <span class="bc-action bc-action-outline"><InternalMapLink id={crossing.code} /></span>
+            </div>
+          )}
+        </div>
+        <dl class="bc-facts">
+          <div><dt>Afghan province</dt><dd>{crossing.province}</dd></div>
+          <div><dt>Neighboring country</dt><dd>{crossing.country}</dd></div>
+          <div><dt>Across the border</dt><dd>{crossing.counterpart}</dd></div>
+          <div><dt>Onward planning</dt><dd>{crossing.onward}</dd></div>
+        </dl>
+      </div>
+    </header>
+    <section class="bc-band bc-paper" aria-labelledby="bc-access">
+      <div class="bc-wrap bc-split">
+        <div>
+          <p class="bc-kicker">Before you travel</p>
+          <h2 id="bc-access">Check access before arranging your journey.</h2>
+          <p>AfghanTours typically welcomes guests at Kabul International Airport. Overland arrivals are individually coordinated and must be discussed with our team well in advance.</p>
+          <p>For {crossing.name}, confirm permission to cross, border hours, entry and exit procedures, and any local restrictions directly with the relevant authorities. Requirements can change.</p>
+          <a class="bc-text-link" href="/visa-entry/">Read our Visa &amp; Entry guide →</a>
+        </div>
+        <aside class="bc-notice" aria-label="Access status">
+          <p class="bc-kicker">Access status</p>
+          <h3>Confirmation required</h3>
+          <p>This is a map reference, not confirmation that the crossing is open, that foreign travelers are permitted to use it, or that a visa will be accepted.</p>
+          <dl class="bc-coordinates"><dt>Catalog reference coordinates</dt><dd>{crossing.latitude.toFixed(6)}, {crossing.longitude.toFixed(6)}</dd></dl>
+          <span class="bc-action bc-action-dark"><InternalMapLink id={crossing.code} /></span>
+        </aside>
+      </div>
+    </section>
+    <section class="bc-band bc-sand" aria-labelledby="bc-checklist">
+      <div class="bc-wrap">
+        <p class="bc-kicker">Travel coordination</p>
+        <h2 id="bc-checklist">Four details to confirm with our team</h2>
+        <div class="bc-steps">{checklist.map((step, index) => (
+          <div class="bc-step"><span class="bc-step-number" aria-hidden="true">0{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p></div>
+        ))}</div>
+      </div>
+    </section>
+    <section class="bc-band bc-dark" aria-labelledby="bc-arrival">
+      <div class="bc-wrap bc-split">
+        <div><p class="bc-kicker">Overland arrival</p><h2 id="bc-arrival">Connect your arrival to your journey.</h2><p>Discuss onward travel toward {crossing.onward}, where practical. Our Kabul-based team can assist with arrival planning, transport arrangements and itinerary coordination based on confirmed access and current conditions.</p></div>
+        <div class="bc-cta"><h3>Planning a land-border arrival?</h3><p>Share your intended crossing, travel dates, nationality and onward destination so we can discuss what needs to be confirmed. Do not send passport scans until requested through an appropriate channel.</p><a class="bc-action bc-action-gold" href={inquiry}>Contact AfghanTours →</a><a class="bc-text-link" href="/transportation/">Explore transport options</a></div>
+      </div>
+    </section>
+    <section class="bc-band bc-paper" aria-labelledby="bc-other">
+      <div class="bc-wrap"><p class="bc-kicker">Explore the map</p><h2 id="bc-other">Other land border references</h2><div class="bc-related">{borderCrossings.filter(item => item.code !== crossing.code).map(item => <a href={item.url}><span>{item.country} · {item.province}</span><strong>{item.name} <span aria-hidden="true">→</span></strong></a>)}</div><a class="bc-text-link" href="/border-crossings/">View all eight crossings →</a></div>
+    </section>
+  </article>
 </BaseLayout>

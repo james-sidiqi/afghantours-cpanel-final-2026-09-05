@@ -182,7 +182,10 @@ function positionMapCard(fallbackPoint){
   if(picker?.height)top=Math.max(top,picker.bottom-bounds.top+6);
   if(discovery?.height)bottom=Math.min(bottom,discovery.top-bounds.top-6);
  }
- if(bottom-top<110){top=8;bottom=H-8;}
+ // On compact phones, a tall list is still scrollable below the card.
+ // Prefer overlapping its upper edge to hiding controls behind the picker.
+ if(bottom-top<110)bottom=Math.max(bottom,H-72);
+ if(bottom-top<96)top=Math.max(8,bottom-96);
  popupElement.style.maxHeight=Math.max(96,bottom-top)+'px';
  const cw=popupElement.offsetWidth||Math.min(244,W-16),ch=popupElement.offsetHeight||136;
  const clamp=(a,lo,hi)=>Math.max(lo,Math.min(Math.max(lo,hi),a));
