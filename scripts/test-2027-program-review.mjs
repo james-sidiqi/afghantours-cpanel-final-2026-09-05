@@ -18,6 +18,11 @@ const policy=JSON.parse(fs.readFileSync('data/tour-planning-policy.json','utf8')
 for(const p of policy.request_only){assert.equal(p.auto_include,false); assert.equal(p.auto_group,false); assert.equal(p.auto_fallback,false)}
 assert.deepEqual([policy.noshaq_climbing.start_mmdd,policy.noshaq_climbing.end_mmdd],['06-15','08-31']);
 assert.deepEqual([policy.wakhan.start_mmdd,policy.wakhan.end_mmdd],['06-01','09-15']);
+if(process.argv.includes('--built-normal')){
+  assert.ok(!fs.existsSync('dist/tours/2027-review/index.html'));
+  assert.ok(!fs.existsSync('dist/assets/images/2027-review'));
+  for(const f of ['dist/index.html','dist/tours/index.html','dist/tours/all/index.html']) assert.ok(!fs.readFileSync(f,'utf8').includes('/tours/2027-review/'));
+}
 if(process.argv.includes('--built-review')){
   const home=fs.readFileSync('dist/tours/2027-review/index.html','utf8');
   assert.equal((home.match(/data-2027-variant=/g)||[]).length,11);

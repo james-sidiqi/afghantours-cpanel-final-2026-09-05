@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import re
 import sys
 from collections import Counter, defaultdict
@@ -104,6 +105,12 @@ def check_image_refs(root: Path, issues):
         if not (root / 'public' / dest.lstrip('/')).is_file():
             add_issue(issues, 'ERROR', 'missing-asset', f'Unresolved alias {key} -> {dest}', 'src/data')
 
+    # The preview generator validates exact photo hashes and installs these only in an
+    # explicit protected-review build. A normal public build intentionally lacks them.
+    review_manifest = root / 'data/2027-tour-review.json'
+    review_assets = {'/assets/images/2027-review/' + name for name in
+                     json.loads(review_manifest.read_text()).get('photo_hashes', {})} if review_manifest.is_file() else set()
+    review_enabled = os.environ.get('AFGHANTOURS_2027_REVIEW') == '1'
     asset_re = re.compile(r"/assets/[A-Za-z0-9_./()\-]+\.(?:webp|png|jpe?g|gif|svg|mp4|webm|mov)", re.I)
     seen = set()
     for p in iter_text_files(root):
@@ -121,6 +128,8 @@ def check_image_refs(root: Path, issues):
                 continue
             seen.add(key)
             target = root / 'public' / aliases.get(ref, ref).lstrip('/')
+            if ref in review_assets and not review_enabled and not target.is_file():
+                continue
             if not target.is_file():
                 add_issue(issues, 'ERROR', 'missing-asset', f'Referenced asset does not exist: {ref}', rel(root, p))
 

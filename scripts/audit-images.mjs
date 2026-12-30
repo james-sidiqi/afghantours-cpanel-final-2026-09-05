@@ -18,6 +18,9 @@ for (const file of ['assetAliases.json', 'releaseAssetAliases.json']) {
   }
 }
 const missing = [];
+const reviewManifest=path.join(root,"data/2027-tour-review.json");
+const reviewAssets=new Set(fs.existsSync(reviewManifest)?Object.keys(JSON.parse(fs.readFileSync(reviewManifest,"utf8")).photo_hashes||{}).map(n=>"/assets/images/2027-review/"+n):[]);
+const reviewEnabled=process.env.AFGHANTOURS_2027_REVIEW==="1";
 for (const [ref, from] of refs) {
   let dest = ref;
   const seen = new Set();
@@ -27,6 +30,7 @@ for (const [ref, from] of refs) {
     dest = aliases[dest];
   }
   const full = path.join(root, 'public', dest);
+  if (!reviewEnabled && reviewAssets.has(dest) && !fs.existsSync(full)) continue;
   if (!dest.startsWith('/') || dest.split('/').includes('..') || !fs.existsSync(full) ||
       !(!path.extname(dest) ? fs.statSync(full).isDirectory() : fs.statSync(full).isFile())) {
     missing.push({ref, dest, from:[...new Set(from)]});
