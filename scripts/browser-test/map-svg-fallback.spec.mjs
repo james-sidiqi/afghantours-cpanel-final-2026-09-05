@@ -129,3 +129,23 @@ test('country, province and road clips share one exact outline when zoomed', asy
   if(scope!=='country')await expect(svg.locator('[data-country-footprint]')).toHaveAttribute('fill','#9faaa5');
  }
 });
+
+test('sidebar selections and map pins open the same linked context card', async ({page})=>{
+ await page.route('**/maplibre-gl.js',route=>route.abort());
+ await page.goto('/maplibre-explorer/index.html?scope=country&mode=experiences');
+ const sidebar=page.locator('.card[data-id="MAZA"]');
+ await sidebar.locator('.card-select').click();
+ const popup=page.locator('.map-place-card[data-place-id="MAZA"]');
+ await expect(popup).toBeVisible();
+ const leftLink=sidebar.locator('a.place-link');
+ await expect(popup.locator('a.map-place-body')).toHaveAttribute('href',await leftLink.getAttribute('href'));
+ await expect(popup.locator('a.map-place-body')).toHaveAttribute('target','_blank');
+ await expect(page.locator('[data-fallback-id="MAZA"]')).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('.map-card-leader')).toBeVisible();
+ await page.locator('[data-fallback-id="ISQB"]').focus();
+ await page.locator('[data-fallback-id="ISQB"]').press('Enter');
+ await expect(page.locator('.map-place-card[data-place-id="ISQB"] a.map-place-body')).toHaveAttribute('href',/\/border-crossings\/islam-qala\//);
+ await expect(page.locator('.card[data-id="ISQB"]')).toHaveClass(/active/);
+ await page.getByRole('button',{name:'Close map card'}).click();
+ await expect(page.locator('.map-place-card')).toHaveCount(0);
+});

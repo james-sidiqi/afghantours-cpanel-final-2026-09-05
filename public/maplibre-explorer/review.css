@@ -90,3 +90,21 @@ h1,h2,h3{font-family:'Source Serif 4',serif}
 .planning-activity-links a{font-size:.72rem;text-decoration:none;color:#244b3b;border:1px solid #dbcdb0;border-radius:5px;padding:2px 5px;background:#fbf6ed}
 .planning-activity-links a:hover,.planning-activity-links a:focus-visible{color:#fff;background:#244b3b}
 
+
+/* Context card follows the pin itself, with a small leader and matching photo. */
+#map{isolation:isolate}
+.map-place-card{position:absolute;z-index:5;width:min(244px,calc(100% - 16px));overflow:auto;border:1px solid #d6a23a;background:#fffdf8;color:#183128;border-radius:11px;box-shadow:0 7px 25px #091a12a0;font-size:12px;pointer-events:auto;scrollbar-width:thin}
+.map-place-body{display:block;color:inherit;text-decoration:none}
+.map-place-body:hover .map-place-detail{text-decoration:underline}
+.map-place-photo{display:block;width:100%;height:90px;object-fit:cover;background:#eee7dc}
+.map-place-copy{padding:9px 12px 10px}
+.map-place-copy small,.map-place-copy strong,.map-place-detail{display:block}
+.map-place-copy small{font-size:10px;line-height:1.2;color:#53675d;margin-bottom:4px}
+.map-place-copy strong{font-size:14px;line-height:1.25;padding-right:10px}
+.map-place-copy p{margin:5px 0;font-size:11px;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.map-place-detail{color:#174e3b;font-weight:750;margin-top:5px}
+.map-place-close{position:absolute;right:5px;top:5px;z-index:2;width:25px;height:25px;display:grid;place-items:center;background:#fffdf8;border:1px solid #ded4c1;color:#183128;border-radius:50%;font-size:19px;line-height:1;box-shadow:0 2px 5px #0f231b33}
+.map-place-leader{position:absolute;z-index:4;height:2px;background:#d6a23a;transform-origin:left center;pointer-events:none}
+.map-place-links{display:flex;flex-wrap:wrap;gap:4px;padding:0 9px 9px}
+.map-place-links a{font-size:10px;border:1px solid #d9ccb7;border-radius:5px;color:#244b3b;padding:3px 6px;text-decoration:none}
+@media(max-width:720px){.map-place-card{width:min(198px,calc(100% - 16px))}.map-place-photo{height:58px}.map-place-copy{padding:7px 9px}.map-place-copy p{display:none}.map-place-copy strong{font-size:13px}}
