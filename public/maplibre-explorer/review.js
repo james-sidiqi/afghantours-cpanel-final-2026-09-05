@@ -352,11 +352,16 @@ function frame(){
  if(!ready)return;
  map.stop();map.setMinZoom(3.2);map.setPadding({top:0,bottom:0,left:0,right:0});map.setMaxBounds(countryViewport);
  const codes=allowed();
- if(map.getLayer('outside-scope')){
-   map.setFilter('outside-scope',codes?['!', ['in', ['get','province_code'],['literal',codes]]]:['==',['get','province_code'],'__none__']);
- }
+ // Do not paint a pale national silhouette underneath muted provinces.
+ // A simplified/tiled polygon can expose small strips of that silhouette
+ // at the international border. Start with a solid muted footprint and
+ // apply cream only to the selected reviewed province polygons.
+ map.setPaintProperty('national-land','fill-color',codes?'#9faaa5':'#f2e9d8');
+ map.setPaintProperty('national-border','line-color',codes?'#718679':'#a0ad97');
+ const included=codes?['in',['get','province_code'],['literal',codes]]:['==',['get','province_code'],'__none__'];
+ map.setFilter('outside-scope',codes?['!',included]:['==',['get','province_code'],'__none__']);
+ map.setFilter('selected-scope',included);
  if(map.getLayer('province-outline'))map.setPaintProperty('province-outline','line-opacity',.50);
- if(map.getLayer('outside-scope'))map.setPaintProperty('outside-scope','fill-opacity',.92);
  nationalMode();
  if(activeHub==='country'){
   map.dragPan.disable();map.fitBounds(country,{padding:small.matches?{top:142,bottom:205,left:14,right:14}:40,duration:0,maxZoom:6.3});map.setMinZoom(map.getZoom());return;
@@ -550,7 +555,7 @@ function renderFallback(){
    svg.append(group);
   };
   draw('roads',roadsControl.checked);draw('tracks',Q('show-tracks').checked);
-  svg.append(fallbackSvg('path',{'data-country-border':'true',d:boundary,fill:'none',stroke:'#879789','stroke-width':1.15,'pointer-events':'none','vector-effect':'non-scaling-stroke'}));
+  svg.append(fallbackSvg('path',{'data-country-border':'true',d:boundary,fill:'none',stroke:codes?'#718679':'#879789','stroke-width':1.15,'pointer-events':'none','vector-effect':'non-scaling-stroke'}));
  }
  // Suppress labels that would overlap a pin or another visible label.
  for(const p of labelCandidates){
@@ -628,12 +633,13 @@ function initAtlas(){
    'national-province-seams':{type:'geojson',data:feature(seams),tolerance:0},
    'afghan-mask':{type:'geojson',data:feature(boundaryMask(outline)),tolerance:0}},layers:[
     {id:'national-backdrop',type:'background',paint:{'background-color':'#182923'}},
-    {id:'national-land',type:'fill',source:'national-footprint',paint:{'fill-color':'#f2e9d8','fill-opacity':1}},
-    {id:'outside-scope',type:'fill',source:'provinces',filter:['==',['get','province_code'],'__none__'],paint:{'fill-color':'#9faaa5','fill-opacity':.92}},
-    {id:'afghan-outside',type:'fill',source:'afghan-mask',paint:{'fill-color':'#182923','fill-opacity':1}},
+    {id:'national-land',type:'fill',source:'national-footprint',paint:{'fill-color':allowed()?'#9faaa5':'#f2e9d8','fill-opacity':1,'fill-antialias':false}},
+    {id:'outside-scope',type:'fill',source:'provinces',filter:['==',['get','province_code'],'__none__'],paint:{'fill-color':'#9faaa5','fill-opacity':1,'fill-antialias':false}},
+    {id:'selected-scope',type:'fill',source:'provinces',filter:allowed()?['in',['get','province_code'],['literal',allowed()]]:['==',['get','province_code'],'__none__'],paint:{'fill-color':'#f2e9d8','fill-opacity':1,'fill-antialias':false}},
+    {id:'afghan-outside',type:'fill',source:'afghan-mask',paint:{'fill-color':'#182923','fill-opacity':1,'fill-antialias':false}},
     {id:'national-seams',type:'line',source:'national-province-seams',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#687c6c','line-width':['interpolate',['linear'],['zoom'],3.2,.8,8,1.55],'line-opacity':1}},
     {id:'province-outline',type:'line',source:'provinces',paint:{'line-color':'#748578','line-width':1,'line-opacity':.58}},
-    {id:'national-border',type:'line',source:'national-footprint',layout:{'line-join':'round'},paint:{'line-color':'#a0ad97','line-width':1.45,'line-opacity':1}},
+    {id:'national-border',type:'line',source:'national-footprint',layout:{'line-join':'round'},paint:{'line-color':allowed()?'#718679':'#a0ad97','line-width':1.45,'line-opacity':1}},
     {id:'province-click-area',type:'fill',source:'provinces',paint:{'fill-color':'#1c3b2e','fill-opacity':0}}
    ]};
   map=new maplibregl.Map({container:'map',style,center:D.hubs.BMYC.place.coords,zoom:6.5,minZoom:3.2,maxZoom:12.5,maxBounds:countryViewport,pitch:0,maxPitch:0,bearing:0,dragRotate:false,touchPitch:false,scrollZoom:false,attributionControl:false,keyboard:false,renderWorldCopies:false,cooperativeGestures:true});

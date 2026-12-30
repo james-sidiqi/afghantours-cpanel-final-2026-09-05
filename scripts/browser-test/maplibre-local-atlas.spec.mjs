@@ -8,9 +8,25 @@ test('MapLibre atlas boots entirely from local data and shares boundary geometry
  await expect(page.locator('.pin')).toHaveCount(24);
  await page.waitForFunction(()=>typeof map!=='undefined'&&map.getLayer('main-roads'));
  expect(await page.evaluate(()=>map.getStyle().sources['national-footprint'].data.geometry.coordinates[0].length)).toBeLessThan(1000);
- await page.locator('#hub').selectOption('province-BDG');
- expect(JSON.stringify(await page.evaluate(()=>map.getFilter('outside-scope')))).toContain('BDG');
+ for(const scope of ['province-BDG','province-BDK','region-CENTRAL','KBLC']){
+  await page.locator('#hub').selectOption(scope);
+  const colors=await page.evaluate(()=>({
+   country:map.getPaintProperty('national-land','fill-color'),
+   muted:map.getPaintProperty('outside-scope','fill-color'),
+   mutedOpacity:map.getPaintProperty('outside-scope','fill-opacity'),
+   selected:map.getPaintProperty('selected-scope','fill-color'),
+   selectedFilter:map.getFilter('selected-scope'),
+   outsideFilter:map.getFilter('outside-scope')
+  }));
+  expect(colors.country).toBe('#9faaa5');
+  expect(colors.muted).toBe(colors.country);
+  expect(colors.mutedOpacity).toBe(1);
+  expect(colors.selected).toBe('#f2e9d8');
+  expect(colors.outsideFilter).toEqual(['!',colors.selectedFilter]);
+ }
  await page.locator('#reset').click();
+ expect(await page.evaluate(()=>map.getPaintProperty('national-land','fill-color'))).toBe('#f2e9d8');
+ expect(await page.evaluate(()=>map.getFilter('selected-scope'))).toEqual(['==',['get','province_code'],'__none__']);
  await page.locator('.card[data-id="ISQB"] .card-select').click();
  await expect(page.locator('.map-place-card[data-place-id="ISQB"] a.map-place-body')).toHaveAttribute('href',/\/border-crossings\/islam-qala\//);
  await expect(page.locator('.map-place-card[data-place-id="ISQB"] a.map-place-body')).toHaveAttribute('target','_blank');
