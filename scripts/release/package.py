@@ -92,6 +92,9 @@ def validate_manifest(m, require_full=False):
         raise ValueError('Missing required full-site files')
     if any(not allowed(k) or not isinstance(v, str) or not SHA.fullmatch(v) for k, v in files.items()):
         raise ValueError('Unsafe path or invalid file hash in manifest')
+    review_files = 'tours/2027-review/index.html' in files
+    if m['kind'] == 'full' and review_files != (m.get('protected_review_only') is True):
+        raise ValueError('Protected review manifest flag does not match archive content')
     return m
 
 
@@ -218,6 +221,8 @@ def build(dist, out, commit, release_id, built_at, base=None, protected_review=F
     check_map_dependencies(files)
     check_static_routes(files)
     previous = read_manifest(base, True) if base else None
+    if previous and previous.get('protected_review_only'):
+        raise ValueError('Protected review cannot be the base of a production delta')
     if previous and previous['release_id'] == release_id:
         raise ValueError('Previous and new release IDs must differ')
     files['version.json'] = encoded(identity)
@@ -256,7 +261,10 @@ def verify(archive, manifest):
             if digest(z.read(info)) != m['files'][info.filename]:
                 raise ValueError(f'File checksum mismatch: {info.filename}')
         version = json.loads(z.read('version.json'))
-        if version != {k: m[k] for k in ('schema_version', 'scope', 'release_id', 'commit_sha', 'built_at')}:
+        identity = {k: m[k] for k in ('schema_version', 'scope', 'release_id', 'commit_sha', 'built_at')}
+        if m.get("protected_review_only") is True:
+            identity["protected_review_only"] = True
+        if version != identity:
             raise ValueError('Version identity mismatch')
     print(f'Verified {m["release_id"]}: {len(names)} files ({m["kind"]})')
 

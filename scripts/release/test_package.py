@@ -29,6 +29,18 @@ class ReleaseTests(unittest.TestCase):
     def build(self, out=None, sha='a' * 40, base=None):
         return pkg.build(self.dist, out or self.out, sha, 'at-20261018-' + sha[:8], '2026-10-18T00:00:00Z', base)
 
+    def test_protected_review_is_explicit_and_never_a_production_delta(self):
+        self.put('tours/2027-review/index.html', 'private review')
+        with self.assertRaisesRegex(ValueError, 'protected-review'):
+            self.build()
+        review = pkg.build(self.dist, self.out, 'a'*40, 'at-20261018-aaaaaaaa',
+                           '2026-10-18T00:00:00Z', protected_review=True)
+        self.assertIs(review['protected_review_only'], True)
+        pkg.verify(self.out / review['archive'], self.out / 'manifest.json')
+        (self.dist / 'tours/2027-review/index.html').unlink()
+        with self.assertRaisesRegex(ValueError, 'Protected review cannot be the base'):
+            self.build(self.root / 'production', 'b'*40, self.out / 'manifest.json')
+
     def test_navigation_and_map_dependencies(self):
         for route in ('explore', 'plan', 'information'):
             self.assertTrue(pkg.allowed(route + '/index.html'))
