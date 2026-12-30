@@ -2,9 +2,10 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { borderCrossings } from '../../lib/borderCrossings';
 import borderStyles from '../../styles/border-crossings.css?raw';
+import referenceMapStyles from '../../styles/border-crossings-map.css?raw';
 ---
 <BaseLayout title="Afghanistan Land Border Crossings | AfghanTours" description="Explore eight reviewed map references for Afghanistan’s land borders and plan an overland arrival with AfghanTours. Access must be confirmed before travel.">
-  <style is:inline set:html={borderStyles}></style>
+  <style is:inline set:html={borderStyles + referenceMapStyles}></style>
   <article class="bc-page bc-index">
     <header class="bc-hero"><div class="bc-wrap">
       <nav class="bc-breadcrumb" aria-label="Breadcrumb"><a href="/visa-entry/">Visa &amp; Entry</a><span aria-hidden="true">/</span><span aria-current="page">Land border crossings</span></nav>
@@ -13,6 +14,22 @@ import borderStyles from '../../styles/border-crossings.css?raw';
     </div></header>
     <section class="bc-band bc-paper" aria-labelledby="bc-crossings"><div class="bc-wrap">
       <aside class="bc-index-notice"><p class="bc-kicker">Access confirmation required</p><p>These pages do not confirm that a crossing is open, that foreign travelers may use it, or that a visa will be accepted. Check current requirements on both sides before making travel plans.</p></aside>
+      <section class="bc-reference-map" aria-labelledby="bc-map-heading">
+        <p class="bc-kicker">Geographic overview</p>
+        <h2 id="bc-map-heading">Afghanistan and its neighboring countries</h2>
+        <figure class="bc-map-figure">
+          <a class="bc-map-image-link" href="/assets/images/border-crossings/afghantours-border-reference-map.webp" target="_blank" rel="noopener" aria-label="Open the full-size AfghanTours land border reference map in a new tab">
+            <img src="/assets/images/border-crossings/afghantours-border-reference-map.webp" width="2000" height="1280" alt="AfghanTours reference map of Afghanistan with numbered markers for Torkham, Spin Boldak–Wesh, Islam Qala, Torghundi, Aqina, Hairatan, Sher Khan Bandar and Ishkashim Crossing. The guide cards below provide the corresponding details." decoding="async" fetchpriority="high" />
+          </a>
+          <figcaption class="bc-map-caption">
+            <span>Original AfghanTours reference illustration. Crossing access requires confirmation.<br /><small>Boundary data: <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">geoBoundaries</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>), styled and generalized. Locations: AfghanTours reviewed catalog.</small></span>
+            <div class="bc-map-actions">
+              <a class="bc-text-link" href="/assets/images/border-crossings/afghantours-border-reference-map.webp" target="_blank" rel="noopener">Open full-size image ↗</a>
+              <a class="bc-action bc-action-dark" href="/maplibre-explorer/index.html?scope=country&amp;mode=experiences">Explore interactive map →</a>
+            </div>
+          </figcaption>
+        </figure>
+      </section>
       <p class="bc-kicker">Eight geographic references</p><h2 id="bc-crossings">Choose a crossing</h2>
       <div class="bc-index-cards">{borderCrossings.map(crossing => (
         <a href={crossing.url} class="bc-index-card">

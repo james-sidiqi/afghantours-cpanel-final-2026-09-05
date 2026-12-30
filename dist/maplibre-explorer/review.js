@@ -9,12 +9,12 @@ const params=new URLSearchParams(location.search), requested=params.get('scope')
 const activitySelect=Q('activity-select'), activityNote=Q('activity-note'), reference=Q('show-reference');
 const experienceData=window.afghanToursExperiences||{points:[],inventory:[]};
 const activityCatalog=Object.fromEntries(experienceData.inventory.map(e=>[e.slug,e]));
-let nationalLabels=[], nationalRing=[], simplified=false, alignedFootprint=null;
+let nationalLabels=[], nationalRing=[], alignedFootprint=null;
 const roadsControl=Q('show-roads');
 const roadsId='main-roads';
 let roadsEnabled=true, roadsLoad=null;
 roadsControl.disabled=true;
-let terrainTimer,timer;
+let timer;
 let activeHub='country', provinceShapes=null, filtered=[], selected=null, popupId=null, popupElement=null, popupLine=null, map, ready=false, markers=new Map(), rows=new Map(), skipUntil=0, scrollTimer;
 const pageOrigin=['4333','4334'].includes(location.port)?'http://'+location.hostname+':4332':location.origin;
 for(const [label,rows] of [['Travel hubs',Object.entries(D.hubs).map(([id,h])=>[id,h.place.name])],['Regions',Object.entries(D.regions).map(([id,r])=>['region-'+id,r.name])],['Provinces',Object.entries(D.provinces).map(([id,p])=>['province-'+id,p.name]).sort((a,b)=>a[1].localeCompare(b[1]))]]){
@@ -30,7 +30,7 @@ else if(requested){const hit=Object.entries(D.hubs).find(([id,h])=>id.toLowerCas
 // A precise place link uses its reviewed province context so the national backdrop does not obscure the local base map.
 if(params.get('place')&&activeHub==='country'){const target=[...D.points,...experienceData.points].find(p=>p.id===params.get('place'));if(target?.province&&D.provinces[target.province])activeHub='province-'+target.province;}
 const initialScope=activeHub;
-const initialReference=mode==='experiences'&&!params.get('activity');reference.checked=initialReference;
+const initialReference=!params.get('activity')&&params.get('home')!=='1';reference.checked=initialReference;
 const returnPath=params.get('from');
 if(returnPath?.startsWith('/')&&new URL(returnPath,location.origin).origin===location.origin){const back=document.createElement('a');back.href=returnPath;back.textContent='← Return to page';back.className='map-return';Q('activity-nav').before(back);}
 const eMapped=slug=>experienceData.points.some(p=>p.subject===slug);
@@ -236,7 +236,7 @@ function refreshMarkers(){
   const el=node('button',p.kind==='activity-planning'?'pin planning-pin':'pin');el.type='button';el.title=p.name;el.setAttribute('aria-label',p.name);
   const im=node('img');im.src=p.icon;im.alt='';el.append(im);
   // Local labels remain readable if the external style or its glyphs failed.
-  if(simplified&&type()!=='country'&&(p.kind==='hub'||p.kind==='city')){
+  if(type()!=='country'&&(p.kind==='hub'||p.kind==='city')){
    const label=node('span','scoped-fallback-label',p.name);
    label.setAttribute('aria-hidden','true');el.append(label);
   }
@@ -302,19 +302,16 @@ function boundaryMask(geometry){
 }
 function nationalMode(){
  const on=type()==='country';
- if(simplified&&ready)statusBox.hidden=on;
- for(const name of ['national-backdrop','national-land','national-seams','national-border']){
-  if(map.getLayer(name))map.setLayoutProperty(name,'visibility',on?'visible':'none');
- }
- for(const name of ['afghan-outside','afghan-border','province-outline','region-outline']){
-  if(map.getLayer(name))map.setLayoutProperty(name,'visibility',on?'none':'visible');
- }
+ // The local atlas has a common land footprint and border in every scope.
+ // Only the selected-province shading changes; no external basemap seams.
+ map.setLayoutProperty('national-seams','visibility',on?'visible':'none');
+ map.setLayoutProperty('province-outline','visibility',on?'none':'visible');
  syncMainRoads();
  layoutNationalLabels();
 }
 function layoutNationalLabels(){
  if(!ready||!nationalLabels.length)return;
- const on=type()==='country';
+ const codes=allowed(),on=type()==='country';
  const container=map.getContainer();
  const rejects=[...markers.entries()].map(([id,m])=>{
   const p=map.project(m.getLngLat()), selectedPin=id===selected;
@@ -329,8 +326,8 @@ function layoutNationalLabels(){
   return hit;
  };
  const nationwide=on&&small.matches?nationalRing.map(p=>map.project(p)):null;
- for(const {el,coords,ring} of nationalLabels){
-  el.hidden=!on;if(!on)continue;
+ for(const {el,coords,ring,code} of nationalLabels){
+  el.hidden=Boolean(codes&&!codes.includes(code));if(el.hidden)continue;
   const polygon=ring.map(p=>map.project(p));
   const xs=polygon.map(p=>p.x), ys=polygon.map(p=>p.y);
   const w=el.offsetWidth/2+3,h=el.offsetHeight/2+2;
@@ -400,7 +397,7 @@ activitySelect.addEventListener('change',()=>{
 });
 Q('clear-explorer-filters').addEventListener('click',()=>{popupId=null;query.value='';category.value='';activitySelect.value='';syncExperienceChoices();showCards();query.focus({preventScroll:true});});
 Q('prev').onclick=()=>step(-1);Q('next').onclick=()=>step(1);
-Q('zoom-in').onclick=()=>fallbackActive?fallbackZoomBy(1.35):ready&&map.zoomIn();Q('zoom-out').onclick=()=>fallbackActive?fallbackZoomBy(1/1.35):ready&&map.zoomOut();Q('reset').onclick=()=>{activitySelect.value='';activityNote.textContent='Pins show experiences with mapped locations.';reference.checked=initialReference;roadsEnabled=true;roadsControl.checked=true;changeHub(initialScope);if(fallbackActive)loadFallbackLayer('roads',true);};
+Q('zoom-in').onclick=()=>fallbackActive?fallbackZoomBy(1.35):ready&&map.zoomIn();Q('zoom-out').onclick=()=>fallbackActive?fallbackZoomBy(1/1.35):ready&&map.zoomOut();Q('reset').onclick=()=>{activitySelect.value='';activityNote.textContent='Pins show experiences with mapped locations.';reference.checked=initialReference;roadsEnabled=true;roadsControl.checked=true;Q('show-tracks').checked=false;Q('show-tracks').dispatchEvent(new Event('change'));changeHub(initialScope);if(fallbackActive)loadFallbackLayer('roads',true);};
 cards.addEventListener('scroll',()=>{
  if(!small.matches||performance.now()<skipUntil)return;
  clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{
@@ -413,6 +410,9 @@ cards.addEventListener('scroll',()=>{
 },{passive:true});
 // The site-owned road network stays available when external tiles are slow or
 // blocked. It belongs below the country and province masks, not above them.
+function roadFilter(){
+ return type()==='country'&&map?.getZoom()<6.5?['in',['get','class'],['literal',['trunk','trunk_link','primary','primary_link']]]:['!=',['get','class'],'__none__'];
+}
 function syncMainRoads(){
  if(fallbackActive){roadsControl.disabled=false;roadsControl.checked=roadsEnabled;loadFallbackLayer('roads',roadsEnabled);return;}
  const scoped=ready;
@@ -421,23 +421,23 @@ function syncMainRoads(){
  roadsControl.checked=on;
  const visibility=()=>roadsEnabled?'visible':'none';
  if(!ready)return;
- if(map.getLayer(roadsId)){map.setLayoutProperty(roadsId,'visibility',visibility());map.moveLayer(roadsId,type()==='country'&&map.getLayer('national-seams')?'national-seams':'afghan-outside');return;}
+ if(map.getLayer(roadsId)){map.setLayoutProperty(roadsId,'visibility',visibility());map.setFilter(roadsId,roadFilter());map.moveLayer(roadsId,'afghan-outside');return;}
  if(!on||roadsLoad)return;
  roadsLoad=fetch('/data/maps/afghanToursRoadNetwork.geojson')
   .then(r=>{if(!r.ok)throw Error('roads unavailable');return r.json();})
   .then(data=>{
    if(fallbackActive||!map||!ready)return;
    if(!map.getSource(roadsId))map.addSource(roadsId,{type:'geojson',data});
-   if(!map.getLayer(roadsId))map.addLayer({id:roadsId,type:'line',source:roadsId,
+   if(!map.getLayer(roadsId))map.addLayer({id:roadsId,type:'line',source:roadsId,filter:roadFilter(),
     layout:{visibility:visibility(),'line-cap':'round','line-join':'round'},
-    paint:{'line-color':['match',['get','class'],'trunk','#a87033','primary','#9b7947','#68705c'],
+    paint:{'line-color':['match',['get','class'],['trunk','trunk_link'],'#a87033',['primary','primary_link'],'#9b7947','#68705c'],
      'line-width':['interpolate',['linear'],['zoom'],4,.52,7,1,10,1.85,12,2.35],
-     'line-opacity':simplified?.78:.54}},type()==='country'&&map.getLayer('national-seams')?'national-seams':'afghan-outside');
+     'line-opacity':.72}},'afghan-outside');
   })
   .catch(()=>{
    if(fallbackActive||!roadsEnabled)return;
    roadsControl.checked=false;
-   if(simplified){statusBox.hidden=false;statusBox.textContent='Simplified base map. Main roads are unavailable; you can still browse the places.';}
+   statusBox.hidden=false;statusBox.textContent='Main roads are unavailable; you can still browse the places.';
   })
   .finally(()=>{roadsLoad=null;});
 }
@@ -455,7 +455,7 @@ for(const def of layers)Q(def.check).addEventListener('change',async e=>{
   const layer=await res.json();
   if(fallbackActive||!map||!ready)return;
   if(!map.getSource(def.id))map.addSource(def.id,{type:'geojson',data:layer});
-  if(!map.getLayer(def.id))map.addLayer({id:def.id,type:'line',source:def.id,layout:{visibility:Q(def.check).checked?'visible':'none'},paint:def.paint});
+  if(!map.getLayer(def.id))map.addLayer({id:def.id,type:'line',source:def.id,layout:{visibility:Q(def.check).checked?'visible':'none'},paint:def.paint},'afghan-outside');
  }catch(_){if(fallbackActive)return;Q(def.check).checked=false;Q('track-note').hidden=true;statusBox.hidden=false;statusBox.textContent='This map layer is unavailable. You can still browse the places.';}
 });
 function controls(enabled){['zoom-in','zoom-out','reset'].forEach(id=>Q(id).disabled=!enabled);}
@@ -593,10 +593,10 @@ function fallbackZoomBy(delta){
 function appFallback(){
  if(fallbackActive)return;
  fallbackActive=true;ready=false;
- clearTimeout(terrainTimer);clearTimeout(timer);
+ clearTimeout(timer);
  try{map?.remove();}catch(_){}
  map=null;markers.clear();nationalLabels=[];
- Q('map').classList.add('is-svg-fallback');
+ Q('map').classList.add('is-svg-fallback');Q('map').dataset.mapRenderer='svg';
  statusBox.hidden=false;statusBox.textContent='Simplified interactive map. Local roads, reference tracks and places are available.';
  roadsControl.disabled=false;roadsControl.checked=roadsEnabled;Q('show-tracks').disabled=false;
  controls(true);renderFallback();loadFallbackLayer('roads',roadsEnabled);loadFallbackLayer('tracks',Q('show-tracks').checked);
@@ -611,67 +611,58 @@ controls(false);setCategories();
 const initialSubject=params.get('activity');
 if(mode==='experiences'&&initialSubject&&activityCatalog[initialSubject]){category.value=activityCatalog[initialSubject].category;syncExperienceChoices();activitySelect.value=initialSubject;}
 showCards();
-try{
- map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:D.hubs.BMYC.place.coords,zoom:6.5,minZoom:3.2,maxZoom:12.5,maxBounds:countryViewport,pitch:0,maxPitch:0,bearing:0,dragRotate:false,touchPitch:false,scrollZoom:false,attributionControl:false,keyboard:false,renderWorldCopies:false,cooperativeGestures:true});
- map.touchZoomRotate.disableRotation();
- // A tile-service outage must not hide the site-owned boundaries, pins, or photo cards.
- map.on('webglcontextlost',appFallback);map.on('resize',()=>positionMapCard());
- terrainTimer=setTimeout(()=>{
-  if(ready||fallbackActive)return;
-  simplified=true;
-  try{map.setStyle({version:8,sources:{},layers:[{id:'local-terrain',type:'background',paint:{'background-color':'#efe9dc'}}]},{diff:false});}catch(_){appFallback();}
- },4800);
- timer=setTimeout(()=>{if(!ready)appFallback()},12000);
- fetch('./shapes/afghantours-provinces.geojson').then(r=>{if(!r.ok)throw new Error('province shapes');return r.json();}).then(p=>{
-  provinceShapes=p;if(fallbackActive){renderFallback();return;}if(ready){try{addBoundaries();frame();}catch(_){appFallback();}}
- }).catch(()=>{statusBox.hidden=false;statusBox.textContent='Province outlines are unavailable. Photos and location pins still work.';});
- function addBoundaries(){
-  if(!provinceShapes||map.getSource('provinces'))return;
+// Load our existing local geographic files first. The atlas no longer waits
+// for remote styles, tiles, fonts or glyphs before trying WebGL.
+function initAtlas(){
+ if(!globalThis.maplibregl){appFallback();return;}
+ timer=setTimeout(()=>{if(!ready)appFallback()},10000);
+ fallbackShapesRequested=true;
+ fetch('./shapes/afghantours-provinces.geojson').then(r=>{if(!r.ok)throw Error('province shapes');return r.json();}).then(p=>{
+  provinceShapes=p;
+  if(fallbackActive){renderFallback();return;}
   const {outline,seams}=alignedGeometry();nationalRing=outline.coordinates[0];
   const feature=geometry=>({type:'Feature',properties:{},geometry});
-  map.getSource('afghan-mask').setData(feature(boundaryMask(outline)));
-  map.getSource('afghan-outline').setData(feature(outline));
-  map.addSource('provinces',{type:'geojson',data:provinceShapes,tolerance:0});
-  map.addLayer({id:'outside-scope',type:'fill',source:'provinces',filter:['==',['get','province_code'],'__none__'],paint:{'fill-color':'#9faaa5','fill-opacity':.72}});
-  map.addLayer({id:'province-outline',type:'line',source:'provinces',paint:{'line-color':'#748578','line-width':1,'line-opacity':.58}});
-  map.addLayer({id:'province-click-area',type:'fill',source:'provinces',paint:{'fill-color':'#1c3b2e','fill-opacity':0}});
-  // Selected regions are the union of their province fills. An independently
-  // simplified regional outline can offset the province seams, so draw only
-  // the actual province boundaries and the canonical national border.
-  map.addSource('national-footprint',{type:'geojson',data:feature(outline),tolerance:0});
-  map.addSource('national-province-seams',{type:'geojson',data:feature(seams),tolerance:0});
-  map.addLayer({id:'national-land',type:'fill',source:'national-footprint',paint:{'fill-color':'#f2e9d8','fill-opacity':1}});
-  map.addLayer({id:'national-seams',type:'line',source:'national-province-seams',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#687c6c','line-width':['interpolate',['linear'],['zoom'],3.2,.8,8,1.55],'line-opacity':1}});
-  map.addLayer({id:'national-border',type:'line',source:'national-footprint',layout:{'line-join':'round'},paint:{'line-color':'#a0ad97','line-width':1.45,'line-opacity':1}});
-  const labels=node('div','national-labels');labels.setAttribute('aria-hidden','true');map.getCanvas().after(labels);
-  nationalLabels=provinceShapes.features.slice().sort((a,b)=>{
-   const size=f=>Math.abs(f.geometry.coordinates[0].reduce((sum,p,i,ring)=>i?sum+ring[i-1][0]*p[1]-p[0]*ring[i-1][1]:sum,0));
-   return size(b)-size(a);
-  }).flatMap(f=>{
-   const p=D.provinces[f.properties.province_code];
-   if(!p?.coords?.every(Number.isFinite))return [];
-   const el=node('span','national-label',p.name);el.hidden=true;labels.append(el);return [{el,coords:p.coords,ring:f.geometry.coordinates[0]}];
+  const style={version:8,sources:{
+   provinces:{type:'geojson',data:provinceShapes,tolerance:0},
+   'national-footprint':{type:'geojson',data:feature(outline),tolerance:0},
+   'national-province-seams':{type:'geojson',data:feature(seams),tolerance:0},
+   'afghan-mask':{type:'geojson',data:feature(boundaryMask(outline)),tolerance:0}},layers:[
+    {id:'national-backdrop',type:'background',paint:{'background-color':'#182923'}},
+    {id:'national-land',type:'fill',source:'national-footprint',paint:{'fill-color':'#f2e9d8','fill-opacity':1}},
+    {id:'outside-scope',type:'fill',source:'provinces',filter:['==',['get','province_code'],'__none__'],paint:{'fill-color':'#9faaa5','fill-opacity':.92}},
+    {id:'afghan-outside',type:'fill',source:'afghan-mask',paint:{'fill-color':'#182923','fill-opacity':1}},
+    {id:'national-seams',type:'line',source:'national-province-seams',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#687c6c','line-width':['interpolate',['linear'],['zoom'],3.2,.8,8,1.55],'line-opacity':1}},
+    {id:'province-outline',type:'line',source:'provinces',paint:{'line-color':'#748578','line-width':1,'line-opacity':.58}},
+    {id:'national-border',type:'line',source:'national-footprint',layout:{'line-join':'round'},paint:{'line-color':'#a0ad97','line-width':1.45,'line-opacity':1}},
+    {id:'province-click-area',type:'fill',source:'provinces',paint:{'fill-color':'#1c3b2e','fill-opacity':0}}
+   ]};
+  map=new maplibregl.Map({container:'map',style,center:D.hubs.BMYC.place.coords,zoom:6.5,minZoom:3.2,maxZoom:12.5,maxBounds:countryViewport,pitch:0,maxPitch:0,bearing:0,dragRotate:false,touchPitch:false,scrollZoom:false,attributionControl:false,keyboard:false,renderWorldCopies:false,cooperativeGestures:true});
+  map.touchZoomRotate.disableRotation();
+  map.on('webglcontextlost',appFallback);
+  map.on('error',()=>{if(!ready)appFallback();});
+  map.on('resize',()=>positionMapCard());
+  map.once('load',()=>{
+   if(fallbackActive)return;
+   try{
+    clearTimeout(timer);
+    const labels=node('div','national-labels');labels.setAttribute('aria-hidden','true');map.getCanvas().after(labels);
+    nationalLabels=provinceShapes.features.slice().sort((a,b)=>{
+     const size=f=>Math.abs(f.geometry.coordinates[0].reduce((sum,p,i,ring)=>i?sum+ring[i-1][0]*p[1]-p[0]*ring[i-1][1]:sum,0));
+     return size(b)-size(a);
+    }).flatMap(f=>{
+     const code=f.properties.province_code,p=D.provinces[code];
+     if(!p?.coords?.every(Number.isFinite))return [];
+     const el=node('span','national-label',p.name);el.hidden=true;labels.append(el);return [{el,code,coords:p.coords,ring:f.geometry.coordinates[0]}];
+    });
+    map.on('move',()=>{layoutNationalLabels();positionMapCard();});
+    map.on('zoomend',()=>{if(ready&&map.getLayer(roadsId))map.setFilter(roadsId,roadFilter());});
+    map.on('click','province-click-area',e=>{if(['country','region'].includes(type())&&e.features?.[0]&&(!allowed()||allowed().includes(e.features[0].properties.province_code)))changeHub('province-'+e.features[0].properties.province_code);});
+    map.on('mousemove','province-click-area',()=>{map.getCanvas().style.cursor=['country','region'].includes(type())?'pointer':'';});
+    map.on('mouseleave','province-click-area',()=>{map.getCanvas().style.cursor='';});
+    ready=true;Q('map').dataset.mapRenderer='maplibre';statusBox.hidden=true;controls(true);refreshMarkers();paint();frame();
+    if(params.get('place')){const target=filtered.find(p=>p.id===params.get('place'));selectPlace(params.get('place'),true,false);if(target&&target.kind!=='area')map.jumpTo({center:target.coords,zoom:Math.min(12.5,Math.max(6,Number(params.get('zoom'))||12))});}
+   }catch(_){appFallback();}
   });
-  map.on('move',()=>{layoutNationalLabels();positionMapCard();});
-  map.on('click','province-click-area' ,e=>{if(['country','region'].includes(type())&&e.features?.[0]&&(!allowed()||allowed().includes(e.features[0].properties.province_code)))changeHub('province-'+e.features[0].properties.province_code);});
-  map.on('mousemove','province-click-area',()=>{map.getCanvas().style.cursor=['country','region'].includes(type())?'pointer':'';});
-  map.on('mouseleave','province-click-area',()=>{map.getCanvas().style.cursor='';});
- }
- map.once('load',()=>{
-  if(fallbackActive)return;
-  try{
-  clearTimeout(timer);clearTimeout(terrainTimer);
-  map.addSource('afghan-mask',{type:'geojson',data:{type:'Feature',properties:{},geometry:boundaryMask(countryBoundary())},tolerance:0});
-  map.addLayer({id:'afghan-outside',type:'fill',source:'afghan-mask',paint:{'fill-color':'#182923','fill-opacity':1}});
-  map.addSource('afghan-outline',{type:'geojson',data:{type:'Feature',properties:{},geometry:countryBoundary()},tolerance:0});
-  map.addLayer({id:'afghan-border',type:'line',source:'afghan-outline',paint:{'line-color':'#879789','line-width':1.15}});
-  // The opaque backdrop sits above *all* basemap layers, so basemap labels,
-  // roads, and mismatched border geometry cannot leak through at any zoom.
-  map.addLayer({id:'national-backdrop',type:'background',layout:{visibility:type()==='country'?'visible':'none'},paint:{'background-color':'#182923','background-opacity':1}});
-  ready=true;statusBox.hidden=!simplified;if(simplified)statusBox.textContent='Simplified base map. Main roads and AfghanTours places are shown where available.';controls(true);addBoundaries();refreshMarkers();paint();frame();if(params.get('place')){const target=filtered.find(p=>p.id===params.get('place'));selectPlace(params.get('place'),true,false);if(target&&target.kind!=='area')map.jumpTo({center:target.coords,zoom:Math.min(15,Math.max(6,Number(params.get('zoom'))||12))});}
-  }catch(e){appFallback();}
- });
-}catch(e){appFallback();}
-
-
-
+ }).catch(()=>{fallbackShapesRequested=false;appFallback();});
+}
+initAtlas();

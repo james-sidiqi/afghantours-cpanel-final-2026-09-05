@@ -11,16 +11,18 @@ interface Props { tourDays:Day[]; height?:string }
 const {tourDays,height="520px"}=Astro.props;
 const ids=new Set(tourDays.flatMap(d=>[...d.ids,d.from,d.to]).filter(Boolean));
 const photo=(...paths:(string|undefined)[])=>paths.find(p=>p?.startsWith("/assets/images/")&&isUsablePhoto(p))||"";
-const borderImages:Record<string,string>={TRKB:"torkham",SPBB:"spin-boldak-wesh",HRTB:"hairatan",ISQB:"islam-qala",SHKB:"sher-khan-bandar"};
+const borderSlugs:Record<string,string>={TRKB:"torkham",SPBB:"spin-boldak-wesh",ISQB:"islam-qala",TGRB:"torghundi",AQNB:"aqina",HRTB:"hairatan",SKBB:"sher-khan-bandar",ISKB:"ishkashim-crossing"};
+const borderPhotos=new Set(["TRKB","SPBB","ISQB","SKBB"]);
+const airportHubs:Record<string,string>={KBLA:"kabul-city",MAZA:"mazar-e-sharif",HERA:"herat-city",KDRA:"kandahar-city"};
 const points=[
  ...attractions.filter(a=>ids.has(a.code)).map(a=>({id:a.code,name:a.name,coords:[a.longitude,a.latitude],province:a.province_code,kind:"attraction",image:photo(getAttractionImage(a),a.card_image,a.hero_image),summary:a.desc_short,href:"/attractions/"+a.slug+"/"})),
- ...Object.values(airports).filter(a=>ids.has(a.id)).map(a=>({id:a.id,name:a.name,coords:a.coordinates,province:a.province_code,kind:"airport",image:photo(a.thumbnail,a.image),summary:a.summary,href:""})),
- ...locations.filter(l=>ids.has(l.code)&&l.is_active&&["destination","border_crossing"].includes(l.type)&&!Object.hasOwn(airports,l.code)).map(l=>{
-   const hub=l.is_hub?getHubBySlug(l.slug):undefined,border=borderImages[l.code];
+ ...Object.values(airports).filter(a=>ids.has(a.id)).map(a=>({id:a.id,name:a.name,coords:a.coordinates,province:a.province_code,kind:"airport",image:photo(a.thumbnail,a.image),summary:a.summary,href:airportHubs[a.id]?"/hubs/"+airportHubs[a.id]+"/":""})),
+ ...locations.filter(l=>ids.has(l.code)&&(l.type==="destination"&&l.is_active||l.type==="border_crossing"&&Object.hasOwn(borderSlugs,l.code))&&!Object.hasOwn(airports,l.code)).map(l=>{
+   const hub=l.is_hub?getHubBySlug(l.slug):undefined,border=borderSlugs[l.code];
    return {id:l.code,name:l.name,coords:[l.longitude,l.latitude],province:l.parent_code,kind:l.type==="border_crossing"?"border":l.is_hub?"hub":"city",
-    image:photo(hub?.image,l.image_path,border?"/assets/images/border-crossings/"+border+".webp":undefined),
+    image:photo(hub?.image,l.image_path,border&&borderPhotos.has(l.code)?"/assets/images/border-crossings/"+border+".webp":undefined),
     summary:l.type==="border_crossing"?"Reference location. Access and operating hours must be confirmed.":"",
-    href:hub?.slug?"/hubs/"+hub.slug+"/":""};
+    href:border?"/border-crossings/"+border+"/":hub?.slug?"/hubs/"+hub.slug+"/":""};
  })
 ].filter(p=>p.coords.every(x=>typeof x==="number"&&Number.isFinite(x))).map(p=>{
  const icon="/maplibre-explorer/pins/"+(p.kind==="hub"?"city-hub-gold":p.id)+".svg";
@@ -29,7 +31,7 @@ const points=[
 const payload=JSON.stringify({days:tourDays,points}).replace(/</g,"\\u003c");
 ---
 <link rel="stylesheet" href="/maplibre-explorer/maplibre-gl.css">
-<link rel="stylesheet" href="/maplibre-tour/itinerary.css?v=route-fallback-dec30">
+<link rel="stylesheet" href="/maplibre-tour/itinerary.css?v=local-atlas-dec30">
 <section class="tour-maplibre" data-maplibre-itinerary aria-label="Interactive tour itinerary map" style={"--td-map-height:"+height}>
   <script is:inline type="application/json" data-itinerary-map-data set:html={payload}></script>
   <nav class="td-map-days" aria-label="Itinerary map days">
@@ -48,4 +50,4 @@ const payload=JSON.stringify({days:tourDays,points}).replace(/</g,"\\u003c");
   <noscript><p>Enable JavaScript for the map. The full itinerary remains available below.</p></noscript>
 </section>
 <script is:inline defer src="/maplibre-explorer/maplibre-gl.js"></script>
-<script is:inline defer src="/maplibre-tour/itinerary.js?v=route-fallback-dec30"></script>
+<script is:inline defer src="/maplibre-tour/itinerary.js?v=local-atlas-dec30"></script>

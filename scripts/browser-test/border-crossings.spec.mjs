@@ -36,3 +36,18 @@ test('all eight reference pins have crossing guide destinations', async({page})=
   expect(browserCatalog.every(p=>p.referenceOnly)).toBe(true);
   expect(browserCatalog.map(p=>p.url).sort()).toEqual(crossingSlugs.map(slug=>`/border-crossings/${slug}/`).sort());
 });
+
+test('border index shows an original branded map and interactive map link', async ({page})=>{
+  await page.goto('/border-crossings/');
+  const figure = page.locator('.bc-map-figure');
+  await expect(figure).toBeVisible();
+  await expect(figure.locator('img')).toHaveAttribute('alt', /AfghanTours reference map.*Torkham.*Ishkashim/);
+  await expect(figure.locator('img')).toHaveJSProperty('naturalWidth', 2000);
+  await expect(figure.locator('img')).toHaveJSProperty('naturalHeight', 1280);
+  await expect(figure.locator('figcaption')).toContainText('geoBoundaries');
+  await expect(figure.locator('figcaption')).toContainText('CC BY 4.0');
+  await expect(figure.getByRole('link', { name: /open full-size image/i })).toHaveAttribute('target','_blank');
+  await expect(figure.getByRole('link', { name: /explore interactive map/i })).toHaveAttribute('href','/maplibre-explorer/index.html?scope=country&mode=experiences');
+  await expect(page.locator('.bc-index-card')).toHaveCount(8);
+  expect(await page.locator('body').evaluate(body=>body.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width + 1);
+});
