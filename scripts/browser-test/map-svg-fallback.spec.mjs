@@ -44,3 +44,36 @@ test('pending culinary location does not leak source filenames or retain incompa
  await expect(page.locator('#activity-select option[value="mansoor-kabob"]')).toHaveCount(0);
  await expect(page.locator('[data-fallback-id]').first()).toBeVisible();
 });
+
+test('activity selection exposes planning hubs and activity detail links', async ({page})=>{
+ await page.route('**/maplibre-gl.js',route=>route.abort());
+ await page.goto('/maplibre-explorer/index.html?scope=country&mode=experiences');
+ await expect(page.locator('.card[data-id^="PLAN-HUB-"]')).toHaveCount(8);
+ await expect(page.locator('.card[data-id="PLAN-HUB-KBLC"] a[href$="/activities/cycling/"]')).toHaveCount(1);
+ await page.locator('#activity-select').selectOption('cycling');
+ await expect(page.locator('.card')).toHaveCount(1);
+ await expect(page.locator('.card')).toContainText('Planning base, not a fixed activity site');
+ await expect(page.locator('.card a[href$="/activities/cycling/"]')).toHaveCount(1);
+ await page.locator('#activity-select').selectOption('birding');
+ await expect(page.locator('.pending-experience-link')).toHaveAttribute('href',/\/activities\/birding\//);
+ await expect(page.locator('.card')).toHaveCount(0);
+});
+
+test('activity page opens a scoped map for cycling', async ({page})=>{
+ await page.route('**/maplibre-gl.js',route=>route.abort());
+ await page.goto('/activities/cycling/');
+ const frame=page.frameLocator('#activity-map iframe');
+ await expect(frame.locator('#activity-select')).toHaveValue('cycling');
+ await expect(frame.locator('.card')).toHaveCount(1);
+ await expect(frame.locator('.card')).toContainText('Kabul City');
+});
+
+test('tour itinerary fallback uses current verified stop cards without WebGL',async({page})=>{
+ await page.route('**/maplibre-gl.js',route=>route.abort());
+ await page.goto('/tours/bamyan-skiing-tour/');
+ await expect(page.locator('.td-fallback-svg')).toBeVisible();
+ await expect(page.locator('[data-map-day="1"]')).toBeEnabled();
+ await page.locator('[data-map-day="1"]').click();
+ await expect(page.locator('.td-map-summary')).toContainText('Day 1');
+ await expect(page.locator('.td-fallback-svg')).toBeVisible();
+});

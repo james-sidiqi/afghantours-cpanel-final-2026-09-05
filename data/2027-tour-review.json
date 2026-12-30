@@ -18,7 +18,7 @@
         {
           "day": 2,
           "title": "Paghman, Qargha and sunset",
-          "client_plan": "Explore Paghman and Qargha, with lunch at Spoghmai when available. If the route, daylight and pace permit, choose an additional stop at Sakhi Shrine or TV Hill for sunset.",
+          "client_plan": "Explore Paghman and Qargha, with lunch at Spoghmai when available. If the route, daylight and pace permit, choose an additional stop at Sakhi Shrine or TV Hill for sunset. Coordinate fitting and collection of your custom outfit before departure.",
           "overnight_hub": "Kabul"
         },
         {
@@ -31,7 +31,12 @@
       "review_id": "weekend-in-kabul-spring",
       "hero": "kabul-spring-qargha.webp",
       "optional": false,
-      "code": "WKND"
+      "code": "WKND",
+      "gallery": [
+        "kabul-spring-qargha.webp",
+        "kabul-spring-city.webp",
+        "kabul-spring-village.webp"
+      ]
     },
     {
       "title": "Weekend in Kabul",
@@ -50,7 +55,7 @@
         {
           "day": 2,
           "title": "Countryside and village life",
-          "client_plan": "Topdara Stupa, Istalif village and Chashma-e-Dogh if route and time permit.",
+          "client_plan": "Topdara Stupa, Istalif village and Chashma-e-Dogh if route and time permit. Coordinate fitting and collection of your custom outfit before departure.",
           "overnight_hub": "Kabul"
         },
         {
@@ -63,7 +68,11 @@
       "review_id": "weekend-in-kabul-summer",
       "hero": "kabul-summer-city-greenery.webp",
       "optional": false,
-      "code": "WKND"
+      "code": "WKND",
+      "gallery": [
+        "kabul-summer-city-greenery.webp",
+        "kabul-weekend-hillside.webp"
+      ]
     },
     {
       "title": "Weekend in Kabul",
@@ -82,7 +91,7 @@
         {
           "day": 2,
           "title": "Old Kabul and Chainaki",
-          "client_plan": "Kah Froshi, Chainaki lunch, Do Shamshira and old bazaar.",
+          "client_plan": "Kah Froshi, Chainaki lunch, Do Shamshira and old bazaar. Coordinate fitting and collection of your custom outfit before departure.",
           "overnight_hub": "Kabul"
         },
         {
@@ -95,7 +104,12 @@
       "review_id": "weekend-in-kabul-autumn",
       "hero": "kabul-fall-city-aerial.webp",
       "optional": false,
-      "code": "WKND"
+      "code": "WKND",
+      "gallery": [
+        "kabul-fall-city-aerial.webp",
+        "kabul-fall-city-sunset.webp",
+        "kabul-market.webp"
+      ]
     },
     {
       "title": "Weekend in Kabul",
@@ -114,7 +128,7 @@
         {
           "day": 2,
           "title": "South Kabul heritage",
-          "client_plan": "National Museum and Darul Aman Palace.",
+          "client_plan": "National Museum and Darul Aman Palace. Coordinate fitting and collection of your custom outfit before departure.",
           "overnight_hub": "Kabul"
         },
         {
@@ -127,7 +141,12 @@
       "review_id": "weekend-in-kabul-winter",
       "hero": "kabul-winter-snow-road.webp",
       "optional": false,
-      "code": "WKND"
+      "code": "WKND",
+      "gallery": [
+        "kabul-winter-snow-road.webp",
+        "kabul-winter-snow-trees.webp",
+        "kabul-winter-suv.webp"
+      ]
     },
     {
       "title": "Winter Circuit",
@@ -213,7 +232,10 @@
       "review_id": "winter-circuit",
       "hero": "winter-circuit-kandahar-sunset.webp",
       "optional": false,
-      "code": "WNTC"
+      "code": "WNTC",
+      "gallery": [
+        "winter-circuit-kandahar-sunset.webp"
+      ]
     },
     {
       "title": "Spring Circuit",
@@ -299,7 +321,12 @@
       "review_id": "afghanistan-discovery-tour-spring",
       "hero": "spring-circuit-bamyan-landscape.webp",
       "optional": false,
-      "code": "ADTS"
+      "code": "ADTS",
+      "gallery": [
+        "spring-circuit-bamyan-landscape.webp",
+        "spring-circuit-herat.webp",
+        "spring-circuit-bamyan-panorama.webp"
+      ]
     },
     {
       "title": "Summer Circuit",
@@ -385,7 +412,12 @@
       "review_id": "summer-circuit",
       "hero": "summer-circuit-band-e-amir.webp",
       "optional": false,
-      "code": "SUMC"
+      "code": "SUMC",
+      "gallery": [
+        "summer-circuit-band-e-amir.webp",
+        "summer-circuit-panjshir.webp",
+        "band-e-amir-lake-cliffs.webp"
+      ]
     },
     {
       "title": "Autumn Circuit",
@@ -471,7 +503,10 @@
       "review_id": "afghanistan-discovery-tour-fall",
       "hero": "fall-circuit-balkh-sunset.webp",
       "optional": false,
-      "code": "ADTF"
+      "code": "ADTF",
+      "gallery": [
+        "fall-circuit-balkh-sunset.webp"
+      ]
     },
     {
       "title": "Bamyan Ski Tour",
@@ -521,7 +556,10 @@
       "review_id": "bamyan-skiing-tour",
       "hero": "bamyan-ski-tour.webp",
       "optional": false,
-      "code": "BSKI"
+      "code": "BSKI",
+      "gallery": [
+        "bamyan-ski-tour.webp"
+      ]
     },
     {
       "title": "Buzkashi Tour",
@@ -569,7 +607,7 @@
         },
         {
           "day": 7,
-          "title": "Event reserve or Samangan",
+          "title": "Ancient Balkh or event reserve",
           "client_plan": "Complete the ancient Balkh visits with Rumi’s father’s madrasa and Rabia Balkhi’s grave, or keep this day as reserve if the match is rescheduled.",
           "overnight_hub": "Mazar-e-Sharif"
         },
@@ -593,9 +631,12 @@
         }
       ],
       "review_id": "buzkashi-expedition",
-      "hero": null,
+      "hero": "/assets/images/featured-tours/buzkashi-expedition/gallery/gallery-01.webp",
       "optional": false,
-      "code": "BUZE"
+      "code": "BUZE",
+      "gallery": [
+        "/assets/images/featured-tours/buzkashi-expedition/gallery/gallery-01.webp"
+      ]
     },
     {
       "title": "Central Afghanistan Discovery",
@@ -651,7 +692,11 @@
       "review_id": "central-afghanistan-discovery",
       "hero": "central-afghanistan-hill-fort.webp",
       "optional": true,
-      "code": "CAD"
+      "code": "CAD",
+      "gallery": [
+        "central-afghanistan-hill-fort.webp",
+        "band-e-amir-lake-cliffs.webp"
+      ]
     }
   ],
   "breakfast_included": true,
@@ -671,9 +716,23 @@
     "fall-circuit-balkh-sunset.webp": "5c298023ed800b0772363f1ce89136f35b2ec2ce4f2101972ad188711cce71c5",
     "bamyan-ski-tour.webp": "88a4e54ecd6ed2e3fb13712f17e6258afee0b3dacca3e8df6f919a9507a71555",
     "central-afghanistan-hill-fort.webp": "29282939184ccf94eefb1e9851a26713f82fbc5f74845716c2285025ae59c865",
-    "media-journalist-support.webp": "217fe2b58b9c12f1184a85225e896bbc6ccee31fe00f3ab854a9c34ea0e92144"
+    "media-journalist-support.webp": "217fe2b58b9c12f1184a85225e896bbc6ccee31fe00f3ab854a9c34ea0e92144",
+    "kabul-spring-city.webp": "65654e5ac0495b789db64aa32cb7ed5a2885c766bc2cca6b6a481bbc6b3c697f",
+    "kabul-spring-village.webp": "2c9929536662c135799138f131bef5733370a57f2386b97a225dba446a8ab14b",
+    "kabul-weekend-hillside.webp": "8207de750639da8f48be4566bde336b68b2558fe5068c9e2beed4577e88c344e",
+    "kabul-fall-city-sunset.webp": "00c2740afc94878f37c0136eca6eb62069a1ac5e79978b75e552e715e2f10a47",
+    "kabul-market.webp": "98f84d7ae5a7bec6c4fc3d2d0bddb432193936c1fbcb47c0399fc2087020c9d9",
+    "kabul-winter-snow-trees.webp": "ed88a2ef89e5c9bac4c0cfbcd0ba81e0e00cdad79ee0e4ef1601f00212d49b05",
+    "kabul-winter-suv.webp": "407260ff3e7e6768dc7daf8d7901c841c42dbc686da43ea657dc532ca1305425",
+    "spring-circuit-herat.webp": "6c6a5cfb3cc8155f5b2146c736805a22b539129dd113380294c5e6477b426215",
+    "spring-circuit-bamyan-panorama.webp": "44c12a0705f78b0f51f5900062253f5ae3a1a368ed62aba424e84f7138b58f5e",
+    "summer-circuit-panjshir.webp": "3f8f50a52066d4315012aaf663842450b2f7b99efa8d1c70ed805ebf38eff9e7",
+    "band-e-amir-lake-cliffs.webp": "75247ed061b07c87f83717f39c7fd81be6431625259d48c58bac4eee39b974ca"
   },
   "excluded_sha256": [
     "4ba656e95d423ac6b421aec167dd70ce7dfb56cf32d404433c8d2a18b2f38fc2"
-  ]
+  ],
+  "canonical_review_photo_hashes": {
+    "/assets/images/featured-tours/buzkashi-expedition/gallery/gallery-01.webp": "231729446ead6d712fcf33ca1b50045b8b4357ec34b4cb06e10cc2ba870a1928"
+  }
 }

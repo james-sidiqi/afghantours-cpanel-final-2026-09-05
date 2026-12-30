@@ -83,3 +83,10 @@ h1,h2,h3{font-family:'Source Serif 4',serif}
 @media(min-width:721px){.picker-row label.cat{grid-column:1/-1}.filter-toggle{background:var(--pine);color:white;border:0;border-radius:7px;font-weight:700;min-height:32px;padding:5px 9px}}
 .pending-experience-link{display:block;font-size:.82rem;font-weight:700;color:#244b3b;margin:.3rem 0 .55rem}
 
+
+/* Planning hubs must be visibly different from mapped experience venues. */
+.planning-pin img{border:2px solid #d6a548;border-radius:50%;box-sizing:border-box;background:#f2e9d8}
+.planning-activity-links{display:flex;flex-wrap:wrap;gap:4px;padding:0 7px 6px}
+.planning-activity-links a{font-size:.72rem;text-decoration:none;color:#244b3b;border:1px solid #dbcdb0;border-radius:5px;padding:2px 5px;background:#fbf6ed}
+.planning-activity-links a:hover,.planning-activity-links a:focus-visible{color:#fff;background:#244b3b}
+

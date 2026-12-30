@@ -4,6 +4,7 @@ import PhotoCredits from '../../components/PhotoCredits.astro';
 import { altFor } from '../../data/photoCredits';
 import { SHOW_PHOTO_CREDITS } from '../../config/photo-credits.mjs';
 import GuestFilms from '../../components/GuestFilms.astro';
+import MapLibreExplorer from '../../components/maps/MapLibreExplorer.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 import { getActivities, getHubsForActivity, accessTypeLabel, getToursForActivity } from '../../lib/experiences';
@@ -114,6 +115,14 @@ const journeyHref = buildActivityInquiryHref({
     </div>
   </section>
 
+  <section class="act-location-map" id="activity-map">
+    <div class="act-detail-wrap">
+      <h2>Where to plan {title.toLowerCase()}</h2>
+      <p>Explore the reviewed locations and travel bases for this activity. Planning hubs are not exact activity sites; our team confirms the route, conditions and access during trip planning.</p>
+      <MapLibreExplorer mode="experiences" initialActivity={slug} title={title+' planning locations'} />
+    </div>
+  </section>
+
   {featuredTours.length > 0 && (
     <section class="act-related-tours">
       <div class="act-detail-wrap">
@@ -166,6 +175,7 @@ const journeyHref = buildActivityInquiryHref({
 
 <style>
   .act-detail-hero, .act-detail-body, .act-gallery, .act-siblings, .act-related-tours { background: #fbf6ed; color: #101820; padding: clamp(2.5rem, 5vw, 4.5rem) 0; }
+  .act-location-map { background:#f2ebdf; padding:clamp(2.5rem,5vw,4rem) 0; }
   .act-detail-wrap { width: min(1120px, calc(100% - 2rem)); margin: 0 auto; }
   .section-kicker { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; opacity: 0.7; margin: 0 0 0.75rem; }
   .section-kicker a { color: inherit; }

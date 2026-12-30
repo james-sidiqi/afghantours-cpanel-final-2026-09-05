@@ -33,26 +33,53 @@ const initialScope=activeHub;
 const returnPath=params.get('from');
 if(returnPath?.startsWith('/')&&new URL(returnPath,location.origin).origin===location.origin){const back=document.createElement('a');back.href=returnPath;back.textContent='← Return to page';back.className='map-return';Q('activity-nav').before(back);}
 const eMapped=slug=>experienceData.points.some(p=>p.subject===slug);
+// Planning hubs are not exact venues. Reuse the approved activity-to-hub
+// relationships and the existing hub coordinates, never infer venue coordinates.
+const activityHubs=window.afghanToursPlanningActivities||{};
+const activityPlanningPoints=Object.entries(activityHubs).flatMap(([slug,entry])=>{
+ const activity=activityCatalog[slug];
+ if(!activity||activity.category!=='Activities')return [];
+ return [...new Set(entry.hubs||[])].flatMap(hubId=>{
+  const hub=D.hubs[hubId]?.place;
+  if(!hub||!hub.coords?.every(Number.isFinite))return [];
+  return [{...hub,id:'PLAN-'+slug+'-'+hubId,subject:slug,location:hubId,kind:'activity-planning',category:'Activities',
+   name:activity.name+' from '+hub.name,description:'Planning base, not a fixed activity site. Exact route, access and conditions are confirmed during trip planning.',
+   url:activity.url,linkLabel:'View activity',icon:'/assets/map-icons/activity-'+slug+'.webp',planningHub:hub.name}];
+ });
+});
+const ePlanning=slug=>activityPlanningPoints.some(p=>p.subject===slug);
+const allPlanningHubs=Object.entries(D.hubs).flatMap(([id,{place:hub}])=>{
+ const choices=activityPlanningPoints.filter(p=>p.location===id);if(!choices.length)return [];
+ const names=choices.map(p=>activityCatalog[p.subject].name);
+ return [{...hub,id:'PLAN-HUB-'+id,location:id,kind:'activity-planning',category:'Activities',
+  name:hub.name+' — activity planning',description:names.join(', ')+'. Planning base only; exact activity sites are confirmed during trip planning.',
+  url:hub.url,linkLabel:'View travel base',planningHub:hub.name,activityLinks:choices.map(p=>({name:activityCatalog[p.subject].name,url:p.url}))}];
+});
+
 if(mode==='experiences'){Q('activity-nav').hidden=false;syncExperienceChoices();}
 function syncExperienceChoices(){
  if(mode!=='experiences')return;
  const previous=activitySelect.value;
- activitySelect.replaceChildren(new Option('Mapped experiences',''));
- for(const [id,a] of Object.entries(activityCatalog))if(!category.value||a.category===category.value)activitySelect.add(new Option(a.name+(eMapped(id)?'':' — location pending'),id));
+ activitySelect.replaceChildren(new Option('All experiences & activities',''));
+ for(const [id,a] of Object.entries(activityCatalog))if(!category.value||a.category===category.value)activitySelect.add(new Option(a.name+(eMapped(id)?'':ePlanning(id)?' — planning hubs':' — location pending'),id));
  if([...activitySelect.options].some(o=>o.value===previous))activitySelect.value=previous;
 }
 function locationNote(){return 'The exact location has not been verified. Our team can confirm details during trip planning.';}
 function refreshExperienceNote(){
  if(mode!=='experiences')return;
  const a=activityCatalog[activitySelect.value];
- activityNote.textContent=a?(eMapped(activitySelect.value)?'Pins show reviewed locations; confirm access during trip planning.':locationNote()):'Pins show reviewed locations. Other experiences remain available for trip planning.';
+ activityNote.textContent=a?(ePlanning(activitySelect.value)?'Gold-ring markers show planning bases, not exact activity sites. Confirm routes and access during planning.':eMapped(activitySelect.value)?'Pins show reviewed locations; confirm access during trip planning.':locationNote()):'Explore verified places and activity planning hubs. Gold-ring markers are planning bases, not exact sites.';
 }
 const isReference=p=>['airport','border'].includes(p.kind);
 byHub.value=activeHub;
 const regions=Object.values(D.regions), provinces=Object.values(D.provinces).sort((a,b)=>a.name.localeCompare(b.name)), hubs=Object.values(D.hubs).map(h=>h.place);
 const current=(search=false)=>{
  const ids=allowed(), showRef=search||reference.checked||params.has('place');
- if(mode==='experiences')return experienceData.points.filter(p=>(!activitySelect.value||p.subject===activitySelect.value)&&(!ids||ids.includes(p.province)));
+ if(mode==='experiences'){
+  const subject=activitySelect.value;
+  const available=subject?[...experienceData.points.filter(p=>p.subject===subject),...activityPlanningPoints.filter(p=>p.subject===subject)]:[...experienceData.points,...allPlanningHubs];
+  return available.filter(p=>(!ids||ids.includes(p.province))&&(type()!=='hub'||p.kind!=='activity-planning'||p.location===activeHub));
+ }
  if(type()==='country')return showRef?[...regions,...provinces,...hubs,...D.points.filter(p=>search||params.has('place')||isReference(p))]:[...regions,...hubs];
  if(type()==='hub')return [D.hubs[activeHub].place,...D.hubs[activeHub].places.filter(p=>p.id!==activeHub&&(showRef||!isReference(p)))];
  const pts=[...hubs,...D.points].filter(p=>ids.includes(p.province)&&(showRef||!isReference(p)));
@@ -78,9 +105,10 @@ function showCards(){
   const row=node('article','card');row.dataset.id=p.id;
   const select=node('button','card-select');select.type='button';select.addEventListener('click',()=>p.kind==='area'?changeHub(p.id):p.kind==='hub'?changeHub(p.id):selectPlace(p.id,true,'focus'));
   const img=p.image?node('img'):node('span','no-photo','Photo needed');if(p.image){img.src=p.image;img.alt=p.imageAlt||'';img.loading=i<2?'eager':'lazy';img.decoding='async';img.addEventListener('error',()=>{img.replaceWith(node('span','no-photo','Photo needed'));});}
-  const copy=node('span','card-copy');copy.append(node('strong','',p.name),node('small','',p.category),node('em','',p.description));
-  if(p.kind==='activity-planning'&&p.image)copy.append(node('small','photo-caption','Photo: '+p.name.split(' from ').at(-1)+' planning hub'));
+  const copy=node('span','card-copy');copy.append(node('strong','',p.name),node('small','',p.kind==='activity-planning'?'Activity planning hub':p.category),node('em','',p.description));
+  if(p.kind==='activity-planning'&&p.image)copy.append(node('small','photo-caption','Photo: '+(p.planningHub||p.name)+' planning hub'));
   select.append(img,copy);row.append(select);
+  if(p.activityLinks?.length){const list=node('div','planning-activity-links');for(const a of p.activityLinks){const link=node('a','',a.name);link.href=pageOrigin+a.url;link.target='_blank';link.rel='noopener';list.append(link);}row.append(list);}
   if(p.kind==='area'||p.kind==='hub'){
   const drill=node('button','place-link outline-link','Explore on map →');drill.type='button';drill.addEventListener('click',()=>changeHub(p.id));row.append(drill);
   if(p.url){const detail=node('a','place-link area-guide','Read guide ↗');detail.href=pageOrigin+p.url;detail.target='_blank';detail.rel='noopener';row.append(detail);}
@@ -94,7 +122,7 @@ function showCards(){
  });
  Q('empty').hidden=filtered.length>0;
  if(mode==='experiences'){
-  const a=activityCatalog[activitySelect.value], pending=a&&!eMapped(activitySelect.value);
+  const a=activityCatalog[activitySelect.value], pending=a&&!eMapped(activitySelect.value)&&!ePlanning(activitySelect.value);
   const empty=Q('empty');empty.querySelector('strong').textContent=pending?'Location confirmation needed':'No places match';
   empty.querySelector('p').textContent=pending?locationNote():category.value==='Culinary Experiences'?'Exact culinary venue locations are awaiting verification. Explore the culinary catalog or choose another category.':'Try another search or clear the filters. Only reviewed locations receive pins.';
   empty.querySelector('.pending-experience-link')?.remove();
@@ -147,7 +175,7 @@ function refreshMarkers(){
  if(!ready)return;
  for(const p of filtered){
   if(p.kind==='area'||!p.icon)continue;
-  const el=node('button','pin');el.type='button';el.title=p.name;el.setAttribute('aria-label',p.name);
+  const el=node('button',p.kind==='activity-planning'?'pin planning-pin':'pin');el.type='button';el.title=p.name;el.setAttribute('aria-label',p.name);
   const im=node('img');im.src=p.icon;im.alt='';el.append(im);
   // Local labels remain readable if the external style or its glyphs failed.
   if(simplified&&type()!=='country'&&(p.kind==='hub'||p.kind==='city')){
@@ -427,7 +455,8 @@ function renderFallback(){
   const [x,y]=project(p.coords);if(x<0||x>W||y<0||y>H)continue;
   const g=fallbackSvg('g',{transform:'translate('+x+' '+y+')','data-fallback-id':p.id,'aria-pressed':String(p.id===selected)});
   g.append(fallbackSvg('title',{},p.name));
-  g.append(fallbackSvg('circle',{r:p.id===selected?12:9,fill:p.id===selected?'#d6a548':'#244b3b',stroke:'#fff','stroke-width':2}));
+  g.append(fallbackSvg('circle',{r:p.id===selected?14:11,fill:p.kind==='activity-planning'?'#f2e9d8':p.id===selected?'#d6a548':'#244b3b',stroke:p.kind==='activity-planning'?'#d6a548':'#fff','stroke-width':p.kind==='activity-planning'?3:2}));
+  if(p.icon)g.append(fallbackSvg('image',{href:p.icon,x:-10,y:-10,width:20,height:20,'pointer-events':'none'}));
   fallbackClickable(g,p.name,()=>{if(p.kind==='hub')changeHub(p.id);else selectPlace(p.id,true,'focus');});
   svg.append(g);
  }
@@ -461,7 +490,10 @@ function appFallback(){
  }
 }
 
-controls(false);setCategories();showCards();
+controls(false);setCategories();
+const initialSubject=params.get('activity');
+if(mode==='experiences'&&initialSubject&&activityCatalog[initialSubject]){category.value=activityCatalog[initialSubject].category;syncExperienceChoices();activitySelect.value=initialSubject;}
+showCards();
 try{
  const outside=[[-179.99,-84.9],[179.99,-84.9],[179.99,84.9],[-179.99,84.9],[-179.99,-84.9]];
  let outline=D.boundary.coordinates[0].slice();
@@ -526,5 +558,6 @@ try{
   }catch(e){appFallback();}
  });
 }catch(e){appFallback();}
+
 
 

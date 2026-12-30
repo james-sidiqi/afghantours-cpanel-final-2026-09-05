@@ -14,7 +14,7 @@ function activate(root){
  const summary=root.querySelector(".td-map-summary"), list=root.querySelector(".td-map-places"),status=root.querySelector(".td-map-status");
  const placeById=new Map(points.map(p=>[p.id,p])),provinceNames=new Map();
  const buttons=[...root.querySelectorAll("[data-map-day]")],reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
- let active=0,picked="",map=null,loaded=false,markers=[],boundaries=empty,roadTracks=empty,visible=[];
+ let active=0,picked="",map=null,loaded=false,fallback=false,initTimer,markers=[],boundaries=empty,roadTracks=empty,visible=[];
  let contextAsked=false,contextLoaded=false,contextLabels=[],contextMarkers=[],scopeCodes=new Set();
  const attribution=root.querySelector(".td-map-footer").appendChild(el("a","Road data © OpenStreetMap contributors"));
  attribution.href="https://www.openstreetmap.org/copyright";attribution.hidden=true;
@@ -52,8 +52,15 @@ function activate(root){
  function routeFeatures(ds){
   const seen=new Set(),features=[];
   for(const d of ds){
+   if(d.mode==="flight_expected"&&d.from&&d.to&&d.from!==d.to){
+    const a=placeById.get(d.from),b=placeById.get(d.to),k="air-"+[d.from,d.to].sort().join("-");
+    if(a?.kind==="airport"&&b?.kind==="airport"&&!seen.has(k)){
+     seen.add(k);features.push({type:"Feature",properties:{id:k,name:a.name+" to "+b.name,kind:"flight"},geometry:{type:"LineString",coordinates:[a.coords,b.coords]}});
+    }
+    continue;
+   }
    if(!road(d))continue;
-   const recorded=roadTracks.features.filter(f=>{const [,a,b]=String(f.properties?.id||"").split("-");return (a===d.from&&b===d.to)||(a===d.to&&b===d.from)});
+   const recorded=(d.schematicOnly?[]:roadTracks.features).filter(f=>{const [,a,b]=String(f.properties?.id||"").split("-");return (a===d.from&&b===d.to)||(a===d.to&&b===d.from)});
    for(const f of recorded){
     if(seen.has(f.properties.id))continue;
     seen.add(f.properties.id);
@@ -71,6 +78,7 @@ function activate(root){
   picked=id;
   list.querySelectorAll(".td-map-entry").forEach(c=>{c.classList.toggle("is-picked",c.dataset.place===id);c.querySelector("button").setAttribute("aria-pressed",String(c.dataset.place===id))});
   markers.forEach(([pid,m])=>{m.getElement().classList.toggle("td-map-pin--active",pid===id);m.getElement().setAttribute("aria-pressed",String(pid===id))});
+  if(fallback)canvas.querySelectorAll("[data-td-fallback-pin]").forEach(n=>n.setAttribute("aria-pressed",String(n.getAttribute("data-td-fallback-pin")===id)));
   const point=placeById.get(id);
   if(!point)return;
   if(focus==="pin"){
@@ -87,7 +95,7 @@ function activate(root){
    const viewEnd=viewStart+(horizontal?scroller.clientWidth:scroller.clientHeight)-6;
    // Move only the card tray, and only as far as needed to expose the selection.
    const delta=start<viewStart?start-viewStart:end>viewEnd?(end-start>viewEnd-viewStart?start-viewStart:end-viewEnd):0;
-   if(delta)scroller.scrollBy({[horizontal?"left":"top"]:delta,behavior:reduce?"instant":"smooth"});
+   if(delta&&scroller.scrollBy)scroller.scrollBy({[horizontal?"left":"top"]:delta,behavior:reduce?"instant":"smooth"});
   }else if(loaded)map.easeTo({center:point.coords,duration:reduce?0:350});
  }
  function showCards(ds,routes){
@@ -97,7 +105,7 @@ function activate(root){
   if(d?.overnight)summary.append(el("p","Overnight: "+d.overnight));
   if(routes.some(f=>f.properties.kind==="reference"))summary.append(el("p","Gold dashes: recorded reference road track. Subject to confirmation."));
   if(routes.some(f=>f.properties.kind==="schematic"))summary.append(el("p","Grey dots: schematic connection only, not a mapped driving route."));
-  if(d?.mode==="flight_expected")summary.append(el("p","Flight expected. No confirmed flight path or schedule shown."));
+  if(ds.some(x=>x.mode==="flight_expected"))summary.append(el("p","Blue dashes: flight connection expected, not a confirmed flight path or schedule."));
   if(d&&d.from&&d.to&&d.from!==d.to&&!routes.length&&d.mode!=="flight_expected")summary.append(el("p","Transfer route not yet mapped."));
   if(ds.some(x=>x.ids.some(id=>!placeById.has(id))))summary.append(el("p","Some itinerary stops do not have verified map coordinates."));
   list.replaceChildren();
@@ -137,21 +145,59 @@ function activate(root){
   else map.fitBounds([[60.5,29.2],[74.9,38.6]],{padding:24,maxZoom:6,duration:0});
   syncContext();
  }
+ function drawFallback(ds,routes){
+  const S=(tag,attrs={},label='')=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(label)n.textContent=label;return n;};
+  const W=Math.max(canvas.clientWidth||900,240),H=Math.max(canvas.clientHeight||520,240);
+  const svg=S('svg',{viewBox:`0 0 ${W} ${H}`,role:'group','aria-label':'Interactive schematic itinerary map showing planning hubs and mapped sites; not navigation directions',class:'td-fallback-svg'});
+  const area=visible.length?visible.map(p=>p.coords):[[60.5,29.2],[74.9,38.6]];
+  const minX=Math.min(...area.map(p=>p[0])),maxX=Math.max(...area.map(p=>p[0])),minY=Math.min(...area.map(p=>p[1])),maxY=Math.max(...area.map(p=>p[1]));
+  const cx=(minX+maxX)/2,cy=(minY+maxY)/2,cos=Math.cos(cy*Math.PI/180),k=Math.min((W-60)/Math.max((maxX-minX)*cos,.20),(H-70)/Math.max(maxY-minY,.20));
+  const xy=p=>[W/2+(p[0]-cx)*cos*k,H/2-(p[1]-cy)*k];
+  for(const f of boundaries.features||[]){const g=f.geometry,polys=g?.type==='Polygon'?[g.coordinates]:g?.type==='MultiPolygon'?g.coordinates:[];const d=polys.flatMap(poly=>poly.map(ring=>ring.map((p,i)=>`${i?'L':'M'} ${xy(p).join(' ')}`).join(' ')+' Z')).join(' ');if(d)svg.append(S('path',{d,fill:'#eee4ce',stroke:'#3e5d4c','stroke-width':.8,'fill-rule':'evenodd'}));}
+  for(const route of routes){
+   const pts=route.geometry.coordinates;if(!pts?.length)continue;
+   const line=pts.map((p,i)=>`${i?'L':'M'} ${xy(p).join(' ')}`).join(' '),isAir=route.properties.kind==='flight';
+   svg.append(S('path',{d:line,stroke:isAir?'#317bba':'#735020','stroke-width':3,'stroke-dasharray':isAir?'10 6':'2 6',fill:'none','stroke-linecap':'round'}));
+  }
+  const occupied=visible.map(p=>{const [x,y]=xy(p.coords);return [x-11,y-11,x+11,y+11];});
+  for(const p of visible){
+   const [x,y]=xy(p.coords);const g=S('g',{tabindex:0,role:'button','aria-label':p.name,'aria-pressed':String(picked===p.id),'data-td-fallback-pin':p.id,class:'td-fallback-pin'});
+   g.append(S('circle',{cx:x,cy:y,r:7,fill:p.kind==='airport'?'#317bba':'#a67210',stroke:'#fffaf4','stroke-width':2}));g.append(S('title',{},p.name));
+   const focus=()=>choosePlace(p.id,'pin');g.addEventListener('click',focus);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();focus();}});svg.append(g);
+   if(['hub','city','airport'].includes(p.kind)){
+    const w=p.name.length*6.2,rect=[x+11,y-10,x+11+w,y+8];
+    if(rect[2]<W-5&&rect[1]>4&&rect[3]<H-4&&!occupied.some(r=>rect[0]<r[2]&&rect[2]>r[0]&&rect[1]<r[3]&&rect[3]>r[1])){
+     occupied.push(rect);svg.append(S('text',{x:x+11,y:y+4,fill:'#183128',stroke:'#fffaf4','stroke-width':3,'paint-order':'stroke','font-size':11,'font-weight':700,'pointer-events':'none'},p.name));
+    }
+   }
+  }
+  canvas.replaceChildren(svg);
+ }
+ function enableFallback(){
+  if(fallback)return;fallback=true;loaded=false;clearTimeout(initTimer);
+  try{map?.remove();}catch(_){}map=null;markers=[];
+  root.dataset.itineraryMapLoaded='fallback';canvas.classList.add('td-map-fallback');
+  say('Simplified interactive map: dotted road connections and blue dashed flight connections are schematic, not navigation directions.');
+  chooseDay(active);
+  if(!boundaries.features.length)getJson('/data/maps/afghantours-provinces.geojson').then(data=>{boundaries=data;chooseDay(active);}).catch(()=>{});
+  if('ResizeObserver' in globalThis)new ResizeObserver(()=>{const ds=active?days.filter(d=>d.day===active):days;drawFallback(ds,routeFeatures(ds.map(d=>({...d,schematicOnly:true}))));}).observe(canvas);
+ }
  function chooseDay(n){
   if(n!==0&&!days.some(d=>d.day===n))return;
   active=n;picked="";
   buttons.forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.mapDay)===n)));
   const ds=active?days.filter(d=>d.day===active):days;
   visible=[...new Set(ds.flatMap(d=>d.ids))].map(id=>placeById.get(id)).filter(Boolean);
-  const routes=routeFeatures(ds);showCards(ds,routes);draw(ds,routes);
+  const routes=routeFeatures(fallback?ds.map(d=>({...d,schematicOnly:true})):ds);showCards(ds,routes);if(fallback)drawFallback(ds,routes);else draw(ds,routes);
  }
  buttons.forEach(b=>b.addEventListener("click",()=>chooseDay(Number(b.dataset.mapDay))));
  root.querySelector("[data-itinerary-reset]").addEventListener("click",()=>chooseDay(0));
  window.addEventListener("afghantours:map-day",e=>{chooseDay(Number(e.detail?.day));root.scrollIntoView({block:"start",behavior:reduce?"auto":"smooth"})});
  chooseDay(0);
- if(!globalThis.maplibregl){say("The interactive map is unavailable. You can still browse itinerary photo cards.");return;}
+ if(!globalThis.maplibregl){enableFallback();return;}
+ initTimer=setTimeout(()=>{if(!loaded)enableFallback()},12000);
  Promise.all([getJson("/data/maps/afghantours-provinces.geojson"),getJson("/data/maps/afghanToursAdditionalTracks.geojson").catch(()=>empty)]).then(([data,tracks])=>{
-  boundaries=data;roadTracks=tracks;
+  boundaries=data;roadTracks=tracks;if(fallback){chooseDay(active);return;}
   for(const f of boundaries.features)for(const key of ["province_code","province_name","province_slug"]){const v=f.properties[key];if(v)provinceNames.set(String(v).toLowerCase(),f.properties.province_code);}
   map=new maplibregl.Map({container:canvas,style:{version:8,sources:{provinces:{type:"geojson",data:boundaries},"td-routes":{type:"geojson",data:empty},"td-context-roads":{type:"geojson",data:empty}},layers:[
    {id:"background",type:"background",paint:{"background-color":"#172b22"}},
@@ -160,15 +206,16 @@ function activate(root){
    {id:"td-context-scope",type:"fill",source:"provinces",minzoom:contextZoom,filter:["==",["get","province_code"],"__none__"],paint:{"fill-color":"#8d9484","fill-opacity":1}},
    {id:"td-borders",type:"line",source:"provinces",paint:{"line-color":"#3e5d4c","line-width":.8}},
    {id:"td-schematic",type:"line",source:"td-routes",filter:["==",["get","kind"],"schematic"],paint:{"line-color":"#4a5153","line-opacity":.9,"line-width":3,"line-dasharray":[.45,1.4]}},
-   {id:"td-reference",type:"line",source:"td-routes",filter:["==",["get","kind"],"reference"],paint:{"line-color":"#a67210","line-opacity":.98,"line-width":4,"line-dasharray":[1.2,1.15]}}
+   {id:"td-reference",type:"line",source:"td-routes",filter:["==",["get","kind"],"reference"],paint:{"line-color":"#a67210","line-opacity":.98,"line-width":4,"line-dasharray":[1.2,1.15]}},
+   {id:"td-flight",type:"line",source:"td-routes",filter:["==",["get","kind"],"flight"],paint:{"line-color":"#317bba","line-opacity":.95,"line-width":3,"line-dasharray":[3,2]}}
   ]},center:[67.7,34.5],zoom:5,maxZoom:12,minZoom:3,dragRotate:false,scrollZoom:false,pitchWithRotate:false,renderWorldCopies:false,attributionControl:false});
   map.touchZoomRotate.disableRotation();
   map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");
   map.on("moveend",syncContext);
-  map.once("load",()=>{loaded=true;root.dataset.itineraryMapLoaded="true";say("");chooseDay(active);});
-  map.on("error",()=>{if(!loaded)say("Map could not be drawn. The itinerary photo cards remain available.")});
-  if("ResizeObserver"in globalThis)new ResizeObserver(()=>map.resize()).observe(canvas);
- }).catch(()=>say("Map could not be drawn. The itinerary photo cards remain available."));
+  map.once("load",()=>{if(fallback)return;try{clearTimeout(initTimer);loaded=true;root.dataset.itineraryMapLoaded="true";say("");chooseDay(active);}catch(_){enableFallback();}});
+  map.on("error",()=>{if(!loaded)enableFallback()});map.on("webglcontextlost",enableFallback);
+  if("ResizeObserver"in globalThis)new ResizeObserver(()=>map?.resize()).observe(canvas);
+ }).catch(enableFallback);
 }
 document.querySelectorAll("[data-maplibre-itinerary]").forEach(activate);
 })();
