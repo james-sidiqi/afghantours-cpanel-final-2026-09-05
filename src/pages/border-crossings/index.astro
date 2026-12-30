@@ -4,12 +4,12 @@ import { borderCrossings } from '../../lib/borderCrossings';
 import borderStyles from '../../styles/border-crossings.css?raw';
 import referenceMapStyles from '../../styles/border-crossings-map.css?raw';
 ---
-<BaseLayout title="Afghanistan Land Border Crossings | AfghanTours" description="Explore eight reviewed map references for Afghanistan’s land borders and plan an overland arrival with AfghanTours. Access must be confirmed before travel.">
+<BaseLayout title="Afghanistan Land Border Crossings | AfghanTours" description="Explore Afghanistan’s land border crossing guides and reviewed map references. Access must be confirmed before planning an overland arrival with AfghanTours.">
   <style is:inline set:html={borderStyles + referenceMapStyles}></style>
   <article class="bc-page bc-index">
     <header class="bc-hero"><div class="bc-wrap">
       <nav class="bc-breadcrumb" aria-label="Breadcrumb"><a href="/visa-entry/">Visa &amp; Entry</a><span aria-hidden="true">/</span><span aria-current="page">Land border crossings</span></nav>
-      <div class="bc-hero-copy"><p class="bc-kicker">Entry planning · Afghanistan</p><h1>Land Border Crossings</h1><p class="bc-lead">Explore eight catalogued land-border reference locations. Use these guides to understand the geography and discuss an onward journey with our local team.</p></div>
+      <div class="bc-hero-copy"><p class="bc-kicker">Entry planning · Afghanistan</p><h1>Land Border Crossings</h1><p class="bc-lead">Explore {borderCrossings.length} land-border crossing guides, including {borderCrossings.filter(crossing => crossing.mapAvailable).length} reviewed map references. Use these guides to understand the geography and discuss an onward journey with our local team.</p></div>
       <div class="bc-actions"><a class="bc-action bc-action-gold" href="/contact/">Discuss an overland arrival →</a><a class="bc-action bc-action-outline" href="/maplibre-explorer/index.html?scope=country&amp;mode=experiences">Explore the map</a></div>
     </div></header>
     <section class="bc-band bc-paper" aria-labelledby="bc-crossings"><div class="bc-wrap">
@@ -22,7 +22,7 @@ import referenceMapStyles from '../../styles/border-crossings-map.css?raw';
             <img src="/assets/images/border-crossings/afghantours-border-reference-map.webp" width="2000" height="1280" alt="AfghanTours reference map of Afghanistan with numbered markers for Torkham, Spin Boldak–Wesh, Islam Qala, Torghundi, Aqina, Hairatan, Sher Khan Bandar and Ishkashim Crossing. The guide cards below provide the corresponding details." decoding="async" fetchpriority="high" />
           </a>
           <figcaption class="bc-map-caption">
-            <span>Original AfghanTours reference illustration. Crossing access requires confirmation.<br /><small>Boundary data: <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">geoBoundaries</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>), styled and generalized. Locations: AfghanTours reviewed catalog.</small></span>
+            <span>Original AfghanTours reference illustration of the eight reviewed map points. Ghulam Khan’s exact map pin is pending verification. Crossing access requires confirmation.<br /><small>Boundary data: <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">geoBoundaries</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>), styled and generalized. Locations: AfghanTours reviewed catalog.</small></span>
             <div class="bc-map-actions">
               <a class="bc-text-link" href="/assets/images/border-crossings/afghantours-border-reference-map.webp" target="_blank" rel="noopener">Open full-size image ↗</a>
               <a class="bc-action bc-action-dark" href="/maplibre-explorer/index.html?scope=country&amp;mode=experiences">Explore interactive map →</a>
@@ -30,11 +30,11 @@ import referenceMapStyles from '../../styles/border-crossings-map.css?raw';
           </figcaption>
         </figure>
       </section>
-      <p class="bc-kicker">Eight geographic references</p><h2 id="bc-crossings">Choose a crossing</h2>
+      <p class="bc-kicker">{borderCrossings.length} crossing guides</p><h2 id="bc-crossings">Choose a crossing</h2>
       <div class="bc-index-cards">{borderCrossings.map(crossing => (
         <a href={crossing.url} class="bc-index-card">
-          {crossing.image && crossing.photo ? <img src={crossing.image} alt="" width={crossing.photo.width} height={crossing.photo.height} loading="lazy" decoding="async" /> : <div class="bc-card-reference"><svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M32 58S10 35 10 22a22 22 0 1 1 44 0c0 13-22 36-22 36Z"/><circle cx="32" cy="22" r="8"/></svg><span>Map reference · Photo pending</span></div>}
-          <div class="bc-index-card-body"><p class="bc-kicker">{crossing.province} · {crossing.country}</p><h3>{crossing.name}</h3><p>Across the border: {crossing.counterpart}</p><strong>View crossing guide <span aria-hidden="true">→</span></strong></div>
+          {crossing.image && crossing.photo ? <img src={crossing.image} alt="" width={crossing.photo.width} height={crossing.photo.height} loading="lazy" decoding="async" /> : <div class="bc-card-reference"><svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M32 58S10 35 10 22a22 22 0 1 1 44 0c0 13-22 36-22 36Z"/><circle cx="32" cy="22" r="8"/></svg><span>Geographic reference · Photo pending</span></div>}
+          <div class="bc-index-card-body"><p class="bc-kicker">{crossing.province} · {crossing.country}</p><h3>{crossing.name}</h3><p>Across the border: {crossing.counterpart}</p>{!crossing.mapAvailable && <p>Exact map pin pending verification.</p>}<strong>View crossing guide <span aria-hidden="true">→</span></strong></div>
         </a>
       ))}</div>
     </div></section>

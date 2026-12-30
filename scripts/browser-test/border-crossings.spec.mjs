@@ -1,11 +1,12 @@
 import { test, expect } from '@playwright/test';
 
-const crossingSlugs = ['torkham','spin-boldak-wesh','islam-qala','torghundi','aqina','hairatan','sher-khan-bandar','ishkashim-crossing'];
+const pinnedSlugs = ['torkham','spin-boldak-wesh','islam-qala','torghundi','aqina','hairatan','sher-khan-bandar','ishkashim-crossing'];
+const crossingSlugs = [...pinnedSlugs,'ghulam-khan'];
 
-test('all eight catalogued border guides are reachable and reference-only', async ({page})=>{
+test('all nine catalogued border guides are reachable and reference-only', async ({page})=>{
   await page.goto('/border-crossings/');
   const cards=page.locator('.bc-index-card');
-  await expect(cards).toHaveCount(8);
+  await expect(cards).toHaveCount(9);
   for(const slug of crossingSlugs){
     await expect(page.locator(`a.bc-index-card[href="/border-crossings/${slug}/"]`)).toHaveCount(1);
     const response=await page.goto(`/border-crossings/${slug}/`);
@@ -18,7 +19,10 @@ test('all eight catalogued border guides are reachable and reference-only', asyn
     await expect(page.locator('.bc-cta a[href^="/contact/?"]')).toHaveCount(1);
     const map=page.locator('.bc-hero-copy a[href^="/maplibre-explorer/"]');
     const code=await page.locator('article[data-border-crossing]').getAttribute('data-border-crossing');
-    expect(new URL(await map.getAttribute('href'),'https://example.test').searchParams.get('place')).toBe(code);
+    if(slug==='ghulam-khan'){
+      expect(new URL(await map.getAttribute('href'),'https://example.test').searchParams.get('scope')).toBe('province-KHT');
+      await expect(page.locator('.bc-coordinates')).toContainText('Pending location verification');
+    }else expect(new URL(await map.getAttribute('href'),'https://example.test').searchParams.get('place')).toBe(code);
     for(const viewport of [{width:390,height:844},{width:820,height:1024},{width:1440,height:900}]){
       await page.setViewportSize(viewport);
       expect(await page.locator('body').evaluate(body=>body.scrollWidth)).toBeLessThanOrEqual(viewport.width+1);
@@ -34,7 +38,7 @@ test('all eight reference pins have crossing guide destinations', async({page})=
   const browserCatalog=await page.evaluate(()=>window.afghanToursCatalog.points.filter(p=>p.kind==='border').map(p=>({url:p.url,referenceOnly:p.referenceOnly})));
   expect(browserCatalog).toHaveLength(8);
   expect(browserCatalog.every(p=>p.referenceOnly)).toBe(true);
-  expect(browserCatalog.map(p=>p.url).sort()).toEqual(crossingSlugs.map(slug=>`/border-crossings/${slug}/`).sort());
+  expect(browserCatalog.map(p=>p.url).sort()).toEqual(pinnedSlugs.map(slug=>`/border-crossings/${slug}/`).sort());
 });
 
 test('border index shows an original branded map and interactive map link', async ({page})=>{
@@ -48,6 +52,6 @@ test('border index shows an original branded map and interactive map link', asyn
   await expect(figure.locator('figcaption')).toContainText('CC BY 4.0');
   await expect(figure.getByRole('link', { name: /open full-size image/i })).toHaveAttribute('target','_blank');
   await expect(figure.getByRole('link', { name: /explore interactive map/i })).toHaveAttribute('href','/maplibre-explorer/index.html?scope=country&mode=experiences');
-  await expect(page.locator('.bc-index-card')).toHaveCount(8);
+  await expect(page.locator('.bc-index-card')).toHaveCount(9);
   expect(await page.locator('body').evaluate(body=>body.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width + 1);
 });

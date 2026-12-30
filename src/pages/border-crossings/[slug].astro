@@ -19,7 +19,7 @@ const checklist = [
   { title: 'Road & overnight plan', text: 'Confirm road conditions, realistic travel time, daylight movement and accommodation before committing to the itinerary.' },
 ];
 ---
-<BaseLayout title={`${label} | AfghanTours`} description={`Geographic reference and travel-planning information for ${crossing.name}, on Afghanistan’s border with ${crossing.country}.`} image={crossing.image || undefined} ogImageAlt={crossing.photo?.alt} ogImageWidth={crossing.photo?.width} ogImageHeight={crossing.photo?.height}>
+<BaseLayout title={`${label} | AfghanTours`} description={`Geographic reference and travel-planning information for ${crossing.name}, on Afghanistan’s border with ${crossing.country}.`} image={crossing.image || undefined} ogImageAlt={crossing.image ? crossing.photo?.alt : undefined} ogImageWidth={crossing.image ? crossing.photo?.width : undefined} ogImageHeight={crossing.image ? crossing.photo?.height : undefined}>
   <style is:inline set:html={borderStyles}></style>
   <article class="bc-page" data-border-crossing={crossing.code}>
     <header class="bc-hero">
@@ -30,7 +30,7 @@ const checklist = [
             <p class="bc-kicker">{crossing.direction} · {crossing.country}</p>
             <h1>{label}</h1>
             <p class="bc-lead">{crossing.context}</p>
-            <div class="bc-actions"><a class="bc-action bc-action-gold" href={inquiry}>Discuss your arrival <span aria-hidden="true">→</span></a><span class="bc-action bc-action-outline"><InternalMapLink id={crossing.code} /></span></div>
+            <div class="bc-actions"><a class="bc-action bc-action-gold" href={inquiry}>Discuss your arrival <span aria-hidden="true">→</span></a><span class="bc-action bc-action-outline">{crossing.mapAvailable ? <InternalMapLink id={crossing.code} /> : <a href={`/maplibre-explorer/index.html?scope=province-${crossing.provinceCode}`} target="_blank" rel="noopener">View {crossing.province} province ↗</a>}</span></div>
           </div>
           {crossing.image && crossing.photo ? (
             <figure class="bc-hero-photo">
@@ -43,7 +43,7 @@ const checklist = [
               <p class="bc-kicker">Geographic reference</p>
               <strong>{crossing.province} · {crossing.country}</strong>
               <p>Photo pending confirmation.</p>
-              <span class="bc-action bc-action-outline"><InternalMapLink id={crossing.code} /></span>
+              <span class="bc-action bc-action-outline">{crossing.mapAvailable ? <InternalMapLink id={crossing.code} /> : <a href={`/maplibre-explorer/index.html?scope=province-${crossing.provinceCode}`} target="_blank" rel="noopener">View {crossing.province} province ↗</a>}</span>
             </div>
           )}
         </div>
@@ -67,9 +67,9 @@ const checklist = [
         <aside class="bc-notice" aria-label="Access status">
           <p class="bc-kicker">Access status</p>
           <h3>Confirmation required</h3>
-          <p>This is a map reference, not confirmation that the crossing is open, that foreign travelers are permitted to use it, or that a visa will be accepted.</p>
-          <dl class="bc-coordinates"><dt>Catalog reference coordinates</dt><dd>{crossing.latitude.toFixed(6)}, {crossing.longitude.toFixed(6)}</dd></dl>
-          <span class="bc-action bc-action-dark"><InternalMapLink id={crossing.code} /></span>
+          <p>This is a geographic reference, not confirmation that the crossing is open, that foreign travelers are permitted to use it, or that a visa will be accepted.</p>
+          {crossing.mapAvailable && crossing.latitude !== null && crossing.longitude !== null ? <dl class="bc-coordinates"><dt>Catalog reference coordinates</dt><dd>{crossing.latitude.toFixed(6)}, {crossing.longitude.toFixed(6)}</dd></dl> : <dl class="bc-coordinates"><dt>Exact crossing pin</dt><dd>Pending location verification</dd></dl>}
+          <span class="bc-action bc-action-dark">{crossing.mapAvailable ? <InternalMapLink id={crossing.code} /> : <a href={`/maplibre-explorer/index.html?scope=province-${crossing.provinceCode}`} target="_blank" rel="noopener">View {crossing.province} province ↗</a>}</span>
         </aside>
       </div>
     </section>
@@ -89,7 +89,7 @@ const checklist = [
       </div>
     </section>
     <section class="bc-band bc-paper" aria-labelledby="bc-other">
-      <div class="bc-wrap"><p class="bc-kicker">Explore the map</p><h2 id="bc-other">Other land border references</h2><div class="bc-related">{borderCrossings.filter(item => item.code !== crossing.code).map(item => <a href={item.url}><span>{item.country} · {item.province}</span><strong>{item.name} <span aria-hidden="true">→</span></strong></a>)}</div><a class="bc-text-link" href="/border-crossings/">View all eight crossings →</a></div>
+      <div class="bc-wrap"><p class="bc-kicker">Explore the map</p><h2 id="bc-other">Other land border references</h2><div class="bc-related">{borderCrossings.filter(item => item.code !== crossing.code).map(item => <a href={item.url}><span>{item.country} · {item.province}</span><strong>{item.name} <span aria-hidden="true">→</span></strong></a>)}</div><a class="bc-text-link" href="/border-crossings/">View all crossing guides →</a></div>
     </section>
   </article>
 </BaseLayout>
