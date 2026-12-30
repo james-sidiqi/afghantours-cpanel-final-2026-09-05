@@ -6,7 +6,7 @@ const { name, title, items } = Astro.props;
   <div class="pick-rail" role="region" aria-labelledby={`picks-${name}`} tabindex="0">
     {items.map((item) => <article class="pick-card" data-choice-row data-provinces={item.provinces.join(' ')} style={`--pick-color:${item.color}`}>
       {item.image && !item.image.includes('/placeholders/') ? <img src={item.image} alt={item.label} width="360" height="270" loading="lazy" decoding="async" /> : <p class="photo-pending">Photograph to confirm</p>}
-      <div class="pick-copy"><small>{item.category}</small><h4>{item.label}</h4>
+      <div class="pick-copy"><small>{item.category}</small><h4>{item.label}</h4>{item.request_only && <p class="access-warning" title={item.access_note}>By request · access to be confirmed</p>}
         <input type="checkbox" name={name} value={item.id} data-label={item.label} hidden tabindex="-1" />
         <button type="button" data-pick aria-pressed="false" aria-label={`Add ${item.label}`}>Add <span class="sr-only">{item.label}</span></button>
       </div>
@@ -25,5 +25,5 @@ button { margin-top:auto; background:var(--pick-color); color:white; border:0; b
 button[aria-pressed=true] { outline:2px solid var(--pick-color); outline-offset:2px; }
 button:focus-visible,.pick-rail:focus-visible { outline:3px solid #896635; outline-offset:3px; }
 .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); }
-.photo-pending { padding:1rem; margin:0; background:#ece4d4; } [hidden] { display:none!important; }
+.access-warning{margin:0;color:#845500;font-size:.78rem;line-height:1.4}.photo-pending { padding:1rem; margin:0; background:#ece4d4; } [hidden] { display:none!important; }
 </style>

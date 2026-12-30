@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const data=JSON.parse(fs.readFileSync('data/2027-tour-review.json','utf8'));
+assert.equal(data.products.length,11);
+assert.equal(data.products.reduce((n,p)=>n+p.days_detail.length,0),83);
+assert.equal(new Set(data.products.map(p=>p.review_id)).size,11);
+for(const p of data.products){
+  assert.equal(p.days_detail.length,p.days);
+  assert.equal(p.days-1,p.nights);
+  assert.equal(p.days_detail[0].overnight_hub,'Kabul');
+  assert.equal(p.days_detail.at(-2).overnight_hub,'Kabul');
+  assert.equal(p.days_detail.at(-1).overnight_hub,null);
+  assert.equal(p.days_detail[0].day,1);
+  assert.ok(p.days_detail[0].client_plan.toLowerCase().includes('measure'));
+  for(const key of ['price_from','departure_dates','price','supplier_costs','departure_candidates']) assert.ok(!(key in p));
+}
+const policy=JSON.parse(fs.readFileSync('data/tour-planning-policy.json','utf8'));
+for(const p of policy.request_only){assert.equal(p.auto_include,false); assert.equal(p.auto_group,false); assert.equal(p.auto_fallback,false)}
+assert.deepEqual([policy.noshaq_climbing.start_mmdd,policy.noshaq_climbing.end_mmdd],['06-15','08-31']);
+assert.deepEqual([policy.wakhan.start_mmdd,policy.wakhan.end_mmdd],['06-01','09-15']);
+if(process.argv.includes('--built-review')){
+  const home=fs.readFileSync('dist/tours/2027-review/index.html','utf8');
+  assert.equal((home.match(/data-2027-variant=/g)||[]).length,11);
+  const sitemap=fs.readFileSync('dist/sitemap.xml','utf8');
+  assert.ok(!sitemap.includes('/2027-review/'));
+  for(const p of data.products){
+    const html=fs.readFileSync('dist/tours/2027-review/'+p.review_id+'/index.html','utf8');
+    assert.equal((html.match(/data-2027-day=/g)||[]).length,p.days);
+    assert.ok(html.includes('noindex,nofollow,noarchive'));
+    assert.ok(!html.includes('data-booking-departures'));
+    assert.ok(!html.includes('data-departure-id='));
+  }
+}
+console.log('2027 program: 11 variants, 83 days, policies and review separation checked');

@@ -1,0 +1,46 @@
+---
+import { tourReviewProducts, reviewPath, reviewImage } from '../lib/tourProgram2027';
+const { compact = false, heading = true } = Astro.props;
+const products = compact
+  ? ['WKND','ADTS','SUMC'].map(code=>tourReviewProducts.find(p=>p.code===code)).filter(Boolean)
+  : tourReviewProducts;
+---
+<section class="program-review" aria-labelledby="program-review-title">
+  <div class="program-header">
+    <p class="review-mark">PRIVATE 2027 PROGRAM REVIEW</p>
+    {heading && <h2 id="program-review-title">Explore our new journeys</h2>}
+    <p>Proposed itineraries for owner review. Dates, pricing, access and availability are not confirmed. Reservations are not open for this program.</p>
+  </div>
+  <div class="program-grid">
+    {products.map(p => p && (
+      <a href={reviewPath(p)} class="program-card" data-2027-variant={p.review_id}>
+        {reviewImage(p) ? <img src={reviewImage(p)!} alt={p.title+(p.variant?' — '+p.variant:'')} loading="lazy" width="640" height="420"/> : <div class="program-placeholder">Photo selection pending</div>}
+        <div class="program-copy">
+          <p class="review-mark">{p.optional?'Optional concept':'Proposed scheduled tour'}</p>
+          <h3>{p.title}{p.variant?' · '+p.variant:''}</h3>
+          <p class="program-meta">{p.days} days / {p.nights} nights · {p.preferred_window}</p>
+          <p>Itinerary preview</p>
+          <span class="program-link">View itinerary →</span>
+        </div>
+      </a>
+    ))}
+  </div>
+  {compact && <p><a class="program-link" href="/tours/2027-review/">Explore the full 2027 program →</a></p>}
+</section>
+<style>
+  .program-review{max-width:1180px;margin:auto;padding:clamp(2rem,4vw,4rem) 1rem;color:#183128}
+  .program-header{max-width:760px;margin-bottom:1.4rem}
+  .review-mark{color:#845500;letter-spacing:.1em;font-weight:800;font-size:.73rem}
+  h2{font:700 clamp(2rem,4vw,3.6rem)/1.05 Georgia,serif;margin:.4rem 0 .7rem}
+  .program-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+  .program-card{display:flex;flex-direction:column;min-width:0;background:#fffaf4;border:1px solid #ded5c6;border-radius:1rem;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 8px 24px #18312814}
+  .program-card img,.program-placeholder{width:100%;aspect-ratio:16/10;object-fit:cover;background:#183128;display:block}
+  .program-placeholder{display:grid;place-items:center;color:#f7ebd2;font-weight:700}
+  .program-copy{padding:1rem;flex:1;display:flex;flex-direction:column}
+  .program-copy h3{font:700 1.65rem/1.13 Georgia,serif;margin:.45rem 0}
+  .program-meta{font-size:.87rem;color:#465349}
+  .program-link{font-weight:800;color:#845500;text-underline-offset:.2em;margin-top:auto}
+  .program-card:focus-visible{outline:3px solid #ae7b24;outline-offset:3px}
+  @media(max-width:850px){.program-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:570px){.program-grid{grid-template-columns:1fr}}
+</style>

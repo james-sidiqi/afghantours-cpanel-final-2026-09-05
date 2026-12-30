@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import TourProgram2027 from '../../../components/TourProgram2027.astro';
+import { tourReviewEnabled, tourReviewProducts, reviewImage } from '../../../lib/tourProgram2027';
+export function getStaticPaths() {
+  if (!tourReviewEnabled) return [];
+  return [
+    {params:{review:undefined},props:{product:null}},
+    ...tourReviewProducts.map(product=>({params:{review:product.review_id},props:{product}})),
+  ];
+}
+const { product }=Astro.props;
+const title = product ? product.title+(product.variant?' · '+product.variant:'') : 'AfghanTours 2027 Tour Program';
+const hero = product ? reviewImage(product) : null;
+---
+<BaseLayout title={title+' | Private review'} description="Private AfghanTours itinerary review. Not open for booking." image={hero||'/assets/images/heroes/tours/hero.webp'} robots="noindex,nofollow,noarchive">
+  {product ? <article class="review-detail">
+    <p><a href="/tours/2027-review/">← 2027 program</a></p>
+    <header class="review-hero">
+      <div>
+        <p class="review-mark">PRIVATE REVIEW · {product.optional?'OPTIONAL CONCEPT':'PROPOSED SCHEDULED TOUR'}</p>
+        <h1>{title}</h1>
+        <p>{product.days} days / {product.nights} nights · {product.preferred_window}</p>
+        <p class="notice">Dates and prices are not approved. Availability, routes and visits are subject to confirmation. No reservations can be made from this review.</p>
+      </div>
+      {hero ? <img src={hero} alt={title} width="900" height="560"/> : <div class="placeholder">Authentic photo selection pending</div>}
+    </header>
+    <section class="review-band">
+      <h2>Overnight route</h2>
+      <ol class="hubs" aria-label="Overnight hubs in travel order">
+        {product.days_detail.filter((d,i,a)=>d.overnight_hub && (i===0 || d.overnight_hub!==a[i-1].overnight_hub)).map(d=><li>{d.overnight_hub}</li>)}
+      </ol>
+      <p>Route geometry, access and travel times will be verified before finalizing the itinerary.</p>
+    </section>
+    <section class="review-days" id="itinerary">
+      <h2>Day-by-day itinerary</h2>
+      {product.days_detail.map(d=><article class="review-day" data-2027-day={d.day}>
+        <div class="day-label">Day {d.day}</div><div><h3>{d.title}</h3><p>{d.client_plan}</p><strong>{d.overnight_hub?'Overnight: '+d.overnight_hub:'International departure · no hotel night'}</strong></div>
+      </article>)}
+    </section>
+    <section class="review-band">
+      <h2>Planned inclusions</h2>
+      <ul><li>One custom-tailored Afghan outfit per guest, measured after arrival and yours to keep.</li><li>Breakfast at accommodation unless explicitly stated otherwise.</li><li>Optional lunch and dinner meal package, or guests may pay for their meals.</li><li>Twin sharing; private room supplement to be confirmed.</li><li>First and last overnight in Kabul. Provincial permits planned for provinces with sightseeing or activities, not transit-only provinces.</li></ul>
+      <p>Request-only attractions require explicit guest selection and our team's confirmation before inclusion.</p>
+    </section>
+    <p><a href="/tours/2027-review/">← Back to all proposed journeys</a></p>
+  </article> : <>
+    <PageHero eyebrow="Owner review" title="2027 tour program" text="Review the seasonal itineraries and selected photography. No proposed dates or prices are published." image="/assets/images/heroes/tours/hero.webp" compact/>
+    <TourProgram2027 />
+  </>}
+</BaseLayout>
+<style>
+.review-detail{max-width:1180px;margin:auto;padding:1.4rem 1rem 3rem;color:#183128}
+.review-hero{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:center;margin:1.5rem 0 2.4rem}
+.review-mark{font-size:.74rem;font-weight:900;color:#845500;letter-spacing:.11em}
+h1{font:700 clamp(2.5rem,5.5vw,4.6rem)/1 Georgia,serif;margin:.6rem 0 1rem}
+h2{font:700 clamp(1.8rem,3.5vw,2.6rem)/1.1 Georgia,serif;margin:0 0 1rem}
+.review-hero img,.placeholder{border-radius:1.1rem;width:100%;aspect-ratio:16/10;object-fit:cover}
+.placeholder{background:#183128;color:#f7ebd2;display:grid;place-items:center;font-weight:700}
+.notice{padding:1rem;border-left:4px solid #b58c49;background:#f7ebd2;color:#493912}
+.review-band{background:#183128;color:#fffaf4;padding:clamp(1.2rem,4vw,2.6rem);border-radius:1rem;margin:2rem 0;line-height:1.65}
+.hubs{display:flex;flex-wrap:wrap;gap:.65rem;list-style:none;padding:0}
+.hubs li{background:#fffaf4;color:#183128;padding:.6rem 1rem;border-radius:2rem;font-weight:800}
+.review-days{background:#f7ebd2;padding:clamp(1rem,4vw,2.65rem);border-radius:1rem}
+.review-day{display:grid;grid-template-columns:95px 1fr;gap:1rem;background:#fffaf4;border:1px solid #deccab;border-radius:.7rem;margin:.7rem 0;padding:1rem}
+.day-label{font-weight:900;color:#845500}.review-day h3{font:700 1.35rem Georgia,serif;margin:0 0 .5rem}.review-day p{margin:.2rem 0 .7rem;line-height:1.6}
+.review-detail a{color:#845500;text-decoration:underline;text-underline-offset:.25em;font-weight:800}
+@media(max-width:700px){.review-hero{grid-template-columns:1fr}.review-day{grid-template-columns:1fr;gap:.25rem}}
+</style>

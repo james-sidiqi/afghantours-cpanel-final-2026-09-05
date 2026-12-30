@@ -1,4 +1,6 @@
 ---
+import TourProgram2027 from "../components/TourProgram2027.astro";
+import { tourReviewEnabled } from "../lib/tourProgram2027";
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import FeaturedTours from '../components/FeaturedTours.astro';
@@ -25,7 +27,7 @@ const hero = '/assets/images/heroes/tours/hero.webp';
     {tourLinks.map(([label, href]) => <a href={href}>{label}</a>)}
   </nav>
 
-  <FeaturedTours tours={featuredTours} />
+  {tourReviewEnabled ? <TourProgram2027 /> : <FeaturedTours tours={featuredTours} />}
 
   <section class="tour-section tour-section--paper" id="scheduled-tours">
     <div class="tour-wrap">
@@ -34,7 +36,7 @@ const hero = '/assets/images/heroes/tours/hero.webp';
       <p>{getCategory('A').summary} Ask us about running a route privately on your dates.</p>
       <a class="tour-action" id="scheduled-private-tours" href="/tours/all/#scheduled-private-tours">See all scheduled and private itineraries →</a>
     </div>
-    <TourDirectory tours={featuredDepartures} showFilters={false} singleRow={true} id="tour-directory-a" />
+    {tourReviewEnabled ? <div class="tour-wrap"><a href="/tours/2027-review/">Review the 2027 program (not open for booking) →</a></div> : <TourDirectory tours={featuredDepartures} showFilters={false} singleRow={true} id="tour-directory-a" />}
   </section>
 
   <section class="tour-section" id="private-tours">

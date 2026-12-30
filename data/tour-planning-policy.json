@@ -1,0 +1,223 @@
+{
+  "version": "2026-12-26-v0.4",
+  "request_only": [
+    {
+      "slug": "murad-khane-old-city",
+      "id": "KBL-013",
+      "note": "Access to Murad Khane is not always guaranteed. Our team will confirm whether a visit is possible and what level of access to expect before the tour. If access is unavailable, we will discuss a suitable alternative.",
+      "auto_include": false,
+      "auto_group": false,
+      "auto_fallback": false
+    },
+    {
+      "slug": "ghazi-olympic-stadium",
+      "id": "KBL-016",
+      "note": "Access to Ghazi Olympic Stadium is not always guaranteed. Our team will confirm whether a visit is possible and what level of access to expect before the tour. If access is unavailable, we will discuss a suitable alternative.",
+      "auto_include": false,
+      "auto_group": false,
+      "auto_fallback": false
+    },
+    {
+      "slug": "sarasiab-village",
+      "id": "cultural:sarasiab-village",
+      "note": "Access to Sarasiab Village is not always guaranteed. Our team will confirm whether a visit is possible and what level of access to expect before the tour. If access is unavailable, we will discuss a suitable alternative.",
+      "auto_include": false,
+      "auto_group": false,
+      "auto_fallback": false
+    },
+    {
+      "slug": "istalif-pottery",
+      "id": "cultural:istalif-pottery",
+      "note": "Access to Istalif Pottery is not always guaranteed. Our team will confirm whether a visit is possible and what level of access to expect before the tour. If access is unavailable, we will discuss a suitable alternative.",
+      "auto_include": false,
+      "auto_group": false,
+      "auto_fallback": false
+    },
+    {
+      "slug": "glassblowers-of-herat",
+      "id": "cultural:glassblowers-of-herat",
+      "note": "Access to Herat Glassblowers is not always guaranteed. Our team will confirm whether a visit is possible and what level of access to expect before the tour. If access is unavailable, we will discuss a suitable alternative.",
+      "auto_include": false,
+      "auto_group": false,
+      "auto_fallback": false
+    },
+    {
+      "slug": "herat-tilework",
+      "id": null,
+      "note": "Access to Herat Tileworkers is not always guaranteed. Our team will confirm whether a visit is possible and what level of access to expect before the tour. If access is unavailable, we will discuss a suitable alternative.",
+      "auto_include": false,
+      "auto_group": false,
+      "auto_fallback": false
+    },
+    {
+      "slug": "tajbeg-palace",
+      "id": "KBL-022",
+      "note": "Access to Tapa Taj Beg / Tajbeg Palace is not always guaranteed. Our team will confirm whether a visit is possible and what level of access to expect before the tour. If access is unavailable, we will discuss a suitable alternative.",
+      "auto_include": false,
+      "auto_group": false,
+      "auto_fallback": false
+    },
+    {
+      "slug": "qalai-jangi-fortress",
+      "id": "BAL-006",
+      "note": "Access to Qala-i-Jangi Fortress is not always guaranteed. Our team will confirm whether a visit is possible and what level of access to expect before the tour. If access is unavailable, we will discuss a suitable alternative.",
+      "auto_include": false,
+      "auto_group": false,
+      "auto_fallback": false
+    },
+    {
+      "slug": "ai-khanoum",
+      "id": "TKH-001",
+      "note": "Access to Ai-Khanoum is not always guaranteed. Our team will confirm whether a visit is possible and what level of access to expect before the tour. If access is unavailable, we will discuss a suitable alternative.",
+      "auto_include": false,
+      "auto_group": false,
+      "auto_fallback": false
+    },
+    {
+      "slug": "bala-hissar-kabul",
+      "id": "KBL-010",
+      "note": "Access to Bala Hissar, Kabul is not always guaranteed. Our team will confirm whether a visit is possible and what level of access to expect before the tour. If access is unavailable, we will discuss a suitable alternative.",
+      "auto_include": false,
+      "auto_group": false,
+      "auto_fallback": false
+    },
+    {
+      "slug": "jabal-saraj-palace",
+      "id": "PRW-002",
+      "note": "Access to Jabal Saraj Palace is not always guaranteed. Our team will confirm whether a visit is possible and what level of access to expect before the tour. If access is unavailable, we will discuss a suitable alternative.",
+      "auto_include": false,
+      "auto_group": false,
+      "auto_fallback": false
+    },
+    {
+      "slug": "timur-shah-durrani-mausoleum",
+      "id": "KBL-020",
+      "note": "Access to Timur Shah Durrani Mausoleum is not always guaranteed. Our team will confirm whether a visit is possible and what level of access to expect before the tour. If access is unavailable, we will discuss a suitable alternative.",
+      "auto_include": false,
+      "auto_group": false,
+      "auto_fallback": false
+    },
+    {
+      "slug": "khurd-kabul-pass-1842",
+      "id": "KBL-018",
+      "note": "Access to Khurd Kabul Pass is not always guaranteed. Our team will confirm whether a visit is possible and what level of access to expect before the tour. If access is unavailable, we will discuss a suitable alternative.",
+      "auto_include": false,
+      "auto_group": false,
+      "auto_fallback": false
+    }
+  ],
+  "season_preferences": [
+    {
+      "destination": "Kabul",
+      "kind": "year_round",
+      "start_mmdd": null,
+      "end_mmdd": null
+    },
+    {
+      "destination": "Paghman",
+      "kind": "preferred",
+      "start_mmdd": "03-01",
+      "end_mmdd": "11-30"
+    },
+    {
+      "destination": "Qargha",
+      "kind": "preferred",
+      "start_mmdd": "03-01",
+      "end_mmdd": "11-30"
+    },
+    {
+      "destination": "Panjshir",
+      "kind": "preferred",
+      "start_mmdd": "03-01",
+      "end_mmdd": "11-30"
+    },
+    {
+      "destination": "Istalif",
+      "kind": "preferred",
+      "start_mmdd": "03-01",
+      "end_mmdd": "11-30"
+    },
+    {
+      "destination": "Jalalabad",
+      "kind": "winter preferred over summer",
+      "start_mmdd": null,
+      "end_mmdd": null
+    },
+    {
+      "destination": "Nuristan",
+      "kind": "preferred",
+      "start_mmdd": "04-15",
+      "end_mmdd": "10-31"
+    },
+    {
+      "destination": "Kunar",
+      "kind": "preferred",
+      "start_mmdd": "04-15",
+      "end_mmdd": "10-31"
+    },
+    {
+      "destination": "Kandahar and south",
+      "kind": "less_desirable",
+      "start_mmdd": "07-01",
+      "end_mmdd": "08-31"
+    },
+    {
+      "destination": "Central Ghor / Minaret of Jam",
+      "kind": "preferred",
+      "start_mmdd": "05-15",
+      "end_mmdd": "09-15"
+    },
+    {
+      "destination": "Badakhshan and Salang road travel",
+      "kind": "avoid_by_default_cross_year",
+      "start_mmdd": "11-15",
+      "end_mmdd": "04-01"
+    },
+    {
+      "destination": "Wakhan",
+      "kind": "preferred",
+      "start_mmdd": "06-01",
+      "end_mmdd": "09-15"
+    },
+    {
+      "destination": "Bamyan",
+      "kind": "year_round",
+      "start_mmdd": null,
+      "end_mmdd": null
+    },
+    {
+      "destination": "Herat",
+      "kind": "year_round",
+      "start_mmdd": null,
+      "end_mmdd": null
+    },
+    {
+      "destination": "Mazar and Ghazni",
+      "kind": "less_desirable January and February, including leap day",
+      "start_mmdd": "01-01",
+      "end_mmdd": "02-last"
+    },
+    {
+      "destination": "Noshaq climbing",
+      "kind": "hard_inclusive_planning_window",
+      "start_mmdd": "06-15",
+      "end_mmdd": "08-31"
+    },
+    {
+      "destination": "Laghman",
+      "kind": "older reference not reconfirmed",
+      "start_mmdd": "10-01",
+      "end_mmdd": "03-31"
+    }
+  ],
+  "noshaq_climbing": {
+    "start_mmdd": "06-15",
+    "end_mmdd": "08-31",
+    "kind": "hard_climbing_window"
+  },
+  "wakhan": {
+    "start_mmdd": "06-01",
+    "end_mmdd": "09-15",
+    "kind": "preference"
+  }
+}

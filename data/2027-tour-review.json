@@ -1,0 +1,679 @@
+{
+  "data_status": "DRAFT_NOT_LIVE",
+  "products": [
+    {
+      "title": "Weekend in Kabul",
+      "variant": "Spring",
+      "slug": "weekend-in-kabul",
+      "days": 3,
+      "nights": 2,
+      "preferred_window": "March–May",
+      "days_detail": [
+        {
+          "day": 1,
+          "title": "Welcome to Kabul",
+          "client_plan": "Airport reception, hotel check-in, measurements for your custom Afghan outfit and orientation.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 2,
+          "title": "Paghman, Qargha and sunset",
+          "client_plan": "Explore Paghman and Qargha, with lunch at Spoghmai when available. If the route, daylight and pace permit, choose an additional stop at Sakhi Shrine or TV Hill for sunset.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 3,
+          "title": "Farewell to Afghanistan",
+          "client_plan": "Breakfast when flight timing allows, airport transfer and departure.",
+          "overnight_hub": null
+        }
+      ],
+      "review_id": "weekend-in-kabul-spring",
+      "hero": "kabul-spring-qargha.webp",
+      "optional": false,
+      "code": "WKND"
+    },
+    {
+      "title": "Weekend in Kabul",
+      "variant": "Summer",
+      "slug": "weekend-in-kabul",
+      "days": 3,
+      "nights": 2,
+      "preferred_window": "June–August",
+      "days_detail": [
+        {
+          "day": 1,
+          "title": "Welcome to Kabul",
+          "client_plan": "Airport reception, hotel check-in, measurements for your custom Afghan outfit and orientation.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 2,
+          "title": "Countryside and village life",
+          "client_plan": "Topdara Stupa, Istalif village and Chashma-e-Dogh if route and time permit.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 3,
+          "title": "Farewell to Afghanistan",
+          "client_plan": "Breakfast when flight timing allows, airport transfer and departure.",
+          "overnight_hub": null
+        }
+      ],
+      "review_id": "weekend-in-kabul-summer",
+      "hero": "kabul-summer-city-greenery.webp",
+      "optional": false,
+      "code": "WKND"
+    },
+    {
+      "title": "Weekend in Kabul",
+      "variant": "Autumn",
+      "slug": "weekend-in-kabul",
+      "days": 3,
+      "nights": 2,
+      "preferred_window": "September–November",
+      "days_detail": [
+        {
+          "day": 1,
+          "title": "Welcome to Kabul",
+          "client_plan": "Airport reception, hotel check-in, measurements for your custom Afghan outfit and orientation.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 2,
+          "title": "Old Kabul and Chainaki",
+          "client_plan": "Kah Froshi, Chainaki lunch, Do Shamshira and old bazaar.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 3,
+          "title": "Farewell to Afghanistan",
+          "client_plan": "Breakfast when flight timing allows, airport transfer and departure.",
+          "overnight_hub": null
+        }
+      ],
+      "review_id": "weekend-in-kabul-autumn",
+      "hero": "kabul-fall-city-aerial.webp",
+      "optional": false,
+      "code": "WKND"
+    },
+    {
+      "title": "Weekend in Kabul",
+      "variant": "Winter",
+      "slug": "weekend-in-kabul",
+      "days": 3,
+      "nights": 2,
+      "preferred_window": "December–February",
+      "days_detail": [
+        {
+          "day": 1,
+          "title": "Welcome to Kabul",
+          "client_plan": "Airport reception, hotel check-in, measurements for your custom Afghan outfit and orientation.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 2,
+          "title": "South Kabul heritage",
+          "client_plan": "National Museum and Darul Aman Palace.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 3,
+          "title": "Farewell to Afghanistan",
+          "client_plan": "Breakfast when flight timing allows, airport transfer and departure.",
+          "overnight_hub": null
+        }
+      ],
+      "review_id": "weekend-in-kabul-winter",
+      "hero": "kabul-winter-snow-road.webp",
+      "optional": false,
+      "code": "WKND"
+    },
+    {
+      "title": "Winter Circuit",
+      "variant": null,
+      "slug": "winter-circuit",
+      "days": 12,
+      "nights": 11,
+      "preferred_window": "January–February preferred",
+      "days_detail": [
+        {
+          "day": 1,
+          "title": "Welcome to Kabul",
+          "client_plan": "Airport reception, hotel check-in, measurements for your custom Afghan outfit and orientation.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 2,
+          "title": "South Kabul heritage",
+          "client_plan": "National Museum and Darul Aman Palace.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 3,
+          "title": "Journey to Kandahar",
+          "client_plan": "Domestic flight and settlement at the accommodation.",
+          "overnight_hub": "Kandahar"
+        },
+        {
+          "day": 4,
+          "title": "Durrani heritage",
+          "client_plan": "Ahmad Shah Durrani tomb and Ayno Mina; Shrine of the Cloak exterior where permitted.",
+          "overnight_hub": "Kandahar"
+        },
+        {
+          "day": 5,
+          "title": "Kandahar landscapes and cuisine",
+          "client_plan": "Baba Wali Shrine, local cuisine and Chilzina where accessible.",
+          "overnight_hub": "Kandahar"
+        },
+        {
+          "day": 6,
+          "title": "Journey to Kabul",
+          "client_plan": "Domestic flight and settlement at the accommodation.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 7,
+          "title": "Journey to Jalalabad",
+          "client_plan": "Road transfer to Jalalabad; Adam Khan chapli kabob if open.",
+          "overnight_hub": "Jalalabad"
+        },
+        {
+          "day": 8,
+          "title": "Eastern heritage",
+          "client_plan": "Amanullah Tomb, local bazaar and regional food.",
+          "overnight_hub": "Jalalabad"
+        },
+        {
+          "day": 9,
+          "title": "Journey to Kabul",
+          "client_plan": "Road transfer and rest.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 10,
+          "title": "Old Kabul and Chainaki",
+          "client_plan": "Kah Froshi, Chainaki lunch, Do Shamshira and old bazaar.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 11,
+          "title": "Kabul markets and farewell",
+          "client_plan": "Chicken Street, local food, garment collection and departure preparations.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 12,
+          "title": "Farewell to Afghanistan",
+          "client_plan": "Breakfast when flight timing allows, airport transfer and departure.",
+          "overnight_hub": null
+        }
+      ],
+      "review_id": "winter-circuit",
+      "hero": "winter-circuit-kandahar-sunset.webp",
+      "optional": false,
+      "code": "WNTC"
+    },
+    {
+      "title": "Spring Circuit",
+      "variant": null,
+      "slug": "afghanistan-discovery-tour-spring",
+      "days": 12,
+      "nights": 11,
+      "preferred_window": "May preferred",
+      "days_detail": [
+        {
+          "day": 1,
+          "title": "Welcome to Kabul",
+          "client_plan": "Airport reception, hotel check-in, measurements for your custom Afghan outfit and orientation.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 2,
+          "title": "South Kabul heritage",
+          "client_plan": "National Museum and Darul Aman Palace.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 3,
+          "title": "Journey to Herat",
+          "client_plan": "Domestic flight and settlement at the accommodation.",
+          "overnight_hub": "Herat"
+        },
+        {
+          "day": 4,
+          "title": "Ancient Herat",
+          "client_plan": "Citadel, old city bazaars and saffron tea.",
+          "overnight_hub": "Herat"
+        },
+        {
+          "day": 5,
+          "title": "Timurid architecture",
+          "client_plan": "Friday Mosque and Musalla complex, including its minarets.",
+          "overnight_hub": "Herat"
+        },
+        {
+          "day": 6,
+          "title": "Journey to Kabul",
+          "client_plan": "Domestic flight and settlement at the accommodation.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 7,
+          "title": "Journey to Bamyan",
+          "client_plan": "Travel through the selected corridor to the central highlands.",
+          "overnight_hub": "Bamyan"
+        },
+        {
+          "day": 8,
+          "title": "Ancient Bamyan",
+          "client_plan": "Buddha Niches, Shahr-e-Gholghola and local bazaar.",
+          "overnight_hub": "Bamyan"
+        },
+        {
+          "day": 9,
+          "title": "Valley legends and fortresses",
+          "client_plan": "Explore Shahr-e-Zohak and the Bamyan valley; Dragon Valley may be an additional or alternative stop if the route and time allow.",
+          "overnight_hub": "Bamyan"
+        },
+        {
+          "day": 10,
+          "title": "Band-e-Amir",
+          "client_plan": "Seasonal lake landscapes and local food.",
+          "overnight_hub": "Bamyan"
+        },
+        {
+          "day": 11,
+          "title": "Journey to Kabul",
+          "client_plan": "Travel back to Kabul, outfit collection and farewell preparations.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 12,
+          "title": "Farewell to Afghanistan",
+          "client_plan": "Breakfast when flight timing allows, airport transfer and departure.",
+          "overnight_hub": null
+        }
+      ],
+      "review_id": "afghanistan-discovery-tour-spring",
+      "hero": "spring-circuit-bamyan-landscape.webp",
+      "optional": false,
+      "code": "ADTS"
+    },
+    {
+      "title": "Summer Circuit",
+      "variant": null,
+      "slug": "summer-circuit",
+      "days": 12,
+      "nights": 11,
+      "preferred_window": "July–August preferred",
+      "days_detail": [
+        {
+          "day": 1,
+          "title": "Welcome to Kabul",
+          "client_plan": "Airport reception, hotel check-in, measurements for your custom Afghan outfit and orientation.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 2,
+          "title": "Old Kabul and Chainaki",
+          "client_plan": "Kah Froshi, Chainaki lunch, Do Shamshira and old bazaar.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 3,
+          "title": "Panjshir Valley",
+          "client_plan": "A day in the valley, with Massoud Mausoleum where accessible.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 4,
+          "title": "Journey to Bamyan",
+          "client_plan": "Mountain road transfer.",
+          "overnight_hub": "Bamyan"
+        },
+        {
+          "day": 5,
+          "title": "Ancient Bamyan",
+          "client_plan": "Buddha Niches and Shahr-e-Gholghola.",
+          "overnight_hub": "Bamyan"
+        },
+        {
+          "day": 6,
+          "title": "Band-e-Amir",
+          "client_plan": "Seasonal outing to the national park.",
+          "overnight_hub": "Bamyan"
+        },
+        {
+          "day": 7,
+          "title": "Fortresses and mountain scenery",
+          "client_plan": "Explore Shahr-e-Zohak and the Bamyan valley; Dragon Valley may be an additional or alternative stop if the route and time allow.",
+          "overnight_hub": "Bamyan"
+        },
+        {
+          "day": 8,
+          "title": "Journey to Kabul",
+          "client_plan": "Travel back to Kabul and rest.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 9,
+          "title": "Journey to Ghazni",
+          "client_plan": "Transfer to the ancient Ghaznavid capital.",
+          "overnight_hub": "Ghazni"
+        },
+        {
+          "day": 10,
+          "title": "Ghaznavid heritage",
+          "client_plan": "Ghazni minarets, Bala Hisar of Ghazni and Sultan Mahmud tomb.",
+          "overnight_hub": "Ghazni"
+        },
+        {
+          "day": 11,
+          "title": "Journey to Kabul",
+          "client_plan": "Return to Kabul, outfit collection and preparations.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 12,
+          "title": "Farewell to Afghanistan",
+          "client_plan": "Breakfast when flight timing allows, airport transfer and departure.",
+          "overnight_hub": null
+        }
+      ],
+      "review_id": "summer-circuit",
+      "hero": "summer-circuit-band-e-amir.webp",
+      "optional": false,
+      "code": "SUMC"
+    },
+    {
+      "title": "Autumn Circuit",
+      "variant": null,
+      "slug": "afghanistan-discovery-tour-fall",
+      "days": 12,
+      "nights": 11,
+      "preferred_window": "October preferred",
+      "days_detail": [
+        {
+          "day": 1,
+          "title": "Welcome to Kabul",
+          "client_plan": "Airport reception, hotel check-in, measurements for your custom Afghan outfit and orientation.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 2,
+          "title": "South Kabul heritage",
+          "client_plan": "National Museum and Darul Aman Palace.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 3,
+          "title": "Journey to Mazar-e-Sharif",
+          "client_plan": "Domestic flight and settlement at the accommodation.",
+          "overnight_hub": "Mazar-e-Sharif"
+        },
+        {
+          "day": 4,
+          "title": "Blue Mosque and regional cuisine",
+          "client_plan": "Blue Mosque and Mansoor Kabob.",
+          "overnight_hub": "Mazar-e-Sharif"
+        },
+        {
+          "day": 5,
+          "title": "Ancient Balkh",
+          "client_plan": "Visit the Green Mosque and Nine Pillar Mosque in ancient Balkh, subject to access.",
+          "overnight_hub": "Mazar-e-Sharif"
+        },
+        {
+          "day": 6,
+          "title": "Northern bazaars and heritage",
+          "client_plan": "Visit Rumi’s father’s madrasa and Rabia Balkhi’s grave, with time for local markets.",
+          "overnight_hub": "Mazar-e-Sharif"
+        },
+        {
+          "day": 7,
+          "title": "Journey to Kabul",
+          "client_plan": "Domestic flight and settlement at the accommodation.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 8,
+          "title": "Journey to Bamyan",
+          "client_plan": "Transfer into the autumn highlands.",
+          "overnight_hub": "Bamyan"
+        },
+        {
+          "day": 9,
+          "title": "Bamyan valley",
+          "client_plan": "Buddha Niches, Shahr-e-Gholghola; Dragon Valley if time permits.",
+          "overnight_hub": "Bamyan"
+        },
+        {
+          "day": 10,
+          "title": "Autumn lakes",
+          "client_plan": "Band-e-Amir seasonal scenery.",
+          "overnight_hub": "Bamyan"
+        },
+        {
+          "day": 11,
+          "title": "Journey to Kabul",
+          "client_plan": "Return to Kabul, outfit collection and farewell preparations.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 12,
+          "title": "Farewell to Afghanistan",
+          "client_plan": "Breakfast when flight timing allows, airport transfer and departure.",
+          "overnight_hub": null
+        }
+      ],
+      "review_id": "afghanistan-discovery-tour-fall",
+      "hero": "fall-circuit-balkh-sunset.webp",
+      "optional": false,
+      "code": "ADTF"
+    },
+    {
+      "title": "Bamyan Ski Tour",
+      "variant": null,
+      "slug": "bamyan-skiing-tour",
+      "days": 6,
+      "nights": 5,
+      "preferred_window": "January 10–March 10; snow-dependent",
+      "days_detail": [
+        {
+          "day": 1,
+          "title": "Welcome to winter Kabul",
+          "client_plan": "Airport reception, hotel check-in, measurements for your custom Afghan outfit and orientation.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 2,
+          "title": "Journey to Bamyan",
+          "client_plan": "Winter road transfer; optional short heritage stop if arrival allows.",
+          "overnight_hub": "Bamyan"
+        },
+        {
+          "day": 3,
+          "title": "Backcountry skiing",
+          "client_plan": "Specialist-guided ski touring in Koh-e-Baba, if conditions and ability permit.",
+          "overnight_hub": "Bamyan"
+        },
+        {
+          "day": 4,
+          "title": "Winter heritage or further skiing",
+          "client_plan": "Buddha Niches, Shahr-e-Gholghola and Shahr-e-Zohak where accessible, or second specialist ski day when confirmed.",
+          "overnight_hub": "Bamyan"
+        },
+        {
+          "day": 5,
+          "title": "Journey to Kabul",
+          "client_plan": "Conservative winter return, outfit collection and farewell.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 6,
+          "title": "Farewell to Afghanistan",
+          "client_plan": "Breakfast when flight timing allows, airport transfer and departure.",
+          "overnight_hub": null
+        }
+      ],
+      "review_id": "bamyan-skiing-tour",
+      "hero": "bamyan-ski-tour.webp",
+      "optional": false,
+      "code": "BSKI"
+    },
+    {
+      "title": "Buzkashi Tour",
+      "variant": null,
+      "slug": "buzkashi-expedition",
+      "days": 10,
+      "nights": 9,
+      "preferred_window": "Late December–April 1, event-confirmed only",
+      "days_detail": [
+        {
+          "day": 1,
+          "title": "Welcome to Kabul",
+          "client_plan": "Airport reception, hotel check-in, measurements for your custom Afghan outfit and orientation.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 2,
+          "title": "South Kabul heritage",
+          "client_plan": "National Museum and Darul Aman Palace.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 3,
+          "title": "Journey to Mazar-e-Sharif",
+          "client_plan": "Domestic flight and settlement at the accommodation.",
+          "overnight_hub": "Mazar-e-Sharif"
+        },
+        {
+          "day": 4,
+          "title": "Blue Mosque and Mansoor Kabob",
+          "client_plan": "Blue Mosque, Mansoor Kabob and event preparation.",
+          "overnight_hub": "Mazar-e-Sharif"
+        },
+        {
+          "day": 5,
+          "title": "Buzkashi match",
+          "client_plan": "Attend a real match only on an organizer-confirmed date and at a confirmed venue.",
+          "overnight_hub": "Mazar-e-Sharif"
+        },
+        {
+          "day": 6,
+          "title": "Ancient Balkh",
+          "client_plan": "Visit the Green Mosque and Nine Pillar Mosque in ancient Balkh, subject to access.",
+          "overnight_hub": "Mazar-e-Sharif"
+        },
+        {
+          "day": 7,
+          "title": "Event reserve or Samangan",
+          "client_plan": "Complete the ancient Balkh visits with Rumi’s father’s madrasa and Rabia Balkhi’s grave, or keep this day as reserve if the match is rescheduled.",
+          "overnight_hub": "Mazar-e-Sharif"
+        },
+        {
+          "day": 8,
+          "title": "Journey to Kabul",
+          "client_plan": "Domestic flight and settlement at the accommodation.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 9,
+          "title": "Kabul markets and farewell",
+          "client_plan": "Chicken Street, local food, garment collection and departure preparations.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 10,
+          "title": "Farewell to Afghanistan",
+          "client_plan": "Breakfast when flight timing allows, airport transfer and departure.",
+          "overnight_hub": null
+        }
+      ],
+      "review_id": "buzkashi-expedition",
+      "hero": null,
+      "optional": false,
+      "code": "BUZE"
+    },
+    {
+      "title": "Central Afghanistan Discovery",
+      "variant": null,
+      "slug": "central-afghanistan-discovery",
+      "days": 7,
+      "nights": 6,
+      "preferred_window": "Spring–autumn preferred; winter version by review",
+      "days_detail": [
+        {
+          "day": 1,
+          "title": "Welcome to Kabul",
+          "client_plan": "Airport reception, hotel check-in, measurements for your custom Afghan outfit and orientation.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 2,
+          "title": "Journey to Bamyan",
+          "client_plan": "Road journey into the central highlands.",
+          "overnight_hub": "Bamyan"
+        },
+        {
+          "day": 3,
+          "title": "Ancient Bamyan",
+          "client_plan": "Buddha Niches, Shahr-e-Gholghola and a local bazaar.",
+          "overnight_hub": "Bamyan"
+        },
+        {
+          "day": 4,
+          "title": "Band-e-Amir",
+          "client_plan": "Seasonal lake landscapes and regional food.",
+          "overnight_hub": "Bamyan"
+        },
+        {
+          "day": 5,
+          "title": "Journey to Kabul",
+          "client_plan": "Travel back to Kabul and rest.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 6,
+          "title": "Old Kabul and Chainaki",
+          "client_plan": "Kah Froshi, Chainaki lunch, Do Shamshira and old bazaar.",
+          "overnight_hub": "Kabul"
+        },
+        {
+          "day": 7,
+          "title": "Farewell to Afghanistan",
+          "client_plan": "Breakfast when flight timing allows, airport transfer and departure.",
+          "overnight_hub": null
+        }
+      ],
+      "review_id": "central-afghanistan-discovery",
+      "hero": "central-afghanistan-hill-fort.webp",
+      "optional": true,
+      "code": "CAD"
+    }
+  ],
+  "breakfast_included": true,
+  "optional_meal_package": true,
+  "scheduled_tour_outfit_included": true,
+  "rooming": "Twin sharing; optional private room supplement",
+  "commercial_state": "No public selling price, departure dates or booking availability approved.",
+  "review_only": true,
+  "photo_hashes": {
+    "kabul-spring-qargha.webp": "83950f9a651685de24ba0917a82f1ce555ab61d79e8414d52a2580fb6442e7b4",
+    "kabul-summer-city-greenery.webp": "ba80a2480e9d114d85d7d6a8ef0f3ab1bcc439be4f18c13be16343582929e2f6",
+    "kabul-fall-city-aerial.webp": "af08e2122ed5a9545e886388fe5d3f22cb6dadb4408f02d4d5c47af63e6786a0",
+    "kabul-winter-snow-road.webp": "c273fe7d3224f4cb274629aa5d2cf524fcb6193003d19e103e875c2e11a95519",
+    "winter-circuit-kandahar-sunset.webp": "a1e32a2ff60b9cf3466ccd13010a4fe38388d6a2baa5359c0fe010e1aec04c7e",
+    "spring-circuit-bamyan-landscape.webp": "3c73498355c2ab1951a20149e7534603895baed1a05ed41851c0d6e43dd767f3",
+    "summer-circuit-band-e-amir.webp": "99076c97889422fbca6fb5feca509db89589c726cfc4921f87472f3e9e3a9222",
+    "fall-circuit-balkh-sunset.webp": "5c298023ed800b0772363f1ce89136f35b2ec2ce4f2101972ad188711cce71c5",
+    "bamyan-ski-tour.webp": "88a4e54ecd6ed2e3fb13712f17e6258afee0b3dacca3e8df6f919a9507a71555",
+    "central-afghanistan-hill-fort.webp": "29282939184ccf94eefb1e9851a26713f82fbc5f74845716c2285025ae59c865",
+    "media-journalist-support.webp": "217fe2b58b9c12f1184a85225e896bbc6ccee31fe00f3ab854a9c34ea0e92144"
+  },
+  "excluded_sha256": [
+    "4ba656e95d423ac6b421aec167dd70ce7dfb56cf32d404433c8d2a18b2f38fc2"
+  ]
+}

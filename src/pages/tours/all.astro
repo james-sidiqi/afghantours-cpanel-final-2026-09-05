@@ -1,4 +1,6 @@
 ---
+import TourProgram2027 from "../../components/TourProgram2027.astro";
+import { tourReviewEnabled } from "../../lib/tourProgram2027";
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import TourDirectory from '../../components/TourDirectory.astro';
@@ -29,6 +31,7 @@ const serviceDescriptions: Record<string, string> = {
   'veteran-return': 'Personalized return journeys for visitors reconnecting with Afghanistan.',
 };
 const serviceImage = (svc: any) => {
+  if (tourReviewEnabled && svc.slug === 'media-support') return '/assets/images/2027-review/media-journalist-support.webp';
   if (svc.slug === 'photography-tour') return '/assets/images/page-assets/planning-concepts/photography-tours/hero.webp';
   if (svc.slug === 'custom-expedition') return '/assets/images/page-assets/planning-concepts/specialist-expeditions/hero.webp';
   if (svc.slug === 'veteran-return') return '/assets/images/page-assets/planning-concepts/return-journeys/hero.webp';
@@ -79,7 +82,7 @@ const cat = { A: getCategory('A'), B: getCategory('B'), C: getCategory('C'), D: 
       <h2>Published group departures</h2>
       <p class="class-copy">{cat.A.summary} Each tour can also run privately.</p>
     </div>
-    <TourDirectory tours={groupTours} showFilters={false} id="tour-directory-a" />
+    {tourReviewEnabled ? <TourProgram2027 /> : <TourDirectory tours={groupTours} showFilters={false} id="tour-directory-a" />}
   </section>
 
   <section class="class-band class-band--alt" id="scheduled-private-tours">
@@ -88,7 +91,7 @@ const cat = { A: getCategory('A'), B: getCategory('B'), C: getCategory('C'), D: 
       <h2>Selected group dates, or your own</h2>
       <p class="class-copy">{cat.B.summary}</p>
     </div>
-    <TourDirectory tours={groupAndPrivate} showFilters={false} id="tour-directory-b" />
+    {tourReviewEnabled ? <div class="class-wrap"><a href="/tours/2027-review/">Review proposed routes →</a></div> : <TourDirectory tours={groupAndPrivate} showFilters={false} id="tour-directory-b" />}
   </section>
 
   <section class="class-band" id="private-tours">

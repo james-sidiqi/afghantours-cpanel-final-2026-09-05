@@ -3,6 +3,7 @@ import { toTitleCase } from './titleCase';
 import fs from 'node:fs';
 import path from 'node:path';
 import { normalizeImagePath, getTourHeroImage, getTourOverviewImage, getAttractionImage, getHotelImage, getRegionImage, getProvinceImage, getFoodImage, getHubImage, buildGallery, hasRealImage, listPublicImages, PLACEHOLDERS } from './images';
+import { tourReviewEnabled } from './tourProgram2027';
 import { bookingDepartureRows } from './booking/site';
 
 const ROOT = process.cwd();
@@ -728,6 +729,7 @@ export function getSpecialistServices(): Row[] {
   return readCsv('specialist_services.csv').filter(active).map((row) => ({
     ...row,
     product_kind: 'specialist',
+    ...(tourReviewEnabled && row.slug === 'media-journalist' ? {hero_image_path:'/assets/images/2027-review/media-journalist-support.webp',image_path:'/assets/images/2027-review/media-journalist-support.webp'} : {}),
     regions_supported_list: String(row.regions_supported || '')
       .split(/[|;,]/)
       .map((x) => x.trim())

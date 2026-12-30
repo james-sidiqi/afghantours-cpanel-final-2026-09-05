@@ -1,4 +1,6 @@
 ---
+import TourProgram2027 from "../components/TourProgram2027.astro";
+import { tourReviewEnabled } from "../lib/tourProgram2027";
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeFeaturedTours from '../components/HomeFeaturedTours.astro';
 import MapLibreExplorer from '../components/maps/MapLibreExplorer.astro';
@@ -90,7 +92,7 @@ const exploreLinks = [
   </section>
 
   <div class="home-section-band home-section-band--featured" data-home-section="tours">
-    <HomeFeaturedTours tours={tours} />
+    {tourReviewEnabled ? <TourProgram2027 compact={true} /> : <HomeFeaturedTours tours={tours} />}
   </div>
 
   <section class="home-section-band home-explore" data-home-section="explore" aria-labelledby="home-explore-title">

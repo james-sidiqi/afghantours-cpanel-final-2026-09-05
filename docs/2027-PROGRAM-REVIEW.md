@@ -1,0 +1,11 @@
+# Protected 2027 program review
+Base: `2a660c328ce88a21d0042469914932abac0691b7` (audited R12).
+The 2027 review has 11 itinerary variants, 83 day records and no approved departures/prices. It uses the existing R12 Astro site and design. The protected preview is a review, not a second booking/catalog system. The original published inventory remains authoritative until hosted reconciliation and approval. No candidate is selectable as a departure. No unapproved dates, amounts, costs or customer records are in the review source.
+
+Normal build: `npm ci && npm run build`. No preview routes or photos.
+Protected review build: `AFGHANTOURS_2027_REVIEW=1 AFGHANTOURS_2027_PHOTO_DIR=/path/to/verified/owner-review-webp npm run build`.
+Review photo SHA-256 values are pinned in `data/2027-tour-review.json`. Photos are kept outside the public Git repository while rights/geography are confirmed; the preparation step validates and installs only the needed images for review. The eight remaining R12 photo rights questions also remain outstanding. Do not publish these photos externally.
+The packager refuses to package a protected review as a production release, and a protected-review manifest is explicitly marked. Run on protected staging only (existing auth/MFA, root isolation, no public indexing). Never deploy this package to the live site.
+
+Approved policy data and per-attraction/experience access notes are integrated. BYOT pick rows expose request-only status but underlying Desk planner and costing runtime still need reconciliation, no automatic inclusion is authorized. Normal public scope is unchanged for scheduled catalog, prices and departure availability. British Cemetery and Herat tilework require catalog/host and accurate imagery; the complete reusable day library and rates are internal handoff material, not public data. Noshaq climbing dates are specified in visitor-facing pages (June 15–August 31); actual planner/quotation validation must also be wired in the private Desk before release.
+Before promoting the new tour program: confirm legacy inventory (including pending/accepted/paid), approve dates, rates and operations, reconcile existing authoritative Desk schema, verify complete migration and rollback, complete all hosted and browser tests. Keep current public itinerary and booking records for historical reference.

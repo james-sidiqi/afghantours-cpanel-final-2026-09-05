@@ -180,7 +180,7 @@ def check_static_routes(files):
             raise ValueError(f'Sitemap target excluded from package: {name}')
 
 
-def build(dist, out, commit, release_id, built_at, base=None):
+def build(dist, out, commit, release_id, built_at, base=None, protected_review=False):
     dist, out = Path(dist).resolve(), Path(out)
     if out.is_symlink() or out.resolve().is_relative_to(dist):
         raise ValueError('Output must be outside dist and not a symlink')
@@ -188,7 +188,14 @@ def build(dist, out, commit, release_id, built_at, base=None):
         raise ValueError('Output must be empty; never overwrite an existing release')
     if not COMMIT.fullmatch(commit) or not RELEASE.fullmatch(release_id) or not commit.startswith(release_id.split('-')[-1]):
         raise ValueError('Use a full commit SHA and matching release ID')
+    review_present = (dist / "tours/2027-review/index.html").is_file()
+    if review_present != protected_review:
+        raise ValueError("2027 review build must use --protected-review; never package it as production")
+    if protected_review and base:
+        raise ValueError("Protected review package cannot be used as a production delta")
     identity = dict(schema_version=1, scope='static-site', release_id=release_id, commit_sha=commit, built_at=built_at)
+    if protected_review:
+        identity["protected_review_only"] = True
     files, excluded = {}, []
     for p in sorted(dist.rglob('*')):
         if p.is_symlink():
@@ -277,6 +284,7 @@ def main():
     b.add_argument('--release-id', required=True)
     b.add_argument('--built-at', required=True)
     b.add_argument('--base')
+    b.add_argument('--protected-review', action='store_true', help='Only for authenticated staging; never deploy publicly')
     v = sub.add_parser('verify')
     v.add_argument('archive'); v.add_argument('manifest')
     t = sub.add_parser('verify-tree')
@@ -284,7 +292,7 @@ def main():
     a = parser.parse_args()
     try:
         if a.command == 'build':
-            build(a.dist, a.out, a.commit, a.release_id, a.built_at, a.base)
+            build(a.dist, a.out, a.commit, a.release_id, a.built_at, a.base, a.protected_review)
         elif a.command == 'verify':
             verify(a.archive, a.manifest)
         else:

@@ -19,7 +19,7 @@ travel through Badakhshan and the wider North region.
 ### Visitor Reality
 Plan this as a 24-hour visit. Access can be demanding and should be planned with conservative
 timing, suitable vehicles, and local guidance. The preferred movement style is expedition.
-Seasonal expedition access; requires manual review.
+Climbing itineraries are planned only from June 15 through August 31, inclusive. This is separate from the preferred window for general Wakhan travel (June 1 through September 15). Actual climbing access, weather and expedition readiness require manual review.
 
 ### Best For
 - Travelers interested in mountaineering

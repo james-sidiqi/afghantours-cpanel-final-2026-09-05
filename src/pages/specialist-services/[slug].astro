@@ -54,6 +54,7 @@ const ctaLabel = rawCta && !/^\/|\/assets\/|\.(webp|jpe?g|png)$/i.test(rawCta) ?
 
       <div class="block">
         <h2>Route</h2>
+        {service.slug === "noshaq-expedition-support" && <p>Climbing is planned only from June 15 through August 31, inclusive, subject to actual conditions and expedition readiness. General Wakhan travel has a separate preferred window, June 1 through September 15.</p>}
         <p>Route designed around your requirements.</p>
         {regions.length > 0 && !allRegions && <p>Regions we can discuss: {regions.join(' · ')}</p>}
       </div>

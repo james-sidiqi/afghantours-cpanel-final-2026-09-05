@@ -48,3 +48,6 @@ previous-release/
 test-results/
 playwright-report/
 __pycache__/
+
+# Generated, owner-only 2027 review images
+public/assets/images/2027-review/
