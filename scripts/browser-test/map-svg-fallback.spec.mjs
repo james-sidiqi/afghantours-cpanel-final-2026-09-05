@@ -111,3 +111,21 @@ test('experience badges have corresponding WebP icon and working detail links',a
   expect(await badge.locator('img').evaluate(img=>img.complete&&img.naturalWidth>0)).toBeTruthy();
  }
 });
+
+test('country, province and road clips share one exact outline when zoomed', async ({page})=>{
+ await page.route('**/maplibre-gl.js',route=>route.abort());
+ await page.goto('/maplibre-explorer/index.html?scope=country&mode=experiences');
+ const svg=page.locator('#map .at-svg-map');
+ await expect(svg.locator('[data-province-layer] path')).toHaveCount(34);
+ for(const scope of ['country','province-BDK','province-BDG','KBLC']){
+  await page.locator('#hub').selectOption(scope);
+  await expect(svg.locator('[data-province-layer] path')).toHaveCount(34);
+  await expect(svg.locator('[data-map-layer="roads"]')).toHaveCount(1);
+  const footprint=await svg.locator('[data-country-footprint]').getAttribute('d');
+  expect(footprint).toBe(await svg.locator('#fallback-country-clip path').getAttribute('d'));
+  expect(footprint).toBe(await svg.locator('[data-country-border]').getAttribute('d'));
+  expect(footprint.match(/L/g).length).toBeLessThan(1000);
+  expect(await svg.locator('[data-province-layer]').getAttribute('clip-path')).toBe('url(#fallback-country-clip)');
+  if(scope!=='country')await expect(svg.locator('[data-country-footprint]')).toHaveAttribute('fill','#9faaa5');
+ }
+});
