@@ -27,3 +27,20 @@ for (const mode of ['destinations','experiences']) {
     await expect(svg).toBeVisible();
   });
 }
+
+test('pending culinary location does not leak source filenames or retain incompatible category selection',async ({page})=>{
+ await page.route('**/maplibre-gl.js',route=>route.abort());
+ await page.goto('/maplibre-explorer/index.html?scope=country&mode=experiences');
+ const filter=page.locator('#toggle-filters');
+ if(await filter.isVisible()) await filter.click();
+ await page.locator('#category').selectOption('Culinary Experiences');
+ await page.locator('#activity-select').selectOption('mansoor-kabob');
+ await expect(page.locator('#empty strong')).toHaveText('Location confirmation needed');
+ await expect(page.locator('#empty p')).not.toContainText('.csv');
+ await expect(page.locator('.pending-experience-link')).toContainText('Mansoor Kabob');
+ await expect(page.locator('[data-fallback-id]')).toHaveCount(0);
+ await page.locator('#category').selectOption('Cultural Experiences');
+ await expect(page.locator('#activity-select')).toHaveValue('');
+ await expect(page.locator('#activity-select option[value="mansoor-kabob"]')).toHaveCount(0);
+ await expect(page.locator('[data-fallback-id]').first()).toBeVisible();
+});

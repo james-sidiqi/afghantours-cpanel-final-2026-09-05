@@ -78,3 +78,8 @@ h1,h2,h3{font-family:'Source Serif 4',serif}
 .at-svg-map [role=button]:focus-visible{outline:none;stroke:#d6a548;stroke-width:4px}
 @media(max-width:720px){body:not(.home-compact) .at-svg-map{height:calc(100% - 250px);margin-top:30px}}
 
+
+/* Use the whole sidebar width for clear category and activity names. */
+@media(min-width:721px){.picker-row label.cat{grid-column:1/-1}.filter-toggle{background:var(--pine);color:white;border:0;border-radius:7px;font-weight:700;min-height:32px;padding:5px 9px}}
+.pending-experience-link{display:block;font-size:.82rem;font-weight:700;color:#244b3b;margin:.3rem 0 .55rem}
+
