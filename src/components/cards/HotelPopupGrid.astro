@@ -1,5 +1,6 @@
 ---
 import { toTitleCase } from '../../lib/titleCase';
+import { propertyRoomGuides } from '../../lib/roomTypes';
 const { hotels = [], title = "Hotels", intro = "" } = Astro.props;
 
 function splitPipe(value) {
@@ -78,6 +79,7 @@ const normalizedHotels = hotels.map((hotel) => {
     description: hotel.description || hotel.content || "",
     image: propertyGallery[0] || rooms[0] || hotel.image || "/assets/images/placeholders/default-hotel.webp",
     propertyGallery,
+    roomTypes: propertyRoomGuides(hotel.rooms).map(({guide,occupancy})=>guide.title+(occupancy===null?"":` · max ${occupancy}`)),
     rooms,
     allImages,
     facilities,
@@ -117,6 +119,7 @@ const normalizedHotels = hotels.map((hotel) => {
             )}
 
             <p class="hotel-description">{hotel.description}</p>
+            {hotel.roomTypes.length > 0 && <p class="hotel-facilities">Rooms: {hotel.roomTypes.join(" • ")}</p>}
             <span class="hotel-view">View hotel details →</span>
           </div>
         </button>
@@ -169,7 +172,7 @@ const normalizedHotels = hotels.map((hotel) => {
         </div>
 
         <div class="hotel-modal-actions">
-          <a id="hotel-modal-link" href="/hotels/">View hotel page</a>
+          <a id="hotel-modal-link" href="/hotels/">View hotel &amp; room arrangements</a>
           <a id="hotel-modal-contact" href="/contact/">Ask about this hotel</a>
         </div>
       </div>

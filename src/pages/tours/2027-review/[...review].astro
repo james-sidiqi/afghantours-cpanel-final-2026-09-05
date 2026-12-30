@@ -1,4 +1,6 @@
 ---
+import RoomTypeGuide from "../../../components/RoomTypeGuide.astro";
+import TourPracticalCards from "../../../components/TourPracticalCards.astro";
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHero from '../../../components/PageHero.astro';
 import TourProgram2027 from '../../../components/TourProgram2027.astro';
@@ -67,8 +69,8 @@ const inclusions=['One custom-tailored Afghan outfit per scheduled-tour guest, m
       </div>)}
      </div>
     </section>
-    <section id="accommodation" class="tour-section tour-section--bordered review-accommodation"><p class="tour-kicker">Accommodation</p><h2>Where you stay</h2><p>You spend your first and final nights in Kabul. Twin-sharing rooms are standard; a private-room supplement can be requested. Exact properties and rates are confirmed in your written proposal.</p><ol class="review-hub-sequence" aria-label="Accommodation sequence">{stays.map(s=><li>{s.hub} · {s.nights} {s.nights===1?"night":"nights"}</li>)}</ol></section>
-    <section id="practical" class="tour-section tour-section--bordered review-practical"><p class="tour-kicker">Know before you go</p><h2>Practical travel information</h2><p>{editorial?.practical}</p><p>We arrange local travel permits where required. Road conditions, flights, opening hours and local permissions can change, and our team confirms the plan before departure. Travel in Afghanistan carries inherent risk. Read your government’s travel advisory; medical and emergency evacuation insurance covering Afghanistan is strongly recommended. See our <a href="/visa-entry/">visa and entry guide</a>, <a href="/safety/">travel guidance</a> and <a href="/faq/">FAQs</a>.</p></section>
+    <section id="accommodation" class="tour-section tour-section--bordered review-accommodation"><p class="tour-kicker">Accommodation</p><h2>Where you stay</h2><p>You spend your first and final nights in Kabul. Twin-sharing rooms are standard; a private-room supplement can be requested. Exact properties and rates are confirmed in your written proposal. <a href="/hotels/#rooming-guide">Compare room and bed arrangements.</a></p><ol class="review-hub-sequence" aria-label="Accommodation sequence">{stays.map(s=><li>{s.hub} · {s.nights} {s.nights===1?"night":"nights"}</li>)}</ol><RoomTypeGuide tourMode={true} compact={true}/></section>
+    <section id="practical" class="tour-section tour-section--bordered review-practical"><p class="tour-kicker">Know before you go</p><h2>Practical travel information</h2><TourPracticalCards routeNote={editorial?.practical}/></section>
    </main>
    <aside class="tour-sidebar" aria-label="Proposed tour summary"><div class="tour-plan-card"><div class="tour-summary-label">Tour summary · Private review</div><h2 class="tour-plan-card__title">{title}</h2><p class="tour-plan-card__sub">Dates and selling prices are awaiting approval. This program is not open for reservations.</p><dl class="tour-plan-facts"><div><dt>Duration</dt><dd>{duration}</dd></div><div><dt>Season</dt><dd>{product.preferred_window}</dd></div><div><dt>Rooming</dt><dd>Twin sharing</dd></div><div><dt>Start and end</dt><dd>Kabul</dd></div></dl><a class="tour-plan-link" href="/tours/2027-review/">Back to all proposed journeys</a></div><div class="tour-help-card"><strong>Review checklist</strong><p>Verify itinerary content, photos, access and the route map before approving a release.</p></div></aside>
   </div>

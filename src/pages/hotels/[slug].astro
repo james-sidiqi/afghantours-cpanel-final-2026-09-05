@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import RoomTypeGuide from '../../components/RoomTypeGuide.astro';
 import { getHotels, getHotelBySlug } from '../../lib/buildRelations';
 
 export function getStaticPaths() {
@@ -132,6 +133,7 @@ const heroImage = propertyImages[0] || "/assets/images/placeholders/default-hote
       </aside>
     </section>
   </main>
+  <RoomTypeGuide rooms={Array.isArray(hotel.rooms)?hotel.rooms:[]} propertyName={displayName} compact={true} />
 </BaseLayout>
 
 <style>

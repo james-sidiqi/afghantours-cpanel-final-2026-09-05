@@ -1,0 +1,23 @@
+---
+import TourFactIcon from './TourFactIcon.astro';
+const { routeNote = '' }=Astro.props;
+const cards=[
+ {kind:'path',title:'Local routes & access',text:(routeNote ? routeNote+' ' : '')+'Road conditions, opening hours and local permissions can change. We confirm the plan before departure.'},
+ {kind:'passport',title:'Visa & entry support',text:'Letter of Invitation support is included on booked tours. AfghanTours does not issue visas. We arrange local travel permits where required.',href:'/visa-entry/',link:'Visa and entry guide'},
+ {kind:'health',title:'Health & insurance',text:'Travel in Afghanistan carries inherent risk. Review your own government’s advisory. Medical and emergency evacuation insurance covering Afghanistan is strongly recommended.',href:'/safety/',link:'Travel guidance'},
+ {kind:'meals',title:'Meals & dietary needs',text:'Breakfast is included on scheduled tours unless expressly stated otherwise. Lunch, dinner and refreshments are available as an optional meal package; you may also pay for meals directly.'},
+ {kind:'shirt',title:'Clothing & packing',text:'Scheduled-tour guests receive one custom-tailored Afghan outfit, measured after arrival and yours to keep. We share practical packing guidance for the season.'},
+ {kind:'people',title:'Our team & your questions',text:'Tell us about your mobility, dietary or other requirements. Our Kabul team confirms arrangements with you before you travel.',href:'/faq/',link:'Read frequently asked questions'}
+];
+---
+<div class="tour-practical-cards">
+ {cards.map(c=><article class="tour-practical-card"><TourFactIcon kind={c.kind}/><div><h3>{c.title}</h3><p>{c.text}</p>{c.href&&<a href={c.href}>{c.link} →</a>}</div></article>)}
+</div>
+<style>
+.tour-practical-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1rem 0}
+.tour-practical-card{display:flex;align-items:flex-start;gap:.75rem;padding:1rem;background:#fffdf8;border:1px solid #c7d5ca;border-radius:.7rem;min-width:0}
+.tour-practical-card h3{font:700 1.08rem/1.25 Georgia,serif;margin:0 0 .4rem}
+.tour-practical-card p{font-size:.87rem;line-height:1.55;margin:0}
+.tour-practical-card a{display:inline-block;font-weight:700;font-size:.83rem;margin-top:.5rem;color:#254b38;text-decoration:underline}
+@media(max-width:650px){.tour-practical-cards{grid-template-columns:1fr}}
+</style>

@@ -1,4 +1,6 @@
 ---
+import RoomTypeGuide from "../../components/RoomTypeGuide.astro";
+import TourFactIcon from "../../components/TourFactIcon.astro";
 import { IMAGE_ALTS as photoAlts } from '../../data/imageAlts';
 import HorizontalCollection from '../../components/HorizontalCollection.astro';
 import { getFoodImage, isPlaceholder, isUsablePhoto, distinctPhotos, listStandardGallery } from '../../lib/images';
@@ -1015,8 +1017,9 @@ const contactHref = buildTourInquiryHref(tour);
         <section id="accommodation" class="tour-section tour-section--bordered">
           <p class="tour-kicker">Accommodation</p>
           <h2>Handpicked accommodations</h2>
-          <p class="tour-section-intro">These are our standard hotel selections for the base cities on this itinerary. Final hotel assignments may change depending on availability, operational requirements, or route adjustments.</p>
+          <p class="tour-section-intro">These are our standard hotel selections for the base cities on this itinerary. Final hotel assignments may change depending on availability, operational requirements, or route adjustments. <a href="/hotels/#rooming-guide">Compare room and bed arrangements.</a></p>
 
+          <RoomTypeGuide tourMode={true} compact={true} />
           {routeHotels.length > 0 ? (
             <div class="tour-stay-scroller" aria-label="Hotels on this route">
               {routeHotels.map((hotel) => {
@@ -1109,60 +1112,60 @@ const contactHref = buildTourInquiryHref(tour);
 
           <div class="tour-know-list">
             <details>
-              <summary>Passport, visa & entry requirements</summary>
+              <summary><TourFactIcon kind="passport"/><span>Passport, visa & entry requirements</span></summary>
               <p>Entry requirements depend on nationality and current rules. AfghanTours can explain the supporting documentation available for confirmed travelers, but travelers should verify current official requirements before departure.</p>
             </details>
             <details>
-              <summary>Arrival & departure information</summary>
+              <summary><TourFactIcon kind="arrival"/><span>Arrival & departure information</span></summary>
               <p>Arrival and departure transfers are coordinated around the confirmed itinerary and flight schedule. Final pickup details are provided before travel.</p>
             </details>
             <details>
-              <summary>Physical activity level & mobility</summary>
+              <summary><TourFactIcon kind="path"/><span>Physical activity level & mobility</span></summary>
               <p>This tour is rated <strong>{tour.activity_level || "Moderate"}</strong>. Walking, altitude, road time, stairs, uneven surfaces, and other physical requirements are reviewed during trip planning.</p>
             </details>
             <details>
-              <summary>Transportation on tour</summary>
+              <summary><TourFactIcon kind="vehicle"/><span>Transportation on tour</span></summary>
               <p>{tour.transport_note || "Private ground transportation is arranged according to the route, terrain, season, and group size."}</p>
               {routeTransport.length > 0 && <p><strong>Typical transport:</strong> {routeTransport.map((item) => item.transport_name || item.vehicle_type).filter(Boolean).join(", ")}</p>}
             </details>
             <details>
-              <summary>Clothing & packing tips</summary>
+              <summary><TourFactIcon kind="shirt"/><span>Clothing & packing tips</span></summary>
               <p>Packing guidance is provided before departure. Clothing and equipment needs vary by season, altitude, destination, and the activities included in your itinerary.</p>
             </details>
             <details>
-              <summary>Hotels on tour</summary>
+              <summary><TourFactIcon kind="bed"/><span>Hotels on tour</span></summary>
               <p>{tour.accommodation_note || "Accommodation is selected around the overnight route, with an emphasis on practical comfort, location, and reliable operations."}</p>
             </details>
             <details>
-              <summary>Health</summary>
+              <summary><TourFactIcon kind="health"/><span>Health</span></summary>
               <p>Travelers should discuss personal medical needs, vaccinations, medications, altitude concerns, and travel insurance with qualified professionals before departure. Tell AfghanTours about mobility or dietary requirements that affect trip planning.</p>
             </details>
             <details>
-              <summary>Meals & Afghan cuisine</summary>
+              <summary><TourFactIcon kind="meals"/><span>Meals & Afghan cuisine</span></summary>
               <p>Meals vary by region and itinerary. Local dishes and food experiences can be incorporated where practical, and dietary requirements should be discussed before travel.</p>
             </details>
             <details>
-              <summary>Currency & payments</summary>
+              <summary><TourFactIcon kind="currency"/><span>Currency & payments</span></summary>
               <p>Cash remains the most practical form of payment for many day-to-day expenses in Afghanistan, and card acceptance is limited. Current money guidance is provided before departure.</p>
             </details>
             <details>
-              <summary>Wi-Fi, mobile data & connectivity</summary>
+              <summary><TourFactIcon kind="wifi"/><span>Wi-Fi, mobile data & connectivity</span></summary>
               <p>Mobile data and Wi-Fi are available in many cities and hotels, but speed and reliability vary significantly along the route.</p>
             </details>
             <details>
-              <summary>Guides & on-tour support</summary>
+              <summary><TourFactIcon kind="people"/><span>Guides & on-tour support</span></summary>
               <p>Trips are coordinated by AfghanTours from Kabul with local guides, drivers, hotels, and other partners selected according to the itinerary.</p>
             </details>
             <details>
-              <summary>Photography</summary>
+              <summary><TourFactIcon kind="camera"/><span>Photography</span></summary>
               <p>Photography rules vary by location. Travelers should ask before photographing people and follow local guidance around government, military, religious, and other sensitive sites.</p>
             </details>
             <details>
-              <summary>Time zones</summary>
+              <summary><TourFactIcon kind="clock"/><span>Time zones</span></summary>
               <p>Afghanistan uses Afghanistan Time (UTC+4:30) throughout the year.</p>
             </details>
             <details>
-              <summary>Responsible travel</summary>
+              <summary><TourFactIcon kind="heart"/><span>Responsible travel</span></summary>
               <p>Guests are expected to respect local customs, dress guidance, religious practices, communities, photography preferences, and site-specific instructions throughout the journey.</p>
             </details>
           </div>
@@ -1500,6 +1503,11 @@ const contactHref = buildTourInquiryHref(tour);
   </script>
 
   <style>
+.tour-know-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.tour-know-list details{background:#f2eee5;border:1px solid #dfd6c6;border-radius:.7rem;align-self:start}
+.tour-know-list summary{display:flex!important;align-items:center;gap:.65rem;padding:.8rem;min-height:54px}
+.tour-know-list summary span{min-width:0;flex:1}.tour-know-list summary{font-size:.88rem!important;padding:.9rem 1.8rem .9rem .8rem!important}.tour-know-list details p{font-size:.84rem!important;padding:0 1rem 1rem!important}
+@media(max-width:650px){.tour-know-list{grid-template-columns:1fr}}
     .tour-detail {
       --tour-ink: #1c1d1b;
       --tour-muted: #66675f;
