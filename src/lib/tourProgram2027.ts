@@ -9,3 +9,9 @@ export const reviewPhotoPath = (file: string) => Object.hasOwn(program.canonical
   ? file : '/assets/images/2027-review/' + file;
 export const reviewImage = (product: typeof tourReviewProducts[number]) =>
   product.hero ? reviewPhotoPath(product.hero) : null;
+
+// Keep seasonal variants in the itinerary dataset, not as competing catalog cards.
+export const weekendReviewVariants = tourReviewProducts.filter(p => p.code === 'WKND');
+export const weekendReviewLanding = '/tours/2027-review/weekend-in-kabul/';
+export const weekendReviewDefault = weekendReviewVariants.find(p => p.variant === 'Autumn')!;
+export const tourReviewListingProducts = tourReviewProducts.filter(p => p.code !== 'WKND' || p.review_id === weekendReviewDefault.review_id);

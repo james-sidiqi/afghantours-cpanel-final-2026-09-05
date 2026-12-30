@@ -1,9 +1,9 @@
 ---
-import { tourReviewProducts, reviewPath, reviewImage } from '../lib/tourProgram2027';
+import { tourReviewListingProducts, reviewPath, reviewImage, weekendReviewLanding } from '../lib/tourProgram2027';
 const { compact = false, heading = true } = Astro.props;
 const products = compact
-  ? ['WKND','ADTS','SUMC'].map(code=>tourReviewProducts.find(p=>p.code===code)).filter(Boolean)
-  : tourReviewProducts;
+  ? ['WKND','ADTS','SUMC'].map(code=>tourReviewListingProducts.find(p=>p.code===code)).filter(Boolean)
+  : tourReviewListingProducts;
 ---
 <section class="program-review" aria-labelledby="program-review-title">
   <div class="program-header">
@@ -13,14 +13,14 @@ const products = compact
   </div>
   <div class="program-grid">
     {products.map(p => p && (
-      <a href={reviewPath(p)} class="program-card" data-2027-variant={p.review_id}>
-        {reviewImage(p) ? <img src={reviewImage(p)!} alt={p.title+(p.variant?' — '+p.variant:'')} loading="lazy" width="640" height="420"/> : <div class="program-placeholder">Photo selection pending</div>}
+      <a href={p.code==='WKND'?weekendReviewLanding:reviewPath(p)} class="program-card" data-2027-variant={p.code==='WKND'?'weekend-in-kabul':p.review_id}>
+        {reviewImage(p) ? <img src={reviewImage(p)!} alt={p.title+(p.code!=='WKND'&&p.variant?' — '+p.variant:'')} loading="lazy" width="640" height="420"/> : <div class="program-placeholder">Photo selection pending</div>}
         <div class="program-copy">
           <p class="review-mark">{p.optional?'Optional concept':'Proposed scheduled tour'}</p>
-          <h3>{p.title}{p.variant?' · '+p.variant:''}</h3>
-          <p class="program-meta">{p.days} days / {p.nights} nights · {p.preferred_window}</p>
-          <p>Itinerary preview</p>
-          <span class="program-link">View itinerary →</span>
+          <h3>{p.title}{p.code!=='WKND'&&p.variant?' · '+p.variant:''}</h3>
+          <p class="program-meta">{p.days} days / {p.nights} nights · {p.code==='WKND'?'Year-round':p.preferred_window}</p>
+          <p>{p.code==='WKND'?'Four seasonal itineraries — choose the time of year that suits you.':'Itinerary preview'}</p>
+          <span class="program-link">{p.code==='WKND'?'Explore seasonal options →':'View itinerary →'}</span>
         </div>
       </a>
     ))}

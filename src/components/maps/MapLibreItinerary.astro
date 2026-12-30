@@ -31,7 +31,7 @@ const points=[
 const payload=JSON.stringify({days:tourDays,points}).replace(/</g,"\\u003c");
 ---
 <link rel="stylesheet" href="/maplibre-explorer/maplibre-gl.css">
-<link rel="stylesheet" href="/maplibre-tour/itinerary.css?v=local-atlas-dec30">
+<link rel="stylesheet" href="/maplibre-tour/itinerary.css?v=mobile-pin-align-dec30">
 <section class="tour-maplibre" data-maplibre-itinerary aria-label="Interactive tour itinerary map" style={"--td-map-height:"+height}>
   <script is:inline type="application/json" data-itinerary-map-data set:html={payload}></script>
   <nav class="td-map-days" aria-label="Itinerary map days">

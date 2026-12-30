@@ -3,14 +3,15 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHero from '../../../components/PageHero.astro';
 import TourProgram2027 from '../../../components/TourProgram2027.astro';
 import MapLibreItinerary from '../../../components/maps/MapLibreItinerary.astro';
-import { tourReviewEnabled, tourReviewProducts, reviewImage, reviewPhotoPath } from '../../../lib/tourProgram2027';
+import { tourReviewEnabled, tourReviewProducts, reviewImage, reviewPhotoPath, reviewPath, weekendReviewVariants, weekendReviewDefault } from '../../../lib/tourProgram2027';
 import { reviewMapDays } from '../../../lib/tourReviewMap';
 export function getStaticPaths() {
  if(!tourReviewEnabled)return [];
- return [{params:{review:undefined},props:{product:null}},...tourReviewProducts.map(product=>({params:{review:product.review_id},props:{product}}))];
+ return [{params:{review:undefined},props:{product:null,weekendLanding:false}},{params:{review:'weekend-in-kabul'},props:{product:weekendReviewDefault,weekendLanding:true}},...tourReviewProducts.map(product=>({params:{review:product.review_id},props:{product,weekendLanding:false}}))];
 }
-const {product}=Astro.props;
-const title=product?product.title+(product.variant?' · '+product.variant:''):'AfghanTours 2027 Tour Program';
+const {product,weekendLanding}=Astro.props;
+const isWeekend=product?.code==='WKND';
+const title=product?product.title+(product.variant&&!weekendLanding?' · '+product.variant:''):'AfghanTours 2027 Tour Program';
 const gallery=product?(product.gallery||[]).map((file:string)=>reviewPhotoPath(file)):[];
 const hero=product?reviewImage(product):null;
 const hubs=product?product.days_detail.filter((d,i,a)=>d.overnight_hub&&(i===0||d.overnight_hub!==a[i-1].overnight_hub)).map(d=>d.overnight_hub):[];
@@ -27,7 +28,8 @@ const inclusions=['One custom-tailored Afghan outfit per scheduled-tour guest, m
    <div class="tour-hero__copy">
     <p class="tour-kicker">Private review · {product.optional?'Optional concept':'Proposed scheduled tour'}</p>
     <h1>{title}</h1>
-    <p class="tour-hero__summary">{hubs.join(' → ')}</p>
+    <p class="tour-hero__summary">{isWeekend?'A year-round introduction to Kabul, with a different itinerary for each season.':hubs.join(' → ')}</p>
+    {isWeekend&&<nav class="weekend-season-picker" aria-label="Select Weekend in Kabul season"><strong>Choose your season</strong><div>{weekendReviewVariants.map(v=><a href={reviewPath(v)} aria-current={v.review_id===product.review_id?'page':undefined}>{v.variant}<small>{v.preferred_window}</small></a>)}</div><p>Showing the {product.variant} itinerary.</p></nav>}
     <div class="tour-facts" aria-label="Tour facts"><div><span>Duration</span><strong>{duration}</strong></div><div><span>Season</span><strong>{product.preferred_window}</strong></div><div><span>Rooming</span><strong>Twin sharing</strong></div></div>
     <div class="tour-hero__actions"><a class="tour-button tour-button--primary" href="#itinerary">View itinerary</a><a class="tour-button tour-button--ghost" href="#route-map">Explore route</a></div>
    </div>
@@ -90,6 +92,15 @@ const inclusions=['One custom-tailored Afghan outfit per scheduled-tour guest, m
 </script>
 
 <style>
+    .weekend-season-picker{margin-top:1.35rem;max-width:760px}
+    .weekend-season-picker>strong{display:block;font-size:.8rem;color:#4f514b;margin-bottom:.55rem}
+    .weekend-season-picker>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+    .weekend-season-picker a{min-height:44px;display:flex;flex-direction:column;justify-content:center;border:1px solid #d9d7cf;border-radius:.65rem;background:#fffdfa;color:#183128;text-decoration:none;font-size:.85rem;font-weight:800;padding:.55rem .7rem}
+    .weekend-season-picker a[aria-current="page"]{background:#183128;color:#fff;border-color:#183128}
+    .weekend-season-picker a:focus-visible{outline:3px solid #b9852f;outline-offset:2px}
+    .weekend-season-picker small{display:block;font-size:.68rem;font-weight:400;margin-top:.16rem}
+    .weekend-season-picker p{font-size:.78rem;color:#4f514b;margin:.55rem 0 0}
+    @media(max-width:570px){.weekend-season-picker>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
     .tour-detail {
       --tour-ink: #1c1d1b;
       --tour-muted: #66675f;
