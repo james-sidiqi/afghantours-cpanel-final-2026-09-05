@@ -67,8 +67,8 @@ const inclusions=['One custom-tailored Afghan outfit per scheduled-tour guest, m
       </div>)}
      </div>
     </section>
-    <section id="accommodation" class="tour-section tour-section--bordered"><p class="tour-kicker">Accommodation</p><h2>Where you stay</h2><p>Your {duration} journey starts and ends with an overnight in Kabul. Twin-sharing rooms are standard; a private-room supplement can be requested. Exact properties and rates are confirmed in your written proposal.</p><ol class="review-hub-sequence" aria-label="Accommodation sequence">{stays.map(s=><li>{s.hub} · {s.nights} {s.nights===1?"night":"nights"}</li>)}</ol></section>
-    <section id="practical" class="tour-section tour-section--bordered"><p class="tour-kicker">Know before you go</p><h2>Practical travel information</h2><p>{editorial?.practical}</p><p>We arrange local travel permits where required. Road conditions, flights, opening hours and local permissions can change, and our team confirms the plan before departure. Travel in Afghanistan carries inherent risk. Read your government’s travel advisory; medical and emergency evacuation insurance covering Afghanistan is strongly recommended. See our <a href="/visa-entry/">visa and entry guide</a>, <a href="/safety/">travel guidance</a> and <a href="/faq/">FAQs</a>.</p></section>
+    <section id="accommodation" class="tour-section tour-section--bordered review-accommodation"><p class="tour-kicker">Accommodation</p><h2>Where you stay</h2><p>You spend your first and final nights in Kabul. Twin-sharing rooms are standard; a private-room supplement can be requested. Exact properties and rates are confirmed in your written proposal.</p><ol class="review-hub-sequence" aria-label="Accommodation sequence">{stays.map(s=><li>{s.hub} · {s.nights} {s.nights===1?"night":"nights"}</li>)}</ol></section>
+    <section id="practical" class="tour-section tour-section--bordered review-practical"><p class="tour-kicker">Know before you go</p><h2>Practical travel information</h2><p>{editorial?.practical}</p><p>We arrange local travel permits where required. Road conditions, flights, opening hours and local permissions can change, and our team confirms the plan before departure. Travel in Afghanistan carries inherent risk. Read your government’s travel advisory; medical and emergency evacuation insurance covering Afghanistan is strongly recommended. See our <a href="/visa-entry/">visa and entry guide</a>, <a href="/safety/">travel guidance</a> and <a href="/faq/">FAQs</a>.</p></section>
    </main>
    <aside class="tour-sidebar" aria-label="Proposed tour summary"><div class="tour-plan-card"><div class="tour-summary-label">Tour summary · Private review</div><h2 class="tour-plan-card__title">{title}</h2><p class="tour-plan-card__sub">Dates and selling prices are awaiting approval. This program is not open for reservations.</p><dl class="tour-plan-facts"><div><dt>Duration</dt><dd>{duration}</dd></div><div><dt>Season</dt><dd>{product.preferred_window}</dd></div><div><dt>Rooming</dt><dd>Twin sharing</dd></div><div><dt>Start and end</dt><dd>Kabul</dd></div></dl><a class="tour-plan-link" href="/tours/2027-review/">Back to all proposed journeys</a></div><div class="tour-help-card"><strong>Review checklist</strong><p>Verify itinerary content, photos, access and the route map before approving a release.</p></div></aside>
   </div>
@@ -94,6 +94,11 @@ const inclusions=['One custom-tailored Afghan outfit per scheduled-tour guest, m
 </script>
 
 <style>
+    .tour-section.review-accommodation,.tour-section.review-practical{padding:clamp(1rem,2.4vw,1.8rem);border-radius:.8rem;margin-block:1.25rem}
+    .review-accommodation{background:#f1e8d9;border:1px solid #dfd0b7}
+    .review-practical{background:#e8efea;border:1px solid #c7d5ca}
+    .review-hub-sequence li{list-style:none;background:#fffdfa;border:1px solid #d9c9ad;border-radius:.55rem;padding:.55rem .7rem}
+    .review-practical a{color:#234c39;text-decoration:underline;text-underline-offset:.15em}
     .weekend-season-picker{margin-top:1.35rem;max-width:760px}
     .weekend-season-picker>strong{display:block;font-size:.8rem;color:#4f514b;margin-bottom:.55rem}
     .weekend-season-picker>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
@@ -998,5 +1003,5 @@ const inclusions=['One custom-tailored Afghan outfit per scheduled-tour guest, m
 
 .review-photo-pending{min-height:240px;display:grid;place-items:center;background:#183128;color:#fffaf4;border-radius:1rem;font-weight:700}
 #route-map{scroll-margin-top:155px;margin:1.5rem 0 2rem}
-.review-hub-sequence{display:flex;flex-wrap:wrap;gap:.75rem;padding-left:1.2rem}
+.review-hub-sequence{display:flex;flex-wrap:wrap;gap:.5rem;padding-left:0}
 </style>

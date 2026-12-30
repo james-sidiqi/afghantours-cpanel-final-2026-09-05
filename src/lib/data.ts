@@ -14,7 +14,15 @@ export const attractions = parseCSV(attractionsRaw).filter((r) => isActive(r.is_
 export const regions = parseCSV(regionsRaw).filter((r) => isActive(r.is_active));
 export const provinces = parseCSV(provincesRaw);
 export const locations = parseCSV(locationsRaw).filter((r) => isActive(r.is_active));
-export const hotels = parseCSV(hotelsRaw).filter((r) => isActive(r.is_active));
+// Public itinerary presentation only: retain authoritative CSV for operational costing.
+export const hotels = parseCSV(hotelsRaw).filter((r) => isActive(r.is_active)).map(r => ({
+  ...r,
+  star_rating: '',
+  stars: '',
+  facilities: '',
+  subtitle: r.hotel_slug === 'kabul_grand' ? '' : r.subtitle,
+  description: `${r.display_name || r.hotel_name} is an accommodation option in ${r.hub_name || 'Afghanistan'}. Our team confirms rooms, amenities and availability in your written proposal.`,
+}));
 export const rooms = parseCSV(roomsRaw).filter((r) => isActive(r.is_active));
 export const faqs = parseCSV(faqRaw);
 export const dishes = parseCSV(dishesRaw).filter((r) => isActive(r.is_active));
