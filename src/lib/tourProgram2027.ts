@@ -2,6 +2,9 @@
 // The content projection contains no supplier rates, real customer records,
 // proposed departure dates or selling prices.
 import program from '../../data/2027-tour-review.json';
+import editorial from '../../data/2027-review-editorial.json';
+export const reviewEditorial = editorial.tours as Record<string,{overview:string;practical:string}>;
+export const reviewCardCopy = editorial.cards as Record<string,string>;
 export const tourReviewEnabled = process.env.AFGHANTOURS_2027_REVIEW === '1';
 export const tourReviewProducts = program.products;
 export const reviewPath = (product: typeof tourReviewProducts[number]) => '/tours/2027-review/' + product.review_id + '/';

@@ -1,5 +1,5 @@
 ---
-import { tourReviewListingProducts, reviewPath, reviewImage, weekendReviewLanding } from '../lib/tourProgram2027';
+import { tourReviewListingProducts, reviewPath, reviewImage, weekendReviewLanding, reviewCardCopy } from '../lib/tourProgram2027';
 const { compact = false, heading = true } = Astro.props;
 const products = compact
   ? ['WKND','ADTS','SUMC'].map(code=>tourReviewListingProducts.find(p=>p.code===code)).filter(Boolean)
@@ -19,12 +19,13 @@ const products = compact
           <p class="review-mark">{p.optional?'Optional concept':'Proposed scheduled tour'}</p>
           <h3>{p.title}{p.code!=='WKND'&&p.variant?' · '+p.variant:''}</h3>
           <p class="program-meta">{p.days} days / {p.nights} nights · {p.code==='WKND'?'Year-round':p.preferred_window}</p>
-          <p>{p.code==='WKND'?'Four seasonal itineraries — choose the time of year that suits you.':'Itinerary preview'}</p>
+          <p>{reviewCardCopy[p.code]}</p>
           <span class="program-link">{p.code==='WKND'?'Explore seasonal options →':'View itinerary →'}</span>
         </div>
       </a>
     ))}
   </div>
+  <p class="program-meta">Scheduled tours include breakfast and a tailored Afghan outfit. Twin sharing is standard; optional meal packages and private rooms are available by proposal.</p>
   {compact && <p><a class="program-link" href="/tours/2027-review/">Explore the full 2027 program →</a></p>}
 </section>
 <style>

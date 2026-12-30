@@ -6,7 +6,7 @@ save_to: src/content/attractions/murad-khane-old-city.md
 ---
 
 ### Short Introduction
-Beautifully restored timber-framed old city. A hidden gem in Kabul's center, this neighborhood
+Beautifully restored timber-framed old city. In Kabul’s old city, this neighborhood
 features exquisitely restored 18th-century cedar-wood buildings. It is a living example of
 traditional urban architecture and home to an institute that teaches ancient Afghan woodcarving
 and ceramic arts.
@@ -17,8 +17,7 @@ experience to local history, landscape, and daily life rather than functioning a
 sightseeing stop only.
 
 ### Visitor Reality
-Plan this as a 2-hour visit. Access is generally straightforward by Afghan travel standards,
-but timing still depends on local coordination, road conditions, and the day’s operating plan.
+Plan this as a 2-hour visit. Visits are arranged only by request. Our team confirms access and the extent of the visit beforehand.
 The preferred movement style is road. Morning and late afternoon usually give the best light
 for photography and a more comfortable pace for walking.
 

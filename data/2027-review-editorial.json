@@ -1,0 +1,62 @@
+{
+  "tours": {
+    "afghanistan-discovery-tour-fall": {
+      "overview": "Autumn Circuit links northern Silk Road heritage with the central highlands in October’s cooler air and clear light. Spend four nights in Mazar-e-Sharif exploring the Blue Mosque, ancient Balkh’s Green and Nine Pillar Mosques, and regional bazaars, then return via Kabul to Bamyan for the Buddha niches, Shahr-e-Gholghola, and Band-e-Amir in autumn color.",
+      "practical": "Includes domestic flights between Kabul and Mazar-e-Sharif plus highland road travel to Bamyan; Dragon Valley is optional if time allows."
+    },
+    "afghanistan-discovery-tour-spring": {
+      "overview": "Spring Circuit pairs western Timurid architecture with Afghanistan’s central highlands during orchard season. Begin in south Kabul with the National Museum and Darulaman Palace, fly west to Herat for the Citadel, old bazaars, Friday Mosque, and Musalla minarets, then head into Bamyan for the Buddha niches, Shahr-e-Gholghola, Shahr-e-Zohak, and Band-e-Amir as conditions allow.",
+      "practical": "Includes domestic flights between Kabul and Herat plus overland travel to Bamyan; pass selection into Bamyan depends on spring road conditions."
+    },
+    "bamyan-skiing-tour": {
+      "overview": "Bamyan Ski Tour combines winter ski touring in the Koh-e-Baba range with time in Bamyan’s quiet off-season valley. After arriving in winter Kabul, travel overland into Bamyan for backcountry ski days and optional winter heritage stops, then return to Kabul for departure. Snow depth and mountain weather govern daily ski plans.",
+      "practical": "Ski touring depends on snow depth, avalanche awareness, and mountain weather; non-ski heritage days in Bamyan serve as practical backup."
+    },
+    "buzkashi-expedition": {
+      "overview": "Buzkashi Tour centers on Afghanistan’s traditional equestrian sport during northern winter season, based primarily in Mazar-e-Sharif. Between the Blue Mosque, Mansoor Kabob, and ancient Balkh, the itinerary keeps built-in flexibility around confirmed Buzkashi match scheduling plus an extra reserve day before returning to Kabul.",
+      "practical": "Buzkashi matches depend on local scheduling and cannot be guaranteed on a fixed date; Day 7 is held as an event reserve or ancient Balkh visit."
+    },
+    "central-afghanistan-discovery": {
+      "overview": "Central Afghanistan Discovery is our focused seven-day highland loop from Kabul to Bamyan and back. Across three nights in Bamyan, visit the Buddha niches, Shahr-e-Gholghola, local bazaars, and Band-e-Amir, bracketing the overland crossing with old Kabul, Kah Froshi, Chainaki lunch, and Do Shamshira.",
+      "practical": "Overland crossing between Kabul and Bamyan uses whichever pass is right that week; Band-e-Amir depends on seasonal road conditions."
+    },
+    "summer-circuit": {
+      "overview": "Summer Circuit takes advantage of the preferred summer travel season across Kabul, Panjshir, Bamyan, and Ghazni. Start with old Kabul and a day trip into the Panjshir valley, spend four nights in Bamyan and Band-e-Amir during the summer season, and finish south in Ghazni exploring Ghaznavid monuments before returning to Kabul.",
+      "practical": "Combines highland roads to Bamyan with a Panjshir day trip and overland travel to Ghazni; exact routing adapts to seasonal road conditions."
+    },
+    "weekend-in-kabul": {
+      "overview": "Three days and two nights in Kabul, with four seasonal itineraries to choose from. Meet our team on arrival, get measured for your Afghan outfit, and spend the following day exploring the capital or its surrounding valleys.",
+      "practical": "Tailoring measurements take place on arrival depending on flight time; Day 2 follows the seasonal variant you select."
+    },
+    "weekend-in-kabul-autumn": {
+      "overview": "Weekend in Kabul · Autumn focuses on old-city texture: Day 2 explores Old Kabul and traditional Chainaki lunch between arrival orientation and departure.",
+      "practical": "Three-day Kabul itinerary tailored to autumn conditions; tailoring measurements take place on arrival as flight timing allows."
+    },
+    "weekend-in-kabul-spring": {
+      "overview": "Weekend in Kabul · Spring highlights the valley outside the city center as weather warms: Day 2 visits Paghman, Qargha Lake, and sunset viewpoints between arrival orientation and departure.",
+      "practical": "Three-day Kabul itinerary tailored to spring conditions; tailoring measurements take place on arrival as flight timing allows."
+    },
+    "weekend-in-kabul-summer": {
+      "overview": "Weekend in Kabul · Summer steps into countryside and village life around Kabul on Day 2, offering cooler valley air alongside your arrival and departure.",
+      "practical": "Three-day Kabul itinerary tailored to summer conditions; tailoring measurements take place on arrival as flight timing allows."
+    },
+    "weekend-in-kabul-winter": {
+      "overview": "Weekend in Kabul · Winter pairs quiet winter light with major indoor and south-Kabul landmarks: Day 2 covers south Kabul heritage before your final morning transfer.",
+      "practical": "Three-day Kabul itinerary tailored to winter conditions; tailoring measurements take place on arrival as flight timing allows."
+    },
+    "winter-circuit": {
+      "overview": "Winter Circuit follows warmer southern and eastern corridors while the central highlands are deep in snow. Fly south to Kandahar for Durrani-era monuments, winter light, and regional cuisine; travel east to Jalalabad for milder days and eastern heritage; and frame the journey in Kabul with the National Museum, Darulaman, Chainaki lunch, and old-city markets.",
+      "practical": "Uses domestic flights to Kandahar and overland travel to Jalalabad during winter months; weather can shift flight and road schedules."
+    }
+  },
+  "cards": {
+    "WKND": "Historic markets, nearby valleys and Kabul hospitality across four seasonal itineraries.",
+    "WNTC": "Durrani heritage in Kandahar and milder winter days in Jalalabad.",
+    "ADTS": "Herat’s Timurid architecture and the central highlands during spring.",
+    "SUMC": "Panjshir’s valleys, Bamyan’s lakes and the monuments of Ghazni.",
+    "ADTF": "Northern Silk Road heritage and autumn landscapes in Bamyan.",
+    "BSKI": "Ski touring in the Koh-e-Baba range and winter life in Bamyan.",
+    "BUZE": "Traditional equestrian sport, ancient Balkh and Mazar-e-Sharif.",
+    "CAD": "Kabul and Bamyan on a focused highland journey."
+  }
+}

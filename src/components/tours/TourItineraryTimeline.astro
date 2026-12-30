@@ -69,7 +69,7 @@ function hubSlug(hub) {
 }
 
 function hubName(hub) {
-  return hub?.name || hub?.location_name || hub?.hub_name || hub?.title || "Overnight Hub";
+  return hub?.name || hub?.location_name || hub?.hub_name || hub?.title || "Where you stay";
 }
 
 function hubDisplayName(hub) {
@@ -397,7 +397,7 @@ import { getFoodHref } from '../../lib/buildRelations';
                       <img src={imageFor(hub)} alt={hubDisplayName(hub)} loading="lazy" class="h-44 w-full object-cover" />
                       <div class="p-5">
                         <p class="text-xs font-black uppercase tracking-[0.18em] text-amber-700">
-                          Overnight Hub
+                          Where you stay
                         </p>
                         <h5 class="mt-2 text-lg font-black">{hubDisplayName(hub)}</h5>
                         <p class="mt-3 text-sm leading-6 text-stone-700">
@@ -410,7 +410,7 @@ import { getFoodHref } from '../../lib/buildRelations';
                       <div class="max-h-[86vh] overflow-y-auto bg-white text-stone-950">
                         <img src={imageFor(hub)} alt={hubDisplayName(hub)} class="h-72 w-full bg-stone-950 object-contain" />
                         <div class="p-6">
-                          <p class="text-xs font-black uppercase tracking-[0.22em] text-amber-700">Overnight Hub</p>
+                          <p class="text-xs font-black uppercase tracking-[0.22em] text-amber-700">Where you stay</p>
                           <h3 class="mt-2 text-3xl font-black">{hubDisplayName(hub)}</h3>
                           <p class="mt-4 text-base leading-7 text-stone-700">{textFor(hub)}</p>
 

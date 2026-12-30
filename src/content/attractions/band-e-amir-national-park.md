@@ -6,10 +6,8 @@ save_to: src/content/attractions/band-e-amir-national-park.md
 ---
 
 ### Short Introduction
-Stunning sapphire-blue travertine lakes. Often called 'The Grand Canyon of Afghanistan,' this
-national park features six natural dams made of travertine. The contrast between the deep,
-electric-blue water and the towering, sun-scorched limestone cliffs creates one of the most
-breathtaking natural spectacles in the world.
+Stunning sapphire-blue travertine lakes. The national park features six natural dams made of travertine. The contrast between the deep,
+electric-blue water and the towering, sun-scorched limestone cliffs gives the lakes their distinctive appearance. The landscape and activities change with the season.
 
 ### Cultural / Historical Context
 For travelers, Band-e-Amir National Park is best understood as a landscape stop rather than a

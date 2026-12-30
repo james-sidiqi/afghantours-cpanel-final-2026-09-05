@@ -1015,7 +1015,7 @@ const contactHref = buildTourInquiryHref(tour);
         <section id="accommodation" class="tour-section tour-section--bordered">
           <p class="tour-kicker">Accommodation</p>
           <h2>Handpicked accommodations</h2>
-          <p class="tour-section-intro">These are our standard hotel selections for the overnight hubs on this itinerary. Final hotel assignments may change depending on availability, operational requirements, or route adjustments.</p>
+          <p class="tour-section-intro">These are our standard hotel selections for the base cities on this itinerary. Final hotel assignments may change depending on availability, operational requirements, or route adjustments.</p>
 
           {routeHotels.length > 0 ? (
             <div class="tour-stay-scroller" aria-label="Hotels on this route">
@@ -1027,10 +1027,10 @@ const contactHref = buildTourInquiryHref(tour);
                     <img src={imageFor(hotel)} alt={hotelName} loading="lazy" />
                     <div class="tour-stay-card__body">
                       <div class="tour-stay-card__hub">
-                        Standard hotel · {hotel.route_hub_label || hotel.hub_name || "Overnight hub"}
+                        Standard hotel · {hotel.route_hub_label || hotel.hub_name || "Base city"}
                       </div>
                       <strong>{hotelName}</strong>
-                      <p>{hotel.description || hotel.summary || "Our standard hotel selection for this overnight hub."}</p>
+                      <p>{hotel.description || hotel.summary || "Accommodation option subject to confirmation."}</p>
                       <span>Read more →</span>
                     </div>
                   </a>

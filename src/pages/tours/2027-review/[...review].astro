@@ -3,7 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHero from '../../../components/PageHero.astro';
 import TourProgram2027 from '../../../components/TourProgram2027.astro';
 import MapLibreItinerary from '../../../components/maps/MapLibreItinerary.astro';
-import { tourReviewEnabled, tourReviewProducts, reviewImage, reviewPhotoPath, reviewPath, weekendReviewVariants, weekendReviewDefault } from '../../../lib/tourProgram2027';
+import { tourReviewEnabled, tourReviewProducts, reviewImage, reviewPhotoPath, reviewPath, weekendReviewVariants, weekendReviewDefault, reviewEditorial } from '../../../lib/tourProgram2027';
 import { reviewMapDays } from '../../../lib/tourReviewMap';
 export function getStaticPaths() {
  if(!tourReviewEnabled)return [];
@@ -19,7 +19,9 @@ const mapDays=product?reviewMapDays(product):[];
 const days=product?.days_detail||[];
 const groupNights=(i:number)=>{let n=0;for(let k=i;k<days.length&&days[k].overnight_hub===days[i].overnight_hub&&days[k].overnight_hub;k++)n++;return n;};
 const duration=product?product.days+' days / '+product.nights+' nights':'';
-const inclusions=['One custom-tailored Afghan outfit per scheduled-tour guest, measured after arrival and yours to keep.','Breakfast at accommodation unless expressly stated otherwise.','Twin sharing; guests may request a private room supplement.','First and last overnight in Kabul. Provincial passes planned for sightseeing provinces only.'];
+const editorial = product ? reviewEditorial[weekendLanding?'weekend-in-kabul':product.review_id] : undefined;
+const stays=days.flatMap((d,i)=>d.overnight_hub&&(i===0||d.overnight_hub!==days[i-1].overnight_hub)?[{hub:d.overnight_hub,nights:groupNights(i)}]:[]);
+const inclusions=['One custom-tailored Afghan outfit per scheduled-tour guest, measured after arrival and yours to keep.','Breakfast at your accommodation, unless expressly stated otherwise.','Twin-sharing accommodation.','Letter of Invitation support for every booked tour.','Local travel permits arranged for sightseeing provinces as required.'];
 ---
 <BaseLayout title={title+' | Private review'} description="Private AfghanTours itinerary review. Not open for booking." image={hero||'/assets/images/heroes/tours/hero.webp'} robots="noindex,nofollow,noarchive">
  {product ? <article class="tour-detail">
@@ -49,9 +51,9 @@ const inclusions=['One custom-tailored Afghan outfit per scheduled-tour guest, m
    <main class="tour-main">
     <aside class="tour-note"><div><strong>Private owner review only</strong><p>Dates, prices, availability, actual routes and access are not approved. This review does not accept reservations.</p></div></aside>
     <section id="overview" class="tour-section">
-     <p class="tour-kicker">Overview</p><h2>Explore Afghanistan with local context</h2><p class="tour-lead">{title} · {duration}. The journey is planned around overnight hubs, regional experiences and seasonal conditions.</p>
-     <p class="tour-route"><strong>Overnight route:</strong> {hubs.join(' → ')}</p>
-     <div class="tour-columns"><div><h3>Planned inclusions</h3><ul class="tour-check-list">{inclusions.map(x=><li>{x}</li>)}</ul></div><div><h3>Optional arrangements</h3><ul class="tour-check-list tour-check-list--plain"><li>Lunch, dinner and refreshments package; guests who decline can pay for their own meals.</li><li>Private-room supplement, subject to confirmation.</li><li>Request-only attractions require explicit selection and confirmed access.</li></ul></div></div>
+     <p class="tour-kicker">Overview</p><h2>Explore Afghanistan with local context</h2><p class="tour-lead">{editorial?.overview}</p>
+     <p class="tour-route"><strong>Route:</strong> {hubs.join(' → ')}</p>
+     <div class="tour-columns"><div><h3>Included on scheduled tours</h3><ul class="tour-check-list">{inclusions.map(x=><li>{x}</li>)}</ul></div><div><h3>Optional add-ons</h3><ul class="tour-check-list tour-check-list--plain"><li>Lunch, dinner and refreshments package; guests who decline can pay for their own meals.</li><li>Private-room supplement, subject to confirmation.</li><li>Request-only visits are arranged only if requested and access is confirmed before departure.</li></ul></div></div>
     </section>
     <section id="itinerary" class="tour-section tour-section--bordered">
      <p class="tour-kicker">Itinerary</p><h2>{product.days}-day journey</h2><p class="tour-section-intro">The itinerary is grouped around the places you stay. Daily plans may shift with road conditions, weather, opening hours and access.</p>
@@ -65,8 +67,8 @@ const inclusions=['One custom-tailored Afghan outfit per scheduled-tour guest, m
       </div>)}
      </div>
     </section>
-    <section id="accommodation" class="tour-section tour-section--bordered"><p class="tour-kicker">Accommodation</p><h2>Overnight hubs</h2><p>First and last nights in Kabul. Twin-sharing rooms are the standard; a private room supplement can be requested. Accommodation assignments and room rates remain subject to confirmation.</p><ol class="review-hub-sequence" aria-label="Overnight hubs in order">{hubs.map(h=><li>{h}</li>)}</ol></section>
-    <section id="practical" class="tour-section tour-section--bordered"><p class="tour-kicker">Know before you go</p><h2>Planning and access</h2><p>Provincial passes are planned only for sightseeing or activities. Our team confirms actual routes, opening hours, accommodation and requested conditional visits before departure. No match, road, flight or access is guaranteed.</p></section>
+    <section id="accommodation" class="tour-section tour-section--bordered"><p class="tour-kicker">Accommodation</p><h2>Where you stay</h2><p>Your {duration} journey starts and ends with an overnight in Kabul. Twin-sharing rooms are standard; a private-room supplement can be requested. Exact properties and rates are confirmed in your written proposal.</p><ol class="review-hub-sequence" aria-label="Accommodation sequence">{stays.map(s=><li>{s.hub} · {s.nights} {s.nights===1?"night":"nights"}</li>)}</ol></section>
+    <section id="practical" class="tour-section tour-section--bordered"><p class="tour-kicker">Know before you go</p><h2>Practical travel information</h2><p>{editorial?.practical}</p><p>We arrange local travel permits where required. Road conditions, flights, opening hours and local permissions can change, and our team confirms the plan before departure. Travel in Afghanistan carries inherent risk. Read your government’s travel advisory; medical and emergency evacuation insurance covering Afghanistan is strongly recommended. See our <a href="/visa-entry/">visa and entry guide</a>, <a href="/safety/">travel guidance</a> and <a href="/faq/">FAQs</a>.</p></section>
    </main>
    <aside class="tour-sidebar" aria-label="Proposed tour summary"><div class="tour-plan-card"><div class="tour-summary-label">Tour summary · Private review</div><h2 class="tour-plan-card__title">{title}</h2><p class="tour-plan-card__sub">Dates and selling prices are awaiting approval. This program is not open for reservations.</p><dl class="tour-plan-facts"><div><dt>Duration</dt><dd>{duration}</dd></div><div><dt>Season</dt><dd>{product.preferred_window}</dd></div><div><dt>Rooming</dt><dd>Twin sharing</dd></div><div><dt>Start and end</dt><dd>Kabul</dd></div></dl><a class="tour-plan-link" href="/tours/2027-review/">Back to all proposed journeys</a></div><div class="tour-help-card"><strong>Review checklist</strong><p>Verify itinerary content, photos, access and the route map before approving a release.</p></div></aside>
   </div>

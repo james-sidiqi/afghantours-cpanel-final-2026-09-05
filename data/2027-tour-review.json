@@ -171,7 +171,7 @@
         {
           "day": 3,
           "title": "Journey to Kandahar",
-          "client_plan": "Domestic flight and settlement at the accommodation.",
+          "client_plan": "Domestic flight and hotel check-in.",
           "overnight_hub": "Kandahar"
         },
         {
@@ -189,7 +189,7 @@
         {
           "day": 6,
           "title": "Journey to Kabul",
-          "client_plan": "Domestic flight and settlement at the accommodation.",
+          "client_plan": "Domestic flight and hotel check-in.",
           "overnight_hub": "Kabul"
         },
         {
@@ -260,7 +260,7 @@
         {
           "day": 3,
           "title": "Journey to Herat",
-          "client_plan": "Domestic flight and settlement at the accommodation.",
+          "client_plan": "Domestic flight and hotel check-in.",
           "overnight_hub": "Herat"
         },
         {
@@ -278,7 +278,7 @@
         {
           "day": 6,
           "title": "Journey to Kabul",
-          "client_plan": "Domestic flight and settlement at the accommodation.",
+          "client_plan": "Domestic flight and hotel check-in.",
           "overnight_hub": "Kabul"
         },
         {
@@ -442,7 +442,7 @@
         {
           "day": 3,
           "title": "Journey to Mazar-e-Sharif",
-          "client_plan": "Domestic flight and settlement at the accommodation.",
+          "client_plan": "Domestic flight and hotel check-in.",
           "overnight_hub": "Mazar-e-Sharif"
         },
         {
@@ -466,7 +466,7 @@
         {
           "day": 7,
           "title": "Journey to Kabul",
-          "client_plan": "Domestic flight and settlement at the accommodation.",
+          "client_plan": "Domestic flight and hotel check-in.",
           "overnight_hub": "Kabul"
         },
         {
@@ -584,7 +584,7 @@
         {
           "day": 3,
           "title": "Journey to Mazar-e-Sharif",
-          "client_plan": "Domestic flight and settlement at the accommodation.",
+          "client_plan": "Domestic flight and hotel check-in.",
           "overnight_hub": "Mazar-e-Sharif"
         },
         {
@@ -614,7 +614,7 @@
         {
           "day": 8,
           "title": "Journey to Kabul",
-          "client_plan": "Domestic flight and settlement at the accommodation.",
+          "client_plan": "Domestic flight and hotel check-in.",
           "overnight_hub": "Kabul"
         },
         {

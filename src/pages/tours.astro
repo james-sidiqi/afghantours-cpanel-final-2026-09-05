@@ -72,7 +72,7 @@ const hero = '/assets/images/heroes/tours/hero.webp';
             <div>
               <h3>{service.name}</h3>
               <p>{service.summary}</p>
-              <span>{service.cta_label || 'Request a Proposal'} →</span>
+              <span>{service.slug === 'scientific-research' ? 'Request a Proposal' : service.cta_label || 'Request a Proposal'} →</span>
             </div>
           </a>
         ))}

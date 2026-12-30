@@ -456,6 +456,10 @@ export function getHotels(): Row[] {
 
     return {
       ...hotel,
+      // Public copy: verified property identity and city, no unverified star, amenity or security claims.
+      star_rating: '', stars: '', facilities: '',
+      subtitle: hotel.slug === 'kabul_grand' ? '' : hotel.subtitle,
+      description: `${hotel.display_name || hotel.title || hotel.hotel_name || hotel.name} is an accommodation option in ${hotel.hub_name || hotel.city || 'Afghanistan'}. Our team confirms room arrangements, amenities and availability in your written proposal.`,
       rooms,
       property_images: propertyImages,
       room_images: roomImages,
