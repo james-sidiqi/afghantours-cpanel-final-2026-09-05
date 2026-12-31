@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26-v0.4",
+  "version": "2026-12-31-v0.5",
   "request_only": [
     {
       "slug": "murad-khane-old-city",
@@ -101,6 +101,14 @@
       "slug": "khurd-kabul-pass-1842",
       "id": "KBL-018",
       "note": "Access to Khurd Kabul Pass is not always guaranteed. Our team will confirm whether a visit is possible and what level of access to expect before the tour. If access is unavailable, we will discuss a suitable alternative.",
+      "auto_include": false,
+      "auto_group": false,
+      "auto_fallback": false
+    },
+    {
+      "slug": "british-cemetery",
+      "id": "KBL-023",
+      "note": "Access to the British Cemetery is not always guaranteed. Our team will confirm whether a visit is possible and what level of access to expect before the tour. If access is unavailable, we will discuss a suitable alternative.",
       "auto_include": false,
       "auto_group": false,
       "auto_fallback": false
@@ -219,5 +227,122 @@
     "start_mmdd": "06-01",
     "end_mmdd": "09-15",
     "kind": "preference"
+  },
+  "kabul_attraction_clusters": {
+    "owner_approved_date": "2026-12-31",
+    "hub": "KBLC",
+    "purpose": "Geographic planning options, not mandatory visits or confirmed visit durations. Request-only sites stay visible in the cluster but cannot be automatically included, grouped or substituted; explicit selection and access confirmation required. National Museum is closed Fridays.",
+    "clusters": [
+      {
+        "id": "south-kabul-heritage",
+        "name": "South Kabul heritage",
+        "members": [
+          {
+            "attraction_code": "KBL-002",
+            "request_only": false
+          },
+          {
+            "attraction_code": "KBL-001",
+            "request_only": false
+          },
+          {
+            "attraction_code": "KBL-022",
+            "request_only": true
+          }
+        ]
+      },
+      {
+        "id": "baburs-gardens",
+        "name": "Babur’s Gardens",
+        "members": [
+          {
+            "attraction_code": "KBL-003",
+            "request_only": false
+          }
+        ]
+      },
+      {
+        "id": "sakhi-tv-hill",
+        "name": "Sakhi Shrine and TV Hill",
+        "members": [
+          {
+            "attraction_code": "KBL-005",
+            "request_only": false
+          },
+          {
+            "attraction_code": "KBL-009",
+            "request_only": false
+          }
+        ]
+      },
+      {
+        "id": "wazir-sherpur",
+        "name": "Wazir Akbar Khan Hill and Sherpur",
+        "members": [
+          {
+            "attraction_code": "KBL-006",
+            "request_only": false
+          },
+          {
+            "attraction_code": "KBL-023",
+            "request_only": true
+          }
+        ]
+      },
+      {
+        "id": "chicken-street",
+        "name": "Chicken Street",
+        "members": [
+          {
+            "attraction_code": "KBL-007",
+            "request_only": false
+          }
+        ]
+      },
+      {
+        "id": "maranjan-east-kabul",
+        "name": "Tape Nadir Khan, Tape Maranjan and east Kabul",
+        "members": [
+          {
+            "attraction_code": "KBL-019",
+            "request_only": false
+          },
+          {
+            "attraction_code": "KBL-014",
+            "request_only": false
+          },
+          {
+            "attraction_code": "KBL-016",
+            "request_only": true
+          },
+          {
+            "attraction_code": "KBL-017",
+            "request_only": false
+          },
+          {
+            "attraction_code": "KBL-021",
+            "request_only": false
+          }
+        ]
+      },
+      {
+        "id": "old-kabul",
+        "name": "Old Kabul",
+        "members": [
+          {
+            "attraction_code": "KBL-004",
+            "request_only": false
+          },
+          {
+            "attraction_code": "KBL-015",
+            "request_only": false
+          },
+          {
+            "attraction_code": "KBL-020",
+            "request_only": true
+          }
+        ]
+      }
+    ]
   }
 }

@@ -1080,6 +1080,26 @@
     "season_end": ""
   },
   {
+    "code": "KBL-019",
+    "name": "Nader Khan Mausoleum",
+    "slug": "tomb-of-nader-khan",
+    "province_code": "KBL",
+    "province_slug": "kabul",
+    "location_code": "KBLC",
+    "category": "Landmarks",
+    "primary_category": "historical",
+    "desc_short": "The marble-domed royal mausoleum on Tapa Maranjan Hill.",
+    "latitude": 34.51466,
+    "longitude": 69.20552,
+    "hero_image": "/assets/images/attractions/tomb-of-nader-khan/hero.webp",
+    "card_image": "/assets/images/attractions/tomb-of-nader-khan/hero.webp",
+    "priority_level": "recommended",
+    "tourism_status": "conditional",
+    "access_difficulty": "easy",
+    "season_start": "",
+    "season_end": ""
+  },
+  {
     "code": "KDR-001",
     "name": "Tomb of Ahmad Shah Durrani",
     "slug": "tomb-of-ahmad-shah-durrani",
@@ -1836,6 +1856,26 @@
     "priority_level": "",
     "tourism_status": "",
     "access_difficulty": "",
+    "season_start": "",
+    "season_end": ""
+  },
+  {
+    "code": "KBL-023",
+    "name": "British Cemetery (Sherpur)",
+    "slug": "british-cemetery",
+    "province_code": "KBL",
+    "province_slug": "kabul",
+    "location_code": "KBLC",
+    "category": "Historical & Archaeological",
+    "primary_category": "historical",
+    "desc_short": "Historic cemetery in Sherpur with graves and memorials from Kabul’s international history.",
+    "latitude": 34.54269,
+    "longitude": 69.17392,
+    "hero_image": "/assets/images/placeholders/default-attraction.webp",
+    "card_image": "/assets/images/placeholders/default-attraction.webp",
+    "priority_level": "special_interest",
+    "tourism_status": "conditional",
+    "access_difficulty": "city",
     "season_start": "",
     "season_end": ""
   }

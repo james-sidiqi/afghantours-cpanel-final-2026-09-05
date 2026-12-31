@@ -29,6 +29,12 @@ assert.match(winterWeekend.days_detail[1].client_plan,/Chainaki/);
 assert.match(winterWeekend.days_detail[1].client_plan,/If a Buzkashi match is confirmed/);
 const policy=JSON.parse(fs.readFileSync('data/tour-planning-policy.json','utf8'));
 for(const p of policy.request_only){assert.equal(p.auto_include,false); assert.equal(p.auto_group,false); assert.equal(p.auto_fallback,false)}
+const kabulClusters=policy.kabul_attraction_clusters.clusters;
+assert.equal(kabulClusters.length,7);
+const requestIds=new Set(policy.request_only.map(x=>x.id));
+for(const group of kabulClusters) for(const item of group.members) assert.equal(item.request_only,requestIds.has(item.attraction_code));
+assert.ok(requestIds.has('KBL-023'));
+assert.ok(kabulClusters.some(g=>g.members.some(m=>m.attraction_code==='KBL-019')));
 assert.deepEqual([policy.noshaq_climbing.start_mmdd,policy.noshaq_climbing.end_mmdd],['06-15','08-31']);
 assert.deepEqual([policy.wakhan.start_mmdd,policy.wakhan.end_mmdd],['06-01','09-15']);
 if(process.argv.includes('--built-normal') || process.argv.includes('--built-review')){
@@ -43,6 +49,16 @@ if(process.argv.includes('--built-normal') || process.argv.includes('--built-rev
   assert.match(detail, /property="og:image" content="[^"]*media-journalist-support\.webp"/);
 }
 if(process.argv.includes('--built-normal')){
+  const attractions=JSON.parse(fs.readFileSync('dist/data/maps/afghanToursAttractions.json','utf8'));
+  const options=JSON.parse(fs.readFileSync('dist/data/byot-options.json','utf8'));
+  for(const [code,slug] of [['KBL-019','tomb-of-nader-khan'],['KBL-023','british-cemetery']]){
+    assert.ok(attractions.some(a=>a.code===code&&a.slug===slug));
+    assert.ok(options.attractions[code]);
+    const html=fs.readFileSync('dist/attractions/'+slug+'/index.html','utf8');
+    assert.ok(!html.includes('http-equiv="refresh"'));
+    assert.ok(fs.readFileSync('dist/sitemap.xml','utf8').includes('/attractions/'+slug+'/'));
+  }
+  assert.ok(fs.readFileSync('dist/attractions/british-cemetery/index.html','utf8').includes('Access to the British Cemetery is not always guaranteed'));
   assert.ok(!fs.existsSync('dist/tours/2027-review/index.html'));
   assert.ok(!fs.existsSync('dist/assets/images/2027-review'));
   for(const f of ['dist/index.html','dist/tours/index.html','dist/tours/all/index.html']) assert.ok(!fs.readFileSync(f,'utf8').includes('/tours/2027-review/'));

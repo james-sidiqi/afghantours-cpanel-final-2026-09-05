@@ -46,8 +46,6 @@
   RewriteCond %{HTTP_HOST} ^staging[.]afghantours[.]com(?::[0-9]+)?$ [NC]
   RewriteRule ^attractions/buddhist-cave-monasteries/?$ /attractions/ [R=301,L,NE]
   RewriteCond %{HTTP_HOST} ^staging[.]afghantours[.]com(?::[0-9]+)?$ [NC]
-  RewriteRule ^attractions/tomb-of-nader-khan/?$ /attractions/ [R=301,L,NE]
-  RewriteCond %{HTTP_HOST} ^staging[.]afghantours[.]com(?::[0-9]+)?$ [NC]
   RewriteRule ^cultural-experiences/paktika-livestock-markets/?$ /cultural-experiences/ [R=301,L,NE]
   RewriteCond %{HTTP_HOST} ^staging[.]afghantours[.]com(?::[0-9]+)?$ [NC]
   RewriteRule ^restaurants/sweet-streets-of-mazar/?$ /food-culture/#experiences [R=301,L,NE]
