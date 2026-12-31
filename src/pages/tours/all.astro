@@ -35,6 +35,7 @@ const serviceImage = (svc: any) => {
   if (svc.slug === 'photography-tour') return '/assets/images/page-assets/planning-concepts/photography-tours/hero.webp';
   if (svc.slug === 'custom-expedition') return '/assets/images/page-assets/planning-concepts/specialist-expeditions/hero.webp';
   if (svc.slug === 'veteran-return') return '/assets/images/return-journeys/veterans-contractors-diplomats/hero.webp';
+  if (svc.slug === 'business-investment') return '/assets/images/custom-tours/business-investment/meeting-card.webp';
   const thumb = `/assets/images/custom-tours/${svc.slug}/thumb.webp`;
   return isUsablePhoto(thumb) ? normalizeImagePath(thumb) : getTourHeroImage(svc);
 };

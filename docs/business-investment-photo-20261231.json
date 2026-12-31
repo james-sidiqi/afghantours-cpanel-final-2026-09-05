@@ -1,0 +1,13 @@
+{
+  "owner_instruction": "Use supplied meeting photo for Business & Investment Visits card, centered on the conversation, 31 December 2026.",
+  "source_name": "FB008C38-A978-4046-9196-8627EDBD0695.jpg",
+  "source_sha256": "b813254bc72e319b3dc5edd463c9903cbbc2316fdbbd6ab5937c405579c0aa81",
+  "provenance": "Owner supplied and approved for the website card; no external source used or independent rights verification. Original preserved. No official endorsement or partnership is asserted.",
+  "variant": {
+    "path": "public/assets/images/custom-tours/business-investment/meeting-card.webp",
+    "sha256": "d77b7f3a53eb5894366ad44e8af4ad6c1dbcf299589024711a8988e232e4c394",
+    "width": 1320,
+    "height": 580
+  },
+  "scope": "All Tours and Specialist Services cards; retain existing detail hero. Card displays center crop via existing object-fit: cover."
+}

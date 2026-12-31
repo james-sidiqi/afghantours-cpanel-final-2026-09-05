@@ -532,6 +532,12 @@
       "sha256": "f6b06cdcd5797086590c3f7b24972f9ed6e6a60971efae4625e63f3ddf63c0eb",
       "git_blob": "19bb86d1ab7a10ce070bf63cab5e39df80f756b4",
       "note": "Owner supplied and requested site addition 2026-12-31; provenance record in docs."
+    },
+    "public/assets/images/custom-tours/business-investment/meeting-card.webp": {
+      "status": "approved",
+      "sha256": "d77b7f3a53eb5894366ad44e8af4ad6c1dbcf299589024711a8988e232e4c394",
+      "git_blob": "a2b656ab06d5f33270040fefa128ff75842f2505",
+      "note": "Owner provided and approved for Business & Investment Visits cards 2026-12-31; no endorsement implied."
     }
   },
   "unresolved": []

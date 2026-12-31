@@ -1,6 +1,7 @@
 // Alt text for images whose photo credit is still pending (no visible credit line yet).
 // Credits are tracked in docs/image-register-*.csv; move an entry to photoCredits.ts once confirmed.
 export const IMAGE_ALTS: Record<string, string> = {
+  "/assets/images/custom-tours/business-investment/meeting-card.webp": "Participants seated in conversation at a business event in Afghanistan",
   "/assets/images/provinces/badghis/gallery/gallery-01.webp": "White canvas tents in green pastures below rolling hills in Badghis Province",
   "/assets/images/province/badghis/thumb.webp": "White canvas tents in green pastures below rolling hills in Badghis Province",
   "/assets/images/province/badghis/hero.webp": "White canvas tents in green pastures below rolling hills in Badghis Province",
