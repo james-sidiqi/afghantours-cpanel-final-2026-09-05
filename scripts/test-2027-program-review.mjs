@@ -80,9 +80,16 @@ if(process.argv.includes('--built-normal')){
   assert.ok(fs.readFileSync('dist/attractions/british-cemetery/index.html','utf8').includes('Access to the British Cemetery is not always guaranteed'));
   assert.ok(!fs.existsSync('dist/tours/2027-review/index.html'));
   assert.ok(!fs.existsSync('dist/assets/images/2027-review'));
-  for(const f of ['dist/index.html','dist/tours/index.html','dist/tours/all/index.html']) assert.ok(!fs.readFileSync(f,'utf8').includes('/tours/2027-review/'));
+  for(const f of ['dist/index.html','dist/tours/index.html','dist/tours/all/index.html']) {
+    const html=fs.readFileSync(f,'utf8');
+    assert.ok(!html.includes('/tours/2027-review/'));
+    assert.doesNotMatch(html,/PRIVATE 2027 PROGRAM REVIEW|Proposed itineraries for owner review/);
+  }
 }
 if(process.argv.includes('--built-review')){
+  const previewHome=fs.readFileSync('dist/index.html','utf8');
+  assert.doesNotMatch(previewHome,/PRIVATE 2027 PROGRAM REVIEW|Proposed itineraries for owner review/);
+  assert.match(previewHome,/Days 1 and 2, with Day 3 reserved for departure/);
   const oldSki=fs.readFileSync('dist/tours/bamyan-skiing-tour/index.html','utf8');
   assert.match(oldSki,/http-equiv=["']?refresh/i);
   assert.ok(oldSki.includes('content="0;url=/tours/2027-review/bamyan-skiing-tour/"'));

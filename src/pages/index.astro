@@ -42,10 +42,10 @@ const exploreLinks = [
       muted
       loop
       playsinline
-      preload="auto"
+      preload="none"
       poster="/assets/images/heroes/home/hero.webp"
     >
-      <source src="/assets/images/heroes/home/hero.mp4" type="video/mp4" />
+      <source data-src="/assets/images/heroes/home/hero.mp4" type="video/mp4" />
     </video>
 
     <img
@@ -77,7 +77,7 @@ const exploreLinks = [
     </div>
   </section>
 
-  <section class="trust-line" aria-label="AfghanTours credentials" data-home-section="credentials">
+  <section class="trust-line" data-hide-whatsapp aria-label="AfghanTours credentials" data-home-section="credentials">
     <p>
       <a class="license-link" href="/about/">Licensed Afghan Tour Operator</a>
       <span class="trust-divider" aria-hidden="true">◆</span>
@@ -115,6 +115,29 @@ const exploreLinks = [
   <div class="home-section-band home-company" data-home-section="company">
     <HomeCompany />
   </div>
+  <script is:inline>
+    (function () {
+      var video = document.querySelector('.home-hero video');
+      var source = video && video.querySelector('source[data-src]');
+      if (!source) return;
+      var motion = window.matchMedia('(min-width: 721px) and (prefers-reduced-motion: no-preference)');
+      function syncHeroVideo() {
+        if (motion.matches) {
+          if (!source.getAttribute('src')) {
+            source.src = source.dataset.src;
+            video.load();
+          }
+          video.play().catch(function () {});
+        } else {
+          video.pause();
+          if (source.hasAttribute('src')) { source.removeAttribute('src'); video.load(); }
+        }
+      }
+      if (document.readyState === 'complete') syncHeroVideo();
+      else window.addEventListener('load', syncHeroVideo, { once: true });
+      if (motion.addEventListener) motion.addEventListener('change', syncHeroVideo);
+    })();
+  </script>
 </BaseLayout>
 
 
@@ -280,6 +303,13 @@ const exploreLinks = [
   @media(max-width:600px) {
     .home-hero { min-height:78vh; }
     .hero-content { padding-block:2.5rem; }
+    .hero-shade { background: linear-gradient(90deg, rgba(0,0,0,.82), rgba(0,0,0,.60)), linear-gradient(0deg, rgba(0,0,0,.36), transparent 60%); }
+    .hero-subhead { text-shadow:0 1px 5px #000,0 2px 12px #000; }
+    .home-hero h1 { overflow-wrap:normal; word-break:normal; }
+  }
+  @media(max-width:720px) { .home-hero .hero-media { display:none; } }
+  @media(max-width:374px) {
+    .home-hero h1 { font-size:clamp(2.35rem,12vw,2.8rem); letter-spacing:-.055em; }
   }
   @media(prefers-reduced-motion:reduce) {
     .home-hero .hero-media { display:none; }

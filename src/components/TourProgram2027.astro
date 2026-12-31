@@ -6,18 +6,18 @@ const products = compact
   ? ['WKND','ADTS','SUMC'].map(code=>tourReviewListingProducts.find(p=>p.code===code)).filter(Boolean)
   : tourReviewListingProducts;
 ---
-<section class="program-review" aria-labelledby={heading?"program-review-title":undefined} aria-label={heading?undefined:"Proposed 2027 tours"}>
+<section class="program-review" aria-labelledby={heading?"program-review-title":undefined} aria-label={heading?undefined:"2027 tours"}>
   <div class="program-header">
-    <p class="review-mark">PRIVATE 2027 PROGRAM REVIEW</p>
+    <p class="review-mark">{compact ? "2027 journeys" : "PRIVATE 2027 PROGRAM REVIEW"}</p>
     {heading && <h2 id="program-review-title">Explore our new journeys</h2>}
-    <p>Proposed itineraries for owner review. Dates, pricing, access and availability are not confirmed. Reservations are not open for this program.</p>
+    <p>{compact ? "Explore the itineraries for the upcoming season. Dates and prices will be confirmed before reservations open." : "Proposed itineraries for owner review. Dates, pricing, access and availability are not confirmed. Reservations are not open for this program."}</p>
   </div>
   <div class="program-grid">
     {products.map(p => p && (
       <a href={p.code==='WKND'?weekendReviewLanding:reviewPath(p)} class="program-card" data-2027-variant={p.code==='WKND'?'weekend-in-kabul':p.review_id}>
         {reviewImage(p) ? <img src={reviewImage(p)!} alt={p.title+(p.code!=='WKND'&&p.variant?' — '+p.variant:'')} loading="lazy" width="640" height="420" style={p.code==="BSKI"?"object-position:center 66%":undefined}/> : <div class="program-placeholder">Photo selection pending</div>}
         <div class="program-copy">
-          <p class="review-mark">{p.optional?'Optional concept':'Proposed scheduled tour'}</p>
+          <p class="review-mark">{compact ? (p.optional?'Private journey':'Scheduled tour') : (p.optional?'Optional concept':'Proposed scheduled tour')}</p>
           <h3>{p.title}</h3>
           <div class="program-facts"><span><strong>{p.days} days</strong> / {p.nights} nights</span><span>{p.code==='WKND'?'Year-round · 4 seasons':p.preferred_window}</span></div>
           <TourCardPrice pending={true} />
