@@ -215,9 +215,10 @@
     },
     "public/assets/images/attractions/wakhan-corridor/gallery/gallery-07.webp": {
       "status": "approved",
-      "sha256": "a94bf9a74a5df4f4cece61c9026bf54b2007ed641433f5122b1b6a0716e4284c",
-      "note": "Owner Finder review 2026-12-06.",
-      "git_blob": ""
+      "sha256": "8ca4f7db840fe88ba618405c779d96d9901699e17a9c079ec7c12adf29285018",
+      "note": "Owner-supplied IMG_9638.jpeg and explicit site-wide replacement direction, 2026-12-31. Supersedes matching prior cover/gallery visual. See docs/badakhshan-photo-replacement-20261231.json.",
+      "git_blob": "",
+      "previous_sha256": "a94bf9a74a5df4f4cece61c9026bf54b2007ed641433f5122b1b6a0716e4284c"
     },
     "public/assets/images/attractions/wardak-highlands/gallery/gallery-03.webp": {
       "status": "omit",
@@ -450,6 +451,27 @@
       "sha256": "938b7eb3d4c703f69617b42498506ce91698e24f5e614b0670ad276ac5af31ff",
       "git_blob": "88feafb8ca85ac669c1928eeec71f7d7e2f26055",
       "note": "R12 verified selection. See replacement-manifest.json for provenance."
+    },
+    "public/assets/images/provinces/badakhshan/hero.webp": {
+      "status": "approved",
+      "sha256": "b0ce48df4ed32aea2662ef50ff72b77427a72f08fd2a5e814645aa3f8665e866",
+      "note": "Owner-supplied IMG_9638.jpeg and explicit site-wide replacement direction, 2026-12-31. Supersedes matching prior cover/gallery visual. See docs/badakhshan-photo-replacement-20261231.json.",
+      "previous_sha256": "5cf3d84e44ace137bdb6d09d521674a549faf8ef741f6d0dd4481fe2e4a92c0c",
+      "git_blob": ""
+    },
+    "public/assets/images/provinces/badakhshan/thumb.webp": {
+      "status": "approved",
+      "sha256": "221f77fb48d5f054c1a938ac47ab8ef90da6124dc4c36a4f9e67d79bbfb935a4",
+      "note": "Owner-supplied IMG_9638.jpeg and explicit site-wide replacement direction, 2026-12-31. Supersedes matching prior cover/gallery visual. See docs/badakhshan-photo-replacement-20261231.json.",
+      "previous_sha256": "6d04b356508a649dc37f7295397afc16adb3f8491c76df7f9ecb7795b4340039",
+      "git_blob": ""
+    },
+    "public/assets/images/featured-tours/trek-the-wakhan-corridor/gallery/gallery-02.webp": {
+      "status": "approved",
+      "sha256": "a1af72951647128a26278d50a27c68b6adf5f2cc6052875ba1e8cd201977101b",
+      "note": "Owner-supplied IMG_9638.jpeg and explicit site-wide replacement direction, 2026-12-31. Supersedes matching prior cover/gallery visual. See docs/badakhshan-photo-replacement-20261231.json.",
+      "previous_sha256": "32e842c969c5756cd04928bb80a823f353b9668a5408150a8a674a96e8b3cf4a",
+      "git_blob": ""
     }
   },
   "unresolved": []

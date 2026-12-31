@@ -459,3 +459,6 @@ Use the established AfghanTours Visa & Entry icon family across public content s
 
 ## Provincial travel permits
 On booked tours, AfghanTours processes all necessary provincial travel permits for the destinations included in the itinerary, and their costs are included in the tour package. Plan permits for provinces with sightseeing or activities, not provinces only transited. Letter of Invitation support is included; AfghanTours does not issue visas and visa fees remain separate. This is a public-facing scope clarification, not a change to approved selling prices or supplier rates.
+
+## Transportation comparison
+Separate vehicle type, nominal passenger seating, recommended guided guest occupancy, and comfort tier. Preserve the existing public vehicle catalog and its verified photos and filtering rules. Do not infer passenger capacity for unconfirmed vehicles; the guide uses a passenger seat and vehicle selection depends on luggage, route and season. The confirmed budget taxi/sedan/SUV example is driver + four passenger seats, recommended one to three passengers, or up to two guests plus a guide. Illustrations are generic, not exact seating diagrams or model promises.

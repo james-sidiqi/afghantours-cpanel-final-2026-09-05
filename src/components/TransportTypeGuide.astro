@@ -1,0 +1,86 @@
+---
+import VehicleIllustration from './VehicleIllustration.astro';
+import TourFactIcon from './TourFactIcon.astro';
+const { cards=[] }=Astro.props;
+const cap=(name:string)=>cards.find((c:any)=>c.name===name)?.catalogMax;
+const vanCapacity=cap('Budget Van')===cap('Premium Van') ? cap('Budget Van') : undefined;
+const armoredCapacity=cap('Armored SUV');
+const types=[
+ {key:'sedan',title:'Taxi & sedan',note:'City sightseeing and airport transfers.',detail:'Private journeys for individuals and small groups.'},
+ {key:'suv',title:'SUV & 4WD',note:'Private overland travel.',detail:'We select a suitable 4WD for rough roads and mountain journeys.'},
+ {key:'van',title:'Passenger van',note:'Small groups and airport transfers.',detail:vanCapacity?`Listed passenger capacity: up to ${vanCapacity} in the budget and premium van options.`:'Confirm the seating and luggage space for your group.'},
+ {key:'bus',title:'Minibus & coach',note:'Larger groups and main-road journeys.',detail:'Private charter or individual seats on shared services; seating is confirmed.'},
+ {key:'armored',title:'Armored SUV',note:'Specialist transport on request.',detail:armoredCapacity?`Listed passenger capacity: ${armoredCapacity}. Vehicle availability and routes require review.`:'Availability and routes require review.'}
+];
+const levels=[
+ {title:'Budget',description:'Simpler transport options for cost-conscious journeys.'},
+ {title:'Standard',description:'Everyday private transport, matched to the journey.'},
+ {title:'Premium',description:'Higher-tier vehicles where available.'},
+ {title:'Luxury',description:'Higher-end private vehicles by arrangement.'}
+];
+---
+<section class="transport-guide" id="transport-guide" aria-labelledby="transport-guide-heading">
+ <div class="transport-guide__wrap">
+  <p class="transport-guide__kicker">Transportation & seating</p>
+  <h2 id="transport-guide-heading">Choose the right vehicle</h2>
+  <p class="transport-guide__intro">The type of vehicle, the number of passengers and the level of comfort are separate choices. We plan your transport around the road, your group's needs and your luggage.</p>
+  <h3>Vehicle types</h3>
+  <div class="transport-guide__types">
+   {types.map(t=><article class="transport-guide__type" data-vehicle-type={t.key}><div class="transport-guide__illustration"><VehicleIllustration kind={t.key}/></div><div class="transport-guide__body"><h4>{t.title}</h4><p class="transport-guide__usage">{t.note}</p><p>{t.detail}</p></div></article>)}
+  </div>
+  <h3>Passenger seating & luggage</h3>
+  <p class="transport-guide__small-intro">A vehicle's listed capacity is not necessarily the number of guests we recommend for a guided tour. The driver has a dedicated seat, the guide needs a passenger seat, and luggage requires space.</p>
+  <div class="transport-guide__seating">
+   <article class="transport-guide__seat-card" data-seating-example="budget">
+    <div class="transport-guide__illustration"><VehicleIllustration kind="sedan"/></div>
+    <div class="transport-guide__body"><p class="transport-guide__kicker">Confirmed budget example</p><h4>Driver + 4 passenger seats</h4><p>Budget Taxi, Sedan and SUV: 1–3 passengers recommended; up to 2 guests with a guide on guided tours.</p>
+      <div class="transport-guide__seat-diagram" aria-label="Illustrative allocation: one driver, one guide, two guests and one unallocated passenger seat">
+       <span class="driver">Driver</span><span class="guide">Guide</span><span class="guest">Guest</span><span class="guest">Guest</span><span class="spare">Spare</span>
+      </div><p class="transport-guide__fine">Example seat allocation, not a vehicle's exact seating layout. Luggage space is confirmed.</p>
+    </div>
+   </article>
+   <article class="transport-guide__seat-card" data-seating-example="van">
+    <div class="transport-guide__illustration"><VehicleIllustration kind="van"/></div>
+    <div class="transport-guide__body"><p class="transport-guide__kicker">Private group transport</p><h4>{vanCapacity?`Up to ${vanCapacity} listed passengers`:'Seating for a small group'}</h4><p>Budget and premium vans are suited to small groups. The guide uses a passenger seat; we confirm how many guests comfortably fit with their luggage.</p><p class="transport-guide__fine">For larger groups, another vehicle or a private charter may work better.</p></div>
+   </article>
+   <article class="transport-guide__seat-card" data-seating-example="bus">
+    <div class="transport-guide__illustration"><VehicleIllustration kind="bus"/></div>
+    <div class="transport-guide__body"><p class="transport-guide__kicker">Shared or private</p><h4>Bus & minibus arrangements</h4><p>Shared services reserve individual seats. For a private charter, we confirm the vehicle's seating, your guide's seat and room for luggage.</p><p class="transport-guide__fine">Actual passenger capacity varies by vehicle.</p></div>
+   </article>
+  </div>
+  <h3>Choose your comfort level</h3>
+  <p class="transport-guide__small-intro">Comfort tiers are separate from seating capacity; a premium vehicle does not automatically seat more guests.</p>
+  <div class="transport-guide__levels">{levels.map(l=><article><h4>{l.title}</h4><p>{l.description}</p></article>)}</div>
+  <p class="transport-guide__disclaimer">Armored transport is a specialist option, arranged on request. Illustrations identify vehicle types, not exact makes, models or seating layouts. We confirm the vehicle, seating, guide arrangements, luggage space and route in your written proposal. Domestic flights can also be coordinated where appropriate.</p>
+  <a href="#vehicle-options" class="transport-guide__link">Compare actual vehicle options &amp; photos →</a>
+ </div>
+</section>
+<style>
+.transport-guide{background:#e8ede7;padding:clamp(2rem,5vw,4rem) 1rem;color:#193128;scroll-margin-top:100px}
+.transport-guide__wrap{max-width:1180px;margin:0 auto}
+.transport-guide__kicker{font-size:.73rem;letter-spacing:.09em;font-weight:800;text-transform:uppercase;color:#795a25;margin:0 0 .4rem}
+.transport-guide h2{font:700 clamp(1.8rem,3vw,2.7rem)/1.13 Georgia,serif;margin:.2rem 0 .6rem}
+.transport-guide__intro{max-width:850px;line-height:1.6;margin:0 0 1.55rem}
+.transport-guide h3{font:700 1.42rem/1.2 Georgia,serif;margin:1.6rem 0 .7rem}
+.transport-guide h4{font:700 1.24rem/1.2 Georgia,serif;margin:.1rem 0 .42rem}
+.transport-guide__types{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.8rem}
+.transport-guide__type,.transport-guide__seat-card,.transport-guide__levels article{border:1px solid #cbd5ca;background:#fffdf8;border-radius:12px;overflow:hidden;min-width:0}
+.transport-guide__illustration{height:92px;background:#f1e8d8;display:grid;place-items:center}
+.transport-guide__illustration :global(svg){width:112px;height:64px}
+.transport-guide__body{padding:1rem}
+.transport-guide__body p,.transport-guide__levels p{font-size:.87rem;line-height:1.55;margin:.35rem 0}
+.transport-guide__body .transport-guide__usage{font-weight:700;color:#315443}
+.transport-guide__small-intro,.transport-guide__disclaimer{font-size:.9rem;line-height:1.6;margin:.4rem 0 1rem;max-width:1000px}
+.transport-guide__seating{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.transport-guide__seat-diagram{display:flex;flex-wrap:wrap;gap:.3rem;margin:.65rem 0}
+.transport-guide__seat-diagram span{display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;border:1px solid #c7d5ca;min-height:34px;padding:.3rem .45rem;border-radius:6px;font-weight:800}
+.transport-guide__seat-diagram .driver{background:#315443;color:#fff}.transport-guide__seat-diagram .guide{background:#8c9f8e;color:#183b2b}.transport-guide__seat-diagram .guest{background:#f0d49d;color:#183b2b}.transport-guide__seat-diagram .spare{border-style:dashed;background:#f7f4eb}
+.transport-guide__body .transport-guide__fine{font-size:.79rem;color:#41594c}
+.transport-guide__levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+.transport-guide__levels article{padding:1rem}
+.transport-guide__disclaimer{margin-top:1.25rem;color:#3e5248}
+.transport-guide__link{font-weight:800;color:#28503c;text-decoration:underline;text-underline-offset:3px}
+.transport-guide__link:focus-visible{outline:3px solid #a6792e;outline-offset:3px}
+@media(max-width:1000px){.transport-guide__types{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.transport-guide__types,.transport-guide__levels{grid-template-columns:repeat(2,minmax(0,1fr))}.transport-guide__seating{grid-template-columns:1fr}.transport-guide__body{padding:.75rem}.transport-guide h4{font-size:1.12rem}.transport-guide__illustration :global(svg){max-width:90%}}
+</style>

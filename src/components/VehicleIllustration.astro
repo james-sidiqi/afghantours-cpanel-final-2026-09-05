@@ -1,0 +1,29 @@
+---
+const { kind='sedan' } = Astro.props;
+const ink='#183b2b', gold='#d29b45', cream='#f7ead4', sage='#8c9f8e', pale='#d9e3d7';
+const coach=kind==='bus', van=kind==='van', suv=kind==='suv'||kind==='armored';
+const wheels=coach?[27,85]:van?[25,83]:[27,86];
+---
+<svg viewBox="0 0 112 64" fill="none" stroke={ink} stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <path d="M6 55h100" stroke={sage} stroke-width="1.4"/>
+ {coach ? <>
+   <rect x="7" y="9" width="98" height="42" rx="7" fill={sage}/>
+   <path d="M7 36h98v10q0 5-5 5H12q-5 0-5-5Z" fill={gold}/>
+   <rect x="12" y="14" width="15" height="19" rx="2" fill={cream}/>
+   {[30,47,64,81].map(x=><rect x={x} y="14" width="14" height="19" rx="2" fill={pale}/>)}
+   <path d="M98 14h3v19h-3M8 44h8m81 0h8M43 39h25v8H43z" stroke={ink}/>
+ </> : van ? <>
+   <path d="M8 25 16 12h63q10 0 15 9l10 17v13H8Z" fill={sage}/>
+   <path d="M8 36h96v15H8z" fill={gold}/>
+   <path d="M17 17h20v15H12l5-15z" fill={cream}/><rect x="41" y="17" width="22" height="15" rx="2" fill={pale}/><path d="M67 17h14q6 0 9 6l6 9H67z" fill={cream}/>
+   <path d="M64 17v30M42 40h8M8 41h7m82 0h7"/>
+ </> : suv ? <>
+   <path d="M7 31h9l8-15h48q10 0 17 11l9 4h7v20H7Z" fill={sage}/>
+   <path d="M7 39h98v12H7z" fill={gold}/><path d="m29 20-7 12h21V20Z" fill={pale}/><rect x="47" y="20" width="19" height="12" rx="2" fill={cream}/><path d="M70 20q8 0 14 12H70z" fill={pale}/><path d="M25 13h46M44 20v27M67 20v27M51 37h5M73 37h5M8 44h7m84 0h6"/>
+   {kind==='armored'&&<><path d="M77 7 91 12v9q0 10-14 16-14-6-14-16v-9z" fill={cream}/><path d="m70 21 5 5 9-11" stroke={sage} stroke-width="3"/></>}
+ </> : <>
+   <path d="M7 34h16l12-15h32l17 15 15 3q6 1 6 6v8H7Z" fill={sage}/>
+   <path d="M7 40h98v11H7z" fill={gold}/><path d="m39 23-8 11h19V23z" fill={cream}/><path d="M54 23h11l13 11H54z" fill={pale}/><path d="M51 23v24M59 38h5M8 43h7m83 0h7"/>
+ </>}
+ {wheels.map(x=><g><circle cx={x} cy="51" r="8" fill={ink}/><circle cx={x} cy="51" r="3.4" fill={cream}/></g>)}
+</svg>

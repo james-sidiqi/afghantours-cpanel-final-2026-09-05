@@ -1,4 +1,5 @@
 ---
+import TransportTypeGuide from './TransportTypeGuide.astro';
 import { parseCSV } from '../lib/csv';
 import transportRaw from '../../data/ground_transport.csv?raw';
 
@@ -55,6 +56,7 @@ const cards = offerings.filter((option) => option.photoId && vehiclePhotos[optio
   return { ...option, ownerConfirmed, min: ownerConfirmed ? 1 : undefined, max: ownerConfirmed ? 2 : undefined, catalogMax: row ? Number(row.max_pax_per_vehicle) : undefined, ...(photo ?? {}) };
 });
 ---
+<TransportTypeGuide cards={cards}/>
 <section class="fleet" id="vehicle-options" aria-labelledby="vehicle-title">
   <div class="fleet__inner" data-fleet>
     <header class="fleet__header">

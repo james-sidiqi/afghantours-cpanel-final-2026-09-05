@@ -1126,7 +1126,7 @@ const contactHref = buildTourInquiryHref(tour);
             </details>
             <details>
               <summary><TourFactIcon kind="vehicle"/><span>Transportation on tour</span></summary>
-              <p>{tour.transport_note || "Private ground transportation is arranged according to the route, terrain, season, and group size."}</p>
+              <p>{tour.transport_note || "Private ground transportation is arranged according to the route, terrain, season, and group size."} <a href="/transportation/#transport-guide">Compare transport options →</a></p>
               {routeTransport.length > 0 && <p><strong>Typical transport:</strong> {routeTransport.map((item) => item.transport_name || item.vehicle_type).filter(Boolean).join(", ")}</p>}
             </details>
             <details>

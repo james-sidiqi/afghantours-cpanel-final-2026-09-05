@@ -3,7 +3,7 @@ import TourFactIcon from './TourFactIcon.astro';
 import { visaPermitCopy } from '../lib/tourPermitCopy';
 const { routeNote = '' }=Astro.props;
 const cards=[
- {kind:'path',title:'Getting around',text:(routeNote ? routeNote+' ' : '')+'If weather, road conditions or site access change, our team will adapt the itinerary and keep you informed.'},
+ {kind:'path',title:'Getting around',text:(routeNote ? routeNote+' ' : '')+'If weather, road conditions or site access change, our team will adapt the itinerary and keep you informed.',href:'/transportation/#transport-guide',link:'Compare transport options'},
  {kind:'passport',title:'Visas & travel permits',text:visaPermitCopy,href:'/visa-entry/',link:'Visa and entry guide'},
  {kind:'health',title:'Health & insurance',text:'Travel in Afghanistan carries inherent risk. Review your own government’s advisory. Medical and emergency evacuation insurance covering Afghanistan is strongly recommended.',href:'/safety/',link:'Travel guidance'},
  {kind:'meals',title:'Meals & dietary needs',text:'Breakfast is included on scheduled tours unless expressly stated otherwise. Lunch, dinner and refreshments are available as an optional meal package; you may also pay for meals directly.'},

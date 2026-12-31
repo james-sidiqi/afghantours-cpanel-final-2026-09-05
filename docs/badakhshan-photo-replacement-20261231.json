@@ -1,0 +1,37 @@
+{
+  "source_name": "IMG_9638.jpeg",
+  "source_sha256": "07b6ef9af944e377f54411240941d1f140e2ff06c052bc3a288e78acf7a42586",
+  "owner_instruction": "Replace Badakhshan image with this throughout the site (31 December 2026).",
+  "provenance": "Owner-supplied image approved for this use. No external image sourced; ownership/license documentation not independently verified. Retain owner review before live publication. Original retained unchanged; only metadata-free WebP variants used.",
+  "scope": "Four visual matches to the prior Badakhshan cover: province hero/thumb, Wakhan Corridor attraction gallery and Trek the Wakhan Corridor gallery. Other distinct Badakhshan photos remain unchanged. Map province image resolves to canonical hero.",
+  "variants": [
+    {
+      "path": "public/assets/images/provinces/badakhshan/hero.webp",
+      "old_sha256": "5cf3d84e44ace137bdb6d09d521674a549faf8ef741f6d0dd4481fe2e4a92c0c",
+      "sha256": "b0ce48df4ed32aea2662ef50ff72b77427a72f08fd2a5e814645aa3f8665e866",
+      "width": 1792,
+      "height": 1008
+    },
+    {
+      "path": "public/assets/images/provinces/badakhshan/thumb.webp",
+      "old_sha256": "6d04b356508a649dc37f7295397afc16adb3f8491c76df7f9ecb7795b4340039",
+      "sha256": "221f77fb48d5f054c1a938ac47ab8ef90da6124dc4c36a4f9e67d79bbfb935a4",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "path": "public/assets/images/attractions/wakhan-corridor/gallery/gallery-07.webp",
+      "old_sha256": "a94bf9a74a5df4f4cece61c9026bf54b2007ed641433f5122b1b6a0716e4284c",
+      "sha256": "8ca4f7db840fe88ba618405c779d96d9901699e17a9c079ec7c12adf29285018",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "path": "public/assets/images/featured-tours/trek-the-wakhan-corridor/gallery/gallery-02.webp",
+      "old_sha256": "32e842c969c5756cd04928bb80a823f353b9668a5408150a8a674a96e8b3cf4a",
+      "sha256": "a1af72951647128a26278d50a27c68b6adf5f2cc6052875ba1e8cd201977101b",
+      "width": 1024,
+      "height": 576
+    }
+  ]
+}
