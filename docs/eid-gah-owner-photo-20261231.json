@@ -1,0 +1,33 @@
+{
+  "source_name": "Eid Gah Mosque.png",
+  "source_sha256": "cc6d2b1df842ff987125e75be976be95032ccbb316cd0a6379183a60cc462cc0",
+  "confirmed_reupload_name": "FEB1BCDB-8A64-4F4D-8892-21FEFC39BBE7.png",
+  "confirmed_reupload_sha256": "7ec08184a11ef69683d56bc00fae9a04f83099c23e660cd8a091dc10ae53d414",
+  "owner_approval": "Owner requested original on 31 December 2026 and reattached matching image; decoded RGB pixels identical to original November 25 upload.",
+  "provenance": "Owner-supplied photograph. Rejected third-party photograph visibly different; historical hashes and blocked paths retained unchanged. Removed stale attribution from attraction markdown. No external source copied.",
+  "variants": [
+    {
+      "path": "public/assets/images/attractions/eid-gah-mosque/owner-courtyard.webp",
+      "sha256": "eed4ac85f5916747337c24d959a4af361edb0fd14986587ad8c7ed4dc1deb062",
+      "git_blob": "dc31dc123e71902696ae31731525dab608e53d62",
+      "designation": "hero",
+      "dimensions": [
+        1263,
+        709
+      ],
+      "size_bytes": 62296
+    },
+    {
+      "path": "public/assets/images/attractions/eid-gah-mosque/owner-courtyard-card.webp",
+      "sha256": "a09cf31798eb4c41eb0340c48cb15fdb9bd25bec41dd70d0082f6bd07c350b1a",
+      "git_blob": "9b104b7dd39af73dc6c1f45372d54fbabd18c43b",
+      "designation": "card",
+      "dimensions": [
+        780,
+        477
+      ],
+      "size_bytes": 29910
+    }
+  ],
+  "scope": "Attraction detail/OG hero, attraction index and related listings, Build My Journey attraction card, maps/popup. No itinerary, access, or other photo changes."
+}

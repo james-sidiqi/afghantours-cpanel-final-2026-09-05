@@ -550,6 +550,18 @@
       "sha256": "217fe2b58b9c12f1184a85225e896bbc6ccee31fe00f3ab854a9c34ea0e92144",
       "git_blob": "a1518eb13b2d148f82a0b7964f5a08ef6a69293e",
       "note": "Owner selected and requested site use on 2026-12-29; staging asset promoted to ordinary specialist content, permission/provenance review remains part of release clearance."
+    },
+    "public/assets/images/attractions/eid-gah-mosque/owner-courtyard.webp": {
+      "status": "approved",
+      "sha256": "eed4ac85f5916747337c24d959a4af361edb0fd14986587ad8c7ed4dc1deb062",
+      "git_blob": "dc31dc123e71902696ae31731525dab608e53d62",
+      "note": "Original owner-supplied photograph from 2026-11-25 re-confirmed 2026-12-31. Distinct from and does not supersede the globally rejected third-party photograph."
+    },
+    "public/assets/images/attractions/eid-gah-mosque/owner-courtyard-card.webp": {
+      "status": "approved",
+      "sha256": "a09cf31798eb4c41eb0340c48cb15fdb9bd25bec41dd70d0082f6bd07c350b1a",
+      "git_blob": "9b104b7dd39af73dc6c1f45372d54fbabd18c43b",
+      "note": "Original owner-supplied photograph from 2026-11-25 re-confirmed 2026-12-31. Distinct from and does not supersede the globally rejected third-party photograph."
     }
   },
   "unresolved": []
