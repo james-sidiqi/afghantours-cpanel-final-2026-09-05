@@ -580,6 +580,12 @@
       "sha256": "c9bb267bbeda6403eb769e9007981463d4423d7517980c9c2f0e66762d11a476",
       "git_blob": "8edf525f89b166964b3e713484d5e65f6eac93ac",
       "note": "Owner supplied 31 Dec 2026, identified British Cemetery. Review use; final rights clearance remains part of production release."
+    },
+    "public/assets/images/custom-tours/scientific-expeditions/fieldwork-hero.webp": {
+      "status": "approved",
+      "sha256": "dda00d933fd235c0c7ead3ded231e3925526f66b09cde3fed6cb426719c87764",
+      "git_blob": "39cd1da4635bb4f4ec293bca0a3814164afc60e1",
+      "note": "Owner supplied and specified research hero 31 Dec 2026; conceptual fieldwork image, no claim that people depict actual staff or an actual assignment. Verify provenance before production."
     }
   },
   "unresolved": []

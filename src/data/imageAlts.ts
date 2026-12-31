@@ -1,6 +1,7 @@
 // Alt text for images whose photo credit is still pending (no visible credit line yet).
 // Credits are tracked in docs/image-register-*.csv; move an entry to photoCredits.ts once confirmed.
 export const IMAGE_ALTS: Record<string, string> = {
+  "/assets/images/custom-tours/scientific-expeditions/fieldwork-hero.webp": "Illustrative fieldwork scene with two researchers and surveying equipment in an open mountain landscape",
   "/assets/images/attractions/british-cemetery/hero.webp": "Arched wooden gate and British Cemetery sign in Sherpur, Kabul",
   "/assets/images/attractions/british-cemetery/thumb.webp": "Entrance to the British Cemetery in Kabul",
   "/assets/images/attractions/british-cemetery/gallery/memorial-wall.webp": "Memorial plaques mounted on a wall inside the British Cemetery in Kabul",
