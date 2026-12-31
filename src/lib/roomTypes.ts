@@ -1,5 +1,5 @@
 // Presentation only. All reference dimensions are approximate, never a property-specific guarantee.
-export type RoomIcon = 'single' | 'twin' | 'double' | 'full' | 'queen' | 'king' | 'triple' | 'quad' | 'two-double' | 'floor' | 'unknown';
+export type RoomIcon = 'single' | 'twin' | 'double' | 'full' | 'queen' | 'king' | 'triple' | 'quad' | 'two-double' | 'floor' | 'sleeping-bag' | 'tent' | 'unknown';
 export type RoomGuide = { key: string; title: string; beds: string; description: string; dimensions?: string; note: string; icon: RoomIcon; roomGuests?: number };
 const twinDimensions = 'Approx. 90–100 × 190–200 cm (35–39 × 75–79 in) per bed.';
 export const bedSizes = [
@@ -23,12 +23,15 @@ export const roomGuides: Record<string, RoomGuide> = {
   king: {key:'king',title:'King-Bed Room',beds:'1 king bed',description:'One king-size bed.',dimensions:bedSizes[3].dimensions,note:'Confirm exact bed size with the property.',icon:'king'},
   twoDouble: {key:'twoDouble',title:'Two Double-Bed Room',beds:'2 double beds',description:'Two large beds in one room. Listed guest capacity may be lower than bed count suggests.',note:'Confirm room occupancy and bed sizes with the property.',icon:'two-double'},
   suite: {key:'suite',title:'Suite',beds:'Bed configuration to be confirmed',description:'A suite arrangement with room layout and bedding confirmed before booking.',note:'A suite does not guarantee a particular bed size or number of beds.',icon:'unknown'},
+  sleepingBag: {key:'sleepingBag',title:'Sleeping Bag',beds:'Individual sleeping bag',description:'For expedition and trekking nights when sleeping bags are appropriate. Bedding and insulation requirements depend on season and route.',note:'Confirm whether you need to bring your own sleeping bag and sleeping mat before traveling.',icon:'sleeping-bag'},
+  tent: {key:'tent',title:'Tent Camping',beds:'Camping accommodation by arrangement',description:'For selected treks and expedition routes where overnight camping is appropriate.',note:'Tent capacity, camping equipment, bedding, and overnight arrangements are confirmed individually in your proposal.',icon:'tent'},
   standard: {key:'standard',title:'Standard Room',beds:'Bed configuration to be confirmed',description:'Room configuration depends on the property.',note:'Our team confirms whether separate or shared beds are available.',icon:'unknown'},
 };
 export const featuredRoomGuides = [roomGuides.single,roomGuides.twin,roomGuides.triple,roomGuides.quad,roomGuides.double,roomGuides.floor];
+export const expeditionRoomGuides = [roomGuides.sleepingBag,roomGuides.tent];
 export const tourRoomGuides = [roomGuides.twin,roomGuides.double];
 export const roomGuideDisclaimer = 'All bed dimensions are approximate reference guides, not property-specific measurements. Bed sizes, mattress firmness, bed frames and room layouts vary between city hotels and regional guesthouses. Exact sleeping arrangements are subject to property availability and confirmation in your written proposal.';
-const aliases: Record<string,string> = {two_twins:'twin',twin:'twin',double:'double',full:'full',queen:'queen',king:'king',three_twins:'triple',triple_twins:'triple',triple:'triple',single_twin:'single',single:'single',four_twins:'quad',quad_twins:'quad',two_doubles:'twoDouble',suite:'suite',standard:'standard',toshak:'floor',floor_mattress:'floor',traditional_floor:'floor'};
+const aliases: Record<string,string> = {two_twins:'twin',twin:'twin',double:'double',full:'full',queen:'queen',king:'king',three_twins:'triple',triple_twins:'triple',triple:'triple',single_twin:'single',single:'single',four_twins:'quad',quad_twins:'quad',two_doubles:'twoDouble',suite:'suite',standard:'standard',toshak:'floor',floor_mattress:'floor',traditional_floor:'floor',sleeping_bag:'sleepingBag',tent:'tent',tent_camping:'tent',camping:'tent'};
 export function getRoomGuide(type: unknown): RoomGuide {
   const key=String(type || '').trim().toLowerCase().replace(/[\s-]+/g,'_');
   return roomGuides[aliases[key] || 'standard'];

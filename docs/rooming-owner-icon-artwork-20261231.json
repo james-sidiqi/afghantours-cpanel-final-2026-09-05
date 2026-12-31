@@ -1,0 +1,11 @@
+{
+  "source": "Owner-provided overnight room-icon artwork, image(6).png, 31 Dec 2026",
+  "original_sha256": "3b60d2e50084382ea98ea42d1f9bf6d2a9ff3429390eb3dcf1650e43934de12b",
+  "asset": "/assets/images/icons/rooming/owner-overnight-icons.webp",
+  "asset_sha256": "306bd710cf1ed7f8bf0216b947794815050365b4f2230cae3c923d5c4c70fafe",
+  "dimensions": [
+    1774,
+    887
+  ],
+  "use": "Original transparent sprite, lossless WebP conversion only; cropped at rendering with SVG viewports. Single artwork repeated at identical size to represent room occupancy. Shared bed artwork scaled in width to represent separate bed sizes. Sleeping bag and tent are specialist arrangements, not standard hotel room types."
+}

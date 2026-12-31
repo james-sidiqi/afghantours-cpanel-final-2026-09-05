@@ -1,6 +1,6 @@
 ---
 import RoomIllustration from './RoomIllustration.astro';
-import { featuredRoomGuides, tourRoomGuides, bedSizes, singleBedRule, bathroomRule, propertyRoomGuides, roomGuideDisclaimer } from '../lib/roomTypes';
+import { featuredRoomGuides, tourRoomGuides, expeditionRoomGuides, bedSizes, singleBedRule, bathroomRule, propertyRoomGuides, roomGuideDisclaimer } from '../lib/roomTypes';
 const { rooms = null, propertyName = '', compact = false, tourMode = false } = Astro.props;
 const isProperty = Array.isArray(rooms);
 const items = isProperty ? propertyRoomGuides(rooms) : (tourMode?tourRoomGuides:featuredRoomGuides).map(guide=>({guide,occupancy:null,roomType:guide.key}));
@@ -37,6 +37,16 @@ const headingId = isProperty ? 'property-room-configurations' : tourMode ? 'tour
         </div>
       </article>)}
     </div>}
+    {!isProperty && !tourMode && <section class="room-guide__expedition" aria-labelledby="expedition-overnights-heading">
+      <h3 id="expedition-overnights-heading">Camping & expedition nights</h3>
+      <p>These arrangements are offered by request for suitable specialist journeys, not standard city-hotel rooms.</p>
+      <div class="room-guide__grid room-guide__grid--expedition">
+        {expeditionRoomGuides.map(guide=><article class="room-guide__card" data-room-type={guide.key}>
+          <div class="room-guide__symbol" aria-hidden="true"><RoomIllustration kind={guide.icon}/></div>
+          <div class="room-guide__body"><p class="room-guide__beds">{guide.beds}</p><h3>{guide.title}</h3><p>{guide.description}</p><p class="room-guide__note">{guide.note}</p></div>
+        </article>)}
+      </div>
+    </section>}
     <p class="room-guide__disclaimer">{roomGuideDisclaimer}{isProperty && " "+bathroomRule}</p>
     {(isProperty||tourMode) ? <a class="room-guide__link" href="/hotels/#rooming-guide">Compare bed sizes and room configurations →</a> : <p class="room-guide__policy">Scheduled tours use twin sharing as standard, with optional private-room supplements. Same-sex sharing for solo travelers is voluntary, and we confirm actual rooming before commitment.</p>}
   </div>
@@ -52,7 +62,7 @@ const headingId = isProperty ? 'property-room-configurations' : tourMode ? 'tour
 .room-guide--compact .room-guide__grid{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
 .room-guide__card{background:#fffdf8;border:1px solid #cbd5ca;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .room-guide__symbol{height:94px;background:#f1e8d8;color:#315443;display:grid;place-items:center}
-.room-guide__symbol :global(svg){width:126px;height:76px}
+.room-guide__symbol :global(svg[data-room-icon]){width:126px;height:76px}
 .room-guide__body{padding:1rem;flex:1}
 .room-guide__beds{color:#73551f;text-transform:uppercase;letter-spacing:.045em;font-size:.71rem;font-weight:800;margin:0 0 .35rem;line-height:1.4}
 .room-guide h3{font:700 1.35rem/1.2 Georgia,serif;margin:0 0 .55rem}
@@ -64,7 +74,7 @@ const headingId = isProperty ? 'property-room-configurations' : tourMode ? 'tour
 .room-guide__room-heading{margin:0 0 1.15rem}
 .room-guide__size-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:.8rem 0}
 .room-guide__size-card{background:#fffdf8;border:1px solid #cbd5ca;border-radius:10px;padding:.65rem;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
-.room-guide__size-card :global(svg){width:100%;max-width:112px;height:56px}
+.room-guide__size-card :global(svg[data-room-icon]){width:100%;max-width:112px;height:56px}
 .room-guide__size-card h4{font:700 1rem/1.2 Georgia,serif;margin:.35rem 0}
 .room-guide__size-card p{font-size:.78rem;line-height:1.45;margin:.2rem 0}
 .room-guide__dimensions{font-weight:700;color:#315443}
@@ -74,9 +84,10 @@ const headingId = isProperty ? 'property-room-configurations' : tourMode ? 'tour
 .room-guide details{border-top:1px solid #e0dbd2;margin-top:.75rem;padding-top:.65rem;font-size:.8rem}
 .room-guide summary{cursor:pointer;font-weight:800;color:#315443}
 .room-guide summary:focus-visible,.room-guide__link:focus-visible{outline:3px solid #a6792e;outline-offset:3px}
+.room-guide__expedition{margin:1.7rem 0 0}.room-guide__expedition>p{font-size:.9rem;line-height:1.55;margin:.4rem 0 1rem}.room-guide__grid.room-guide__grid--expedition{grid-template-columns:repeat(2,minmax(0,1fr))}
 .room-guide__disclaimer{max-width:1000px;font-size:.86rem;line-height:1.55;margin:1.25rem 0 .7rem;color:#3e5248}
 .room-guide__policy,.room-guide__empty{font-size:.89rem;line-height:1.55}
 .room-guide__link{font-weight:800;color:#28503c;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:950px){.room-guide__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:540px){.room-guide__grid,.room-guide--compact .room-guide__grid,.room-guide--tour .room-guide__grid{grid-template-columns:1fr}.room-guide__card{display:grid;grid-template-columns:84px minmax(0,1fr)}.room-guide__symbol{height:100%;min-height:106px}.room-guide__symbol :global(svg){width:74px;height:60px}}
+@media(max-width:540px){.room-guide__grid,.room-guide--compact .room-guide__grid,.room-guide--tour .room-guide__grid,.room-guide__grid.room-guide__grid--expedition{grid-template-columns:1fr}.room-guide__card{display:grid;grid-template-columns:84px minmax(0,1fr)}.room-guide__symbol{height:100%;min-height:106px}.room-guide__symbol :global(svg[data-room-icon]){width:74px;height:60px}}
 </style>
