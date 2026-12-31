@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-31-v0.5",
+  "version": "2026-12-31-v0.6",
   "request_only": [
     {
       "slug": "murad-khane-old-city",
@@ -344,5 +344,13 @@
         ]
       }
     ]
+  },
+  "kabul_buzkashi": {
+    "scope": "Kabul match experience on winter Weekend in Kabul; not the dedicated Buzkashi Tour in northern Afghanistan",
+    "start_mmdd": "12-01",
+    "end_month": 2,
+    "end_day": "last_day",
+    "requires_confirmed_match": true,
+    "exclusive_image": "/assets/images/featured-tours/weekend-in-kabul/winter-buzkashi-kabul.webp"
   }
 }

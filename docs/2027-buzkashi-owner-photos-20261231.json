@@ -1,0 +1,30 @@
+{
+  "owner_supplied": "2026-12-31",
+  "rights_note": "Owner-selected images for private review. Verify original provenance and production clearance before public use. Do not claim documentary authenticity without confirmation.",
+  "variants": [
+    {
+      "source": "96e52e53-1a09-454e-b9a8-475556d4ebf7.png",
+      "source_sha256": "c09d59246aebb57cb1647d7d8702ad5327edc3e832958ee4133247014fd27094",
+      "public_path": "/assets/images/featured-tours/weekend-in-kabul/winter-buzkashi-kabul.webp",
+      "sha256": "0a071341ad7c28e019a77dad258e0971ea6f85070f343e5dfc9ae66e27fc2174",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "exclusive_review_id": "weekend-in-kabul-winter",
+      "role": "gallery-only"
+    },
+    {
+      "source": "9384d1e3-c90c-40e6-bf16-6b15f440b768.png",
+      "source_sha256": "9e4abbf7c13280cfdc1d97b43f04d56d8822301ca8ed49c1a9760bcaf4fd6361",
+      "public_path": "/assets/images/featured-tours/buzkashi-expedition/owner-tour-hero.webp",
+      "sha256": "f992acf669a91d633d941578898a4270288dcab1e0800eac9f0e877f3c31426f",
+      "dimensions": [
+        1709,
+        920
+      ],
+      "exclusive_review_id": "buzkashi-expedition",
+      "role": "hero"
+    }
+  ]
+}

@@ -27,8 +27,18 @@ for(const v of ['Spring','Autumn']) assert.match(weekends.find(p=>p.variant===v)
 const winterWeekend=weekends.find(p=>p.variant==='Winter');
 assert.match(winterWeekend.days_detail[1].client_plan,/Chainaki/);
 assert.match(winterWeekend.days_detail[1].client_plan,/If a Buzkashi match is confirmed/);
+assert.match(winterWeekend.days_detail[1].client_plan,/December 1 and the last day of February/);
+const winterPhoto='/assets/images/featured-tours/weekend-in-kabul/winter-buzkashi-kabul.webp';
+const buzkashiHero='/assets/images/featured-tours/buzkashi-expedition/owner-tour-hero.webp';
+assert.deepEqual(data.products.filter(p=>p.gallery.includes(winterPhoto)).map(p=>p.review_id),['weekend-in-kabul-winter']);
+assert.deepEqual(data.products.filter(p=>p.gallery.includes(buzkashiHero)).map(p=>p.review_id),['buzkashi-expedition']);
+assert.equal(data.products.find(p=>p.review_id==='buzkashi-expedition').hero,buzkashiHero);
 const policy=JSON.parse(fs.readFileSync('data/tour-planning-policy.json','utf8'));
 for(const p of policy.request_only){assert.equal(p.auto_include,false); assert.equal(p.auto_group,false); assert.equal(p.auto_fallback,false)}
+assert.equal(policy.kabul_buzkashi.start_mmdd,'12-01');
+assert.equal(policy.kabul_buzkashi.end_month,2);
+assert.equal(policy.kabul_buzkashi.end_day,'last_day');
+assert.equal(policy.kabul_buzkashi.requires_confirmed_match,true);
 const kabulClusters=policy.kabul_attraction_clusters.clusters;
 assert.equal(kabulClusters.length,7);
 const requestIds=new Set(policy.request_only.map(x=>x.id));
@@ -85,6 +95,10 @@ if(process.argv.includes('--built-review')){
   assert.ok(fallWeekend.includes('/cultural-experiences/gudiparan-bazi/'));
   assert.ok(winterWeekendHTML.includes('/cultural-experiences/culinary/kabul-chainaki/')&&winterWeekendHTML.includes('/cultural-experiences/buzkashi/'));
   assert.ok(spring.days_detail[1].client_plan.includes('custom Afghan outfit'));
+  assert.ok(winterWeekendHTML.includes(winterPhoto));
+  const buzkashiHTML=fs.readFileSync('dist/tours/2027-review/buzkashi-expedition/index.html','utf8');
+  assert.ok(buzkashiHTML.includes(buzkashiHero)&&!buzkashiHTML.includes(winterPhoto));
+  assert.ok(!winterWeekendHTML.includes(buzkashiHero));
   const sitemap=fs.readFileSync('dist/sitemap.xml','utf8');
   assert.ok(!sitemap.includes('/2027-review/'));
   for(const p of data.products){

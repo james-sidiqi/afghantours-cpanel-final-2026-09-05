@@ -128,7 +128,7 @@
         {
           "day": 2,
           "title": "South Kabul heritage and winter traditions",
-          "client_plan": "Explore the National Museum and Darulaman Palace in south Kabul, and enjoy a traditional Chainaki lunch if you haven’t already tried it. If a Buzkashi match is confirmed in or near Kabul, we’ll plan the day around it and adjust the other visits to fit. The National Museum is closed on Fridays, so on that day we’ll choose other accessible city sights, such as Babur’s Gardens, depending on weather and opening hours. We’ll arrange the fitting and collection of your custom Afghan outfit before departure.",
+          "client_plan": "Explore the National Museum and Darulaman Palace in south Kabul, and enjoy a traditional Chainaki lunch if you haven’t already tried it. If a Buzkashi match is confirmed in or near Kabul between December 1 and the last day of February, we’ll plan the day around it and adjust the other visits to fit. The National Museum is closed on Fridays, so on that day we’ll choose other accessible city sights, such as Babur’s Gardens, depending on weather and opening hours. We’ll arrange the fitting and collection of your custom Afghan outfit before departure.",
           "overnight_hub": "Kabul"
         },
         {
@@ -145,7 +145,8 @@
       "gallery": [
         "kabul-winter-snow-road.webp",
         "kabul-winter-snow-trees.webp",
-        "kabul-winter-suv.webp"
+        "kabul-winter-suv.webp",
+        "/assets/images/featured-tours/weekend-in-kabul/winter-buzkashi-kabul.webp"
       ]
     },
     {
@@ -631,10 +632,11 @@
         }
       ],
       "review_id": "buzkashi-expedition",
-      "hero": "/assets/images/featured-tours/buzkashi-expedition/gallery/gallery-01.webp",
+      "hero": "/assets/images/featured-tours/buzkashi-expedition/owner-tour-hero.webp",
       "optional": false,
       "code": "BUZE",
       "gallery": [
+        "/assets/images/featured-tours/buzkashi-expedition/owner-tour-hero.webp",
         "/assets/images/featured-tours/buzkashi-expedition/gallery/gallery-01.webp"
       ]
     },
@@ -732,6 +734,8 @@
     "4ba656e95d423ac6b421aec167dd70ce7dfb56cf32d404433c8d2a18b2f38fc2"
   ],
   "canonical_review_photo_hashes": {
-    "/assets/images/featured-tours/buzkashi-expedition/gallery/gallery-01.webp": "231729446ead6d712fcf33ca1b50045b8b4357ec34b4cb06e10cc2ba870a1928"
+    "/assets/images/featured-tours/buzkashi-expedition/gallery/gallery-01.webp": "231729446ead6d712fcf33ca1b50045b8b4357ec34b4cb06e10cc2ba870a1928",
+    "/assets/images/featured-tours/weekend-in-kabul/winter-buzkashi-kabul.webp": "0a071341ad7c28e019a77dad258e0971ea6f85070f343e5dfc9ae66e27fc2174",
+    "/assets/images/featured-tours/buzkashi-expedition/owner-tour-hero.webp": "f992acf669a91d633d941578898a4270288dcab1e0800eac9f0e877f3c31426f"
   }
 }
