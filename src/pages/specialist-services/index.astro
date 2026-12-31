@@ -33,7 +33,7 @@ const services = getSpecialistServices();
         {services.map((s) => (
           <a class="svc-card" href={`/specialist-services/${s.slug}/`}>
             <div class="svc-card__img">
-              <img src={s.slug === 'photography-documentary' ? '/assets/images/page-assets/planning-concepts/photography-tours/hero.webp' : s.slug === 'business-investment' ? s.image_path : s.hero_image_path || s.image_path} alt={s.slug === 'photography-documentary' ? 'Illustrative camera preparation' : s.slug === 'business-investment' ? 'Participants seated in conversation at a business event in Afghanistan' : s.name} loading="lazy" />
+              <img src={s.slug === 'photography-documentary' ? '/assets/images/page-assets/planning-concepts/photography-tours/hero.webp' : s.slug === 'business-investment' ? s.image_path : s.hero_image_path || s.image_path} alt={s.slug === 'photography-documentary' ? 'Illustrative camera preparation' : s.slug === 'business-investment' ? 'Participants seated in conversation at a business event in Afghanistan' : s.slug === 'media-journalist' ? 'Outdoor media interview with a camera and microphone' : s.name} loading="lazy" />
             </div>
             <div class="svc-card__body">
               <p class="svc-card__label">Specialist service</p>

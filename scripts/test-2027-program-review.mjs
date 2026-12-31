@@ -18,6 +18,17 @@ const policy=JSON.parse(fs.readFileSync('data/tour-planning-policy.json','utf8')
 for(const p of policy.request_only){assert.equal(p.auto_include,false); assert.equal(p.auto_group,false); assert.equal(p.auto_fallback,false)}
 assert.deepEqual([policy.noshaq_climbing.start_mmdd,policy.noshaq_climbing.end_mmdd],['06-15','08-31']);
 assert.deepEqual([policy.wakhan.start_mmdd,policy.wakhan.end_mmdd],['06-01','09-15']);
+if(process.argv.includes('--built-normal') || process.argv.includes('--built-review')){
+  const media = '/assets/images/custom-tours/media-support/media-journalist-support.webp';
+  assert.ok(fs.existsSync('dist'+media));
+  for(const f of ['dist/tours/index.html','dist/tours/all/index.html','dist/specialist-services/index.html','dist/specialist-services/media-journalist/index.html']){
+    const html = fs.readFileSync(f,'utf8');
+    assert.ok(html.includes(media), 'Missing approved media photograph in '+f);
+    assert.ok(!html.includes('/assets/images/2027-review/media-journalist-support.webp'));
+  }
+  const detail = fs.readFileSync('dist/specialist-services/media-journalist/index.html','utf8');
+  assert.match(detail, /property="og:image" content="[^"]*media-journalist-support\.webp"/);
+}
 if(process.argv.includes('--built-normal')){
   assert.ok(!fs.existsSync('dist/tours/2027-review/index.html'));
   assert.ok(!fs.existsSync('dist/assets/images/2027-review'));

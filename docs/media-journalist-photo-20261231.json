@@ -1,0 +1,13 @@
+{
+  "owner_instruction": "Use this image on the site for media (2026-12-29).",
+  "source_name": "ramin with media.jpeg",
+  "uploaded_original_sha256": "148ebe56771574efaad2128f3961da4272c1e91bbc00c6e4a9d403fa949e78b5",
+  "variant": {
+    "path": "public/assets/images/custom-tours/media-support/media-journalist-support.webp",
+    "sha256": "217fe2b58b9c12f1184a85225e896bbc6ccee31fe00f3ab854a9c34ea0e92144",
+    "width": 1446,
+    "height": 1265
+  },
+  "provenance": "Owner-supplied and selected for the website; no external source, independent rights verification pending public release clearance. Existing staged photograph preserved byte-for-byte. No identity or endorsement claims.",
+  "scope": "Media & Journalist Support hero and OG image, Specialist Services listing, Tours overview, All Tours listing; normal and review builds use canonical asset. Private tour review routes and assets remain gated."
+}

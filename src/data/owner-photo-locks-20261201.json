@@ -544,6 +544,12 @@
       "sha256": "62eb58fe0b755c589dd260d8ab2f55bde3b12781172d667deae43a507d8efced",
       "git_blob": "d9231790a2f80a055b2cbbc9671ee3f698685395",
       "note": "Owner supplied Qargha sunset panorama for website use 2026-12-31; original retained and uncropped."
+    },
+    "public/assets/images/custom-tours/media-support/media-journalist-support.webp": {
+      "status": "approved",
+      "sha256": "217fe2b58b9c12f1184a85225e896bbc6ccee31fe00f3ab854a9c34ea0e92144",
+      "git_blob": "a1518eb13b2d148f82a0b7964f5a08ef6a69293e",
+      "note": "Owner selected and requested site use on 2026-12-29; staging asset promoted to ordinary specialist content, permission/provenance review remains part of release clearance."
     }
   },
   "unresolved": []

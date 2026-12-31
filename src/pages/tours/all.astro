@@ -31,7 +31,7 @@ const serviceDescriptions: Record<string, string> = {
   'veteran-return': 'Personalized return journeys for visitors reconnecting with Afghanistan.',
 };
 const serviceImage = (svc: any) => {
-  if (tourReviewEnabled && svc.slug === 'media-support') return '/assets/images/2027-review/media-journalist-support.webp';
+  if (svc.slug === 'media-support') return '/assets/images/custom-tours/media-support/media-journalist-support.webp';
   if (svc.slug === 'photography-tour') return '/assets/images/page-assets/planning-concepts/photography-tours/hero.webp';
   if (svc.slug === 'custom-expedition') return '/assets/images/page-assets/planning-concepts/specialist-expeditions/hero.webp';
   if (svc.slug === 'veteran-return') return '/assets/images/return-journeys/veterans-contractors-diplomats/hero.webp';
