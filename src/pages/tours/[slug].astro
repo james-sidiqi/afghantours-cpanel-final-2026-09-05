@@ -1120,7 +1120,7 @@ const contactHref = buildTourInquiryHref(tour);
               <p>Arrival and departure transfers are coordinated around the confirmed itinerary and flight schedule. Final pickup details are provided before travel.</p>
             </details>
             <details>
-              <summary><TourFactIcon kind="path"/><span>Physical activity level & mobility</span></summary>
+              <summary><TourFactIcon kind="mobility"/><span>Physical activity level & mobility</span></summary>
               <p>This tour is rated <strong>{tour.activity_level || "Moderate"}</strong>. Walking, altitude, road time, stairs, uneven surfaces, and other physical requirements are reviewed during trip planning.</p>
             </details>
             <details>
@@ -1153,7 +1153,7 @@ const contactHref = buildTourInquiryHref(tour);
               <p>Mobile data and Wi-Fi are available in many cities and hotels, but speed and reliability vary significantly along the route.</p>
             </details>
             <details>
-              <summary><TourFactIcon kind="people"/><span>Guides & on-tour support</span></summary>
+              <summary><TourFactIcon kind="guide"/><span>Guides & on-tour support</span></summary>
               <p>Trips are coordinated by AfghanTours from Kabul with local guides, drivers, hotels, and other partners selected according to the itinerary.</p>
             </details>
             <details>
@@ -1506,7 +1506,7 @@ const contactHref = buildTourInquiryHref(tour);
 .tour-know-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
 .tour-know-list details{background:#f2eee5;border:1px solid #dfd6c6;border-radius:.7rem;align-self:start}
 .tour-know-list summary{display:flex!important;align-items:center;gap:.65rem;padding:.8rem;min-height:54px}
-.tour-know-list summary span{min-width:0;flex:1}.tour-know-list summary{font-size:.88rem!important;padding:.9rem 1.8rem .9rem .8rem!important}.tour-know-list details p{font-size:.84rem!important;padding:0 1rem 1rem!important}
+.tour-know-list summary span:not(.tour-fact-icon){min-width:0;flex:1}.tour-know-list summary :global(.tour-fact-icon){align-self:center}.tour-know-list summary{font-size:.88rem!important;padding:.9rem 1.8rem .9rem .8rem!important}.tour-know-list details p{font-size:.84rem!important;padding:0 1rem 1rem!important}
 @media(max-width:650px){.tour-know-list{grid-template-columns:1fr}}
     .tour-detail {
       --tour-ink: #1c1d1b;

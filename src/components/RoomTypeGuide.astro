@@ -1,16 +1,12 @@
 ---
+import RoomIllustration from './RoomIllustration.astro';
 import { featuredRoomGuides, propertyRoomGuides, roomGuideDisclaimer } from '../lib/roomTypes';
 const { rooms = null, propertyName = '', compact = false, tourMode = false } = Astro.props;
 const isProperty = Array.isArray(rooms);
 const items = isProperty ? propertyRoomGuides(rooms) : (tourMode?featuredRoomGuides.slice(0,2):featuredRoomGuides).map(guide=>({guide,occupancy:null,roomType:guide.key}));
 const heading = isProperty ? 'Room configurations' : tourMode ? 'Your room arrangements' : 'Choose how you sleep';
 const headingId = isProperty ? 'property-room-configurations' : tourMode ? 'tour-room-arrangements' : 'rooming-guide';
-const layout = {
-  single: [{x:29,y:7,w:22,h:37}], twin:[{x:15,y:7,w:22,h:37},{x:43,y:7,w:22,h:37}],
-  double:[{x:18,y:7,w:44,h:37}], triple:[{x:7,y:7,w:18,h:37},{x:31,y:7,w:18,h:37},{x:55,y:7,w:18,h:37}],
-  quad:[{x:5,y:7,w:15,h:37},{x:23,y:7,w:15,h:37},{x:41,y:7,w:15,h:37},{x:59,y:7,w:15,h:37}],
-  'two-double':[{x:9,y:7,w:28,h:37},{x:43,y:7,w:28,h:37}], floor:[{x:8,y:17,w:29,h:31},{x:43,y:17,w:29,h:31}],unknown:[],
-};
+
 ---
 <section class:list={['room-guide',{'room-guide--compact':compact,'room-guide--tour':tourMode}]} id={headingId} aria-labelledby={headingId+'-heading'}>
   <div class="room-guide__wrap">
@@ -21,10 +17,7 @@ const layout = {
     <div class="room-guide__grid">
       {items.map(({guide,occupancy})=><article class="room-guide__card" data-room-type={guide.key}>
         <div class="room-guide__symbol" aria-hidden="true">
-          <svg viewBox="0 0 80 54" fill="none" role="presentation">
-            {guide.icon==='floor' && <rect x="3" y="9" width="74" height="43" rx="5" fill="#e5d8bd" stroke="currentColor" strokeWidth="1.1" strokeDasharray="3 2"/>}
-            {guide.icon==='unknown' ? <><rect x="18" y="8" width="44" height="36" rx="5" stroke="currentColor" strokeWidth="2" strokeDasharray="4 3"/><text x="40" y="33" font-size="23" text-anchor="middle" fill="currentColor">?</text></> : layout[guide.icon].map(b=><g><rect x={b.x} y={b.y} width={b.w} height={b.h} rx="3" fill="currentColor" fill-opacity=".12" stroke="currentColor" strokeWidth="1.8"/><rect x={b.x+3} y={b.y+3} width={b.w-6} height="9" rx="2" fill="#fffaf4" stroke="currentColor" strokeWidth="1.1"/><path d={`M${b.x} ${b.y+15}h${b.w}`} stroke="currentColor" strokeWidth="1.1"/></g>)}
-          </svg>
+          <RoomIllustration kind={guide.icon}/>
         </div>
         <div class="room-guide__body">
           <p class="room-guide__beds">{guide.beds}</p>
@@ -51,8 +44,8 @@ const layout = {
 .room-guide__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;align-items:stretch}
 .room-guide--compact .room-guide__grid{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
 .room-guide__card{background:#fffdf8;border:1px solid #cbd5ca;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.room-guide__symbol{height:84px;background:#f1e8d8;color:#315443;display:grid;place-items:center}
-.room-guide__symbol svg{width:95px;height:64px}
+.room-guide__symbol{height:94px;background:#f1e8d8;color:#315443;display:grid;place-items:center}
+.room-guide__symbol :global(svg){width:100px;height:76px}
 .room-guide__body{padding:1rem;flex:1}
 .room-guide__beds{color:#73551f;text-transform:uppercase;letter-spacing:.045em;font-size:.71rem;font-weight:800;margin:0 0 .35rem;line-height:1.4}
 .room-guide h3{font:700 1.35rem/1.2 Georgia,serif;margin:0 0 .55rem}
@@ -65,5 +58,5 @@ const layout = {
 .room-guide__policy,.room-guide__empty{font-size:.89rem;line-height:1.55}
 .room-guide__link{font-weight:800;color:#28503c;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:950px){.room-guide__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:540px){.room-guide__grid,.room-guide--compact .room-guide__grid,.room-guide--tour .room-guide__grid{grid-template-columns:1fr}.room-guide__card{display:grid;grid-template-columns:84px minmax(0,1fr)}.room-guide__symbol{height:100%;min-height:106px}.room-guide__symbol svg{width:76px}}
+@media(max-width:540px){.room-guide__grid,.room-guide--compact .room-guide__grid,.room-guide--tour .room-guide__grid{grid-template-columns:1fr}.room-guide__card{display:grid;grid-template-columns:84px minmax(0,1fr)}.room-guide__symbol{height:100%;min-height:106px}.room-guide__symbol :global(svg){width:74px;height:60px}}
 </style>

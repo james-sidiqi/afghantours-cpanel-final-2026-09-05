@@ -453,3 +453,6 @@ Good: delete the fields. “Duration and price are set on the proposal.”
 4. Any older marketing draft  
 
 A rejected “Master Content Draft” that uses most-trusted, we-will-keep-you-safe, invented tour names, or an inclusions table is not a source of truth.
+
+## Illustrative icons
+Use the established AfghanTours Visa & Entry icon family across public content sections: forest-green rounded outlines with flat muted sage, warm gold and cream fills. Reuse the original documentation-support, local-expertise and travel-coordination assets wherever appropriate. Match new room, tour and practical-information illustrations to that family. Use semantic illustrations with transparent backgrounds; keep functional controls (arrows, close controls, map zoom, etc.) simple and legible. Maintain room-count accuracy and avoid claiming a particular property's bedding or amenity from an icon.
