@@ -33,6 +33,15 @@ const buzkashiHero='/assets/images/featured-tours/buzkashi-expedition/owner-tour
 assert.deepEqual(data.products.filter(p=>p.gallery.includes(winterPhoto)).map(p=>p.review_id),['weekend-in-kabul-winter']);
 assert.deepEqual(data.products.filter(p=>p.gallery.includes(buzkashiHero)).map(p=>p.review_id),['buzkashi-expedition']);
 assert.equal(data.products.find(p=>p.review_id==='buzkashi-expedition').hero,buzkashiHero);
+const ski=data.products.find(p=>p.code==='BSKI');
+const skiHero='/assets/images/featured-tours/bamyan-skiing-tour/hero.webp';
+assert.equal(ski.days,6);
+assert.equal(ski.nights,5);
+assert.equal(ski.hero,skiHero);
+assert.equal(ski.gallery.length,5);
+assert.equal(new Set(ski.gallery).size,5);
+assert.ok(ski.gallery.every(path=>data.canonical_review_photo_hashes[path]));
+assert.ok(!ski.gallery.some(path=>path.includes('baburs-gardens')));
 const policy=JSON.parse(fs.readFileSync('data/tour-planning-policy.json','utf8'));
 for(const p of policy.request_only){assert.equal(p.auto_include,false); assert.equal(p.auto_group,false); assert.equal(p.auto_fallback,false)}
 assert.equal(policy.kabul_buzkashi.start_mmdd,'12-01');
@@ -74,6 +83,15 @@ if(process.argv.includes('--built-normal')){
   for(const f of ['dist/index.html','dist/tours/index.html','dist/tours/all/index.html']) assert.ok(!fs.readFileSync(f,'utf8').includes('/tours/2027-review/'));
 }
 if(process.argv.includes('--built-review')){
+  const oldSki=fs.readFileSync('dist/tours/bamyan-skiing-tour/index.html','utf8');
+  assert.match(oldSki,/http-equiv=["']?refresh/i);
+  assert.ok(oldSki.includes('content="0;url=/tours/2027-review/bamyan-skiing-tour/"'));
+  assert.ok(!oldSki.includes('https://afghantours.com/tours/2027-review/'));
+  const mergedSki=fs.readFileSync('dist/tours/2027-review/bamyan-skiing-tour/index.html','utf8');
+  assert.ok(ski.gallery.every(photo=>mergedSki.includes(photo)));
+  assert.equal((mergedSki.match(/<button class="tour-gallery-tile[^"]*"[^>]*data-tour-gallery-index=/g)||[]).length,5);
+  assert.match(mergedSki,/6-day journey/);
+
   const home=fs.readFileSync('dist/tours/2027-review/index.html','utf8');
   assert.equal((home.match(/data-2027-variant=/g)||[]).length,8);
   assert.equal((home.match(/data-2027-variant="weekend-in-kabul"/g)||[]).length,1);

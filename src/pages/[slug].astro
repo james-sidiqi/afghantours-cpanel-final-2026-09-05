@@ -154,35 +154,35 @@ const policyItems = {
   safety: [
     [
       'Inherent risk',
-      'Travel in Afghanistan carries inherent risk. We do not describe a destination as safe or promise that conditions will remain unchanged. There are no safety guarantees — travel planning is reviewed as conditions change.'
+      'Travel in Afghanistan carries inherent risk. Conditions can change and no itinerary can guarantee safety. Review your government’s travel advisory and discuss your plans with us before booking.'
     ],
     [
       'Route & daylight planning',
-      'We plan around real drive times, road conditions, weather, seasonal access, daylight, practical overnight points, and current operating conditions. Routes and timing can change when conditions change.'
+      'We plan around realistic drive times, daylight, weather, seasonal road access and places to stay. If conditions change, we adjust the timing or route.'
     ],
     [
       'Local coordination',
-      'Travel is supported through Kabul-based planning and working relationships with local guides, drivers, hotels, and other contacts relevant to the itinerary. Access is reviewed before movement rather than assumed.'
+      'Our Kabul team works with local guides, drivers, hotel partners and other contacts along your route. We check practical arrangements and access rather than assuming they are available.'
     ],
     [
       'LOI, permits & documentation',
-      'Letter of Invitation support is included for every booked tour. We do not issue visas. Provincial permissions and registrations are processed or coordinated in advance where required, with final requirements determined by the itinerary and relevant authorities.'
+      'Letter of Invitation support is included on booked tours. We process the necessary provincial travel permits for destinations in your itinerary, and the costs are included in your tour package. AfghanTours does not issue visas; Afghan visa fees are separate.'
     ],
     [
       'Vehicles, guides & road movement',
-      'Vehicles, drivers, and local guides are assigned according to terrain, distance, group size, and route needs. Daylight movement is preferred where practical, and the operating plan can change when the road, weather, or access changes.'
+      'We select vehicles, drivers and guides to suit the road, distance, group size and luggage. When weather or access changes, our team may adjust the transport or route.'
     ],
     [
       'Checkpoints & photography',
-      'Travelers should follow guide instructions during checkpoint interactions and ask before photographing government sites, checkpoints, military positions, infrastructure, religious sites, or people in sensitive settings.'
+      'Follow your guide’s instructions at checkpoints. Ask permission before photographing people, religious sites, government buildings or infrastructure. Do not photograph restricted places.'
     ],
     [
       'Insurance & medical planning',
-      'Comprehensive travel insurance that explicitly covers Afghanistan, including medical care and emergency evacuation, is strongly recommended, not mandatory. Check your government’s travel advisory and confirm coverage with your insurer. Medical care and response options vary by location.'
+      'We strongly recommend travel insurance that covers Afghanistan, medical care and emergency evacuation. It is not mandatory. Confirm coverage with your insurer. Medical care and response options vary by location.'
     ],
     [
       'Traveler responsibility',
-      'Travelers are expected to respect Afghan law and customs, cooperate with guides and drivers, arrive on time for planned movement, and accept itinerary changes when conditions require them.'
+      'Respect Afghan law and customs, dress appropriately, follow your guide’s advice, and be ready on time for planned activities. Stay flexible if the itinerary needs to change.'
     ],
   ],
   // terms / privacy: the owner's full documents (src/content/legal/) replace the interim summaries.
@@ -214,14 +214,13 @@ const aboutItems = [
 
 const safetyImages = {
   'Inherent risk': editorial['rockfall-on-mountain-road'],
-  'Route & daylight planning': editorial['snow-covered-mountain-terrain'],
-  'Local coordination': {src:'/assets/images/page-assets/people/guides/guides-on-tour.webp',alt:'Guides and visitors during a field visit'},
-  'LOI, permits & documentation': {src:'/assets/images/page-assets/about/team-office-table.webp',alt:'Team members meeting at an office table'},
+  'Route & daylight planning': editorial['mountain-valley-road-stop'],
+  'Local coordination': {src:'/assets/images/page-assets/about/team-office-table.webp',alt:'Team members meeting at an office table'},
+  'LOI, permits & documentation': {src:'/assets/images/page-assets/planning-concepts/visa-entry/hero.webp',alt:'Illustrative passport and travel paperwork prepared on a desk',caption:'Illustrative travel-document preparation.'},
   'Vehicles, guides & road movement': editorial['four-wheel-drive-on-mountain-track'],
-  // t506u: AI illustration held unpublished pending replacement or explicit approval.
-  'Checkpoints & photography': {src:'/assets/images/page-assets/about/travelers/field-photography.webp',alt:'Photography equipment during a field visit'},
+  'Checkpoints & photography': {src:'/assets/images/page-assets/about/travelers/from-the-road-documenting-afghanistan.webp',alt:'A traveler photographing open scenery from inside a vehicle'},
   'Insurance & medical planning': {src:'/assets/images/page-assets/safety/insurance-medical-planning.webp',alt:'Illustration of a first-aid kit, passport, and travel insurance checklist',caption:'Illustrative only. Confirm what your own policy covers with your insurer.'},
-  'Traveler responsibility': editorial['traditional-meal-setting'],
+  'Traveler responsibility': {src:'/assets/images/page-assets/about/travelers/citadel-walk-with-guides.webp',alt:'Visitors and local companions walking together through a historic citadel'},
 };
 
 const trustImages = {
@@ -418,9 +417,9 @@ const trustItems = [
               <p class="legal-doc__related"><a href="/cancellation-refund-rescheduling/">Cancellation, Refund &amp; Rescheduling Policy</a> · <a href={Astro.params.slug === 'terms' ? '/privacy/' : '/terms/'}>{Astro.params.slug === 'terms' ? 'Privacy Policy' : 'Terms & Conditions'}</a> · <a href="/contact/">Contact</a></p>
             </section>
           ) : (
-            <section class="policy-grid" data-legal-interim={legalDocSlug || ''}>
+            <section class:list={["policy-grid", Astro.params.slug === "safety" && "policy-grid--safety"]} data-legal-interim={legalDocSlug || ''}>
               {(policyItems[Astro.params.slug] || []).map(([heading, text]) => (
-                <article class:list={[Astro.params.slug === 'safety' && safetyImages[heading] && 'policy-card--visual']} id={Astro.params.slug === "safety" && heading === "Insurance & medical planning" ? "insurance-medical-planning" : undefined}>
+                <article data-safety-topic={Astro.params.slug==="safety"?heading:undefined} class:list={[Astro.params.slug === 'safety' && safetyImages[heading] && 'policy-card--visual']} id={Astro.params.slug === "safety" && heading === "Insurance & medical planning" ? "insurance-medical-planning" : undefined}>
                   {Astro.params.slug === 'safety' && safetyImages[heading] && <img class="policy-card__image" src={safetyImages[heading].src} alt={safetyImages[heading].alt} loading="lazy" decoding="async" />}
                   <div class:list={[Astro.params.slug === 'safety' && safetyImages[heading] && 'policy-card__body']}>
                     <h2>{heading}</h2>
@@ -948,4 +947,17 @@ const trustItems = [
     .policy-grid h2,.content-card h2{font-size:1.5rem}
     .content-card,.policy-grid article{border-radius:14px;padding:1.1rem}
   }
+</style>
+
+<style>
+.policy-grid.policy-grid--safety{width:min(1280px,100%);grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;align-items:stretch}
+.policy-grid.policy-grid--safety article{display:flex;flex-direction:column;min-width:0;width:100%;margin:0;border-radius:1.25rem}
+.policy-grid.policy-grid--safety .policy-card__image{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;flex:0 0 auto}
+.policy-grid.policy-grid--safety .policy-card__body{padding:1.1rem;flex:1}
+.policy-grid.policy-grid--safety h2{font-size:clamp(1.35rem,1.65vw,1.75rem);line-height:1.12;margin:.25rem 0 .65rem}
+.policy-grid.policy-grid--safety p{font-size:.91rem;line-height:1.6;margin:0}
+.policy-grid.policy-grid--safety .policy-card__caption{font-size:.74rem;line-height:1.4}
+.policy-grid.policy-grid--safety [data-safety-topic="Traveler responsibility"] .policy-card__image{object-position:center 75%}
+@media(max-width:1100px){.policy-grid.policy-grid--safety{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.policy-grid.policy-grid--safety{grid-template-columns:minmax(0,1fr)}.policy-grid.policy-grid--safety h2{font-size:1.5rem}.policy-grid.policy-grid--safety .policy-card__body{padding:1rem}}
 </style>

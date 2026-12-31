@@ -1,4 +1,5 @@
 ---
+import { tourReviewEnabled } from "../../lib/tourProgram2027";
 import RoomTypeGuide from "../../components/RoomTypeGuide.astro";
 import TourFactIcon from "../../components/TourFactIcon.astro";
 import { visaPermitCopy } from "../../lib/tourPermitCopy";
@@ -27,6 +28,9 @@ export function getStaticPaths() {
     .map((tour) => ({ params: { slug: tour.slug } }));
 }
 
+if (tourReviewEnabled && Astro.params.slug === "bamyan-skiing-tour") {
+  return Astro.redirect("/tours/2027-review/bamyan-skiing-tour/", 302);
+}
 const tour = Astro.params.slug ? getTourBySlug(Astro.params.slug) : undefined;
 if (!tour) return Astro.redirect("/tours/");
 

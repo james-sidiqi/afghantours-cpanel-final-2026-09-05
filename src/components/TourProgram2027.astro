@@ -15,7 +15,7 @@ const products = compact
   <div class="program-grid">
     {products.map(p => p && (
       <a href={p.code==='WKND'?weekendReviewLanding:reviewPath(p)} class="program-card" data-2027-variant={p.code==='WKND'?'weekend-in-kabul':p.review_id}>
-        {reviewImage(p) ? <img src={reviewImage(p)!} alt={p.title+(p.code!=='WKND'&&p.variant?' — '+p.variant:'')} loading="lazy" width="640" height="420"/> : <div class="program-placeholder">Photo selection pending</div>}
+        {reviewImage(p) ? <img src={reviewImage(p)!} alt={p.title+(p.code!=='WKND'&&p.variant?' — '+p.variant:'')} loading="lazy" width="640" height="420" style={p.code==="BSKI"?"object-position:center 66%":undefined}/> : <div class="program-placeholder">Photo selection pending</div>}
         <div class="program-copy">
           <p class="review-mark">{p.optional?'Optional concept':'Proposed scheduled tour'}</p>
           <h3>{p.title}</h3>

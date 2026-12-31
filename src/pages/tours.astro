@@ -30,13 +30,15 @@ const hero = '/assets/images/heroes/tours/hero.webp';
   {tourReviewEnabled ? <TourProgram2027 /> : <FeaturedTours tours={featuredTours} />}
 
   <section class="tour-section tour-section--paper" id="scheduled-tours">
-    <div class="tour-wrap">
-      <p class="kicker">Group departures</p>
-      <h2>Scheduled Tours</h2>
-      <p>{getCategory('A').summary} Ask us about running a route privately on your dates.</p>
-      <a class="tour-action" id="scheduled-private-tours" href="/tours/all/#scheduled-private-tours">See all scheduled and private itineraries →</a>
+    <div class="tour-wrap tour-split editorial-plan-card editorial-plan-card--scheduled">
+      <div>
+        <p class="kicker">Group departures</p>
+        <h2>Scheduled Tours</h2>
+        <p>{tourReviewEnabled ? 'Explore our seasonal circuits, signature tours and short Kabul stays. Ask us about a group departure or traveling privately on your own dates.' : getCategory('A').summary+' Ask us about running a route privately on your dates.'}</p>
+      </div>
+      <a class="tour-action" id="scheduled-private-tours" href="/tours/all/#scheduled-tours">View scheduled tours →</a>
     </div>
-    {tourReviewEnabled ? <div class="tour-wrap"><a href="/tours/2027-review/">Review the 2027 program (not open for booking) →</a></div> : <TourDirectory tours={featuredDepartures} showFilters={false} singleRow={true} id="tour-directory-a" />}
+    {!tourReviewEnabled && <TourDirectory tours={featuredDepartures} showFilters={false} singleRow={true} id="tour-directory-a" />}
   </section>
 
   <section class="tour-section" id="private-tours">
@@ -137,6 +139,7 @@ const hero = '/assets/images/heroes/tours/hero.webp';
 
 <style>
 .editorial-plan-card{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:center;justify-content:start;gap:0;box-sizing:border-box;min-height:clamp(270px,31vw,360px);padding:clamp(1.5rem,4vw,3.4rem);border-radius:1.3rem;background-color:#183128;background-size:cover;background-position:center 51%;box-shadow:0 14px 35px rgba(25,39,31,.12)}
+.editorial-plan-card--scheduled{background-image:linear-gradient(90deg,rgba(12,35,27,.94) 0%,rgba(12,35,27,.83) 34%,rgba(12,35,27,.57) 56%,rgba(12,35,27,.10) 100%),url('/assets/images/attractions/qargha-lake/gallery/gallery-05.webp');background-position:center 55%}
 .editorial-plan-card--private{background-image:linear-gradient(90deg,rgba(12,35,27,.94) 0%,rgba(12,35,27,.82) 34%,rgba(12,35,27,.60) 54%,rgba(12,35,27,.14) 100%),url('/assets/images/page-assets/planning-concepts/private-tours/hero.webp')}
 .editorial-plan-card--build{background-image:linear-gradient(90deg,rgba(12,35,27,.65) 0%,rgba(12,35,27,.55) 43%,rgba(12,35,27,.18) 100%),url('/assets/images/page-assets/planning-concepts/build-my-journey/hero.webp')}
 .editorial-plan-card>div{max-width:600px;min-width:0}
@@ -147,6 +150,7 @@ const hero = '/assets/images/heroes/tours/hero.webp';
 .editorial-plan-card .tour-action:hover{background:#edc778}
 @media(max-width:720px){
  .editorial-plan-card{min-height:0;padding:2.6rem 1.25rem;background-position:70% center}
+ .editorial-plan-card--scheduled{background-image:linear-gradient(90deg,rgba(12,35,27,.92),rgba(12,35,27,.69)),url('/assets/images/attractions/qargha-lake/gallery/gallery-05.webp')}
  .editorial-plan-card--private{background-image:linear-gradient(90deg,rgba(12,35,27,.9),rgba(12,35,27,.67)),url('/assets/images/page-assets/planning-concepts/private-tours/hero.webp')}
  .editorial-plan-card--build{background-image:linear-gradient(90deg,rgba(12,35,27,.90),rgba(12,35,27,.65)),url('/assets/images/page-assets/planning-concepts/build-my-journey/hero.webp')}
  .editorial-plan-card h2{font-size:clamp(1.9rem,8vw,2.45rem)!important}

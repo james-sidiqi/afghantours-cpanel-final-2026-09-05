@@ -23,3 +23,17 @@ for (const [from, to] of Object.entries(retired)) {
     .replace(`rel="canonical" href="${to}"`, `rel="canonical" href="${absolute}"`)
     .replace(`<a href="${absolute}">`, `<a href="${to}">`));
 }
+
+// Protected review aliases must never navigate visitors to the production host.
+// The static Astro redirect is absolute because Astro.site targets production;
+// rewrite only this explicitly merged tour's review redirect to a same-host URL.
+if (process.env.AFGHANTOURS_2027_REVIEW === '1') {
+  const from='dist/tours/bamyan-skiing-tour/index.html';
+  const to='/tours/2027-review/bamyan-skiing-tour/';
+  const absolute='https://afghantours.com'+to;
+  const html=fs.readFileSync(from,'utf8');
+  if(!html.includes('http-equiv="refresh"') || (!html.includes('url='+absolute+'"') && !html.includes('url='+to+'"'))) {
+    throw new Error('Unexpected protected ski tour redirect');
+  }
+  fs.writeFileSync(from,html.replaceAll(absolute,to).replace(/content="[02];url=/,'content="0;url='));
+}

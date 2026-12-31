@@ -16,7 +16,14 @@ const isWeekend=product?.code==='WKND';
 const title=product?product.title+(product.variant&&!weekendLanding?' · '+product.variant:''):'AfghanTours 2027 Tour Program';
 const gallery=product?(product.gallery||[]).map((file:string)=>reviewPhotoPath(file)):[];
 const hero=product?reviewImage(product):null;
-const galleryAlt=(image:string,index:number)=>image.endsWith('/winter-buzkashi-kabul.webp')?'Buzkashi riders in red and black jerseys before a crowd in Kabul':image.endsWith('/owner-tour-hero.webp')?'Buzkashi horsemen competing on a dusty field':title+' photo '+(index+1);
+const skiAlts:Record<string,string>={
+ '/assets/images/featured-tours/bamyan-skiing-tour/hero.webp':'Skiers looking towards snowy Bamyan mountains',
+ '/assets/images/featured-tours/bamyan-skiing-tour/gallery/gallery-01.webp':'Skiers following tracks across a snow-covered ridge',
+ '/assets/images/featured-tours/bamyan-skiing-tour/gallery/gallery-02.webp':'A group with skis and snowboards on a snowy slope',
+ '/assets/images/featured-tours/bamyan-skiing-tour/gallery/gallery-03.webp':'Three skiers standing on a snowy slope with skis and poles',
+ '/assets/images/experiences/activities/skiing/gallery/gallery-02.webp':'A skier holding poles aloft against snowy mountains'
+};
+const galleryAlt=(image:string,index:number)=>skiAlts[image]||(image.endsWith('/winter-buzkashi-kabul.webp')?'Buzkashi riders in red and black jerseys before a crowd in Kabul':image.endsWith('/owner-tour-hero.webp')?'Buzkashi horsemen competing on a dusty field':title+' photo '+(index+1));
 const hubs=product?product.days_detail.filter((d,i,a)=>d.overnight_hub&&(i===0||d.overnight_hub!==a[i-1].overnight_hub)).map(d=>d.overnight_hub):[];
 const mapDays=product?reviewMapDays(product):[];
 const days=product?.days_detail||[];

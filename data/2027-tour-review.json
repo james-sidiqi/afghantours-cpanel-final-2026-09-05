@@ -555,11 +555,15 @@
         }
       ],
       "review_id": "bamyan-skiing-tour",
-      "hero": "bamyan-ski-tour.webp",
+      "hero": "/assets/images/featured-tours/bamyan-skiing-tour/hero.webp",
       "optional": false,
       "code": "BSKI",
       "gallery": [
-        "bamyan-ski-tour.webp"
+        "/assets/images/featured-tours/bamyan-skiing-tour/hero.webp",
+        "/assets/images/featured-tours/bamyan-skiing-tour/gallery/gallery-01.webp",
+        "/assets/images/featured-tours/bamyan-skiing-tour/gallery/gallery-02.webp",
+        "/assets/images/featured-tours/bamyan-skiing-tour/gallery/gallery-03.webp",
+        "/assets/images/experiences/activities/skiing/gallery/gallery-02.webp"
       ]
     },
     {
@@ -736,6 +740,11 @@
   "canonical_review_photo_hashes": {
     "/assets/images/featured-tours/buzkashi-expedition/gallery/gallery-01.webp": "231729446ead6d712fcf33ca1b50045b8b4357ec34b4cb06e10cc2ba870a1928",
     "/assets/images/featured-tours/weekend-in-kabul/winter-buzkashi-kabul.webp": "0a071341ad7c28e019a77dad258e0971ea6f85070f343e5dfc9ae66e27fc2174",
-    "/assets/images/featured-tours/buzkashi-expedition/owner-tour-hero.webp": "f992acf669a91d633d941578898a4270288dcab1e0800eac9f0e877f3c31426f"
+    "/assets/images/featured-tours/buzkashi-expedition/owner-tour-hero.webp": "f992acf669a91d633d941578898a4270288dcab1e0800eac9f0e877f3c31426f",
+    "/assets/images/featured-tours/bamyan-skiing-tour/hero.webp": "9047ab8fce8587d3ec4151de89f9369931eda72dc212572f4360039effe5b16a",
+    "/assets/images/featured-tours/bamyan-skiing-tour/gallery/gallery-01.webp": "f0e59434b8fb134791d8d33a875f057791170ca18e47b736b10762b055ae7016",
+    "/assets/images/featured-tours/bamyan-skiing-tour/gallery/gallery-02.webp": "40c4fd6c573a7d1ec125bf88e35f652dae2813ad9a5f4d6ec4f945b0fa50e6d4",
+    "/assets/images/featured-tours/bamyan-skiing-tour/gallery/gallery-03.webp": "8f8ef8a4a8d3809ffa8a7c03ab8a0303e0a86811fdc6f864207b63118a65bb8b",
+    "/assets/images/experiences/activities/skiing/gallery/gallery-02.webp": "27c7ede7086ceef152fda741c5513fc651a7c65aac5ea3a870f9848388d98d3e"
   }
 }
