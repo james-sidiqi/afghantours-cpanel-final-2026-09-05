@@ -1,4 +1,6 @@
 ---
+import { tourReviewEnabled } from '../../lib/tourProgram2027';
+import { reviewRelatedCards } from '../../lib/reviewRelatedTours';
 import MapLibreExplorer from "../../components/maps/MapLibreExplorer.astro";
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AttractionPopupGrid from '../../components/cards/AttractionPopupGrid.astro';
@@ -79,7 +81,7 @@ const provinceTerms = provinces.flatMap((p) => [
   String(p.province_code || '').toLowerCase(),
 ]).filter(Boolean);
 
-const tours = getTours().filter((tour) => {
+const tours = tourReviewEnabled ? reviewRelatedCards({provinceCodes:provinces.map(p=>p.province_code||p.code)}) : getTours().filter((tour) => {
   const text = JSON.stringify([
     tour.region,
     tour.regions,

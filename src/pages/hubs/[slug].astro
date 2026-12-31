@@ -1,4 +1,6 @@
 ---
+import { tourReviewEnabled } from '../../lib/tourProgram2027';
+import { reviewRelatedCards } from '../../lib/reviewRelatedTours';
 import { IMAGE_ALTS as photoAlts } from '../../data/imageAlts';
 import MapLibreExplorer from "../../components/maps/MapLibreExplorer.astro";
 import { hubDisplayName } from '../../lib/hubNames';
@@ -70,7 +72,7 @@ const food = getFoodItems().filter((item) => {
   return targets.some(target => fields.includes(target));
 });
 
-const tours = getTours().filter((tour) => {
+const tours = tourReviewEnabled ? reviewRelatedCards({hubCodes:[hubCode]}) : getTours().filter((tour) => {
   const tourText = [
     tour.route,
     tour.route_summary,

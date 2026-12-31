@@ -1,4 +1,6 @@
 ---
+import { tourReviewEnabled } from "../../lib/tourProgram2027";
+import { reviewRelatedCards } from "../../lib/reviewRelatedTours";
 import { accessNote } from "../../lib/tourPlanningPolicy";
 import { IMAGE_ALTS as photoAlts } from '../../data/imageAlts';
 import '../../styles/journey-photo-card.css';
@@ -387,7 +389,7 @@ const geographicFallback =
     });
 
 
-const relatedTours = [
+const relatedTours = tourReviewEnabled ? reviewRelatedCards({terms:[title]}) : [
   ...explicitTours,
   ...geographicFallback,
 ]

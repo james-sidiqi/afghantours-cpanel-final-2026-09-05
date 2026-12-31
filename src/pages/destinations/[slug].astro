@@ -1,4 +1,6 @@
 ---
+import { tourReviewEnabled } from '../../lib/tourProgram2027';
+import { reviewRelatedCards } from '../../lib/reviewRelatedTours';
 import MapLibreExplorer from "../../components/maps/MapLibreExplorer.astro";
 import HeroPhotoGallery from "../../components/HeroPhotoGallery.astro";
 import { altFor } from "../../data/photoCredits";
@@ -120,7 +122,7 @@ const attractions = getAttractions().filter((a) => {
   );
 });
 
-const tours = getTours().filter((tour) => {
+const tours = tourReviewEnabled ? reviewRelatedCards({provinceCodes:[provinceCode]}) : getTours().filter((tour) => {
   const text = JSON.stringify([
     tour.province,
     tour.provinces,
@@ -245,7 +247,7 @@ const hotels = getHotels().filter((hotel) => {
     <TourCardGrid
         tours={tours}
         title={`Tours connected to ${provinceName}`}
-        intro={`Journeys that visit ${provinceName}, pass through the province, or include attractions located here.`}
+        intro={tourReviewEnabled ? `Proposed itineraries that stay in or include a planned visit to ${provinceName}.` : `Journeys that visit ${provinceName}, pass through the province, or include attractions located here.`}
       />
   )}
 

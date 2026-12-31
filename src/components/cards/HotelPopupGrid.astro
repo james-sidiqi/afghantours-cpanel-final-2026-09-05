@@ -373,6 +373,11 @@ const normalizedHotels = hotels.map((hotel) => {
   }
 
   .hotel-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 100%;
     appearance: none;
     border: 1px solid rgba(16, 24, 32, 0.1);
     background: #fff;
@@ -392,6 +397,7 @@ const normalizedHotels = hotels.map((hotel) => {
   }
 
   .hotel-card img {
+    flex: 0 0 auto;
     width: 100%;
     height: 220px;
     object-fit: cover;
@@ -399,6 +405,9 @@ const normalizedHotels = hotels.map((hotel) => {
   }
 
   .hotel-card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
     padding: 1.45rem;
   }
 
@@ -455,7 +464,8 @@ const normalizedHotels = hotels.map((hotel) => {
 
   .hotel-view {
     display: inline-block;
-    margin-top: 1.1rem;
+    margin-top: auto;
+    padding-top: 1.1rem;
     color: #9a5d04;
     font-weight: 900;
     font-size: 0.86rem;

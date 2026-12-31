@@ -1,4 +1,6 @@
 ---
+import { tourReviewEnabled } from "../../lib/tourProgram2027";
+import { reviewRelatedCards } from "../../lib/reviewRelatedTours";
 import PageContactCard from '../../components/PageContactCard.astro';
 import { isRejectedImage } from '../../data/rejectedImages';
 import assetAliases from '../../data/assetAliases.json';
@@ -337,7 +339,7 @@ const itineraryTours = allTours.filter((tour: any) => {
   });
 });
 
-const relatedTours = [...explicitTours, ...itineraryTours]
+const relatedTours = tourReviewEnabled ? reviewRelatedCards({terms:[title]}) : [...explicitTours, ...itineraryTours]
   .filter(Boolean)
   .filter(
     (tour: any, index, array) =>

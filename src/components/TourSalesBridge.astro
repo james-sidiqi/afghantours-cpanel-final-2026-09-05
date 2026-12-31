@@ -1,7 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import TourCardGrid from './cards/TourCardGrid.astro';
-import { getTours, getHotels } from '../lib/buildRelations';
+import { getTours, getHotels, getHubs } from '../lib/buildRelations';
+import { tourReviewEnabled } from '../lib/tourProgram2027';
+import { reviewRelatedCards } from '../lib/reviewRelatedTours';
 
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const allTours = getTours().filter((tour) => String(tour.is_active ?? '1') !== '0');
@@ -114,7 +116,22 @@ if (path === '/transportation') {
   show = true;
 }
 
-if (show && tours.length === 0) tours = featuredFallback.slice(0, 3);
+if (tourReviewEnabled) {
+  // Only the actual overnight hub can link a possible hotel to a review tour.
+  if (path.startsWith('/hotels/') && path !== '/hotels') {
+    const slug=path.split('/').filter(Boolean).pop();
+    const hotel=getHotels().find(h=>h.slug===slug||h.hotel_slug===slug);
+    const hub=hotel && getHubs().find(h=>[h.location_code,h.code,h.slug,h.name,h.title].map(norm).filter(Boolean).some(v=>[hotel.destination_code,hotel.location_code,hotel.hub_code,hotel.hub_name,hotel.city].map(norm).filter(Boolean).includes(v)));
+    tours=hub?reviewRelatedCards({hubCodes:[hub.location_code||hub.code||hub.destination_code]}):[];
+    intro='This property may be considered on routes overnighting in this city. Final accommodation is confirmed separately.';
+    show=tours.length>0;
+  } else if (path==='/transportation') {
+    tours=reviewRelatedCards({all:true});
+  } else {
+    // Experience and food pages have their own exact itinerary matches.
+    show=false;
+  }
+} else if (show && tours.length === 0) tours = featuredFallback.slice(0, 3);
 ---
 
 {show && (

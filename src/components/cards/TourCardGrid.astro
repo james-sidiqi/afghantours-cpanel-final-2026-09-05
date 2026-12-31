@@ -2,7 +2,10 @@
 import HorizontalCollection from '../HorizontalCollection.astro';
 import { toTitleCase } from '../../lib/titleCase';
 import { getCatalogTour, tourPriceLabel } from '../../lib/booking/site';
-const { tours = [], title = "Related Tours", intro = "" } = Astro.props;
+import { tourReviewEnabled } from '../../lib/tourProgram2027';
+const { tours: suppliedTours = [], title = "Related Tours", intro = "" } = Astro.props;
+// Never render old listing data within protected review builds.
+const tours = tourReviewEnabled ? suppliedTours.filter(t=>t.reviewCard===true) : suppliedTours;
 
 const imageFor = (tour) =>
   tour.hero_image ||
@@ -30,7 +33,7 @@ const priceLabel = (tour) => {
 };
 ---
 
-<section class="related-tour-section">
+{(!tourReviewEnabled || tours.length>0) && <section class="related-tour-section">
   <div class="related-tour-wrap">
     {(title || intro) && (
       <div class="related-tour-heading">
@@ -43,7 +46,7 @@ const priceLabel = (tour) => {
     {tours.length > 0 ? (
       <HorizontalCollection label={title || "Related tours"}>
         {tours.map((tour) => (
-          <a class="related-tour-card" href={`/tours/${tour.slug}/`}>
+          <a class="related-tour-card" href={tour.reviewCard ? tour.href : `/tours/${tour.slug}/`}>
             <img src={imageFor(tour)} alt={toTitleCase(tour.title || tour.name)} loading="lazy" />
             <div>
               <p class="card-kicker">{tour.season || tour.region || 'AfghanTours'}</p>
@@ -53,9 +56,9 @@ const priceLabel = (tour) => {
                 {tour.style && <span>{tour.style}</span>}
                 {tour.activity_level && <span>{tour.activity_level}</span>}
               </div>
-              <p class="related-tour-price">{priceLabel(tour)}</p>
+              {tour.reviewCard ? <p class="related-tour-price">Proposed itinerary · Pricing pending</p> : <p class="related-tour-price">{priceLabel(tour)}</p>}
               <p>{tour.summary || tour.description || tour.excerpt || 'A private Afghanistan journey planned around the route, season, and places you want to experience.'}</p>
-              <strong>View tour →</strong>
+              <strong>{tour.reviewCard ? "View itinerary →" : "View tour →"}</strong>
             </div>
           </a>
         ))}
@@ -64,7 +67,7 @@ const priceLabel = (tour) => {
       <div class="empty-card">No related tours have been linked yet.</div>
     )}
   </div>
-</section>
+</section>}
 
 <style>
   .related-tour-section {

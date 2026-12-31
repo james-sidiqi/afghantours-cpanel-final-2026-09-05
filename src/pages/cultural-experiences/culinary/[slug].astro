@@ -1,4 +1,6 @@
 ---
+import { tourReviewEnabled } from "../../../lib/tourProgram2027";
+import { reviewRelatedCards } from "../../../lib/reviewRelatedTours";
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { buildInquiryHref } from '../../../lib/inquiry';
 import TourCardGrid from '../../../components/cards/TourCardGrid.astro';
@@ -71,7 +73,7 @@ const allTours = getTours();
 const explicitCulinaryTours = getCulinaryForTour(slug);
 // Also honor MD related_tours only when present (no invented day assignments)
 const relatedTourSlugs = Array.isArray(data.related_tours) ? data.related_tours : [];
-const relatedTours = [
+const relatedTours = tourReviewEnabled ? reviewRelatedCards({terms:[title]}) : [
   ...explicitCulinaryTours,
   ...relatedTourSlugs.map((s) => allTours.find((t) => t.slug === s)).filter(Boolean),
 ]

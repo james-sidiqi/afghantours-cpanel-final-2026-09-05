@@ -1,4 +1,6 @@
 ---
+import { tourReviewEnabled } from "../../lib/tourProgram2027";
+import { reviewRelatedCards } from "../../lib/reviewRelatedTours";
 import HorizontalCollection from '../../components/HorizontalCollection.astro';
 import PhotoCredits from '../../components/PhotoCredits.astro';
 import { altFor } from '../../data/photoCredits';
@@ -44,7 +46,7 @@ const siblings = getActivities().filter((a) => a.slug !== slug).slice(0, 4);
 
 const relatedTourRels = getToursForActivity(slug);
 const toursByCode = new Map(getTours().map((t) => [String(t.tour_code), t]));
-const featuredTours = relatedTourRels
+const featuredTours = tourReviewEnabled ? reviewRelatedCards({terms:[title, ...(slug.includes("ski")?["ski touring","backcountry skiing"]:[])]}).map(t=>({name:t.title, href:t.href, image:t.hero_image, statusLabel:"Proposed itinerary", day_number:null,note:t.summary})) : relatedTourRels
   .map((rel) => {
     const tour = toursByCode.get(String(rel.tour_code));
     if (!tour) return null;

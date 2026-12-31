@@ -1,4 +1,6 @@
 ---
+import { tourReviewEnabled } from '../../lib/tourProgram2027';
+import { reviewRelatedCards } from '../../lib/reviewRelatedTours';
 import { accessNote } from "../../lib/tourPlanningPolicy";
 import { regionDisplayName } from '../../lib/regionNames';
 import PhotoCredits from '../../components/PhotoCredits.astro';
@@ -162,7 +164,7 @@ const tourIncludesAttraction = (tour) => {
 };
 
 
-const tours = getTours()
+const tours = tourReviewEnabled ? reviewRelatedCards({attractionCodes:[attractionCode]}) : getTours()
   .filter(tourIncludesAttraction)
   .slice(0, 6);
 
@@ -538,7 +540,7 @@ const provinceHref =
     <TourCardGrid
       tours={tours}
       title={`Tours that visit ${title}`}
-      intro={`These AfghanTours journeys currently include ${title} in their published route or itinerary.`}
+      intro={tourReviewEnabled ? `Proposed 2027 journeys that include ${title} in the planned itinerary.` : `These AfghanTours journeys currently include ${title} in their published route or itinerary.`}
     />
 
   ) : (
