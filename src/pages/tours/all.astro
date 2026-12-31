@@ -69,8 +69,8 @@ const cat = { A: getCategory('A'), B: getCategory('B'), C: getCategory('C'), D: 
         Choose a scheduled departure or a private journey on one of our established routes. For something different, build a custom journey around your own dates and interests. Scheduled group tours of five days or more operate with 6–18 travelers; private journeys have no group minimum.
       </span>
       <nav class="class-jump" aria-label="Tour categories">
-        <a href="#scheduled-tours">{cat.A.label}</a>
-        <a href="#scheduled-private-tours">{cat.B.label}</a>
+        <a href="#scheduled-tours">{tourReviewEnabled ? "Scheduled & Private Tours" : cat.A.label}</a>
+        {!tourReviewEnabled && <a href="#scheduled-private-tours">{cat.B.label}</a>}
         <a href="#private-tours">{cat.C.label}</a>
         <a href="#custom-specialist">{cat.D.label}</a>
       </nav>
@@ -78,22 +78,23 @@ const cat = { A: getCategory('A'), B: getCategory('B'), C: getCategory('C'), D: 
   </section>
 
   <section class="class-band" id="scheduled-tours">
+    {tourReviewEnabled && <span id="scheduled-private-tours"></span>}
     <div class="class-wrap">
-      <p class="class-kicker">{cat.A.label}</p>
-      <h2>Published group departures</h2>
-      <p class="class-copy">{cat.A.summary} Each tour can also run privately.</p>
+      <p class="class-kicker">{tourReviewEnabled?"Scheduled & Private Tours":cat.A.label}</p>
+      <h2>{tourReviewEnabled?"Explore our 2027 journeys":"Published group departures"}</h2>
+      <p class="class-copy">{tourReviewEnabled?"Choose a seasonal itinerary or discuss a private journey on your preferred dates.":cat.A.summary+" Each tour can also run privately."}</p>
     </div>
-    {tourReviewEnabled ? <TourProgram2027 /> : <TourDirectory tours={groupTours} showFilters={false} id="tour-directory-a" />}
+    {tourReviewEnabled ? <TourProgram2027 heading={false} /> : <TourDirectory tours={groupTours} showFilters={false} id="tour-directory-a" />}
   </section>
 
-  <section class="class-band class-band--alt" id="scheduled-private-tours">
+  {!tourReviewEnabled && <section class="class-band class-band--alt" id="scheduled-private-tours">
     <div class="class-wrap">
       <p class="class-kicker">{cat.B.label}</p>
       <h2>Selected group dates, or your own</h2>
       <p class="class-copy">{cat.B.summary}</p>
     </div>
-    {tourReviewEnabled ? <div class="class-wrap"><a href="/tours/2027-review/">Review proposed routes →</a></div> : <TourDirectory tours={groupAndPrivate} showFilters={false} id="tour-directory-b" />}
-  </section>
+    <TourDirectory tours={groupAndPrivate} showFilters={false} id="tour-directory-b" />
+  </section>}
 
   <section class="class-band" id="private-tours">
     <div class="class-wrap">
@@ -101,7 +102,7 @@ const cat = { A: getCategory('A'), B: getCategory('B'), C: getCategory('C'), D: 
       <h2>Private dates on established routes</h2>
       <p class="class-copy">{cat.C.summary}</p>
     </div>
-    <TourDirectory tours={privateTours} showFilters={false} id="tour-directory-c" />
+    {tourReviewEnabled ? <div class="class-wrap"><p>Tell us your dates and which route interests you. We will tailor a private journey for you.</p><p class="service-more"><a href="/custom-requests/">Build My Journey →</a></p></div> : <TourDirectory tours={privateTours} showFilters={false} id="tour-directory-c" />}
   </section>
 
   <section class="class-band class-band--alt services" id="custom-specialist">

@@ -1,11 +1,12 @@
 ---
+import TourCardPrice from "./cards/TourCardPrice.astro";
 import { tourReviewListingProducts, reviewPath, reviewImage, weekendReviewLanding, reviewCardCopy } from '../lib/tourProgram2027';
 const { compact = false, heading = true } = Astro.props;
 const products = compact
   ? ['WKND','ADTS','SUMC'].map(code=>tourReviewListingProducts.find(p=>p.code===code)).filter(Boolean)
   : tourReviewListingProducts;
 ---
-<section class="program-review" aria-labelledby="program-review-title">
+<section class="program-review" aria-labelledby={heading?"program-review-title":undefined} aria-label={heading?undefined:"Proposed 2027 tours"}>
   <div class="program-header">
     <p class="review-mark">PRIVATE 2027 PROGRAM REVIEW</p>
     {heading && <h2 id="program-review-title">Explore our new journeys</h2>}
@@ -17,9 +18,10 @@ const products = compact
         {reviewImage(p) ? <img src={reviewImage(p)!} alt={p.title+(p.code!=='WKND'&&p.variant?' — '+p.variant:'')} loading="lazy" width="640" height="420"/> : <div class="program-placeholder">Photo selection pending</div>}
         <div class="program-copy">
           <p class="review-mark">{p.optional?'Optional concept':'Proposed scheduled tour'}</p>
-          <h3>{p.title}{p.code!=='WKND'&&p.variant?' · '+p.variant:''}</h3>
-          <p class="program-meta">{p.days} days / {p.nights} nights · {p.code==='WKND'?'Year-round':p.preferred_window}</p>
-          <p>{reviewCardCopy[p.code]}</p>
+          <h3>{p.title}</h3>
+          <div class="program-facts"><span><strong>{p.days} days</strong> / {p.nights} nights</span><span>{p.code==='WKND'?'Year-round · 4 seasons':p.preferred_window}</span></div>
+          <TourCardPrice pending={true} />
+          <p class="program-summary">{reviewCardCopy[p.code]}</p>
           <span class="program-link">{p.code==='WKND'?'Explore seasonal options →':'View itinerary →'}</span>
         </div>
       </a>
@@ -34,13 +36,21 @@ const products = compact
   .review-mark{color:#845500;letter-spacing:.1em;font-weight:800;font-size:.73rem}
   h2{font:700 clamp(2rem,4vw,3.6rem)/1.05 Georgia,serif;margin:.4rem 0 .7rem}
   .program-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-  .program-card{display:flex;flex-direction:column;min-width:0;background:#fffaf4;border:1px solid #ded5c6;border-radius:1rem;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 8px 24px #18312814}
+  .program-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #ded5c6;border-radius:1.25rem;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 8px 24px #18312817;transition:transform .18s,box-shadow .18s,border-color .18s}
   .program-card img,.program-placeholder{width:100%;aspect-ratio:16/10;object-fit:cover;background:#183128;display:block}
   .program-placeholder{display:grid;place-items:center;color:#f7ebd2;font-weight:700}
-  .program-copy{padding:1rem;flex:1;display:flex;flex-direction:column}
-  .program-copy h3{font:700 1.65rem/1.13 Georgia,serif;margin:.45rem 0}
+  .program-copy{padding:1.2rem;flex:1;display:flex;flex-direction:column}
+  .program-copy h3{font:700 clamp(1.5rem,2.1vw,1.9rem)/1.1 Georgia,serif;letter-spacing:-.025em;margin:.45rem 0 .75rem}
   .program-meta{font-size:.87rem;color:#465349}
   .program-link{font-weight:800;color:#845500;text-underline-offset:.2em;margin-top:auto}
+  .program-facts{display:flex;align-items:flex-start;gap:.35rem;flex-wrap:wrap;color:#34483e;font-weight:650;font-size:.77rem}
+  .program-facts span{background:#f3eee4;padding:.38rem .65rem;border-radius:999px;line-height:1.25}
+  .program-facts strong{font-weight:900}
+  .program-summary{color:#40504a;font-size:.92rem;line-height:1.6;margin:0 0 1.1rem}
+  .program-card .program-link{display:flex;align-items:center;justify-content:space-between;background:#183128;color:#fffaf4;border-radius:.6rem;padding:.85rem 1rem;min-height:44px;text-decoration:none;font-size:.86rem}
+  .program-card:hover{transform:translateY(-3px);border-color:#ba8a40;box-shadow:0 15px 36px #18312824}
+  .program-card:hover .program-link{background:#234d38}
+  @media(prefers-reduced-motion:reduce){.program-card{transition:none}.program-card:hover{transform:none}}
   .program-card:focus-visible{outline:3px solid #ae7b24;outline-offset:3px}
   @media(max-width:850px){.program-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:570px){.program-grid{grid-template-columns:1fr}}

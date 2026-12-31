@@ -1,0 +1,26 @@
+---
+interface Props { label?:string; pending?:boolean; className?:string }
+const {label='',pending=false,className=''}=Astro.props;
+const raw=String(label||'').trim();
+// Format the existing selling price without changing its amount or basis.
+// No draft price is accepted in protected review mode.
+const match=!pending ? raw.match(/^From\s*:?\s*(\$[\d,]+(?:\.\d{1,2})?)(.*)$/i) : null;
+const amount=match?.[1]||'';
+const basis=(match?.[2]||'').trim().replace(/^\/\s*/,'');
+---
+<div class:list={["tour-price-panel",pending&&"tour-price-panel--pending",className]} data-tour-price data-price-status={pending?"pending":match?"numeric":"proposal"}>
+  {pending ? <><span class="price-caption">Starting price</span><strong class="price-number">Pricing pending</strong><span class="price-basis">2027 rates await approval</span></> :
+    match ? <><div class="price-line"><span class="price-prefix">From:</span> <strong class="price-number">{amount}</strong></div>{basis&&<span class="price-basis">{basis}</span>}</> :
+    <><span class="price-caption">Tour price</span><strong class="price-number price-number--quote">{raw||'Price on request'}</strong></>}
+</div>
+<style>
+.tour-price-panel{display:flex!important;flex-direction:column;gap:.22rem;min-width:0;padding:.8rem .95rem;margin:.85rem 0 1rem!important;border:1px solid #d6dfd2;border-left:4px solid #bd8a32;border-radius:.75rem;background:#ebf0e7;color:#183128;line-height:1.15}
+.price-line{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.35rem}
+.price-prefix{font-size:.85rem;font-weight:850;color:#365648}
+.price-number{display:block!important;margin:0!important;padding:0!important;font-family:var(--font-body,system-ui,sans-serif);font-size:clamp(1.45rem,2.3vw,2rem)!important;font-weight:900!important;letter-spacing:-.035em;line-height:1.05!important;color:#163b29!important;background:transparent!important}
+.price-caption{font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;font-weight:900;color:#45604c}
+.price-basis{font-size:.75rem;font-weight:650;color:#40594b;line-height:1.4}
+.tour-price-panel--pending{background:#f5eee1;border-color:#e5d6bd;border-left-color:#ba8a40}
+.tour-price-panel--pending .price-number,.price-number--quote{font-size:1.22rem!important;letter-spacing:-.015em}
+.tour-price-panel--pending .price-caption,.tour-price-panel--pending .price-basis{color:#715526}
+</style>

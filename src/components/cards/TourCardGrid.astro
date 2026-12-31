@@ -1,4 +1,5 @@
 ---
+import TourCardPrice from "./TourCardPrice.astro";
 import HorizontalCollection from '../HorizontalCollection.astro';
 import { toTitleCase } from '../../lib/titleCase';
 import { getCatalogTour, tourPriceLabel } from '../../lib/booking/site';
@@ -56,9 +57,9 @@ const priceLabel = (tour) => {
                 {tour.style && <span>{tour.style}</span>}
                 {tour.activity_level && <span>{tour.activity_level}</span>}
               </div>
-              {tour.reviewCard ? <p class="related-tour-price">Proposed itinerary · Pricing pending</p> : <p class="related-tour-price">{priceLabel(tour)}</p>}
+              <TourCardPrice label={tour.reviewCard?"":priceLabel(tour)} pending={Boolean(tour.reviewCard)} className="related-tour-price"/>
               <p>{tour.summary || tour.description || tour.excerpt || 'A private Afghanistan journey planned around the route, season, and places you want to experience.'}</p>
-              <strong>{tour.reviewCard ? "View itinerary →" : "View tour →"}</strong>
+              <strong class="related-tour-cta">{tour.reviewCard ? "View itinerary →" : "View tour →"}</strong>
             </div>
           </a>
         ))}
@@ -116,11 +117,13 @@ const priceLabel = (tour) => {
   }
 
   .related-tour-card {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
     overflow: hidden;
     border: 1px solid rgba(16,24,32,.1);
-    border-radius: 1.35rem;
-    background: var(--at-paper);
+    border-radius: 1.25rem;
+    background: #fff;
     color: inherit;
     text-decoration: none;
     box-shadow: 0 14px 38px rgba(21,16,9,.08);
@@ -134,13 +137,18 @@ const priceLabel = (tour) => {
 
   .related-tour-card img {
     width: 100%;
-    height: 210px;
+    height: auto;
+    aspect-ratio: 16/10;
+    flex: 0 0 auto;
     object-fit: cover;
     display: block;
   }
 
   .related-tour-card > div {
-    padding: 1.35rem;
+    padding: 1.2rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
   }
 
   .related-tour-card h3 {
@@ -176,11 +184,14 @@ const priceLabel = (tour) => {
     overflow: hidden;
   }
 
-  .related-tour-card strong {
-    display: inline-block;
-    margin-top: 1rem;
-    color: var(--at-gold-text);
+  .related-tour-card .related-tour-cta {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: auto; min-height: 44px; padding: .8rem 1rem;
+    border-radius: .6rem; background: #183128; color: #fffaf4;
+    font-size: .86rem; line-height: 1.3;
   }
+  .related-tour-card:hover .related-tour-cta { background: #234d38; }
+  .related-tour-card:focus-visible { outline: 3px solid #ba8a40; outline-offset: 3px; }
 
   .empty-card {
     border-radius: 1.5rem;
@@ -197,12 +208,5 @@ const priceLabel = (tour) => {
     .related-tour-grid { grid-template-columns: 1fr; }
   }
 
-  .related-tour-card .related-tour-price {
-    margin: .75rem 0 .2rem;
-    color: var(--at-gold-text);
-    font-size: .98rem;
-    line-height: 1.3;
-    font-weight: 900;
-    display: block;
-  }
+
 </style>

@@ -1,4 +1,5 @@
 ---
+import TourCardPrice from "./cards/TourCardPrice.astro";
 import HorizontalCollection from './HorizontalCollection.astro';
 import { getCatalogTour, tourPriceLabel, tourBookingLabel } from '../lib/booking/site';
 import fs from 'node:fs';
@@ -274,7 +275,7 @@ const clientTours = safeTours.map((tour: any) => ({
                 <div class="featured-meta">
                   {metaOf(tour).map((item) => <span>{item}</span>)}
                 </div>
-                <p class="featured-price">{priceLabelOf(tour)}</p>
+                <TourCardPrice label={priceLabelOf(tour)} className="featured-price"/>
                 <p>{summaryOf(tour)}</p>
                 {routeOf(tour).length > 0 && <div class="featured-route">{routeOf(tour).join(' → ')}</div>}
 
@@ -1001,13 +1002,7 @@ const clientTours = safeTours.map((tour: any) => ({
     }
   }
 
-  .featured-price {
-    margin: .9rem 0 .25rem;
-    color: #a86920;
-    font-size: 1.05rem;
-    font-weight: 900;
-    letter-spacing: .01em;
-  }
+
 
 
 </style>

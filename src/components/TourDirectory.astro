@@ -1,4 +1,5 @@
 ---
+import TourCardPrice from "./cards/TourCardPrice.astro";
 import { toTitleCase } from '../lib/titleCase';
 import { getCatalogTour, publicSnapshot, tourPriceLabel, tourBookingLabel } from '../lib/booking/site';
 interface Props { tours: any[]; showFilters?: boolean; singleRow?: boolean; id?: string }
@@ -109,7 +110,7 @@ const priceLabel = (tour:any) => {
               <span>◷ {durationLabel(tour.duration_days)}</span>
               <span>▣ {tour.season || 'Season varies'}</span>
             </div>
-            <p class="tour-price">{priceLabel(tour)}</p>
+            <TourCardPrice label={priceLabel(tour)} className="tour-price"/>
             <p class="tour-group">{groupLineFor(tour)}</p>
             {tour.slug === 'winter-circuit'
               ? <p class="tour-next" data-winter-circuit-next aria-live="polite">Ask about dates</p>
@@ -200,21 +201,20 @@ const priceLabel = (tour:any) => {
   .results-row{margin-top:-1rem;margin-bottom:1.5rem;display:flex;justify-content:space-between;gap:1rem;color:#72695e;text-transform:uppercase;font-size:.78rem;letter-spacing:.06em}
   .results-row label{text-transform:none;letter-spacing:0}
   .results-row select{border:1px solid #e0d5c5;border-radius:.4rem;padding:.55rem;background:#fff}
-  .tour-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
-  .tour-card{background:#fff;border:1px solid #e5dbcc;border-radius:.55rem;overflow:hidden;box-shadow:0 8px 25px rgba(39,31,22,.08);transition:.25s}
+  .tour-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+  .tour-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #e5dbcc;border-radius:1.25rem;overflow:hidden;box-shadow:0 8px 25px rgba(39,31,22,.08);transition:.25s}
   .tour-card:hover{transform:translateY(-4px);box-shadow:0 15px 35px rgba(39,31,22,.14)}
-  .tour-img{height:178px;position:relative;background:#d6c7b0}
+  .tour-img{width:100%;aspect-ratio:16/10;flex:0 0 auto;position:relative;background:#d6c7b0}
   .tour-img img{width:100%;height:100%;object-fit:cover;display:block}
   .ribbon{position:absolute;top:0;left:0;background:#a86920;color:#fff;text-transform:uppercase;font-size:.68rem;font-weight:900;padding:.45rem .7rem}
-  .tour-body{padding:1.15rem}
-  .tour-body h3{font-family:Georgia,"Times New Roman",serif;font-size:1.45rem;line-height:1.05;margin:0 0 .95rem}
+  .tour-body{padding:1.2rem;display:flex;flex-direction:column;flex:1;min-width:0}
+  .tour-body h3{font-family:Georgia,"Times New Roman",serif;font-size:1.65rem;line-height:1.1;margin:0 0 .75rem}
   .meta{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.78rem;color:#6b6258}
   .tour-body p{font-size:.84rem;color:#5a554e;margin:1rem 0 1.2rem}
-  .tour-body .tour-price{margin:.85rem 0 .1rem;color:#9a5d04;font-size:1rem;font-weight:900}
   .tour-body .tour-next{margin:.35rem 0 0;color:#4b4d48;font-size:.8rem;font-weight:700}
   .tour-body .tour-group{margin:.35rem 0 0;color:#4b4d48;font-size:.8rem}
   .tour-directory--plain{padding:1.25rem 0 3.5rem}
-  .tour-body a{color:#a86920;text-decoration:none;text-transform:uppercase;font-size:.78rem;font-weight:900;letter-spacing:.04em}
+  .tour-body a{display:flex;align-items:center;justify-content:space-between;margin-top:auto;min-height:44px;padding:.8rem 1rem;border-radius:.6rem;background:#183128;color:#fffaf4;text-decoration:none;font-size:.86rem;font-weight:850}.tour-body a:hover{background:#234d38}
 
   @media(max-width:1050px){
     .filter-bar{grid-template-columns:repeat(3,1fr)}
@@ -231,7 +231,7 @@ const priceLabel = (tour:any) => {
     .filter-bar,.tour-grid{grid-template-columns:1fr}
     .results-row{flex-direction:column}
   }
-  .tour-grid.tour-grid--single{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);overflow-x:auto;scroll-snap-type:x proximity;padding:.25rem .15rem .9rem}
+  .tour-grid.tour-grid--single{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(280px,1fr);overflow-x:auto;scroll-snap-type:x proximity;padding:.25rem .15rem .9rem}
   .tour-grid--single > *{min-width:0;scroll-snap-align:start}
   .tour-grid--single:focus-visible{outline:3px solid var(--at-gold-text,#845500);outline-offset:2px}
 </style>
