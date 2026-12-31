@@ -23,6 +23,10 @@ for(const p of weekends){
   assert.equal(p.days_detail[2].client_plan,'Breakfast when flight timing allows, airport transfer and departure.');
 }
 assert.match(weekends.find(p=>p.variant==='Winter').days_detail[1].client_plan,/closed on Fridays/);
+for(const v of ['Spring','Autumn']) assert.match(weekends.find(p=>p.variant===v).days_detail[1].client_plan,/kite flying/i);
+const winterWeekend=weekends.find(p=>p.variant==='Winter');
+assert.match(winterWeekend.days_detail[1].client_plan,/Chainaki/);
+assert.match(winterWeekend.days_detail[1].client_plan,/If a Buzkashi match is confirmed/);
 const policy=JSON.parse(fs.readFileSync('data/tour-planning-policy.json','utf8'));
 for(const p of policy.request_only){assert.equal(p.auto_include,false); assert.equal(p.auto_group,false); assert.equal(p.auto_fallback,false)}
 assert.deepEqual([policy.noshaq_climbing.start_mmdd,policy.noshaq_climbing.end_mmdd],['06-15','08-31']);
@@ -59,6 +63,11 @@ if(process.argv.includes('--built-review')){
   const springHTML=fs.readFileSync('dist/tours/2027-review/weekend-in-kabul-spring/index.html','utf8');
   assert.ok(springHTML.includes('Paghman Hill Castle')&&springHTML.includes('Spoghmai Restaurant'));
   assert.ok(springHTML.includes('data-explore-map-day="2"'));
+  assert.ok(springHTML.includes('/cultural-experiences/gudiparan-bazi/'));
+  const fallWeekend=fs.readFileSync('dist/tours/2027-review/weekend-in-kabul-autumn/index.html','utf8');
+  const winterWeekendHTML=fs.readFileSync('dist/tours/2027-review/weekend-in-kabul-winter/index.html','utf8');
+  assert.ok(fallWeekend.includes('/cultural-experiences/gudiparan-bazi/'));
+  assert.ok(winterWeekendHTML.includes('/cultural-experiences/culinary/kabul-chainaki/')&&winterWeekendHTML.includes('/cultural-experiences/buzkashi/'));
   assert.ok(spring.days_detail[1].client_plan.includes('custom Afghan outfit'));
   const sitemap=fs.readFileSync('dist/sitemap.xml','utf8');
   assert.ok(!sitemap.includes('/2027-review/'));

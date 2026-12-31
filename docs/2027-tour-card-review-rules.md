@@ -11,3 +11,5 @@
 - The seasonal itinerary is a suggested starting point, not an identical fixed weekend for every guest. Ask guests in advance about their preferred attractions, activities and experiences, make a good-faith effort to incorporate them within the time and season, and confirm the resulting plan with the guests.
 - Do not promise every stop; consider flight times, opening hours, weather, access, daylight and realistic pacing. Request-only experiences are only arranged following an explicit guest request and access confirmation. Explain any additional costs before the tour.
 - Preserve the established seasonal groupings and Friday closure of the National Museum, with a suitable alternative when necessary. Keep the itinerary map consistent with the suggested visits; don't invent coordinates.
+
+- Seasonal experience examples (owner direction 31 December): kite flying in spring and autumn, Chainaki and Buzkashi in winter. Buzkashi is only planned if a local match is confirmed; adjust other visits around it, rather than overloading the day. Kite flying depends on suitable wind/weather and a place to fly.
