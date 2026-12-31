@@ -15,10 +15,6 @@
     "public/assets/images/heroes/default-hero.webp",
     "public/assets/images/heroes/hero-afghanistan.webp"
   ],
-  "3c93efab226b015390057713c3a9c7770489af03dbb41182a12a5bfef15626a6": [
-    "public/assets/images/province/badghis/hero.webp",
-    "public/assets/images/provinces/badghis/gallery/gallery-01.webp"
-  ],
   "e4db9c0cdacf5ef61d71214f4de3d48accb5ee45e36982f56685879ab3c479ff": [
     "public/assets/images/province/nuristan/hero.webp",
     "public/assets/images/provinces/nuristan/gallery/gallery-02.webp"
@@ -86,10 +82,6 @@
   "531e5a99863097b5f107e7a3f4c8b795f7b0b7410cafc5d9dd4913bfedf18cb4": [
     "public/assets/images/province/logar/hero.webp",
     "public/assets/images/provinces/logar/gallery/gallery-01.webp"
-  ],
-  "7d554c48cdcd8f7671ebae330f231b31d0ae6720da4846e9fbd867ef650abc0e": [
-    "public/assets/images/province/daykundi/hero.webp",
-    "public/assets/images/provinces/daykundi/gallery/gallery-01.webp"
   ],
   "d9fa3d9f00d16a1be22361640c96546bf87cd8e0e9a51f574eb8d8a6fa07097f": [
     "public/assets/images/province/khost/hero.webp",
@@ -1089,5 +1081,13 @@
     "public/maplibre-explorer/pins/KDZ-001.svg",
     "public/maplibre-explorer/pins/NRS-002.svg",
     "public/maplibre-explorer/pins/URZ-001.svg"
+  ],
+  "df00a1f8c436a0c5ea21984ae7fbfe36c4163a6dd3be5cd782bf35100b8e585e": [
+    "public/assets/images/province/daykundi/hero.webp",
+    "public/assets/images/provinces/daykundi/gallery/gallery-01.webp"
+  ],
+  "f6b06cdcd5797086590c3f7b24972f9ed6e6a60971efae4625e63f3ddf63c0eb": [
+    "public/assets/images/province/badghis/hero.webp",
+    "public/assets/images/provinces/badghis/gallery/gallery-01.webp"
   ]
 }

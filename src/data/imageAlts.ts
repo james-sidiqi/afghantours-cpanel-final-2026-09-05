@@ -1,6 +1,16 @@
 // Alt text for images whose photo credit is still pending (no visible credit line yet).
 // Credits are tracked in docs/image-register-*.csv; move an entry to photoCredits.ts once confirmed.
 export const IMAGE_ALTS: Record<string, string> = {
+  "/assets/images/provinces/badghis/gallery/gallery-01.webp": "White canvas tents in green pastures below rolling hills in Badghis Province",
+  "/assets/images/province/badghis/thumb.webp": "White canvas tents in green pastures below rolling hills in Badghis Province",
+  "/assets/images/province/badghis/hero.webp": "White canvas tents in green pastures below rolling hills in Badghis Province",
+  "/assets/images/provinces/badghis/thumb.webp": "White canvas tents in green pastures below rolling hills in Badghis Province",
+  "/assets/images/provinces/badghis/hero.webp": "White canvas tents in green pastures below rolling hills in Badghis Province",
+  "/assets/images/provinces/daykundi/gallery/gallery-01.webp": "Flowering orchards, green fields and a hillside village in Daykundi Province",
+  "/assets/images/province/daykundi/thumb.webp": "Flowering orchards, green fields and a hillside village in Daykundi Province",
+  "/assets/images/province/daykundi/hero.webp": "Flowering orchards, green fields and a hillside village in Daykundi Province",
+  "/assets/images/provinces/daykundi/thumb.webp": "Flowering orchards, green fields and a hillside village in Daykundi Province",
+  "/assets/images/provinces/daykundi/hero.webp": "Flowering orchards, green fields and a hillside village in Daykundi Province",
   "/assets/images/provinces/badakhshan/hero.webp": "Snow-covered mountains above a grassy plain with two earthen structures in Badakhshan",
   "/assets/images/provinces/badakhshan/thumb.webp": "Snow-covered mountains above a grassy plain with two earthen structures in Badakhshan",
   "/assets/images/attractions/wakhan-corridor/gallery/gallery-07.webp": "Snow-covered mountains above a grassy plain with two earthen structures in Badakhshan",

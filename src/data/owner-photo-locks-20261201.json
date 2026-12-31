@@ -472,6 +472,66 @@
       "note": "Owner-supplied IMG_9638.jpeg and explicit site-wide replacement direction, 2026-12-31. Supersedes matching prior cover/gallery visual. See docs/badakhshan-photo-replacement-20261231.json.",
       "previous_sha256": "32e842c969c5756cd04928bb80a823f353b9668a5408150a8a674a96e8b3cf4a",
       "git_blob": ""
+    },
+    "public/assets/images/provinces/daykundi/hero.webp": {
+      "status": "approved",
+      "sha256": "461b1b8d7a03192ae54b816b0ab1f92b5b9c89ed9f4e1efc7ce5397d93ef643e",
+      "git_blob": "c6cb495cfb620346e9e6fca78e53e6bf9482b7e0",
+      "note": "Owner supplied and requested site addition 2026-12-31; provenance record in docs."
+    },
+    "public/assets/images/provinces/daykundi/thumb.webp": {
+      "status": "approved",
+      "sha256": "f307bf54cc5786aa912f6e4a3902a67fed0622b3eddec3ea16cc0fb33a0fab6c",
+      "git_blob": "22b1a68bd5b959c866aad6daf02ea204ba669a11",
+      "note": "Owner supplied and requested site addition 2026-12-31; provenance record in docs."
+    },
+    "public/assets/images/province/daykundi/hero.webp": {
+      "status": "approved",
+      "sha256": "df00a1f8c436a0c5ea21984ae7fbfe36c4163a6dd3be5cd782bf35100b8e585e",
+      "git_blob": "b6656cf62746739fcc48ecb21603eda74eff7fe9",
+      "note": "Owner supplied and requested site addition 2026-12-31; provenance record in docs."
+    },
+    "public/assets/images/province/daykundi/thumb.webp": {
+      "status": "approved",
+      "sha256": "617c52f6007d559e60a5f609b007e82ba84209283c78865275071094e5df6dc7",
+      "git_blob": "55ca2f9b7ddf6804ee5ced5792aac76477e4b6e1",
+      "note": "Owner supplied and requested site addition 2026-12-31; provenance record in docs."
+    },
+    "public/assets/images/provinces/daykundi/gallery/gallery-01.webp": {
+      "status": "approved",
+      "sha256": "df00a1f8c436a0c5ea21984ae7fbfe36c4163a6dd3be5cd782bf35100b8e585e",
+      "git_blob": "b6656cf62746739fcc48ecb21603eda74eff7fe9",
+      "note": "Owner supplied and requested site addition 2026-12-31; provenance record in docs."
+    },
+    "public/assets/images/provinces/badghis/hero.webp": {
+      "status": "approved",
+      "sha256": "0274c834ddc4c513df029eb8d09df94eb7d7128e53f5ba305c777a2cafb6a028",
+      "git_blob": "d2391eabc85785e95d79daaa0b2d3e440bc3637e",
+      "note": "Owner supplied and requested site addition 2026-12-31; provenance record in docs."
+    },
+    "public/assets/images/provinces/badghis/thumb.webp": {
+      "status": "approved",
+      "sha256": "5fd6e579c2fdfff64aef18c7feec7869e48c71856790eee93e654bbb5beab9f7",
+      "git_blob": "d10771c2c43c6aae3160dacb9f7501568ceb8049",
+      "note": "Owner supplied and requested site addition 2026-12-31; provenance record in docs."
+    },
+    "public/assets/images/province/badghis/hero.webp": {
+      "status": "approved",
+      "sha256": "f6b06cdcd5797086590c3f7b24972f9ed6e6a60971efae4625e63f3ddf63c0eb",
+      "git_blob": "19bb86d1ab7a10ce070bf63cab5e39df80f756b4",
+      "note": "Owner supplied and requested site addition 2026-12-31; provenance record in docs."
+    },
+    "public/assets/images/province/badghis/thumb.webp": {
+      "status": "approved",
+      "sha256": "75609e5c7354be225b0917c0858a3b5a4240377dd8626ee22613bd1a52bc1512",
+      "git_blob": "54d9b914620ac8cdfcb2b3c9d19a02e80ea5380d",
+      "note": "Owner supplied and requested site addition 2026-12-31; provenance record in docs."
+    },
+    "public/assets/images/provinces/badghis/gallery/gallery-01.webp": {
+      "status": "approved",
+      "sha256": "f6b06cdcd5797086590c3f7b24972f9ed6e6a60971efae4625e63f3ddf63c0eb",
+      "git_blob": "19bb86d1ab7a10ce070bf63cab5e39df80f756b4",
+      "note": "Owner supplied and requested site addition 2026-12-31; provenance record in docs."
     }
   },
   "unresolved": []

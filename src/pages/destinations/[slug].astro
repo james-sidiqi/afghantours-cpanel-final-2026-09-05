@@ -1,6 +1,7 @@
 ---
 import MapLibreExplorer from "../../components/maps/MapLibreExplorer.astro";
 import HeroPhotoGallery from "../../components/HeroPhotoGallery.astro";
+import { altFor } from "../../data/photoCredits";
 import { listStandardGallery, getProvinceImage } from "../../lib/images";
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EditorialPhotoStrip from '../../components/EditorialPhotoStrip.astro';
@@ -174,7 +175,7 @@ const hotels = getHotels().filter((hotel) => {
     <img
       class="province-hero__image"
       src={image}
-      alt={`${provinceName}, Afghanistan`}
+      alt={altFor(image, `${provinceName}, Afghanistan`)}
     />
 
     <div class="province-hero__shade"></div>

@@ -1,0 +1,102 @@
+{
+  "provenance": "Owner-supplied images approved for this use; no external sourcing. Original files retained unchanged. Optimized WebP only, no embedded EXIF. Ownership/license documentation not independently verified; live publication remains subject to owner approval.",
+  "scope": "Replace province cover, thumbnail and legacy aliases of the same previous scene. Preserve distinct attraction and food photographs. Existing province map cards reference the canonical province hero.",
+  "sources": [
+    {
+      "province": "daykundi",
+      "source_name": "541372D8-984C-44FD-B318-7AA6E5DBB239.jpeg",
+      "source_sha256": "76f31c09ea886419d8d1b4e937f355a38260f8f020c0927c82a697fd671356bf",
+      "original_dimensions": [
+        1312,
+        764
+      ],
+      "owner_instruction": "Owner identified province in chat and requested addition to site, 31 December 2026.",
+      "alt": "Flowering orchards, green fields and a hillside village in Daykundi Province",
+      "variants": [
+        {
+          "path": "public/assets/images/provinces/daykundi/hero.webp",
+          "old_sha256": "c2a7fbe948a9f690c14aa768df90964af0155c7a5d0b836ddffd90c8cc831551",
+          "sha256": "461b1b8d7a03192ae54b816b0ab1f92b5b9c89ed9f4e1efc7ce5397d93ef643e",
+          "width": 1312,
+          "height": 764
+        },
+        {
+          "path": "public/assets/images/provinces/daykundi/thumb.webp",
+          "old_sha256": "8f2358d312f065377f12f184b80f462ffa3b3c2be3511ab53bb0f045a5331a66",
+          "sha256": "f307bf54cc5786aa912f6e4a3902a67fed0622b3eddec3ea16cc0fb33a0fab6c",
+          "width": 640,
+          "height": 373
+        },
+        {
+          "path": "public/assets/images/province/daykundi/hero.webp",
+          "old_sha256": "7d554c48cdcd8f7671ebae330f231b31d0ae6720da4846e9fbd867ef650abc0e",
+          "sha256": "df00a1f8c436a0c5ea21984ae7fbfe36c4163a6dd3be5cd782bf35100b8e585e",
+          "width": 1200,
+          "height": 699
+        },
+        {
+          "path": "public/assets/images/province/daykundi/thumb.webp",
+          "old_sha256": "3d0c21ed9ce6d3c08e2a242c3c5ee6c1d0dba731cc6803974822243b7804ff0a",
+          "sha256": "617c52f6007d559e60a5f609b007e82ba84209283c78865275071094e5df6dc7",
+          "width": 600,
+          "height": 349
+        },
+        {
+          "path": "public/assets/images/provinces/daykundi/gallery/gallery-01.webp",
+          "old_sha256": "7d554c48cdcd8f7671ebae330f231b31d0ae6720da4846e9fbd867ef650abc0e",
+          "sha256": "df00a1f8c436a0c5ea21984ae7fbfe36c4163a6dd3be5cd782bf35100b8e585e",
+          "width": 1200,
+          "height": 699
+        }
+      ]
+    },
+    {
+      "province": "badghis",
+      "source_name": "IMG_9643.jpeg",
+      "source_sha256": "90eba59a1bc4b96cdf50101b3672db1d6c537fec2bd273fddb9fc938d45a1661",
+      "original_dimensions": [
+        1936,
+        1024
+      ],
+      "owner_instruction": "Owner identified province in chat and requested addition to site, 31 December 2026.",
+      "alt": "White canvas tents in green pastures below rolling hills in Badghis Province",
+      "variants": [
+        {
+          "path": "public/assets/images/provinces/badghis/hero.webp",
+          "old_sha256": "6ff0ff348689f8b7773243e931e742beab9c2a00ea1b421a19a3d79943845621",
+          "sha256": "0274c834ddc4c513df029eb8d09df94eb7d7128e53f5ba305c777a2cafb6a028",
+          "width": 1936,
+          "height": 1024
+        },
+        {
+          "path": "public/assets/images/provinces/badghis/thumb.webp",
+          "old_sha256": "ced5c7a7290cb6f078e4efaf25a8605dda08c9b2e62f49a11ddae19c41ab33cf",
+          "sha256": "5fd6e579c2fdfff64aef18c7feec7869e48c71856790eee93e654bbb5beab9f7",
+          "width": 640,
+          "height": 339
+        },
+        {
+          "path": "public/assets/images/province/badghis/hero.webp",
+          "old_sha256": "3c93efab226b015390057713c3a9c7770489af03dbb41182a12a5bfef15626a6",
+          "sha256": "f6b06cdcd5797086590c3f7b24972f9ed6e6a60971efae4625e63f3ddf63c0eb",
+          "width": 1200,
+          "height": 635
+        },
+        {
+          "path": "public/assets/images/province/badghis/thumb.webp",
+          "old_sha256": "341cd8cac1bef29087221ff7b3c7a8bce843393d893686213e0458a0333f2c6f",
+          "sha256": "75609e5c7354be225b0917c0858a3b5a4240377dd8626ee22613bd1a52bc1512",
+          "width": 600,
+          "height": 317
+        },
+        {
+          "path": "public/assets/images/provinces/badghis/gallery/gallery-01.webp",
+          "old_sha256": "3c93efab226b015390057713c3a9c7770489af03dbb41182a12a5bfef15626a6",
+          "sha256": "f6b06cdcd5797086590c3f7b24972f9ed6e6a60971efae4625e63f3ddf63c0eb",
+          "width": 1200,
+          "height": 635
+        }
+      ]
+    }
+  ]
+}
