@@ -1,9 +1,9 @@
 ---
 import RoomIllustration from './RoomIllustration.astro';
-import { featuredRoomGuides, propertyRoomGuides, roomGuideDisclaimer } from '../lib/roomTypes';
+import { featuredRoomGuides, tourRoomGuides, bedSizes, singleBedRule, bathroomRule, propertyRoomGuides, roomGuideDisclaimer } from '../lib/roomTypes';
 const { rooms = null, propertyName = '', compact = false, tourMode = false } = Astro.props;
 const isProperty = Array.isArray(rooms);
-const items = isProperty ? propertyRoomGuides(rooms) : (tourMode?featuredRoomGuides.slice(0,2):featuredRoomGuides).map(guide=>({guide,occupancy:null,roomType:guide.key}));
+const items = isProperty ? propertyRoomGuides(rooms) : (tourMode?tourRoomGuides:featuredRoomGuides).map(guide=>({guide,occupancy:null,roomType:guide.key}));
 const heading = isProperty ? 'Room configurations' : tourMode ? 'Your room arrangements' : 'Choose how you sleep';
 const headingId = isProperty ? 'property-room-configurations' : tourMode ? 'tour-room-arrangements' : 'rooming-guide';
 
@@ -12,26 +12,33 @@ const headingId = isProperty ? 'property-room-configurations' : tourMode ? 'tour
   <div class="room-guide__wrap">
     <p class="room-guide__kicker">Accommodation & rooming</p>
     <h2 id={headingId+'-heading'}>{heading}</h2>
-    <p class="room-guide__intro">{isProperty ? `Room options listed for ${propertyName}. Specific rooms, bed configurations and availability are confirmed before booking.` : tourMode ? 'Twin sharing and private-room requests are confirmed in your proposal. Exact room configurations depend on the properties on your route.' : 'From separate beds in city hotels to traditional Afghan bedding in regional guesthouses, understand the sleeping arrangement before you plan your journey.'}</p>
+    <p class="room-guide__intro">{isProperty ? `Room options listed for ${propertyName}. Specific rooms, bed configurations and availability are confirmed before booking.` : tourMode ? 'Twin sharing means two separate single/twin beds. A double room has one shared double/full, queen or king bed. Private-room requests are confirmed in your proposal.' : 'Choose a room by the number of guests and the beds they need. Bed size and room occupancy are two different things.'}</p>
+    {!isProperty && !tourMode ? <div class="room-guide__size-section">
+      <h3>Bed sizes</h3><p>Approximate mattress dimensions for comparison. Actual sizes vary by property.</p>
+      <div class="room-guide__size-grid">{bedSizes.map(b=><article class="room-guide__size-card" data-bed-size={b.key}><RoomIllustration kind={b.key}/><div><h4>{b.title}</h4><p>{b.description}</p><p class="room-guide__dimensions">{b.dimensions}</p></div></article>)}</div>
+    </div> : <details class="room-guide__size-details"><summary>Compare single/twin, double/full, queen and king beds</summary><div class="room-guide__size-grid">{bedSizes.map(b=><article class="room-guide__size-card" data-bed-size={b.key}><RoomIllustration kind={b.key}/><div><h4>{b.title}</h4><p>{b.dimensions}</p></div></article>)}</div><p>Dimensions are approximate, not guaranteed hotel specifications.</p></details>}
+    {!isProperty && <div class="room-guide__room-heading">{!tourMode && <h3>Room configurations</h3>}<p>{singleBedRule}</p><p>{bathroomRule}</p></div>}
     {isProperty && !items.length ? <p class="room-guide__empty">Room configurations are not yet listed for this property. We will confirm them with you before booking.</p> :
     <div class="room-guide__grid">
-      {items.map(({guide,occupancy})=><article class="room-guide__card" data-room-type={guide.key}>
+      {items.map(({guide,occupancy})=><article class="room-guide__card" data-room-type={guide.key} data-room-guests={occupancy??guide.roomGuests??undefined}>
         <div class="room-guide__symbol" aria-hidden="true">
           <RoomIllustration kind={guide.icon}/>
         </div>
         <div class="room-guide__body">
           <p class="room-guide__beds">{guide.beds}</p>
           <h3>{guide.title}</h3>
-          {occupancy!==null && <p class="room-guide__capacity">Listed maximum: {occupancy} {occupancy===1?'guest':'guests'}</p>}
+          {occupancy!==null ? <p class="room-guide__capacity">Listed maximum: {occupancy} {occupancy===1?'guest':'guests'}</p> : guide.roomGuests && <p class="room-guide__capacity">{guide.roomGuests} {guide.roomGuests===1?'guest':'guests'} per room</p>}
           <p>{isProperty ? guide.note : guide.description}</p>
+          {!isProperty && guide.roomGuests && <p class="room-guide__bathroom">{guide.roomGuests===1?'One guest uses the room’s own bathroom, if provided.':`${guide.roomGuests} guests share the room’s own bathroom, if provided.`}</p>}
+          {!isProperty && guide.key==='double' && <p class="room-guide__bathroom">One or two guests use the room’s own bathroom, if provided.</p>}
           {!isProperty && (guide.key==='triple'||guide.key==='floor') && <p class="room-guide__note">{guide.note}</p>}
           {guide.dimensions && <details><summary>Approximate bed dimensions</summary><p>{guide.dimensions}</p>{!isProperty && guide.key!=='triple' && guide.key!=='floor' && <p>{guide.note}</p>}</details>}
           {!guide.dimensions && !isProperty && <p>{guide.note}</p>}
         </div>
       </article>)}
     </div>}
-    <p class="room-guide__disclaimer">{roomGuideDisclaimer}</p>
-    {(isProperty||tourMode) ? <a class="room-guide__link" href="/hotels/#rooming-guide">Compare standard bed configurations →</a> : <p class="room-guide__policy">Scheduled tours use twin sharing as standard, with optional private-room supplements. Same-sex sharing for solo travelers is voluntary, and we confirm actual rooming before commitment.</p>}
+    <p class="room-guide__disclaimer">{roomGuideDisclaimer}{isProperty && " "+bathroomRule}</p>
+    {(isProperty||tourMode) ? <a class="room-guide__link" href="/hotels/#rooming-guide">Compare bed sizes and room configurations →</a> : <p class="room-guide__policy">Scheduled tours use twin sharing as standard, with optional private-room supplements. Same-sex sharing for solo travelers is voluntary, and we confirm actual rooming before commitment.</p>}
   </div>
 </section>
 <style>
@@ -41,16 +48,29 @@ const headingId = isProperty ? 'property-room-configurations' : tourMode ? 'tour
 .room-guide__kicker{font-size:.75rem;letter-spacing:.11em;font-weight:800;text-transform:uppercase;color:#795a25;margin:0 0 .4rem}
 .room-guide h2{font:700 clamp(1.8rem,3vw,2.7rem)/1.13 Georgia,serif;margin:.2rem 0 .6rem}
 .room-guide__intro{max-width:760px;line-height:1.6;margin:0 0 1.4rem}
-.room-guide__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;align-items:stretch}
+.room-guide__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:stretch}
 .room-guide--compact .room-guide__grid{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
 .room-guide__card{background:#fffdf8;border:1px solid #cbd5ca;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .room-guide__symbol{height:94px;background:#f1e8d8;color:#315443;display:grid;place-items:center}
-.room-guide__symbol :global(svg){width:100px;height:76px}
+.room-guide__symbol :global(svg){width:126px;height:76px}
 .room-guide__body{padding:1rem;flex:1}
 .room-guide__beds{color:#73551f;text-transform:uppercase;letter-spacing:.045em;font-size:.71rem;font-weight:800;margin:0 0 .35rem;line-height:1.4}
 .room-guide h3{font:700 1.35rem/1.2 Georgia,serif;margin:0 0 .55rem}
 .room-guide__body p{font-size:.89rem;line-height:1.55;margin:.4rem 0}
 .room-guide__body .room-guide__capacity{font-weight:800;color:#315443}
+.room-guide__bathroom{color:#3e5248}
+.room-guide__size-section,.room-guide__size-details{margin:0 0 1.5rem!important}
+.room-guide__size-section>p,.room-guide__room-heading p{font-size:.9rem;line-height:1.55;margin:.4rem 0 .8rem}
+.room-guide__room-heading{margin:0 0 1.15rem}
+.room-guide__size-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:.8rem 0}
+.room-guide__size-card{background:#fffdf8;border:1px solid #cbd5ca;border-radius:10px;padding:.65rem;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.room-guide__size-card :global(svg){width:100%;max-width:112px;height:56px}
+.room-guide__size-card h4{font:700 1rem/1.2 Georgia,serif;margin:.35rem 0}
+.room-guide__size-card p{font-size:.78rem;line-height:1.45;margin:.2rem 0}
+.room-guide__dimensions{font-weight:700;color:#315443}
+.room-guide--tour .room-guide__size-grid,.room-guide--compact .room-guide__size-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:850px){.room-guide__size-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 .room-guide details{border-top:1px solid #e0dbd2;margin-top:.75rem;padding-top:.65rem;font-size:.8rem}
 .room-guide summary{cursor:pointer;font-weight:800;color:#315443}
 .room-guide summary:focus-visible,.room-guide__link:focus-visible{outline:3px solid #a6792e;outline-offset:3px}
