@@ -376,6 +376,13 @@ const provinceHref =
   />
 
 
+  {ov.panorama && galleryImages.includes(ov.panorama.src) && (
+    <figure style="width:min(1140px,calc(100% - 2rem));margin:0 auto 1.5rem;border:1px solid #ded5c6;border-radius:12px;overflow:hidden;background:#f6f4ed">
+      <img src={ov.panorama.src} alt={altFor(ov.panorama.src,ov.panorama.caption)} width={ov.panorama.width} height={ov.panorama.height} loading="lazy" decoding="async" style="display:block;width:100%;height:auto" />
+      <figcaption style="padding:.65rem .9rem;font-size:.9rem;color:#415348">{ov.panorama.caption}</figcaption>
+    </figure>
+  )}
+
   {accessNote(item.slug) && <p class="access-note" role="note">{accessNote(item.slug)}</p>}
 
   <!-- =====================================================

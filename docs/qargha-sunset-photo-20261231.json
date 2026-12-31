@@ -1,0 +1,16 @@
+{
+  "source_name": "IMG_9651.jpeg",
+  "source_sha256": "057d018ca1c378efb769287f8acc2b24f818fae2c99c49bee37361783496641e",
+  "owner_instruction": "User supplied Qargha Lake sunset image for site use on 31 December 2026.",
+  "provenance": "Owner supplied and approved for this use. No external sourcing; original retained, rights documentation not independently verified.",
+  "scope": "Full uncropped 2000×459 panorama in Qargha Lake attraction gallery and responsive full-width image. Existing hero and itinerary timing remain unchanged.",
+  "variant": {
+    "path": "public/assets/images/attractions/qargha-lake/gallery/gallery-05.webp",
+    "sha256": "62eb58fe0b755c589dd260d8ab2f55bde3b12781172d667deae43a507d8efced",
+    "dimensions": [
+      2000,
+      459
+    ]
+  },
+  "alt": "Panoramic sunset over Qargha Lake, with the dam and surrounding mountains in golden evening light"
+}

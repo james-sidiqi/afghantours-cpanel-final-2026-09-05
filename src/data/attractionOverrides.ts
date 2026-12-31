@@ -5,6 +5,7 @@ export type AttractionOverride = {
   ctaLabel?: string;
   heroLayout?: 'panorama';
   heroAlt?: string;
+  panorama?: { src: string; caption: string; width: number; height: number };
   heroSrcset?: string;
   regionLabel?: string;
   categoryLabel?: string;
@@ -20,6 +21,7 @@ export type AttractionOverride = {
 };
 
 export const ATTRACTION_OVERRIDES: Record<string, AttractionOverride> = {
+  'qargha-lake': { panorama: { src: '/assets/images/attractions/qargha-lake/gallery/gallery-05.webp', caption: 'Sunset over Qargha Lake', width: 2000, height: 459 } },
   'nuristan-national-park': {
     seoTitle: 'Nuristan National Park | Nature & Mountain Landscapes | AfghanTours',
     seoDescription: "Explore Nuristan National Park's forested mountains, river valleys, and natural landscapes. Plan a locally coordinated visit with AfghanTours.",
