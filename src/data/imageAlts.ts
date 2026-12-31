@@ -1,6 +1,9 @@
 // Alt text for images whose photo credit is still pending (no visible credit line yet).
 // Credits are tracked in docs/image-register-*.csv; move an entry to photoCredits.ts once confirmed.
 export const IMAGE_ALTS: Record<string, string> = {
+  "/assets/images/attractions/british-cemetery/hero.webp": "Arched wooden gate and British Cemetery sign in Sherpur, Kabul",
+  "/assets/images/attractions/british-cemetery/thumb.webp": "Entrance to the British Cemetery in Kabul",
+  "/assets/images/attractions/british-cemetery/gallery/memorial-wall.webp": "Memorial plaques mounted on a wall inside the British Cemetery in Kabul",
   "/assets/images/attractions/eid-gah-mosque/owner-courtyard.webp": "Wide courtyard and arched facade of Eid Gah Mosque with a mountain behind it in Kabul",
   "/assets/images/attractions/eid-gah-mosque/owner-courtyard-card.webp": "Eid Gah Mosque’s arched entrance and courtyard in Kabul",
   "/assets/images/attractions/qargha-lake/gallery/gallery-05.webp": "Panoramic sunset over Qargha Lake, with the dam and surrounding mountains in golden evening light",

@@ -21,6 +21,7 @@ export type AttractionOverride = {
 };
 
 export const ATTRACTION_OVERRIDES: Record<string, AttractionOverride> = {
+  'british-cemetery': { panorama: { src: '/assets/images/attractions/british-cemetery/gallery/memorial-wall.webp', caption: 'Memorial plaques at the British Cemetery, Sherpur', width: 1320, height: 438 } },
   'qargha-lake': { panorama: { src: '/assets/images/attractions/qargha-lake/gallery/gallery-05.webp', caption: 'Sunset over Qargha Lake', width: 2000, height: 459 } },
   'nuristan-national-park': {
     seoTitle: 'Nuristan National Park | Nature & Mountain Landscapes | AfghanTours',

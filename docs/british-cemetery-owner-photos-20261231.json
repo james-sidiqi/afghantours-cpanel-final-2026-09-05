@@ -1,0 +1,42 @@
+{
+  "owner_supplied": "2026-12-31",
+  "scope": "British Cemetery hero, card, map, BYOT and memorial panorama. Request-only access unchanged. Original photos retained in Library; staging review only.",
+  "variants": [
+    {
+      "source": "9F4DC91B-CB1E-463A-B47C-F4A1FBFA9D7A.jpg",
+      "source_sha256": "bb78bae6089c38762643f8910093ee1b38965d549dad6dedb0c9382aa60d7336",
+      "path": "public/assets/images/attractions/british-cemetery/hero.webp",
+      "sha256": "1e33ac11b771e04f28f42e5ae8fd561cccbe6f41b240ff804284525f7120c0e3",
+      "git_blob": "1b5e7b042d80ac11ed3c90f753bfd8bc2fe3e204",
+      "designation": "hero",
+      "dimensions": [
+        1236,
+        832
+      ]
+    },
+    {
+      "source": "9F4DC91B-CB1E-463A-B47C-F4A1FBFA9D7A.jpg",
+      "source_sha256": "bb78bae6089c38762643f8910093ee1b38965d549dad6dedb0c9382aa60d7336",
+      "path": "public/assets/images/attractions/british-cemetery/thumb.webp",
+      "sha256": "a1cb431fb941c204702b5337ec209d3c2173dcca4bd98e9bfc7a3f0dfaf09be8",
+      "git_blob": "7bfece3a591da30988d37e304020f57ecbf9b793",
+      "designation": "card",
+      "dimensions": [
+        780,
+        520
+      ]
+    },
+    {
+      "source": "IMG_9666.jpeg",
+      "source_sha256": "af9b9e0f9ed4c34a234a81ecb30b96bb877741a7592068c484f476e29ad20534",
+      "path": "public/assets/images/attractions/british-cemetery/gallery/memorial-wall.webp",
+      "sha256": "c9bb267bbeda6403eb769e9007981463d4423d7517980c9c2f0e66762d11a476",
+      "git_blob": "8edf525f89b166964b3e713484d5e65f6eac93ac",
+      "designation": "gallery",
+      "dimensions": [
+        1320,
+        438
+      ]
+    }
+  ]
+}

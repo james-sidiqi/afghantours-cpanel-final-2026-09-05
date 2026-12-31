@@ -562,6 +562,24 @@
       "sha256": "a09cf31798eb4c41eb0340c48cb15fdb9bd25bec41dd70d0082f6bd07c350b1a",
       "git_blob": "9b104b7dd39af73dc6c1f45372d54fbabd18c43b",
       "note": "Original owner-supplied photograph from 2026-11-25 re-confirmed 2026-12-31. Distinct from and does not supersede the globally rejected third-party photograph."
+    },
+    "public/assets/images/attractions/british-cemetery/hero.webp": {
+      "status": "approved",
+      "sha256": "1e33ac11b771e04f28f42e5ae8fd561cccbe6f41b240ff804284525f7120c0e3",
+      "git_blob": "1b5e7b042d80ac11ed3c90f753bfd8bc2fe3e204",
+      "note": "Owner supplied 31 Dec 2026, identified British Cemetery. Review use; final rights clearance remains part of production release."
+    },
+    "public/assets/images/attractions/british-cemetery/thumb.webp": {
+      "status": "approved",
+      "sha256": "a1cb431fb941c204702b5337ec209d3c2173dcca4bd98e9bfc7a3f0dfaf09be8",
+      "git_blob": "7bfece3a591da30988d37e304020f57ecbf9b793",
+      "note": "Owner supplied 31 Dec 2026, identified British Cemetery. Review use; final rights clearance remains part of production release."
+    },
+    "public/assets/images/attractions/british-cemetery/gallery/memorial-wall.webp": {
+      "status": "approved",
+      "sha256": "c9bb267bbeda6403eb769e9007981463d4423d7517980c9c2f0e66762d11a476",
+      "git_blob": "8edf525f89b166964b3e713484d5e65f6eac93ac",
+      "note": "Owner supplied 31 Dec 2026, identified British Cemetery. Review use; final rights clearance remains part of production release."
     }
   },
   "unresolved": []
