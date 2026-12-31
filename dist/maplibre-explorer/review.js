@@ -12,7 +12,9 @@ const activityCatalog=Object.fromEntries(experienceData.inventory.map(e=>[e.slug
 let nationalLabels=[], nationalRing=[], alignedFootprint=null;
 const roadsControl=Q('show-roads');
 const roadsId='main-roads';
-let roadsEnabled=true, roadsLoad=null;
+const homeCompact=params.get("home")==="1";
+const defaultRoads=!homeCompact;
+let roadsEnabled=defaultRoads, roadsLoad=null;
 roadsControl.disabled=true;
 let timer;
 let activeHub='country', provinceShapes=null, filtered=[], selected=null, popupId=null, popupElement=null, popupLine=null, map, ready=false, markers=new Map(), rows=new Map(), skipUntil=0, scrollTimer;
@@ -220,7 +222,7 @@ function selectPlace(id,scroll,focus){
   if(activeHub==='country'){
    map.easeTo({center:p.coords,zoom:Math.min(Math.max(map.getZoom(),5.5),max),duration:reduced.matches?0:420});
   }else{
-   map.easeTo({center:p.coords,zoom:Math.min(Math.max(map.getZoom(),9.2),max),padding:small.matches?{top:110,bottom:175,left:0,right:0}:0,duration:reduced.matches?0:420});
+   map.easeTo({center:p.coords,zoom:Math.min(Math.max(map.getZoom(),9.2),max),padding:small.matches&&!homeCompact?{top:110,bottom:175,left:0,right:0}:0,duration:reduced.matches?0:420});
   }
  }
 }
@@ -364,7 +366,7 @@ function frame(){
  if(map.getLayer('province-outline'))map.setPaintProperty('province-outline','line-opacity',.50);
  nationalMode();
  if(activeHub==='country'){
-  map.dragPan.disable();map.fitBounds(country,{padding:small.matches?{top:142,bottom:205,left:14,right:14}:40,duration:0,maxZoom:6.3});map.setMinZoom(map.getZoom());return;
+  map.dragPan.disable();map.fitBounds(country,{padding:small.matches?(homeCompact?{top:12,bottom:12,left:14,right:14}:{top:142,bottom:205,left:14,right:14}):40,duration:0,maxZoom:6.3});map.setMinZoom(map.getZoom());return;
  }
  map.dragPan.enable();
  let points=type()==='hub'?current().map(p=>p.coords).concat([D.hubs[activeHub].place.coords]):[];
@@ -380,7 +382,7 @@ function frame(){
  let lo=[Math.min(...points.map(p=>p[0])),Math.min(...points.map(p=>p[1]))],hi=[Math.max(...points.map(p=>p[0])),Math.max(...points.map(p=>p[1]))];
  const pad=(a,b,d)=>Math.max((b-a)*d,.18);
  const a=pad(lo[0],hi[0],.48), c=pad(lo[1],hi[1],.55);
- map.fitBounds([lo,hi],{padding:small.matches?{top:150,bottom:200,left:30,right:40}:85,maxZoom:10.5,duration:0});
+ map.fitBounds([lo,hi],{padding:small.matches?(homeCompact?{top:18,bottom:18,left:20,right:20}:{top:150,bottom:200,left:30,right:40}):85,maxZoom:10.5,duration:0});
  map.setMaxBounds([[Math.max(country[0][0],lo[0]-a),Math.max(country[0][1],lo[1]-c)],[Math.min(country[1][0],hi[0]+a),Math.min(country[1][1],hi[1]+c)]]);
 }
 const step=delta=>{const i=filtered.findIndex(p=>p.id===selected)+delta;if(filtered[i])selectPlace(filtered[i].id,true,'focus');};
@@ -402,7 +404,7 @@ activitySelect.addEventListener('change',()=>{
 });
 Q('clear-explorer-filters').addEventListener('click',()=>{popupId=null;query.value='';category.value='';activitySelect.value='';syncExperienceChoices();showCards();query.focus({preventScroll:true});});
 Q('prev').onclick=()=>step(-1);Q('next').onclick=()=>step(1);
-Q('zoom-in').onclick=()=>fallbackActive?fallbackZoomBy(1.35):ready&&map.zoomIn();Q('zoom-out').onclick=()=>fallbackActive?fallbackZoomBy(1/1.35):ready&&map.zoomOut();Q('reset').onclick=()=>{activitySelect.value='';activityNote.textContent='Pins show experiences with mapped locations.';reference.checked=initialReference;roadsEnabled=true;roadsControl.checked=true;Q('show-tracks').checked=false;Q('show-tracks').dispatchEvent(new Event('change'));changeHub(initialScope);if(fallbackActive)loadFallbackLayer('roads',true);};
+Q('zoom-in').onclick=()=>fallbackActive?fallbackZoomBy(1.35):ready&&map.zoomIn();Q('zoom-out').onclick=()=>fallbackActive?fallbackZoomBy(1/1.35):ready&&map.zoomOut();Q('reset').onclick=()=>{activitySelect.value='';activityNote.textContent='Pins show experiences with mapped locations.';reference.checked=initialReference;roadsEnabled=defaultRoads;roadsControl.checked=defaultRoads;Q('show-tracks').checked=false;Q('show-tracks').dispatchEvent(new Event('change'));changeHub(initialScope);if(fallbackActive)loadFallbackLayer('roads',roadsEnabled);};
 cards.addEventListener('scroll',()=>{
  if(!small.matches||performance.now()<skipUntil)return;
  clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{
