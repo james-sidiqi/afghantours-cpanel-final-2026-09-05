@@ -25,7 +25,15 @@ if(process.argv.includes('--built-normal')){
 }
 if(process.argv.includes('--built-review')){
   const home=fs.readFileSync('dist/tours/2027-review/index.html','utf8');
-  assert.equal((home.match(/data-2027-variant=/g)||[]).length,11);
+  assert.equal((home.match(/data-2027-variant=/g)||[]).length,8);
+  assert.equal((home.match(/data-2027-variant="weekend-in-kabul"/g)||[]).length,1);
+  const weekend=fs.readFileSync('dist/tours/2027-review/weekend-in-kabul/index.html','utf8');
+  for(const p of data.products.filter(p=>p.code==='WKND')) assert.ok(weekend.includes('href="/tours/2027-review/'+p.review_id+'/"'));
+  const spring=data.products.find(p=>p.review_id==='weekend-in-kabul-spring');
+  const springHTML=fs.readFileSync('dist/tours/2027-review/weekend-in-kabul-spring/index.html','utf8');
+  assert.ok(springHTML.includes('Paghman Hill Castle')&&springHTML.includes('Spoghmai Restaurant'));
+  assert.ok(springHTML.includes('data-explore-map-day="2"'));
+  assert.ok(spring.days_detail[1].client_plan.includes('custom Afghan outfit'));
   const sitemap=fs.readFileSync('dist/sitemap.xml','utf8');
   assert.ok(!sitemap.includes('/2027-review/'));
   for(const p of data.products){
