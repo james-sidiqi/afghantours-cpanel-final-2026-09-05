@@ -1,9 +1,10 @@
 ---
 import TourFactIcon from './TourFactIcon.astro';
+import { visaPermitCopy } from '../lib/tourPermitCopy';
 const { routeNote = '' }=Astro.props;
 const cards=[
  {kind:'path',title:'Getting around',text:(routeNote ? routeNote+' ' : '')+'If weather, road conditions or site access change, our team will adapt the itinerary and keep you informed.'},
- {kind:'passport',title:'Visa & entry support',text:'Letter of Invitation support is included on booked tours. AfghanTours does not issue visas. We arrange local travel permits where required.',href:'/visa-entry/',link:'Visa and entry guide'},
+ {kind:'passport',title:'Visas & travel permits',text:visaPermitCopy,href:'/visa-entry/',link:'Visa and entry guide'},
  {kind:'health',title:'Health & insurance',text:'Travel in Afghanistan carries inherent risk. Review your own government’s advisory. Medical and emergency evacuation insurance covering Afghanistan is strongly recommended.',href:'/safety/',link:'Travel guidance'},
  {kind:'meals',title:'Meals & dietary needs',text:'Breakfast is included on scheduled tours unless expressly stated otherwise. Lunch, dinner and refreshments are available as an optional meal package; you may also pay for meals directly.'},
  {kind:'shirt',title:'Clothing & packing',text:'Scheduled-tour guests receive one custom-tailored Afghan outfit, measured after arrival and yours to keep. We share practical packing guidance for the season.'},

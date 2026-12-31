@@ -456,3 +456,6 @@ A rejected “Master Content Draft” that uses most-trusted, we-will-keep-you-s
 
 ## Illustrative icons
 Use the established AfghanTours Visa & Entry icon family across public content sections: forest-green rounded outlines with flat muted sage, warm gold and cream fills. Reuse the original documentation-support, local-expertise and travel-coordination assets wherever appropriate. Match new room, tour and practical-information illustrations to that family. Use semantic illustrations with transparent backgrounds; keep functional controls (arrows, close controls, map zoom, etc.) simple and legible. Maintain room-count accuracy and avoid claiming a particular property's bedding or amenity from an icon.
+
+## Provincial travel permits
+On booked tours, AfghanTours processes all necessary provincial travel permits for the destinations included in the itinerary, and their costs are included in the tour package. Plan permits for provinces with sightseeing or activities, not provinces only transited. Letter of Invitation support is included; AfghanTours does not issue visas and visa fees remain separate. This is a public-facing scope clarification, not a change to approved selling prices or supplier rates.

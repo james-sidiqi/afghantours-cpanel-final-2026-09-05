@@ -1,6 +1,7 @@
 ---
 import RoomTypeGuide from "../../components/RoomTypeGuide.astro";
 import TourFactIcon from "../../components/TourFactIcon.astro";
+import { visaPermitCopy } from "../../lib/tourPermitCopy";
 import { IMAGE_ALTS as photoAlts } from '../../data/imageAlts';
 import HorizontalCollection from '../../components/HorizontalCollection.astro';
 import { getFoodImage, isPlaceholder, isUsablePhoto, distinctPhotos, listStandardGallery } from '../../lib/images';
@@ -1112,8 +1113,8 @@ const contactHref = buildTourInquiryHref(tour);
 
           <div class="tour-know-list">
             <details>
-              <summary><TourFactIcon kind="passport"/><span>Passport, visa & entry requirements</span></summary>
-              <p>Entry requirements depend on nationality and current rules. AfghanTours can explain the supporting documentation available for confirmed travelers, but travelers should verify current official requirements before departure.</p>
+              <summary><TourFactIcon kind="passport"/><span>Visas & travel permits</span></summary>
+              <p>{visaPermitCopy} Entry requirements vary by nationality. <a href="/visa-entry/">Visa and entry guide →</a></p>
             </details>
             <details>
               <summary><TourFactIcon kind="arrival"/><span>Arrival & departure information</span></summary>

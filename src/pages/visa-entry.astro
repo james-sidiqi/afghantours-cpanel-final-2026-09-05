@@ -1,5 +1,6 @@
 ---
 import IconTest from "../components/IconTest.astro";
+import { provincialPermitCopy } from "../lib/tourPermitCopy";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 ---
@@ -162,6 +163,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               <li>Domestic transportation planning</li>
               <li>Accommodation coordination</li>
               <li>Regional routing advice</li>
+              <li>Provincial permit processing for booked itineraries</li>
               <li>Practical route and entry updates</li>
             </ul>
           </article>
@@ -212,6 +214,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           {[
             ["How long does visa processing take?", "Processing times vary by nationality, application method, consular workload, and current government procedures. Travelers should begin preparations well in advance."],
             ["Are visa fees fixed?", "No. Fees may vary based on nationality, application channel, location, and current regulations."],
+            ["Are provincial travel permits included?", provincialPermitCopy + " Afghan visa fees are separate."],
             ["Does AfghanTours issue visas?", "No. AfghanTours does not issue visas and cannot guarantee visa approval. We provide documentation support and guidance throughout the process."],
             ["What happens if requirements change?", "Our team shares relevant updates if procedures change and helps travelers understand the implications for their applications."]
           ].map(([q, a]) => (

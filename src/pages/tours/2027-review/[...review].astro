@@ -23,7 +23,7 @@ const groupNights=(i:number)=>{let n=0;for(let k=i;k<days.length&&days[k].overni
 const duration=product?product.days+' days / '+product.nights+' nights':'';
 const editorial = product ? reviewEditorial[weekendLanding?'weekend-in-kabul':product.review_id] : undefined;
 const stays=days.flatMap((d,i)=>d.overnight_hub&&(i===0||d.overnight_hub!==days[i-1].overnight_hub)?[{hub:d.overnight_hub,nights:groupNights(i)}]:[]);
-const inclusions=['One custom-tailored Afghan outfit per scheduled-tour guest, measured after arrival and yours to keep.','Breakfast at your accommodation, unless expressly stated otherwise.','Twin-sharing accommodation.','Letter of Invitation support for every booked tour.','Local travel permits arranged for sightseeing provinces as required.'];
+const inclusions=['One custom-tailored Afghan outfit per scheduled-tour guest, measured after arrival and yours to keep.','Breakfast at your accommodation, unless expressly stated otherwise.','Twin-sharing accommodation.','Letter of Invitation support for every booked tour.','All necessary provincial travel permits for the itinerary, including their costs.'];
 ---
 <BaseLayout title={title+' | Private review'} description="Private AfghanTours itinerary review. Not open for booking." image={hero||'/assets/images/heroes/tours/hero.webp'} robots="noindex,nofollow,noarchive">
  {product ? <article class="tour-detail">
