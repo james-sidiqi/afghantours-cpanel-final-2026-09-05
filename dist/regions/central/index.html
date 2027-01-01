@@ -235,7 +235,8 @@ const instanceId = "attraction-popup-regions-central";
     }
 
     modalLink.href = hotel.href || "/hotels/";
-    modalContact.href = `/contact/&hotel=${encodeURIComponent(hotel.displayName || "")}`;
+    const hotelInquiryLabel = [hotel.displayName, hotel.hub].filter(Boolean).join(" — ");
+    modalContact.href = "/contact/?" + new URLSearchParams({ interest: hotelInquiryLabel, entity_name: hotelInquiryLabel, entity_slug: hotel.slug || "" }).toString();
 
     setImage(0);
 
