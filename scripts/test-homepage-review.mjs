@@ -12,6 +12,8 @@ try {
     page.on('request',r=>requests.push(r.url()));
     await page.goto(base+'/',{waitUntil:'load'});
     await page.locator('.home-hero h1').waitFor();
+    assert.equal((await page.locator('.hero-subhead').innerText()).trim(),'American leadership. Afghan hospitality. Memories for a lifetime.');
+    assert.equal((await page.locator('.home-hero .lead').innerText()).trim(),'Based in Kabul, AfghanTours is a licensed, American-led tour operator. Together with our experienced local guides, we bring you closer to Afghanistan’s people, history and landscapes through journeys tailored to you.');
     await page.evaluate(()=>document.fonts.ready);
     const words=await page.locator('.home-hero h1').evaluate(h=>{
       const text=h.firstChild, start=text.textContent.indexOf('Afghanistan'), range=document.createRange();

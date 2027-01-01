@@ -180,6 +180,13 @@ Do not:
 - toast the guest (“we will treat you like family / we will feed you well”)
 - use “favela-esque,” “petrified scream,” or other borrowed drama
 
+Homepage hero (owner-approved January 1, 2027; use verbatim, superseding the earlier homepage tagline):
+
+- Heading: Experience Afghanistan
+- Subhead: American leadership. Afghan hospitality. Memories for a lifetime.
+- Lead: Based in Kabul, AfghanTours is a licensed, American-led tour operator. Together with our experienced local guides, we bring you closer to Afghanistan’s people, history and landscapes through journeys tailored to you.
+- Buttons: Explore Tours | Build My Journey
+
 Approved lines (reuse; do not dilute):
 
 - Not the headlines. The hospitality. The history. The highlands.
