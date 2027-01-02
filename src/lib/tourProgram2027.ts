@@ -3,6 +3,8 @@
 // proposed departure dates or selling prices.
 import program from '../../data/2027-tour-review.json';
 import editorial from '../../data/2027-review-editorial.json';
+import retail from '../../data/2027-package-prices.json';
+import { packageOptions, packageStartingLabel } from './tourPackages.mjs';
 export const reviewEditorial = editorial.tours as Record<string,{overview:string;practical:string}>;
 export const reviewCardCopy = editorial.cards as Record<string,string>;
 export const tourReviewEnabled = process.env.AFGHANTOURS_2027_REVIEW === '1';
@@ -18,3 +20,9 @@ export const weekendReviewVariants = tourReviewProducts.filter(p => p.code === '
 export const weekendReviewLanding = '/tours/2027-review/weekend-in-kabul/';
 export const weekendReviewDefault = weekendReviewVariants.find(p => p.variant === 'Autumn')!;
 export const tourReviewListingProducts = tourReviewProducts.filter(p => p.code !== 'WKND' || p.review_id === weekendReviewDefault.review_id);
+
+// Never fall back to a legacy price. The Weekend catalog card spans all four
+// variants; the individual seasonal detail shows only that variant's options.
+export const reviewPackageOptions = (product: typeof tourReviewProducts[number]) => packageOptions(product, retail.offers);
+export const reviewPackagePrice = (product: typeof tourReviewProducts[number]) =>
+  packageStartingLabel(product.code === 'WKND' ? weekendReviewVariants : [product], retail.offers);

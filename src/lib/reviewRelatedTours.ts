@@ -2,7 +2,7 @@
 // itinerary, not legacy tour slugs, prices, durations or route associations.
 import points from '../../public/data/maps/afghanToursAttractions.json';
 import { reviewMapDays } from './tourReviewMap';
-import { reviewCardCopy, reviewImage, reviewPath, tourReviewEnabled, tourReviewListingProducts, weekendReviewLanding, weekendReviewVariants } from './tourProgram2027';
+import { reviewCardCopy, reviewImage, reviewPath, tourReviewEnabled, tourReviewListingProducts, weekendReviewLanding, weekendReviewVariants, reviewPackagePrice } from './tourProgram2027';
 
 const hubProvince: Record<string,string> = {KBLC:'KBL', BMYC:'BMY', HERC:'HER', MAZC:'BAL', KDRC:'KDR', JBDC:'NGH', FAIC:'BDK', GHZC:'GHZ'};
 const overnightHub: Record<string,string> = {Kabul:'KBLC', Bamyan:'BMYC', Herat:'HERC', 'Mazar-e-Sharif':'MAZC', Kandahar:'KDRC', Jalalabad:'JBDC', Faizabad:'FAIC', Ghazni:'GHZC'};
@@ -39,6 +39,6 @@ export function reviewRelatedCards(query:Query) {
    href:p.code==='WKND'?weekendReviewLanding:reviewPath(p),
    hero_image:reviewImage(p), title:p.title, duration_days:p.days,
    season:p.code==='WKND'?'Year-round':p.preferred_window,
-   summary:reviewCardCopy[p.code], optional:p.optional,
+   summary:reviewCardCopy[p.code], optional:p.optional, reviewPrice:reviewPackagePrice(p),
  }));
 }

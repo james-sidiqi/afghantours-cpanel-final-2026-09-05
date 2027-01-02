@@ -1,6 +1,6 @@
 ---
 import TourCardPrice from "./cards/TourCardPrice.astro";
-import { tourReviewListingProducts, reviewPath, reviewImage, weekendReviewLanding, reviewCardCopy } from '../lib/tourProgram2027';
+import { tourReviewListingProducts, reviewPath, reviewImage, weekendReviewLanding, reviewCardCopy, reviewPackagePrice } from '../lib/tourProgram2027';
 const { compact = false, heading = true } = Astro.props;
 const products = compact
   ? ['WKND','ADTS','SUMC'].map(code=>tourReviewListingProducts.find(p=>p.code===code)).filter(Boolean)
@@ -20,7 +20,7 @@ const products = compact
           <p class="review-mark">{compact ? (p.optional?'Private journey':'Scheduled tour') : (p.optional?'Optional concept':'Proposed scheduled tour')}</p>
           <h3>{p.title}</h3>
           <div class="program-facts"><span><strong>{p.days} days</strong> / {p.nights} nights</span><span>{p.code==='WKND'?'Year-round · 4 seasons':p.preferred_window}</span></div>
-          <TourCardPrice pending={true} />
+          <TourCardPrice label={reviewPackagePrice(p) || ''} pending={!reviewPackagePrice(p)} />
           <p class="program-summary">{reviewCardCopy[p.code]}</p>
           <span class="program-link">{p.code==='WKND'?'Explore seasonal options →':'View itinerary →'}</span>
         </div>

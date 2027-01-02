@@ -1,0 +1,100 @@
+---
+import { formatPackageUSD } from '../../lib/tourPackages.mjs';
+interface PackageOption {
+  id: string; name: string; headline: string;
+  accommodation: string; transportation: string;
+  price: number | null; status: string;
+}
+interface Props { options: PackageOption[]; tourTitle: string; }
+const {options, tourTitle} = Astro.props as Props;
+---
+<section id="package-options" class="package-options" data-package-tier-picker aria-labelledby="package-options-title">
+  <div class="package-heading">
+    <p class="package-kicker">Tour packages</p>
+    <h2 id="package-options-title">Choose your travel package</h2>
+    <p>Choose the level of accommodation and transport comfort that suits you. The itinerary, local guiding and core scheduled-tour arrangements remain the same.</p>
+  </div>
+  <fieldset class="package-fieldset">
+    <legend class="package-sr-only">Select a package for {tourTitle}</legend>
+    <div class:list={['package-grid', options.length === 4 && 'package-grid--four']}>
+      {options.map(option => (
+        <label class:list={['package-card', 'package-card--'+option.id, option.status === 'unavailable' && 'package-card--unavailable']} data-package-option={option.id}>
+          <input type="radio" name="package-tier-preview" value={option.id} data-package-tier data-package-name={option.name} disabled={option.status === 'unavailable'} />
+          <span class="package-top"><span>{option.name}</span><span class="package-radio" aria-hidden="true"></span></span>
+          <span class="package-body">
+            <span class="package-headline">{option.headline}</span>
+            <span class="package-price">
+              {option.status === 'unavailable' ? <strong>Not available</strong> : option.price === null ? <><span>Starting price</span><strong>Pricing pending</strong></> : <><span>From:</span><strong>{formatPackageUSD(option.price)}</strong></>}
+            </span>
+            <span class="package-basis">Per person · twin sharing</span>
+            <span class="package-detail"><strong>Accommodation</strong>{option.accommodation}</span>
+            <span class="package-detail"><strong>Transport</strong>{option.transportation}</span>
+            <span class="package-select">{option.status==='unavailable'?'Not available':'Select '+option.name}</span>
+          </span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+  <div class="package-shared">
+    <strong>All scheduled packages</strong><p>Breakfast, your custom-tailored Afghan outfit, Letter of Invitation support and required provincial permits are included. Lunch, dinner and refreshments are available as an optional meal package. A private room can be requested for a supplement. Exact properties and vehicles depend on the route and availability.</p>
+  </div>
+  <div class="package-preview-note" aria-live="polite"><strong data-package-selection>Select a package to compare.</strong><span>Private owner review only. Selection does not submit an inquiry or reserve a place. Prices remain pending until approved.</span></div>
+</section>
+<script>
+  for (const picker of document.querySelectorAll<HTMLElement>('[data-package-tier-picker]')) {
+    const status = picker.querySelector('[data-package-selection]');
+    const inputs = [...picker.querySelectorAll<HTMLInputElement>('input[data-package-tier]')];
+    const sync = () => {
+      const selected = inputs.find(input => input.checked && !input.disabled);
+      for (const input of inputs) {
+        const card = input.closest<HTMLElement>('[data-package-option]');
+        const selectedNow = input === selected;
+        if (card) card.dataset.selected = String(selectedNow);
+        const button = card?.querySelector('.package-select');
+        if (button && !input.disabled) button.textContent = selectedNow ? 'Selected · '+input.dataset.packageName : 'Select '+input.dataset.packageName;
+      }
+      if (status) status.textContent = selected ? 'Selected package: '+selected.dataset.packageName : 'Select a package to compare.';
+    };
+    picker.addEventListener('change', sync);
+    sync();
+  }
+</script>
+<style>
+.package-options{scroll-margin-top:150px;padding:clamp(1.25rem,3vw,2.5rem);background:#f7f1e7;border:1px solid #e1d4ba;border-radius:1rem;color:#193229;margin:0 auto 3rem}
+.package-heading{max-width:760px;margin-bottom:1.45rem}
+.package-kicker{margin:0 0 .45rem;color:#845500;font-size:.73rem;font-weight:900;letter-spacing:.17em;text-transform:uppercase}
+.package-heading h2{font:700 clamp(1.9rem,3.8vw,3rem)/1.08 Georgia,serif;letter-spacing:-.035em;margin:0 0 .7rem}
+.package-heading p:last-child{font-size:.97rem;line-height:1.6;color:#4c5c52;margin:0}
+.package-fieldset{padding:0;border:0;margin:0;min-width:0}
+.package-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;align-items:stretch}
+.package-grid--four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.package-card{display:flex;flex-direction:column;position:relative;overflow:hidden;border:1px solid #dcd2bd;background:#fffdfa;border-radius:.85rem;min-width:0;cursor:pointer;box-shadow:0 5px 16px #1932290f;color:#193229}
+.package-card input{position:absolute;opacity:0;width:1px;height:1px;top:.8rem;right:.8rem}
+.package-card:focus-within{outline:3px solid #a77b2d;outline-offset:3px}
+.package-card[data-selected=true]{border:2px solid #b7852e;box-shadow:0 0 0 2px #b7852e22}
+.package-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-weight:900;letter-spacing:.06em;padding:.9rem 1rem;background:#dfe6df;color:#203f30;font-size:.88rem;text-transform:uppercase}
+.package-card--standard .package-top{background:#315c45;color:#fff}
+.package-card--premium .package-top{background:#234437;color:#fff}
+.package-card--luxury .package-top{background:#b9914a;color:#162b21}
+.package-radio{width:1.2rem;height:1.2rem;border:2px solid currentColor;border-radius:50%;display:block;flex:none}
+.package-card[data-selected=true] .package-radio{background:#f0c36f;box-shadow:inset 0 0 0 3px #fffdfa;border-color:#8a641b}
+.package-body{display:flex;flex-direction:column;flex:1;gap:.6rem;padding:1rem;min-width:0}
+.package-headline{font-family:Georgia,serif;font-weight:700;font-size:1.22rem;line-height:1.2;min-height:2.5em}
+.package-price{display:flex;flex-direction:column;gap:.3rem;background:#edf1e8;border-radius:.5rem;padding:.7rem .75rem;min-height:4.5rem;justify-content:center}
+.package-price>span{font-size:.72rem;font-weight:900;color:#47634d;letter-spacing:.05em;text-transform:uppercase}
+.package-price>strong{font-size:clamp(1.28rem,2vw,1.65rem);font-weight:900;line-height:1.13;color:#173b28;overflow-wrap:anywhere}
+.package-basis{font-size:.76rem;color:#5f655d;line-height:1.4}
+.package-detail{display:flex;flex-direction:column;gap:.3rem;border-top:1px solid #e3ded4;padding-top:.8rem;color:#354b3e;font-size:.88rem;line-height:1.45;flex:1}
+.package-detail strong{font-weight:900;color:#183128;font-size:.76rem;letter-spacing:.03em}
+.package-select{display:flex;justify-content:center;align-items:center;text-align:center;min-height:44px;margin-top:.45rem;padding:.65rem .5rem;border-radius:.55rem;background:#183128;color:#fff;font-size:.84rem;font-weight:850}
+.package-card[data-selected=true] .package-select{background:#e4b45d;color:#142d20}
+.package-card--unavailable{opacity:.65;cursor:not-allowed}
+.package-shared{margin:1.25rem 0 .75rem;line-height:1.55;font-size:.87rem;background:#fffdfa;padding:1rem;border-radius:.65rem;border:1px solid #dfd4bf}
+.package-shared p{margin:.38rem 0 0}
+.package-preview-note{display:grid;gap:.3rem;color:#47594c;font-size:.85rem;line-height:1.45}
+.package-preview-note strong{color:#183128}
+.package-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:920px){.package-grid--four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.package-grid{grid-template-columns:1fr}.package-grid--four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.package-grid--four{grid-template-columns:1fr}.package-headline{min-height:0;font-size:1.2rem}.package-detail{flex:none}.package-options{padding:1rem}}
+</style>

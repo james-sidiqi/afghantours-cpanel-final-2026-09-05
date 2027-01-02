@@ -1,11 +1,12 @@
 ---
+import TourPackageTiers from "../../../components/tours/TourPackageTiers.astro";
 import RoomTypeGuide from "../../../components/RoomTypeGuide.astro";
 import TourPracticalCards from "../../../components/TourPracticalCards.astro";
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHero from '../../../components/PageHero.astro';
 import TourProgram2027 from '../../../components/TourProgram2027.astro';
 import MapLibreItinerary from '../../../components/maps/MapLibreItinerary.astro';
-import { tourReviewEnabled, tourReviewProducts, reviewImage, reviewPhotoPath, reviewPath, weekendReviewVariants, weekendReviewDefault, reviewEditorial } from '../../../lib/tourProgram2027';
+import { tourReviewEnabled, tourReviewProducts, reviewImage, reviewPhotoPath, reviewPath, weekendReviewVariants, weekendReviewDefault, reviewEditorial, reviewPackageOptions } from '../../../lib/tourProgram2027';
 import { reviewMapDays } from '../../../lib/tourReviewMap';
 export function getStaticPaths() {
  if(!tourReviewEnabled)return [];
@@ -56,7 +57,7 @@ const inclusions=['One custom-tailored Afghan outfit per scheduled-tour guest, m
    <div class="tour-lightbox__panel"><div class="tour-lightbox__bar"><span class="tour-lightbox__counter" data-tour-lightbox-counter></span><button class="tour-lightbox__close" type="button" data-tour-lightbox-close aria-label="Close photo gallery">×</button></div><div class="tour-lightbox__stage"><button class="tour-lightbox__nav tour-lightbox__nav--prev" type="button" data-tour-lightbox-prev aria-label="Previous photo">‹</button><img class="tour-lightbox__image" data-tour-lightbox-image src={gallery[0]} alt={title+' gallery photo'}/><button class="tour-lightbox__nav tour-lightbox__nav--next" type="button" data-tour-lightbox-next aria-label="Next photo">›</button></div></div>
   </div>}
   <script is:inline type="application/json" id="review-gallery-data" set:html={JSON.stringify(gallery).replace(/</g,'\u003c')}></script>
-  <nav class="tour-tabs" aria-label="Tour page sections"><div class="tour-shell tour-tabs__inner"><a href="#overview">Overview</a><a href="#route-map">Route map</a><a href="#itinerary">Itinerary</a><a href="#accommodation">Accommodation</a><a href="#practical">Know before you go</a></div></nav>
+  <nav class="tour-tabs" aria-label="Tour page sections"><div class="tour-shell tour-tabs__inner"><a href="#overview">Overview</a><a href="#route-map">Route map</a><a href="#itinerary">Itinerary</a><a href="#accommodation">Accommodation</a><a href="#practical">Know before you go</a><a href="#package-options">Tour packages</a></div></nav>
   <div class="tour-shell tour-content-grid">
    <main class="tour-main">
     <aside class="tour-note"><div><strong>Private owner review only</strong><p>Dates, prices, availability, actual routes and access are not approved. This review does not accept reservations.</p></div></aside>
@@ -80,8 +81,9 @@ const inclusions=['One custom-tailored Afghan outfit per scheduled-tour guest, m
     <section id="accommodation" class="tour-section tour-section--bordered review-accommodation"><p class="tour-kicker">Accommodation</p><h2>Where you stay</h2><p>You spend your first and final nights in Kabul. Twin-sharing rooms are standard; a private-room supplement can be requested. Exact properties and rates are confirmed in your written proposal. <a href="/hotels/#rooming-guide">Compare room and bed arrangements.</a></p><ol class="review-hub-sequence" aria-label="Accommodation sequence">{stays.map(s=><li>{s.hub} · {s.nights} {s.nights===1?"night":"nights"}</li>)}</ol><RoomTypeGuide tourMode={true} compact={true}/></section>
     <section id="practical" class="tour-section tour-section--bordered review-practical"><p class="tour-kicker">Know before you go</p><h2>Practical travel information</h2><TourPracticalCards routeNote={editorial?.practical}/></section>
    </main>
-   <aside class="tour-sidebar" aria-label="Proposed tour summary"><div class="tour-plan-card"><div class="tour-summary-label">Tour summary · Private review</div><h2 class="tour-plan-card__title">{title}</h2><p class="tour-plan-card__sub">Dates and selling prices are awaiting approval. This program is not open for reservations.</p><dl class="tour-plan-facts"><div><dt>Duration</dt><dd>{duration}</dd></div><div><dt>Season</dt><dd>{product.preferred_window}</dd></div><div><dt>Rooming</dt><dd>Twin sharing</dd></div><div><dt>Start and end</dt><dd>Kabul</dd></div></dl><a class="tour-plan-link" href="/tours/2027-review/">Back to all proposed journeys</a></div><div class="tour-help-card"><strong>Review checklist</strong><p>Verify itinerary content, photos, access and the route map before approving a release.</p></div></aside>
+   <aside class="tour-sidebar" aria-label="Proposed tour summary"><div class="tour-plan-card"><div class="tour-summary-label">Tour summary · Private review</div><h2 class="tour-plan-card__title">{title}</h2><p class="tour-plan-card__sub">Dates and selling prices are awaiting approval. This program is not open for reservations.</p><dl class="tour-plan-facts"><div><dt>Duration</dt><dd>{duration}</dd></div><div><dt>Season</dt><dd>{product.preferred_window}</dd></div><div><dt>Rooming</dt><dd>Twin sharing</dd></div><div><dt>Start and end</dt><dd>Kabul</dd></div></dl><a class="tour-button tour-button--primary tour-button--wide" href="#package-options">Compare package tiers</a><a class="tour-plan-link" href="/tours/2027-review/">Back to all proposed journeys</a></div><div class="tour-help-card"><strong>Review checklist</strong><p>Verify itinerary content, photos, access and the route map before approving a release.</p></div></aside>
   </div>
+  <div class="tour-shell"><TourPackageTiers options={reviewPackageOptions(product)} tourTitle={title+(weekendLanding?" · "+product.variant:"")}/></div>
  </article>:<><PageHero eyebrow="Owner review" title="2027 tour program" text="Review the seasonal itineraries and selected photography. No proposed dates or prices are published." image="/assets/images/heroes/tours/hero.webp" compact/><TourProgram2027/></>}
 </BaseLayout>
 <script>

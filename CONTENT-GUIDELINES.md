@@ -197,6 +197,15 @@ Approved lines (reuse; do not dilute):
 
 ---
 
+### Tour package tiers (owner-approved January 2, 2027)
+
+- Budget, Standard and Premium for the 2027 scheduled tour routes; Luxury is offered only for the four Weekend in Kabul variants at this time.
+- The itinerary and core scheduled-tour benefits remain the same. The package tiers distinguish accommodation and transport comfort, subject to actual availability; do not promise unverified amenities, specific vehicles or luxury properties outside Kabul.
+- Cards display the lowest approved available per-person twin-sharing price as **From: $X,XX9**, not a legacy price or a draft cost. Weekend in Kabul displays the minimum across its available seasonal variants. If no approved available rate exists, do not show an invented price.
+- The detail page ends with package comparison and selection. Protected review selections are previews only; connect the selected package, tour, variant and approved dates into the existing inquiry workflow before public release.
+
+---
+
 ## 5. Linking and names
 
 Only link URLs that exist on the live site.

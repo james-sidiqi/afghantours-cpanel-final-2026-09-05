@@ -57,7 +57,7 @@ const priceLabel = (tour) => {
                 {tour.style && <span>{tour.style}</span>}
                 {tour.activity_level && <span>{tour.activity_level}</span>}
               </div>
-              <TourCardPrice label={tour.reviewCard?"":priceLabel(tour)} pending={Boolean(tour.reviewCard)} className="related-tour-price"/>
+              <TourCardPrice label={tour.reviewCard?(tour.reviewPrice||""):priceLabel(tour)} pending={Boolean(tour.reviewCard&&!tour.reviewPrice)} className="related-tour-price"/>
               <p>{tour.summary || tour.description || tour.excerpt || 'A private Afghanistan journey planned around the route, season, and places you want to experience.'}</p>
               <strong class="related-tour-cta">{tour.reviewCard ? "View itinerary →" : "View tour →"}</strong>
             </div>
