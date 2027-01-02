@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {packageTiersForTour,packageOptions,lowestApprovedPackagePrice,packageStartingLabel} from '../src/lib/tourPackages.mjs';
+import {packageTiersForTour,packageOptions,lowestApprovedPackagePrice,packageStartingLabel,validateReviewPreview,reviewPackageOptionsWithPreview,previewStartingLabel} from '../src/lib/tourPackages.mjs';
 const products=JSON.parse(fs.readFileSync('data/2027-tour-review.json','utf8')).products;
 const retail=JSON.parse(fs.readFileSync('data/2027-package-prices.json','utf8')).offers;
 const weekend=products.filter(p=>p.code==='WKND'), others=products.filter(p=>p.code!=='WKND');
@@ -25,18 +25,26 @@ assert.equal(packageOptions(weekend[3],fixture)[0].status,'unavailable');
 assert.equal(lowestApprovedPackagePrice([weekend[0]],[row(weekend[0],'budget',100),row(weekend[0],'budget',200)]),null);
 assert.equal(lowestApprovedPackagePrice([weekend[0]],[row(weekend[0],'budget',0)]),null);
 assert.equal(lowestApprovedPackagePrice([weekend[0]],[row(weekend[0],'budget','749')]),null);
+const privateRows=validateReviewPreview({status:'PROPOSED_OWNER_REVIEW_ONLY',currency:'USD',offers:[{review_id:weekend[0].review_id,tier:'budget',price_usd:649},{review_id:weekend[1].review_id,tier:'budget',price_usd:599}]},products);
+assert.equal(previewStartingLabel(weekend,[],privateRows),'From: $599 per person, twin sharing · Proposed rate');
+assert.equal(reviewPackageOptionsWithPreview(weekend[0],[],privateRows)[0].status,'proposed');
+assert.equal(reviewPackageOptionsWithPreview(weekend[0],[row(weekend[0],'budget',749)],privateRows)[0].price,749);
+assert.throws(()=>validateReviewPreview({status:'PROPOSED_OWNER_REVIEW_ONLY',currency:'USD',offers:[{review_id:others[0].review_id,tier:'luxury',price_usd:1}]},products));
+assert.throws(()=>validateReviewPreview({status:'PROPOSED_OWNER_REVIEW_ONLY',currency:'USD',offers:[privateRows[0],privateRows[0]]},products));
+
 if(process.argv.includes('--built-review')){
  for(const p of products){
   const html=fs.readFileSync('dist/tours/2027-review/'+p.review_id+'/index.html','utf8');
   assert.equal((html.match(/data-package-option=/g)||[]).length,p.code==='WKND'?4:3);
   assert.match(html,/Choose your travel package/);
   assert.match(html,/Selection does not submit an inquiry or reserve a place/);
+  if(process.env.AFGHANTOURS_2027_PRICE_PREVIEW_FILE) assert.match(html,/Proposed rate/);
  }
  const landing=fs.readFileSync('dist/tours/2027-review/weekend-in-kabul/index.html','utf8');
  assert.equal((landing.match(/data-package-option=/g)||[]).length,4);
 }
 if(process.argv.includes('--built-normal')){
  assert.ok(!fs.existsSync('dist/tours/2027-review/index.html'));
- assert.doesNotMatch(fs.readFileSync('dist/index.html','utf8'),/Choose your travel package|data-package-tier-picker/);
+ assert.doesNotMatch(fs.readFileSync('dist/index.html','utf8'),/Choose your travel package|data-package-tier-picker|Proposed rate/);
 }
-console.log('Four Kabul weekend tiers; three other tour tiers; approved available retail only; no unapproved prices.');
+console.log('Four Kabul weekend tiers; three other tour tiers; approved retail and protected-only proposed previews checked.');

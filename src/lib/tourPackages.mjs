@@ -40,3 +40,34 @@ export function packageStartingLabel(products, records = []) {
   const price = lowestApprovedPackagePrice(products, records);
   return price === null ? null : 'From: ' + formatPackageUSD(price) + ' per person, twin sharing';
 }
+
+
+// Draft retail amounts are deliberately separate from the owner-approved
+// catalog and only loaded for an authenticated, explicitly requested review.
+export function validateReviewPreview(input, products) {
+  if (input?.status !== 'PROPOSED_OWNER_REVIEW_ONLY' || input.currency !== 'USD' || !Array.isArray(input.offers)) throw Error('Invalid private package price preview');
+  const keys = new Set();
+  for (const row of input.offers) {
+    const product = products.find(p => p.review_id === row.review_id);
+    if (!product || !packageTiersForTour(product).some(t => t.id === row.tier) ||
+       !Number.isSafeInteger(row.price_usd) || row.price_usd <= 0 ||
+       Object.keys(row).some(k => !['review_id','tier','price_usd'].includes(k))) throw Error('Invalid preview package row');
+    const key = row.review_id + ':' + row.tier;
+    if (keys.has(key)) throw Error('Duplicate preview package row');
+    keys.add(key);
+  }
+  return input.offers;
+}
+export function reviewPackageOptionsWithPreview(product, approvedRows, previewRows) {
+  return packageOptions(product, approvedRows).map(option => {
+    if (option.status !== 'pending') return option;
+    const row = previewRows.find(r => r.review_id === product.review_id && r.tier === option.id);
+    return row ? {...option, price:row.price_usd, status:'proposed'} : option;
+  });
+}
+export function previewStartingLabel(products, approvedRows, previewRows) {
+  const options=products.flatMap(p=>reviewPackageOptionsWithPreview(p,approvedRows,previewRows)).filter(o=>o.price!==null);
+  if (!options.length) return null;
+  const lowest=options.reduce((a,b)=>a.price<=b.price?a:b);
+  return 'From: '+formatPackageUSD(lowest.price)+' per person, twin sharing'+(lowest.status==='proposed'?' · Proposed rate':'');
+}

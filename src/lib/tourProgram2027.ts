@@ -1,10 +1,12 @@
 // Review mode is explicit and must never be used as a production release.
 // The content projection contains no supplier rates, real customer records,
-// proposed departure dates or selling prices.
+// proposed departure dates or selling prices; private review-only retail
+// previews are optional external input, never committed as approved prices.
+import fs from "node:fs";
 import program from '../../data/2027-tour-review.json';
 import editorial from '../../data/2027-review-editorial.json';
 import retail from '../../data/2027-package-prices.json';
-import { packageOptions, packageStartingLabel } from './tourPackages.mjs';
+import { packageOptions, packageStartingLabel, validateReviewPreview, reviewPackageOptionsWithPreview, previewStartingLabel } from './tourPackages.mjs';
 export const reviewEditorial = editorial.tours as Record<string,{overview:string;practical:string}>;
 export const reviewCardCopy = editorial.cards as Record<string,string>;
 export const tourReviewEnabled = process.env.AFGHANTOURS_2027_REVIEW === '1';
@@ -23,6 +25,12 @@ export const tourReviewListingProducts = tourReviewProducts.filter(p => p.code !
 
 // Never fall back to a legacy price. The Weekend catalog card spans all four
 // variants; the individual seasonal detail shows only that variant's options.
-export const reviewPackageOptions = (product: typeof tourReviewProducts[number]) => packageOptions(product, retail.offers);
-export const reviewPackagePrice = (product: typeof tourReviewProducts[number]) =>
-  packageStartingLabel(product.code === 'WKND' ? weekendReviewVariants : [product], retail.offers);
+const previewPath = tourReviewEnabled ? process.env.AFGHANTOURS_2027_PRICE_PREVIEW_FILE : undefined;
+const privatePreviewRows = previewPath ? validateReviewPreview(JSON.parse(fs.readFileSync(previewPath,'utf8')), tourReviewProducts) : [];
+export const hasReviewPreviewRates = privatePreviewRows.length > 0;
+export const reviewPackageOptions = (product: typeof tourReviewProducts[number]) =>
+  hasReviewPreviewRates ? reviewPackageOptionsWithPreview(product, retail.offers, privatePreviewRows) : packageOptions(product, retail.offers);
+export const reviewPackagePrice = (product: typeof tourReviewProducts[number]) => {
+  const variants = product.code === 'WKND' ? weekendReviewVariants : [product];
+  return hasReviewPreviewRates ? previewStartingLabel(variants, retail.offers, privatePreviewRows) : packageStartingLabel(variants, retail.offers);
+};

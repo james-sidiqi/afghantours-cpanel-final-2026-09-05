@@ -6,7 +6,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHero from '../../../components/PageHero.astro';
 import TourProgram2027 from '../../../components/TourProgram2027.astro';
 import MapLibreItinerary from '../../../components/maps/MapLibreItinerary.astro';
-import { tourReviewEnabled, tourReviewProducts, reviewImage, reviewPhotoPath, reviewPath, weekendReviewVariants, weekendReviewDefault, reviewEditorial, reviewPackageOptions } from '../../../lib/tourProgram2027';
+import { tourReviewEnabled, tourReviewProducts, reviewImage, reviewPhotoPath, reviewPath, weekendReviewVariants, weekendReviewDefault, reviewEditorial, reviewPackageOptions, hasReviewPreviewRates } from '../../../lib/tourProgram2027';
 import { reviewMapDays } from '../../../lib/tourReviewMap';
 export function getStaticPaths() {
  if(!tourReviewEnabled)return [];
@@ -84,7 +84,7 @@ const inclusions=['One custom-tailored Afghan outfit per scheduled-tour guest, m
    <aside class="tour-sidebar" aria-label="Proposed tour summary"><div class="tour-plan-card"><div class="tour-summary-label">Tour summary · Private review</div><h2 class="tour-plan-card__title">{title}</h2><p class="tour-plan-card__sub">Dates and selling prices are awaiting approval. This program is not open for reservations.</p><dl class="tour-plan-facts"><div><dt>Duration</dt><dd>{duration}</dd></div><div><dt>Season</dt><dd>{product.preferred_window}</dd></div><div><dt>Rooming</dt><dd>Twin sharing</dd></div><div><dt>Start and end</dt><dd>Kabul</dd></div></dl><a class="tour-button tour-button--primary tour-button--wide" href="#package-options">Compare package tiers</a><a class="tour-plan-link" href="/tours/2027-review/">Back to all proposed journeys</a></div><div class="tour-help-card"><strong>Review checklist</strong><p>Verify itinerary content, photos, access and the route map before approving a release.</p></div></aside>
   </div>
   <div class="tour-shell"><TourPackageTiers options={reviewPackageOptions(product)} tourTitle={title+(weekendLanding?" · "+product.variant:"")}/></div>
- </article>:<><PageHero eyebrow="Owner review" title="2027 tour program" text="Review the seasonal itineraries and selected photography. No proposed dates or prices are published." image="/assets/images/heroes/tours/hero.webp" compact/><TourProgram2027/></>}
+ </article>:<><PageHero eyebrow="Owner review" title="2027 tour program" text={hasReviewPreviewRates?"Review seasonal itineraries, selected photography and proposed package pricing. Reservations are not open.":"Review the seasonal itineraries and selected photography. No proposed dates or prices are published."} image="/assets/images/heroes/tours/hero.webp" compact/><TourProgram2027/></>}
 </BaseLayout>
 <script>
  const root=document.querySelector('.tour-detail');

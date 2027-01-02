@@ -26,7 +26,7 @@ const {options, tourTitle} = Astro.props as Props;
             <span class="package-price">
               {option.status === 'unavailable' ? <strong>Not available</strong> : option.price === null ? <><span>Starting price</span><strong>Pricing pending</strong></> : <><span>From:</span><strong>{formatPackageUSD(option.price)}</strong></>}
             </span>
-            <span class="package-basis">Per person · twin sharing</span>
+            <span class="package-basis">Per person · twin sharing{option.status==='proposed' ? ' · Proposed rate' : ''}</span>
             <span class="package-detail"><strong>Accommodation</strong>{option.accommodation}</span>
             <span class="package-detail"><strong>Transport</strong>{option.transportation}</span>
             <span class="package-select">{option.status==='unavailable'?'Not available':'Select '+option.name}</span>
@@ -38,7 +38,7 @@ const {options, tourTitle} = Astro.props as Props;
   <div class="package-shared">
     <strong>All scheduled packages</strong><p>Breakfast, your custom-tailored Afghan outfit, Letter of Invitation support and required provincial permits are included. Lunch, dinner and refreshments are available as an optional meal package. A private room can be requested for a supplement. Exact properties and vehicles depend on the route and availability.</p>
   </div>
-  <div class="package-preview-note" aria-live="polite"><strong data-package-selection>Select a package to compare.</strong><span>Private owner review only. Selection does not submit an inquiry or reserve a place. Prices remain pending until approved.</span></div>
+  <div class="package-preview-note" aria-live="polite"><strong data-package-selection>Select a package to compare.</strong><span>Private owner review only. Selection does not submit an inquiry or reserve a place. {options.some(option=>option.status==='proposed')?'Proposed prices assume the minimum group size and no card surcharge; subject to supplier confirmation and owner approval.':'Prices remain pending until approved.'}</span></div>
 </section>
 <script>
   for (const picker of document.querySelectorAll<HTMLElement>('[data-package-tier-picker]')) {

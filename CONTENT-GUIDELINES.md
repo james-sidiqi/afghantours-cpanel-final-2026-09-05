@@ -203,6 +203,7 @@ Approved lines (reuse; do not dilute):
 - Package color system: Budget forest green (#315c45), Standard slate blue (#315b70), Premium gold (#b9914a), Luxury near-black (#171917). Use the same tier accent for selection and retain accessible contrast; do not use color alone to communicate selection.
 - The itinerary and core scheduled-tour benefits remain the same. The package tiers distinguish accommodation and transport comfort, subject to actual availability; do not promise unverified amenities, specific vehicles or luxury properties outside Kabul.
 - Cards display the lowest approved available per-person twin-sharing price as **From: $X,XX9**, not a legacy price or a draft cost. Weekend in Kabul displays the minimum across its available seasonal variants. If no approved available rate exists, do not show an invented price.
+- Private authenticated staging may display proposed retail-only numbers with a clear proposed-rate label. Never include draft numbers, supplier costs or the private preview input in a normal production build. Luxury is Kabul-only because genuine Luxury hotels are currently only available in Kabul; armored transport is not included by default and cannot override route dispatch restrictions.
 - The detail page ends with package comparison and selection. Protected review selections are previews only; connect the selected package, tour, variant and approved dates into the existing inquiry workflow before public release.
 
 ---
