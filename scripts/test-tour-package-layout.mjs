@@ -14,6 +14,12 @@ try{
    await section.scrollIntoViewIfNeeded();
    assert.equal(await section.locator('[data-package-option]').count(),tour==='weekend-in-kabul'?4:3);
    assert.equal(await section.locator('[data-package-option="luxury"]').count(),tour==='weekend-in-kabul'?1:0);
+   const expectedColors = {budget:'rgb(49, 92, 69)', standard:'rgb(49, 91, 112)', premium:'rgb(185, 145, 74)', luxury:'rgb(23, 25, 23)'};
+   for (const [tier, color] of Object.entries(expectedColors)) {
+     const header=section.locator('[data-package-option="'+tier+'"] .package-top');
+     if (await header.count()) assert.equal(await header.evaluate(e=>getComputedStyle(e).backgroundColor),color,'Wrong tier color '+tier);
+   }
+
    assert.ok(await section.evaluate(e=>e.scrollWidth<=e.clientWidth+1),'Package section overflows at '+width);
    const premium=section.locator('[data-package-option="premium"]');
    await premium.click();
